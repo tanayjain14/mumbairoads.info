@@ -1,0 +1,44 @@
+# Mumbai Roads Monitor - Project Context
+
+## Project Overview
+This is a Next.js application for monitoring Mumbai's road infrastructure, tracking potholes, contractor information, and public spending.
+
+## Tech Stack
+- **Framework**: Next.js 14.2.21 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS with custom dark theme
+- **Maps**: Mapbox GL JS
+- **State Management**: Zustand (available but not yet used)
+- **Database**: Vercel Postgres (available but not yet used)
+
+## Project Structure
+- `/src/app` - Next.js app router pages and layouts
+- `/src/components` - React components
+  - `/Map/MumbaiMap.tsx` - Main map component using Mapbox
+  - `RoadDetailPanel.tsx` - Side panel showing road details
+  - `StatsBar.tsx` - Statistics bar component
+
+## Key Features
+- Interactive map showing Mumbai roads with pothole density visualization
+- Color-coded roads by pothole count (green/yellow/orange/red)
+- Road detail panel with contractor information, repair history, and spending data
+- Dark theme with "situation room" aesthetic
+
+## Important Notes
+- Mapbox token required: `NEXT_PUBLIC_MAPBOX_TOKEN` in `.env.local`
+- Currently using mock data - API integration pending
+- Fixed infinite re-render issue in MumbaiMap component (useEffect dependencies)
+
+## Code Style
+- Use TypeScript strict mode
+- Prefer functional components with hooks
+- Use Tailwind utility classes for styling
+- Follow Next.js App Router conventions
+- Memoize callbacks to prevent unnecessary re-renders
+
+## Future Enhancements
+- Replace mock data with real API calls
+- Integrate with Vercel Postgres database
+- Add authentication and user management
+- Implement real-time updates
+- Add data export functionality

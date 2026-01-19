@@ -37,3 +37,6 @@ next-env.d.ts
 # IDE
 .idea
 .vscode
+
+# Data files (large PDFs)
+/data/tenders/*.pdf

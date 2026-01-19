@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from "react";
 import dynamic from "next/dynamic";
 import StatsBar from "@/components/StatsBar";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
+import TenderPanel from "@/components/TenderPanel";
 import type { ContractorDossier, DisruptionStats } from "@/lib/types";
 
 // Dynamic import with SSR disabled - required for Leaflet
@@ -19,12 +20,15 @@ const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
   ),
 });
 
+type SidePanelTab = "contractors" | "tenders";
+
 export default function Dashboard() {
   const [selectedRoad, setSelectedRoad] = useState<number | null>(null);
   const [selectedContractor, setSelectedContractor] = useState<string | null>(null);
   const [stats, setStats] = useState<DisruptionStats | null>(null);
   const [contractors, setContractors] = useState<ContractorDossier[]>([]);
   const [lastUpdated, setLastUpdated] = useState<string>("");
+  const [activeTab, setActiveTab] = useState<SidePanelTab>("contractors");
 
   useEffect(() => {
     // Fetch disruption stats
@@ -91,7 +95,7 @@ export default function Dashboard() {
           <MumbaiMap onRoadSelect={handleRoadSelect} />
         </div>
 
-        {/* Side Panel - Road Detail or Contractor Dossier */}
+        {/* Side Panel - Road Detail or Tabbed View */}
         {selectedRoad ? (
           <RoadDetailPanel
             roadId={selectedRoad}
@@ -99,78 +103,109 @@ export default function Dashboard() {
           />
         ) : (
           <div className="w-96 bg-surface border-l border-border flex flex-col h-full overflow-hidden">
-            <div className="p-4 border-b border-border">
-              <h2 className="font-semibold text-lg">Contractor Dossiers</h2>
-              <p className="text-text-muted text-xs mt-1">
-                Sorted by overdue projects. Click road on map for details.
-              </p>
+            {/* Tabs */}
+            <div className="flex border-b border-border">
+              <button
+                className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
+                  activeTab === "contractors"
+                    ? "text-accent-cyan border-b-2 border-accent-cyan bg-surface-elevated"
+                    : "text-text-muted hover:text-text-secondary"
+                }`}
+                onClick={() => setActiveTab("contractors")}
+              >
+                Contractors
+              </button>
+              <button
+                className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
+                  activeTab === "tenders"
+                    ? "text-accent-cyan border-b-2 border-accent-cyan bg-surface-elevated"
+                    : "text-text-muted hover:text-text-secondary"
+                }`}
+                onClick={() => setActiveTab("tenders")}
+              >
+                Tenders
+              </button>
             </div>
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
-              {contractors.slice(0, 10).map((c) => (
-                <div
-                  key={c.name}
-                  className={`bg-surface-elevated border rounded-lg p-4 cursor-pointer hover:border-accent-cyan/50 transition-colors ${
-                    c.overdue_projects > 0 ? 'border-accent-red/30' : 'border-border'
-                  }`}
-                  onClick={() => setSelectedContractor(c.name === selectedContractor ? null : c.name)}
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="font-medium text-sm leading-tight pr-2">{c.name}</div>
-                    <div className="text-right flex-shrink-0">
-                      <div className={`text-lg font-bold ${c.efficiency_score < 30 ? 'text-accent-red' : c.efficiency_score < 60 ? 'text-accent-orange' : 'text-accent-green'}`}>
-                        {c.efficiency_score}%
-                      </div>
-                      <div className="text-xs text-text-muted">efficiency</div>
-                    </div>
-                  </div>
 
-                  {selectedContractor === c.name && (
-                    <div className="mt-3 pt-3 border-t border-border space-y-2">
-                      <div className="grid grid-cols-2 gap-2 text-xs">
-                        <div>
-                          <span className="text-text-muted">Volume:</span>{' '}
-                          <span className="text-text-secondary">{c.total_length_km} km</span>
+            {/* Tab Content */}
+            {activeTab === "contractors" ? (
+              <>
+                <div className="p-4 border-b border-border">
+                  <h2 className="font-semibold text-lg">Contractor Dossiers</h2>
+                  <p className="text-text-muted text-xs mt-1">
+                    Sorted by overdue projects. Click road on map for details.
+                  </p>
+                </div>
+                <div className="flex-1 overflow-y-auto p-4 space-y-3">
+                  {contractors.slice(0, 10).map((c) => (
+                    <div
+                      key={c.name}
+                      className={`bg-surface-elevated border rounded-lg p-4 cursor-pointer hover:border-accent-cyan/50 transition-colors ${
+                        c.overdue_projects > 0 ? 'border-accent-red/30' : 'border-border'
+                      }`}
+                      onClick={() => setSelectedContractor(c.name === selectedContractor ? null : c.name)}
+                    >
+                      <div className="flex items-start justify-between">
+                        <div className="font-medium text-sm leading-tight pr-2">{c.name}</div>
+                        <div className="text-right flex-shrink-0">
+                          <div className={`text-lg font-bold ${c.efficiency_score < 30 ? 'text-accent-red' : c.efficiency_score < 60 ? 'text-accent-orange' : 'text-accent-green'}`}>
+                            {c.efficiency_score}%
+                          </div>
+                          <div className="text-xs text-text-muted">efficiency</div>
                         </div>
-                        <div>
-                          <span className="text-text-muted">Projects:</span>{' '}
-                          <span className="text-text-secondary">{c.total_projects}</span>
-                        </div>
-                        <div>
-                          <span className="text-text-muted">Completed:</span>{' '}
-                          <span className="text-accent-green">{c.completed_projects}</span>
-                        </div>
-                        <div>
-                          <span className="text-text-muted">In Progress:</span>{' '}
-                          <span className="text-accent-cyan">{c.in_progress_projects}</span>
-                        </div>
-                        {c.overdue_projects > 0 && (
-                          <div className="col-span-2">
-                            <span className="text-accent-red font-semibold">
-                              {c.overdue_projects} OVERDUE
-                            </span>
-                            {c.avg_days_overdue > 0 && (
-                              <span className="text-text-muted ml-1">
-                                (avg {c.avg_days_overdue} days late)
-                              </span>
+                      </div>
+
+                      {selectedContractor === c.name && (
+                        <div className="mt-3 pt-3 border-t border-border space-y-2">
+                          <div className="grid grid-cols-2 gap-2 text-xs">
+                            <div>
+                              <span className="text-text-muted">Volume:</span>{' '}
+                              <span className="text-text-secondary">{c.total_length_km} km</span>
+                            </div>
+                            <div>
+                              <span className="text-text-muted">Projects:</span>{' '}
+                              <span className="text-text-secondary">{c.total_projects}</span>
+                            </div>
+                            <div>
+                              <span className="text-text-muted">Completed:</span>{' '}
+                              <span className="text-accent-green">{c.completed_projects}</span>
+                            </div>
+                            <div>
+                              <span className="text-text-muted">In Progress:</span>{' '}
+                              <span className="text-accent-cyan">{c.in_progress_projects}</span>
+                            </div>
+                            {c.overdue_projects > 0 && (
+                              <div className="col-span-2">
+                                <span className="text-accent-red font-semibold">
+                                  {c.overdue_projects} OVERDUE
+                                </span>
+                                {c.avg_days_overdue > 0 && (
+                                  <span className="text-text-muted ml-1">
+                                    (avg {c.avg_days_overdue} days late)
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                            {c.not_started_projects > 0 && (
+                              <div className="col-span-2">
+                                <span className="text-accent-orange">
+                                  {c.not_started_projects} not started
+                                </span>
+                              </div>
                             )}
                           </div>
-                        )}
-                        {c.not_started_projects > 0 && (
-                          <div className="col-span-2">
-                            <span className="text-accent-orange">
-                              {c.not_started_projects} not started
-                            </span>
+                          <div className="text-xs text-text-muted">
+                            Wards: {c.wards.slice(0, 5).join(', ')}{c.wards.length > 5 ? ` +${c.wards.length - 5} more` : ''}
                           </div>
-                        )}
-                      </div>
-                      <div className="text-xs text-text-muted">
-                        Wards: {c.wards.slice(0, 5).join(', ')}{c.wards.length > 5 ? ` +${c.wards.length - 5} more` : ''}
-                      </div>
+                        </div>
+                      )}
                     </div>
-                  )}
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            ) : (
+              <TenderPanel />
+            )}
           </div>
         )}
       </div>

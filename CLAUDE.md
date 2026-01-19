@@ -43,6 +43,48 @@ CREATE INDEX idx_road_projects_contractor ON road_projects(contractor_name);
 CREATE INDEX idx_road_projects_disruption ON road_projects(disruption_status);
 ```
 
+### Tender Processing Tables (NEW - Jan 19, 2026)
+For PDF tender document analysis with LLM summarization.
+```sql
+-- Run scripts/sql/tender-tables.sql in Supabase SQL Editor
+CREATE TABLE tender_documents (
+  id SERIAL PRIMARY KEY,
+  filename TEXT NOT NULL,
+  file_size_bytes BIGINT,
+  page_count INTEGER,
+  status TEXT DEFAULT 'pending',  -- pending/processing/completed/failed
+  tender_title TEXT,
+  contractor_name TEXT,
+  estimated_cost_rupees BIGINT,
+  raw_metadata JSONB,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE tender_chunks (
+  id SERIAL PRIMARY KEY,
+  tender_id INTEGER REFERENCES tender_documents(id) ON DELETE CASCADE,
+  chunk_index INTEGER NOT NULL,
+  page_start INTEGER,
+  page_end INTEGER,
+  raw_text TEXT NOT NULL,
+  summary TEXT,
+  chunk_type TEXT,  -- cover/scope/specs/pricing/terms/other
+  token_count INTEGER,
+  extracted_data JSONB,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE tender_summaries (
+  id SERIAL PRIMARY KEY,
+  tender_id INTEGER REFERENCES tender_documents(id) ON DELETE CASCADE UNIQUE,
+  executive_summary TEXT,
+  key_facts JSONB,
+  scope_of_work TEXT,
+  model_used TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
+
 ### Key Database Functions
 - `get_roads_geojson()` - Returns roads as GeoJSON FeatureCollection
 
@@ -57,19 +99,33 @@ src/
 │       ├── projects/route.ts       # NEW: GET /api/projects?format=stats
 │       ├── projects/geojson/route.ts # NEW: Roads + disruption data
 │       ├── contractors/route.ts
-│       └── contractors/dossiers/route.ts # NEW: Contractor accountability data
+│       ├── contractors/dossiers/route.ts # Contractor accountability data
+│       └── tenders/route.ts        # NEW: Tender documents API
 ├── components/
 │   ├── Map/MumbaiMap.tsx           # Leaflet map with disruption heatmap
 │   ├── RoadDetailPanel.tsx         # Side panel on road click
-│   └── StatsBar.tsx                # Top stats bar (disruption-focused)
+│   ├── StatsBar.tsx                # Top stats bar (disruption-focused)
+│   └── TenderPanel.tsx             # NEW: Tender summaries panel
 └── lib/
     ├── supabase.ts                 # Supabase client
-    └── types.ts                    # TypeScript types (updated with disruption types)
+    ├── types.ts                    # TypeScript types (updated with tender types)
+    └── pdf/                        # NEW: PDF processing pipeline
+        ├── index.ts                # Exports all utilities
+        ├── types.ts                # PDF-specific types
+        ├── extractor.ts            # Page-by-page text extraction (pdfjs-dist)
+        ├── chunker.ts              # Semantic chunking with section detection
+        └── summarizer.ts           # Claude API MapReduce summarization
 
 scripts/
 ├── scrape-bmc.ts                   # Scrapes roads from BMC API
-├── scrape-road-projects.ts         # NEW: Scrapes road project/disruption data
-└── generate-potholes.ts            # Generates pothole data (legacy)
+├── scrape-road-projects.ts         # Scrapes road project/disruption data
+├── generate-potholes.ts            # Generates pothole data (legacy)
+├── process-tender-pdf.ts           # NEW: Process tender PDFs end-to-end
+└── sql/
+    └── tender-tables.sql           # NEW: SQL for tender tables
+
+data/
+└── tenders/                        # Place tender PDFs here for processing
 ```
 
 ## Running the Project
@@ -78,6 +134,18 @@ npm run dev  # Starts at http://localhost:3000
 
 # Scrape latest road project data
 npx tsx scripts/scrape-road-projects.ts
+
+# Process a tender PDF (NEW)
+npx tsx scripts/process-tender-pdf.ts data/tenders/sample.pdf
+```
+
+## Environment Variables
+```bash
+# .env.local
+NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=eyJ...
+SUPABASE_SECRET_KEY=eyJ...
+ANTHROPIC_API_KEY=sk-ant-...  # NEW: Required for PDF processing
 ```
 
 ## API Endpoints
@@ -94,6 +162,11 @@ npx tsx scripts/scrape-road-projects.ts
 - `GET /api/contractors/dossiers?sort=overdue` - Sort by most overdue
 - `GET /api/contractors/dossiers?sort=efficiency` - Sort by efficiency (worst first)
 - `GET /api/contractors/dossiers?name=M/s%20NCC%20Ltd` - Single contractor
+
+### Tenders API (NEW)
+- `GET /api/tenders` - All processed tender documents with summaries
+- `GET /api/tenders?status=completed` - Only completed tenders
+- `GET /api/tenders?format=stats` - Stats summary (count, pages, total value)
 
 ## Disruption Intensity Heatmap Logic
 Map colors represent road disruption status, not just pothole counts:
@@ -114,7 +187,7 @@ For each contractor, we track:
 - **Ward Cluster**: Which wards they operate in
 - **Avg Days Overdue**: How late they typically are
 
-## Current State (Jan 14, 2026)
+## Current State (Jan 19, 2026)
 - [x] Map displays roads color-coded by **disruption status** (not just potholes)
 - [x] Stats bar shows: projects, overdue, neglected, active, disrupted km, contractors
 - [x] Contractor Dossiers panel with efficiency scores and overdue tracking
@@ -122,13 +195,19 @@ For each contractor, we track:
 - [x] Hover tooltips show project status, expected dates, contractor
 - [x] Supabase `road_projects` table created and populated
 - [x] Pagination implemented to handle Supabase 1000-row limit
+- [x] **PDF tender processing pipeline** - Extract, chunk, summarize with Claude API
+- [x] Database tables for tender documents, chunks, and summaries
+- [x] **Tested on real BMC tender** - CCTV Surveillance System at Tansa Dam (156 pages, 28 chunks)
+- [x] **Tenders API endpoint** - `/api/tenders` returns processed tenders with summaries
+- [x] **Tenders Dashboard Panel** - Tabbed UI with Contractors & Tenders views
+- [x] **6 tenders processed** - Total value ~₹38 Cr (CCTV, Medical, Water mains, Infrastructure)
 
 ## Remaining Work
+- [ ] Link tender contractors to road_projects (fuzzy name matching)
 - [ ] Match road projects to road geometry (fuzzy name matching) - currently shows gray for unmatched
 - [ ] Add search/filter functionality for roads by ward/contractor
 - [ ] Add cron job for daily BMC data refresh
 - [ ] Scrape tender data from mahatenders.gov.in for cost verification
-- [ ] **Future: PDF tender analysis with LLMs** for contractor details, subcontractors, payment terms
 - [ ] **Future: Real pothole complaint data** from Twitter/X or RTI requests
 
 ## Key Decisions
@@ -167,8 +246,54 @@ Top contractors by project count:
 4. M/s. RPS Infraprojects Pvt. Ltd. - 239 projects
 5. M/s NCC Ltd. W-421 - 221 projects
 
+## PDF Tender Processing Pipeline (NEW)
+
+### Overview
+MapReduce-style pipeline to process large tender PDFs without loading them fully into LLM context:
+1. **Extract** - Page-by-page text extraction with pdfjs-dist
+2. **Chunk** - Semantic chunking into 1500-3000 token segments with section detection
+3. **MAP** - Summarize each chunk with Claude API, extract key data
+4. **REDUCE** - Combine chunk summaries into final executive summary
+
+### Chunk Types Detected
+- `cover` - Tender notice, invitation to bid
+- `scope` - Scope of work, project description
+- `specs` - Technical specifications, material requirements
+- `pricing` - Bill of quantities, price schedules, estimated costs
+- `terms` - Terms & conditions, eligibility, EMD, payment terms
+- `other` - Unclassified content
+
+### Key Facts Extracted
+- Tender number and title
+- Issuing authority (BMC/MCGM)
+- Contractor name (if pre-selected)
+- Estimated cost (INR)
+- Earnest Money Deposit (EMD)
+- Completion period (days)
+- Bid submission deadline
+- Work location
+- Key specifications
+
+### Usage
+```bash
+# 1. Create tables in Supabase (one-time)
+# Copy contents of scripts/sql/tender-tables.sql to Supabase SQL Editor
+
+# 2. Add API key to .env.local
+ANTHROPIC_API_KEY=sk-ant-...
+
+# 3. Process a PDF
+npx tsx scripts/process-tender-pdf.ts data/tenders/your-tender.pdf
+```
+
+### Dependencies
+- `pdfjs-dist` - PDF text extraction (uses legacy build for Node.js)
+- `canvas` - Required polyfills for pdfjs-dist in Node.js (DOMMatrix, ImageData)
+- `@anthropic-ai/sdk` - Claude API for summarization
+- `pdf-lib` - PDF manipulation (optional, for future use)
+
 ## Future Ideas
-- **PDF Tender Analysis**: Use LLMs to extract contractor details, payment terms, subcontractors from tender documents on mahatenders.gov.in
 - **Twitter/X Integration**: Scrape pothole complaints with geolocation
 - **RTI Data**: Request official complaint data via RTI
 - **Cost Verification**: Cross-reference repair costs with tender amounts
+- **Tender Scraping**: Auto-download tenders from mahatenders.gov.in

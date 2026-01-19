@@ -140,3 +140,64 @@ export interface DisruptionStats {
   completed_count: number;
   total_disrupted_km: number;
 }
+
+// PDF Tender Processing Types
+export type TenderDocumentStatus = 'pending' | 'processing' | 'completed' | 'failed';
+export type TenderChunkType = 'cover' | 'scope' | 'specs' | 'pricing' | 'terms' | 'other';
+
+export interface TenderDocument {
+  id: number;
+  filename: string;
+  file_size_bytes: number | null;
+  page_count: number | null;
+  status: TenderDocumentStatus;
+  tender_title: string | null;
+  contractor_name: string | null;
+  estimated_cost_rupees: number | null;
+  raw_metadata: Record<string, unknown> | null;
+  created_at: string;
+}
+
+export interface TenderChunk {
+  id: number;
+  tender_id: number;
+  chunk_index: number;
+  page_start: number | null;
+  page_end: number | null;
+  raw_text: string;
+  summary: string | null;
+  chunk_type: TenderChunkType | null;
+  token_count: number | null;
+  extracted_data: TenderExtractedData | null;
+  created_at: string;
+}
+
+export interface TenderExtractedData {
+  contractor_names?: string[];
+  amounts?: { value: number; currency: string; context: string }[];
+  dates?: { date: string; context: string }[];
+  specifications?: string[];
+}
+
+export interface TenderSummary {
+  id: number;
+  tender_id: number;
+  executive_summary: string | null;
+  key_facts: TenderKeyFacts | null;
+  scope_of_work: string | null;
+  model_used: string | null;
+  created_at: string;
+}
+
+export interface TenderKeyFacts {
+  tender_number?: string;
+  tender_title?: string;
+  issuing_authority?: string;
+  contractor_name?: string;
+  estimated_cost?: number;
+  earnest_money_deposit?: number;
+  completion_period_days?: number;
+  bid_submission_deadline?: string;
+  work_location?: string;
+  key_specifications?: string[];
+}

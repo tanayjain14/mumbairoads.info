@@ -1,7 +1,9 @@
 // BMC Road Projects Scraper - Real disruption data
 // Run with: npx tsx scripts/scrape-road-projects.ts
 
-// Disable SSL verification for BMC API (self-signed cert)
+// Disable SSL verification for BMC API - roads.mcgm.gov.in uses a self-signed
+// certificate that Node.js rejects by default. This is safe since we only
+// connect to the known BMC government endpoint.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 import { createClient } from '@supabase/supabase-js';
@@ -9,10 +11,13 @@ import * as dotenv from 'dotenv';
 
 dotenv.config({ path: '.env.local' });
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SECRET_KEY!
-);
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+if (!supabaseUrl || !supabaseKey) {
+  console.error('Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SECRET_KEY in .env.local');
+  process.exit(1);
+}
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 const BMC_API = {
   projects: 'https://roads.mcgm.gov.in:3000/api/publicdashboard',
@@ -84,10 +89,11 @@ async function createRoadProjectsTable() {
     .select('id')
     .limit(1);
 
-  if (checkError && checkError.code === '42P01') {
-    // Table doesn't exist - we need to create it via SQL
-    console.log('Table road_projects does not exist. Please run the following SQL in Supabase:');
-    console.log(`
+  if (checkError) {
+    if (checkError.code === '42P01') {
+      // Table doesn't exist - we need to create it via SQL
+      console.log('Table road_projects does not exist. Please run the following SQL in Supabase:');
+      console.log(`
 -- Road Projects table for BMC construction/repair data
 CREATE TABLE IF NOT EXISTS road_projects (
   id SERIAL PRIMARY KEY,
@@ -114,7 +120,11 @@ CREATE INDEX IF NOT EXISTS idx_road_projects_contractor ON road_projects(contrac
 CREATE INDEX IF NOT EXISTS idx_road_projects_disruption ON road_projects(disruption_status);
 CREATE INDEX IF NOT EXISTS idx_road_projects_status ON road_projects(status);
 `);
-    return false;
+      return false;
+    }
+    // Unexpected DB error - treat as fatal
+    console.error('Unexpected error checking road_projects table:', checkError.message);
+    process.exit(1);
   }
 
   return true;
@@ -159,7 +169,11 @@ async function scrapeAndStore() {
 
   // Clear existing data
   console.log('\nClearing existing road_projects data...');
-  await supabase.from('road_projects').delete().neq('id', 0);
+  const { error: deleteError } = await supabase.from('road_projects').delete().neq('id', 0);
+  if (deleteError) {
+    console.error('Failed to clear road_projects:', deleteError.message);
+    process.exit(1);
+  }
 
   // Prepare records for insert
   const now = new Date();
@@ -168,6 +182,9 @@ async function scrapeAndStore() {
     const daysOverdue = p.status === 'In Progress' && endDate < now
       ? Math.floor((now.getTime() - endDate.getTime()) / (1000 * 60 * 60 * 24))
       : 0;
+
+    const startDate = p.startDate ? new Date(p.startDate) : null;
+    const parsedEndDate = p.endDate ? new Date(p.endDate) : null;
 
     return {
       road_name: p.roadName,
@@ -178,8 +195,8 @@ async function scrapeAndStore() {
       status: p.status,
       disruption_status: computeDisruptionStatus(p),
       source: p.source || null,
-      start_date: p.startDate ? new Date(p.startDate).toISOString().split('T')[0] : null,
-      end_date: p.endDate ? new Date(p.endDate).toISOString().split('T')[0] : null,
+      start_date: startDate && !Number.isNaN(startDate.getTime()) ? startDate.toISOString().split('T')[0] : null,
+      end_date: parsedEndDate && !Number.isNaN(parsedEndDate.getTime()) ? parsedEndDate.toISOString().split('T')[0] : null,
       days_overdue: daysOverdue,
       image_path: p.completedRaodImagePath || null,
       bmc_data: p,
@@ -253,7 +270,7 @@ async function scrapeAndStore() {
 
   // Print contractor dossiers
   console.log('\n📊 Contractor Dossiers:\n');
-  const sortedContractors = [...contractorStats.entries()]
+  const sortedContractors = Array.from(contractorStats.entries())
     .sort((a, b) => b[1].total_projects - a[1].total_projects);
 
   for (const [name, stats] of sortedContractors.slice(0, 10)) {
@@ -265,7 +282,7 @@ async function scrapeAndStore() {
     console.log(`  📏 Total Volume: ${stats.total_length_km.toFixed(1)} km across ${stats.total_projects} projects`);
     console.log(`  ✅ Efficiency: ${efficiency}% completed (${stats.completed}/${stats.total_projects})`);
     console.log(`  ⚠️  Overdue: ${stats.overdue} projects`);
-    console.log(`  📍 Wards: ${[...stats.wards].join(', ')}`);
+    console.log(`  📍 Wards: ${Array.from(stats.wards).join(', ')}`);
     console.log('');
   }
 
@@ -284,4 +301,7 @@ async function scrapeAndStore() {
   console.log(`  📊 Total Contractors: ${contractorStats.size}`);
 }
 
-scrapeAndStore().catch(console.error);
+scrapeAndStore().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

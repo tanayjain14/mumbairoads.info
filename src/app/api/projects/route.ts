@@ -2,18 +2,25 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase';
 import type { RoadProject, DisruptionStats } from '@/lib/types';
 
+const VALID_DISRUPTIONS = ['overdue', 'neglected', 'active', 'completed', 'on_hold'] as const;
+
 export async function GET(request: NextRequest) {
   const supabase = createServerClient();
   const searchParams = request.nextUrl.searchParams;
 
   const ward = searchParams.get('ward');
   const contractor = searchParams.get('contractor');
-  const disruption = searchParams.get('disruption'); // overdue, neglected, active, completed
-  const format = searchParams.get('format'); // 'stats' for summary
+  const disruption = searchParams.get('disruption');
+  const format = searchParams.get('format');
+  const search = searchParams.get('search');
+
+  // Validate enum params
+  if (disruption && !VALID_DISRUPTIONS.includes(disruption as any)) {
+    return NextResponse.json({ error: `Invalid disruption value. Must be one of: ${VALID_DISRUPTIONS.join(', ')}` }, { status: 400 });
+  }
 
   // Return disruption stats summary
   if (format === 'stats') {
-    // Supabase has a 1000 row limit per request, need to paginate
     const allProjects: { disruption_status: string; length_m: number | null }[] = [];
     let page = 0;
     const pageSize = 1000;
@@ -22,6 +29,7 @@ export async function GET(request: NextRequest) {
       const { data: projects, error } = await supabase
         .from('road_projects')
         .select('disruption_status, length_m')
+        .order('id', { ascending: true })
         .range(page * pageSize, (page + 1) * pageSize - 1);
 
       if (error) {
@@ -67,23 +75,41 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(stats);
   }
 
-  // Build query (Supabase default limit is 1000)
-  let query = supabase
-    .from('road_projects')
-    .select('*')
-    .neq('status', 'Deleted')
-    .order('days_overdue', { ascending: false })
-    .limit(5000);
+  // Paginated fetch (Supabase 1000 row limit)
+  const allProjects: RoadProject[] = [];
+  let listPage = 0;
+  const listPageSize = 1000;
 
-  if (ward) query = query.eq('ward', ward);
-  if (contractor) query = query.eq('contractor_name', contractor);
-  if (disruption) query = query.eq('disruption_status', disruption);
+  while (true) {
+    let query = supabase
+      .from('road_projects')
+      .select('*')
+      .neq('status', 'Deleted')
+      .order('id', { ascending: true })
+      .range(listPage * listPageSize, (listPage + 1) * listPageSize - 1);
 
-  const { data: projects, error } = await query;
+    if (ward) query = query.eq('ward', ward);
+    if (contractor) query = query.eq('contractor_name', contractor);
+    if (disruption) query = query.eq('disruption_status', disruption);
+    if (search) {
+      const searchTerm = `%${search}%`;
+      query = query.or(`road_name.ilike.${searchTerm},contractor_name.ilike.${searchTerm}`);
+    }
 
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    const { data: projects, error } = await query;
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    if (!projects || projects.length === 0) break;
+    allProjects.push(...(projects as RoadProject[]));
+    if (projects.length < listPageSize) break;
+    listPage++;
   }
 
-  return NextResponse.json(projects);
+  // Sort by days_overdue descending (pagination requires id ordering)
+  allProjects.sort((a, b) => (b.days_overdue || 0) - (a.days_overdue || 0));
+
+  return NextResponse.json(allProjects);
 }

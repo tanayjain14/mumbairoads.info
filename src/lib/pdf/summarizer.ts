@@ -1,10 +1,17 @@
 // Claude API Summarizer for Tender PDFs
 // Implements MapReduce pattern: chunk summaries -> final summary
 
-import Anthropic from '@anthropic-ai/sdk';
+import Anthropic, { APIError } from '@anthropic-ai/sdk';
 import type { Chunk, ChunkSummaryResult, FinalSummaryResult, ChunkType } from './types';
 
 const MODEL = 'claude-sonnet-4-20250514';
+
+const RETRY_CONFIG = {
+  maxRetries: 3,
+  initialDelayMs: 1000,
+  maxDelayMs: 30000,
+  rateLimitDelayMs: 1000,
+};
 
 let anthropic: Anthropic | null = null;
 
@@ -17,6 +24,48 @@ function getClient(): Anthropic {
     anthropic = new Anthropic({ apiKey });
   }
   return anthropic;
+}
+
+function isRetryableError(error: unknown): boolean {
+  if (error instanceof APIError) {
+    return error.status === 429 || error.status === 503 || error.status === 500;
+  }
+  return false;
+}
+
+function getRetryDelay(attempt: number): number {
+  const baseDelay = RETRY_CONFIG.initialDelayMs * Math.pow(2, attempt);
+  const jitter = Math.random() * baseDelay * 0.5;
+  return Math.min(baseDelay + jitter, RETRY_CONFIG.maxDelayMs);
+}
+
+async function callWithRetry<T>(fn: () => Promise<T>): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= RETRY_CONFIG.maxRetries; attempt++) {
+    try {
+      return await fn();
+    } catch (error) {
+      lastError = error;
+      if (attempt < RETRY_CONFIG.maxRetries && isRetryableError(error)) {
+        const delay = getRetryDelay(attempt);
+        console.warn(`API call failed (attempt ${attempt + 1}/${RETRY_CONFIG.maxRetries + 1}), retrying in ${Math.round(delay)}ms...`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw lastError;
+}
+
+function extractTextFromResponse(response: { content: Array<{ type: string; text?: string }> }): string {
+  if (!response.content || response.content.length === 0) {
+    throw new Error('Empty response from Claude API');
+  }
+  return response.content
+    .filter((block) => block.type === 'text' && typeof block.text === 'string')
+    .map(block => block.text as string)
+    .join('');
 }
 
 const CHUNK_SUMMARY_SYSTEM = `You are an expert at analyzing Indian government tender documents. Extract key information and provide concise summaries.
@@ -76,26 +125,25 @@ export async function summarizeChunk(
     onProgress(`Summarizing chunk ${chunk.index + 1} (pages ${chunk.pageStart}-${chunk.pageEnd})`);
   }
 
-  const response = await client.messages.create({
-    model: MODEL,
-    max_tokens: 1024,
-    system: CHUNK_SUMMARY_SYSTEM,
-    messages: [
-      {
-        role: 'user',
-        content: `Analyze this section from a tender document (pages ${chunk.pageStart}-${chunk.pageEnd}, detected type: ${chunk.type}):\n\n${chunk.text}`,
-      },
-    ],
-  });
+  const response = await callWithRetry(() =>
+    client.messages.create({
+      model: MODEL,
+      max_tokens: 1024,
+      system: CHUNK_SUMMARY_SYSTEM,
+      messages: [
+        {
+          role: 'user',
+          content: `Analyze this section from a tender document (pages ${chunk.pageStart}-${chunk.pageEnd}, detected type: ${chunk.type}):\n\n${chunk.text}`,
+        },
+      ],
+    })
+  );
 
-  const content = response.content[0];
-  if (content.type !== 'text') {
-    throw new Error('Unexpected response type from Claude API');
-  }
+  const text = extractTextFromResponse(response);
 
   try {
     // Extract JSON from response (handle markdown code blocks)
-    let jsonStr = content.text;
+    let jsonStr = text;
     const jsonMatch = jsonStr.match(/```(?:json)?\s*([\s\S]*?)```/);
     if (jsonMatch) {
       jsonStr = jsonMatch[1];
@@ -116,7 +164,7 @@ export async function summarizeChunk(
   } catch {
     // If JSON parsing fails, return the raw text as summary
     return {
-      summary: content.text.substring(0, 500),
+      summary: text.substring(0, 500),
       extractedData: {},
       chunkType: chunk.type,
     };
@@ -141,7 +189,7 @@ export async function summarizeChunks(
 
     // Rate limiting: wait between API calls
     if (i < chunks.length - 1) {
-      await new Promise(resolve => setTimeout(resolve, 500));
+      await new Promise(resolve => setTimeout(resolve, RETRY_CONFIG.rateLimitDelayMs));
     }
   }
 
@@ -179,26 +227,25 @@ Specs: ${cs.extractedData.specifications?.join(', ') || 'none'}`;
     })
     .join('\n\n');
 
-  const response = await client.messages.create({
-    model: MODEL,
-    max_tokens: 2048,
-    system: FINAL_SUMMARY_SYSTEM,
-    messages: [
-      {
-        role: 'user',
-        content: `Create a comprehensive summary from these tender document chunks:\n\n${combinedInput}`,
-      },
-    ],
-  });
+  const response = await callWithRetry(() =>
+    client.messages.create({
+      model: MODEL,
+      max_tokens: 2048,
+      system: FINAL_SUMMARY_SYSTEM,
+      messages: [
+        {
+          role: 'user',
+          content: `Create a comprehensive summary from these tender document chunks:\n\n${combinedInput}`,
+        },
+      ],
+    })
+  );
 
-  const content = response.content[0];
-  if (content.type !== 'text') {
-    throw new Error('Unexpected response type from Claude API');
-  }
+  const text = extractTextFromResponse(response);
 
   try {
     // Extract JSON from response
-    let jsonStr = content.text;
+    let jsonStr = text;
     const jsonMatch = jsonStr.match(/```(?:json)?\s*([\s\S]*?)```/);
     if (jsonMatch) {
       jsonStr = jsonMatch[1];
@@ -214,7 +261,7 @@ Specs: ${cs.extractedData.specifications?.join(', ') || 'none'}`;
   } catch {
     // If JSON parsing fails, return a basic structure
     return {
-      executiveSummary: content.text.substring(0, 1000),
+      executiveSummary: text.substring(0, 1000),
       keyFacts: {},
       scopeOfWork: '',
     };

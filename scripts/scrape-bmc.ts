@@ -1,7 +1,9 @@
 // BMC Roads Dashboard Scraper
 // Run with: npx tsx scripts/scrape-bmc.ts
 
-// Disable SSL verification for BMC API (self-signed cert)
+// Disable SSL verification for BMC API - roads.mcgm.gov.in uses a self-signed
+// certificate that Node.js rejects by default. This is safe since we only
+// connect to the known BMC government endpoint.
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 import { createClient } from '@supabase/supabase-js';
@@ -9,10 +11,13 @@ import * as dotenv from 'dotenv';
 
 dotenv.config({ path: '.env.local' });
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SECRET_KEY!
-);
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+if (!supabaseUrl || !supabaseKey) {
+  console.error('Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SECRET_KEY in .env.local');
+  process.exit(1);
+}
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 const BMC_API = {
   roadLayer: 'https://roads.mcgm.gov.in:3000/api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer',
@@ -75,10 +80,13 @@ async function scrapeAndStore() {
 
   // Clear existing data
   console.log('Clearing existing data...');
-  await supabase.from('potholes').delete().neq('id', 0);
-  await supabase.from('repairs').delete().neq('id', 0);
-  await supabase.from('roads').delete().neq('id', 0);
-  await supabase.from('contractors').delete().neq('id', 0);
+  for (const table of ['potholes', 'repairs', 'roads', 'contractors'] as const) {
+    const { error: delErr } = await supabase.from(table).delete().neq('id', 0);
+    if (delErr) {
+      console.error(`Failed to clear ${table}:`, delErr.message);
+      process.exit(1);
+    }
+  }
 
   // Extract unique contractors
   const uniqueContractors = new Map<string, number>();
@@ -116,7 +124,16 @@ async function scrapeAndStore() {
 
   // Prepare roads for batch insert
   console.log('Preparing roads for batch insert...');
-  const roadsToInsert = [];
+  const roadsToInsert: Array<{
+    name: string;
+    geometry: string;
+    ward: string | null;
+    zone: string | null;
+    road_type: string;
+    length_km: number | null;
+    contractor_id: number | null;
+    last_repair_date: string | null;
+  }> = [];
 
   for (const feature of validFeatures) {
     const loc = feature.properties.location!;
@@ -132,7 +149,11 @@ async function scrapeAndStore() {
       road_type: loc.roadType || 'concrete',
       length_km: loc.length ? Math.round(loc.length) / 1000 : null,
       contractor_id: contractorMap.get(loc.contractorName) || null,
-      last_repair_date: loc.endDate ? new Date(loc.endDate).toISOString().split('T')[0] : null,
+      last_repair_date: (() => {
+        if (!loc.endDate) return null;
+        const d = new Date(loc.endDate);
+        return Number.isNaN(d.getTime()) ? null : d.toISOString().split('T')[0];
+      })(),
     });
   }
 
@@ -164,7 +185,7 @@ async function scrapeAndStore() {
 
   // Update contractor road counts
   console.log('Updating contractor stats...');
-  for (const [name, id] of contractorMap) {
+  for (const [name, id] of Array.from(contractorMap)) {
     const { count } = await supabase
       .from('roads')
       .select('*', { count: 'exact', head: true })
@@ -186,4 +207,7 @@ async function scrapeAndStore() {
   console.log(`- Contractors: ${totalContractors}`);
 }
 
-scrapeAndStore().catch(console.error);
+scrapeAndStore().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

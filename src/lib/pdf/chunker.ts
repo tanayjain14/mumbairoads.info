@@ -111,6 +111,21 @@ export function chunkPages(
   options: ChunkingOptions = {}
 ): Chunk[] {
   const opts = { ...DEFAULT_OPTIONS, ...options };
+
+  // Validate option bounds
+  if (opts.minTokens <= 0) {
+    throw new Error(`minTokens must be > 0, got ${opts.minTokens}`);
+  }
+  if (opts.maxTokens < opts.minTokens) {
+    throw new Error(`maxTokens (${opts.maxTokens}) must be >= minTokens (${opts.minTokens})`);
+  }
+  if (opts.overlapTokens < 0) {
+    throw new Error(`overlapTokens must be >= 0, got ${opts.overlapTokens}`);
+  }
+  if (opts.overlapTokens >= opts.minTokens) {
+    throw new Error(`overlapTokens (${opts.overlapTokens}) must be < minTokens (${opts.minTokens})`);
+  }
+
   const chunks: Chunk[] = [];
 
   // Combine all pages into one text with page markers
@@ -256,6 +271,15 @@ export function getChunkingStats(chunks: Chunk[]): {
     terms: 0,
     other: 0,
   };
+
+  if (chunks.length === 0) {
+    return {
+      totalChunks: 0,
+      avgTokensPerChunk: 0,
+      chunksByType,
+      pagesCovered: [0, 0],
+    };
+  }
 
   let totalTokens = 0;
   let minPage = Infinity;

@@ -1,46 +1,94 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase';
 
+const VALID_SORT = ['name', 'complaints', 'resolution', 'roads', 'rating'] as const;
+const VALID_ORDER = ['asc', 'desc'] as const;
+
 export async function GET(request: NextRequest) {
   const supabase = createServerClient();
   const searchParams = request.nextUrl.searchParams;
 
-  const sortBy = searchParams.get('sort') || 'name'; // 'name', 'complaints', 'resolution', 'roads'
+  const sortBy = searchParams.get('sort') || 'name';
   const order = searchParams.get('order') || 'asc';
 
-  // Get contractors with computed stats
-  const { data: contractors, error } = await supabase
-    .from('contractors')
-    .select(`
-      *,
-      roads(id),
-      repairs(cost_rupees)
-    `);
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  // Validate enum params
+  if (!VALID_SORT.includes(sortBy as any)) {
+    return NextResponse.json({ error: `Invalid sort value. Must be one of: ${VALID_SORT.join(', ')}` }, { status: 400 });
+  }
+  if (!VALID_ORDER.includes(order as any)) {
+    return NextResponse.json({ error: `Invalid order value. Must be one of: ${VALID_ORDER.join(', ')}` }, { status: 400 });
   }
 
-  // Get pothole counts per contractor (through roads)
-  const contractorsWithStats = await Promise.all(contractors.map(async (contractor) => {
+  // Paginate contractors fetch (Supabase 1000 row limit)
+  const allContractors: any[] = [];
+  let page = 0;
+  const pageSize = 1000;
+
+  while (true) {
+    const { data: contractors, error } = await supabase
+      .from('contractors')
+      .select(`
+        *,
+        roads(id),
+        repairs(cost_rupees)
+      `)
+      .order('id', { ascending: true })
+      .range(page * pageSize, (page + 1) * pageSize - 1);
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    if (!contractors || contractors.length === 0) break;
+    allContractors.push(...contractors);
+    if (contractors.length < pageSize) break;
+    page++;
+  }
+
+  // Collect all road IDs across all contractors for batch pothole fetch
+  const allRoadIds: number[] = [];
+  for (const c of allContractors) {
+    const ids = c.roads?.map((r: { id: number }) => r.id) || [];
+    allRoadIds.push(...ids);
+  }
+
+  // Batch fetch all potholes in chunks (fixes N+1 query pattern)
+  const potholesByRoad = new Map<number, { active: number; resolved: number }>();
+  if (allRoadIds.length > 0) {
+    const chunkSize = 500;
+    for (let i = 0; i < allRoadIds.length; i += chunkSize) {
+      const chunk = allRoadIds.slice(i, i + chunkSize);
+      const { data: potholes } = await supabase
+        .from('potholes')
+        .select('road_id, status')
+        .in('road_id', chunk);
+
+      if (potholes) {
+        for (const p of potholes) {
+          const entry = potholesByRoad.get(p.road_id) || { active: 0, resolved: 0 };
+          if (p.status === 'resolved') entry.resolved++;
+          else entry.active++;
+          potholesByRoad.set(p.road_id, entry);
+        }
+      }
+    }
+  }
+
+  // Build contractor stats using pre-fetched data (no N+1)
+  const contractorsWithStats = allContractors.map((contractor) => {
     const roadIds = contractor.roads?.map((r: { id: number }) => r.id) || [];
 
     let activePotholes = 0;
     let resolvedPotholes = 0;
-
-    if (roadIds.length > 0) {
-      const { data: potholes } = await supabase
-        .from('potholes')
-        .select('status')
-        .in('road_id', roadIds);
-
-      activePotholes = potholes?.filter(p => p.status !== 'resolved').length || 0;
-      resolvedPotholes = potholes?.filter(p => p.status === 'resolved').length || 0;
+    for (const rid of roadIds) {
+      const counts = potholesByRoad.get(rid);
+      if (counts) {
+        activePotholes += counts.active;
+        resolvedPotholes += counts.resolved;
+      }
     }
 
     const totalSpent = contractor.repairs?.reduce((sum: number, r: { cost_rupees: number | null }) => sum + (r.cost_rupees || 0), 0) || 0;
-
-    // Calculate rating (1-5 based on resolution time and complaints)
     const rating = calculateRating(contractor.avg_resolution_days, contractor.total_complaints, contractor.total_roads_assigned);
 
     return {
@@ -55,7 +103,7 @@ export async function GET(request: NextRequest) {
       total_spent: totalSpent,
       rating,
     };
-  }));
+  });
 
   // Sort
   const sortedContractors = contractorsWithStats.sort((a, b) => {
@@ -94,11 +142,7 @@ export async function GET(request: NextRequest) {
 }
 
 function calculateRating(avgResolutionDays: number | null, complaints: number, roads: number): number {
-  // Simple rating algorithm
-  // Better resolution time = higher rating
-  // Lower complaints per road = higher rating
-
-  let score = 3; // Start at middle
+  let score = 3;
 
   if (avgResolutionDays !== null) {
     if (avgResolutionDays <= 5) score += 1;

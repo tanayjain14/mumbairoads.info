@@ -129,6 +129,8 @@ export interface ContractorDossier {
   efficiency_score: number; // % completed
   wards: string[];
   avg_days_overdue: number;
+  linked_tenders_count: number;
+  total_tender_value: number;
 }
 
 // Disruption Stats
@@ -139,6 +141,14 @@ export interface DisruptionStats {
   active_count: number;
   completed_count: number;
   total_disrupted_km: number;
+}
+
+// Filter state for search/filter bar
+export interface FilterState {
+  search: string;
+  disruptions: string[];
+  ward: string | null;
+  contractor: string | null;
 }
 
 // PDF Tender Processing Types

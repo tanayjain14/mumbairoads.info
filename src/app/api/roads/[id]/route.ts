@@ -7,6 +7,9 @@ export async function GET(
 ) {
   const supabase = createServerClient();
   const roadId = parseInt(params.id);
+  if (isNaN(roadId)) {
+    return NextResponse.json({ error: 'Invalid road ID: must be a number' }, { status: 400 });
+  }
 
   // Get road with contractor and potholes
   const { data: road, error } = await supabase
@@ -20,7 +23,8 @@ export async function GET(
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 404 });
+    const status = error.code === 'PGRST116' ? 404 : 500;
+    return NextResponse.json({ error: error.message }, { status });
   }
 
   // Get repairs for this road

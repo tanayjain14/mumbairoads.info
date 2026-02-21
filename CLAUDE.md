@@ -52,13 +52,15 @@ CREATE TABLE tender_documents (
   filename TEXT NOT NULL,
   file_size_bytes BIGINT,
   page_count INTEGER,
-  status TEXT DEFAULT 'pending',  -- pending/processing/completed/failed
+  status TEXT DEFAULT 'pending',  -- pending/processing/completed/completed_with_errors/failed
   tender_title TEXT,
   contractor_name TEXT,
   estimated_cost_rupees BIGINT,
   raw_metadata JSONB,
+  file_hash TEXT,                  -- SHA-256 hash for idempotent reprocessing
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+CREATE UNIQUE INDEX idx_tender_documents_hash ON tender_documents(file_hash);
 
 CREATE TABLE tender_chunks (
   id SERIAL PRIMARY KEY,
@@ -85,44 +87,59 @@ CREATE TABLE tender_summaries (
 );
 ```
 
-### Key Database Functions
+### Key Database Functions (RPC)
 - `get_roads_geojson()` - Returns roads as GeoJSON FeatureCollection
+- `get_potholes_geojson(p_status, p_road_id)` - Returns potholes as GeoJSON
+- `get_total_spent()` - Sum of repairs.cost_rupees
+- `get_avg_resolution_days()` - Average pothole resolution time
 
 ## Project Structure
 ```
 src/
 ├── app/
 │   ├── page.tsx                    # Main dashboard with contractor dossiers
+│   ├── layout.tsx                  # Root layout with next/font (JetBrains Mono)
 │   └── api/
 │       ├── roads/route.ts          # GET /api/roads?format=geojson
 │       ├── roads/[id]/route.ts
-│       ├── projects/route.ts       # NEW: GET /api/projects?format=stats
-│       ├── projects/geojson/route.ts # NEW: Roads + disruption data
+│       ├── projects/route.ts       # GET /api/projects?format=stats
+│       ├── projects/geojson/route.ts # Roads + disruption data (fuzzy matched)
 │       ├── contractors/route.ts
 │       ├── contractors/dossiers/route.ts # Contractor information data
-│       └── tenders/route.ts        # NEW: Tender documents API
+│       ├── contractors/tenders/route.ts  # Tenders linked to contractor (fuzzy match)
+│       ├── tenders/route.ts        # Tender documents API
+│       ├── search/route.ts         # Unified search across projects/contractors/tenders
+│       ├── export/route.ts         # CSV export with filters
+│       ├── potholes/route.ts
+│       └── stats/route.ts
 ├── components/
-│   ├── Map/MumbaiMap.tsx           # Leaflet map with disruption heatmap
-│   ├── RoadDetailPanel.tsx         # Side panel on road click
-│   ├── StatsBar.tsx                # Top stats bar (disruption-focused)
-│   └── TenderPanel.tsx             # NEW: Tender summaries panel
+│   ├── Map/MumbaiMap.tsx           # Leaflet map with disruption heatmap (React.memo)
+│   ├── SearchFilterBar.tsx         # Search + filter controls (debounced, chips, dropdowns)
+│   ├── RoadDetailPanel.tsx         # Side panel with disruption data + linked tenders
+│   ├── StatsBar.tsx                # Top stats bar with clickable filters (React.memo)
+│   ├── TenderPanel.tsx             # Tender summaries with sort + contractor linking
+│   └── __tests__/                  # Component tests (Vitest + @testing-library/react)
 └── lib/
-    ├── supabase.ts                 # Supabase client
-    ├── types.ts                    # TypeScript types (updated with tender types)
-    └── pdf/                        # NEW: PDF processing pipeline
+    ├── supabase.ts                 # Supabase client (with env validation)
+    ├── types.ts                    # TypeScript types (FilterState, DisruptionStatus, etc.)
+    ├── fuzzy-match.ts              # Road/contractor name fuzzy matching (Jaccard similarity)
+    ├── __tests__/                  # Unit tests for lib modules
+    └── pdf/                        # PDF processing pipeline
         ├── index.ts                # Exports all utilities
         ├── types.ts                # PDF-specific types
-        ├── extractor.ts            # Page-by-page text extraction (pdfjs-dist)
-        ├── chunker.ts              # Semantic chunking with section detection
-        └── summarizer.ts           # Claude API MapReduce summarization
+        ├── extractor.ts            # Page-by-page text extraction (async, with cleanup)
+        ├── chunker.ts              # Semantic chunking with section detection + validation
+        └── summarizer.ts           # Claude API MapReduce with retry + backoff
 
 scripts/
 ├── scrape-bmc.ts                   # Scrapes roads from BMC API
 ├── scrape-road-projects.ts         # Scrapes road project/disruption data
+├── cron-refresh.ts                 # Daily BMC data refresh with UPSERT
 ├── generate-potholes.ts            # Generates pothole data (legacy)
-├── process-tender-pdf.ts           # NEW: Process tender PDFs end-to-end
+├── process-tender-pdf.ts           # Process tender PDFs (idempotent via SHA-256 hash)
+├── screenshot.ts                   # Playwright screenshot utility
 └── sql/
-    └── tender-tables.sql           # NEW: SQL for tender tables
+    └── tender-tables.sql           # SQL for tender tables
 
 data/
 └── tenders/                        # Place tender PDFs here for processing
@@ -130,12 +147,16 @@ data/
 
 ## Running the Project
 ```bash
-npm run dev  # Starts at http://localhost:3000
+npm run dev        # Starts at http://localhost:3000
+npm run refresh    # Daily BMC data refresh (UPSERT, no data loss)
+npm run test       # Run Vitest in watch mode
+npm run test:run   # Run Vitest once
+npm run screenshot # Playwright full-page screenshot
 
 # Scrape latest road project data
 npx tsx scripts/scrape-road-projects.ts
 
-# Process a tender PDF (NEW)
+# Process a tender PDF (idempotent - skips if already processed)
 npx tsx scripts/process-tender-pdf.ts data/tenders/sample.pdf
 ```
 
@@ -151,22 +172,28 @@ ANTHROPIC_API_KEY=sk-ant-...  # NEW: Required for PDF processing
 ## API Endpoints
 
 ### Projects API
-- `GET /api/projects` - List all road projects
+- `GET /api/projects` - List all road projects (paginated, filterable)
 - `GET /api/projects?format=stats` - Disruption stats summary
-- `GET /api/projects?ward=K/W` - Filter by ward
-- `GET /api/projects?disruption=overdue` - Filter by disruption status
-- `GET /api/projects/geojson` - GeoJSON with disruption overlay
+- `GET /api/projects?ward=K/W&contractor=NCC&disruption=overdue&search=text` - Filter params
+- `GET /api/projects/geojson` - GeoJSON with fuzzy-matched disruption overlay
+- `GET /api/projects/geojson?disruption=overdue&contractor=NCC&ward=K/W` - Filtered GeoJSON
 
-### Contractor Dossiers API
-- `GET /api/contractors/dossiers` - All contractor dossiers
-- `GET /api/contractors/dossiers?sort=overdue` - Sort by most overdue
-- `GET /api/contractors/dossiers?sort=efficiency` - Sort by efficiency (worst first)
+### Contractor APIs
+- `GET /api/contractors` - All contractors with stats (batch-fetched, no N+1)
+- `GET /api/contractors/dossiers` - All contractor dossiers with linked tender counts
+- `GET /api/contractors/dossiers?sort=overdue|efficiency|projects|volume` - Sorted
 - `GET /api/contractors/dossiers?name=M/s%20NCC%20Ltd` - Single contractor
+- `GET /api/contractors/dossiers?ward=K/W&search=text` - Filtered
+- `GET /api/contractors/tenders?name=M/s%20NCC%20Ltd` - Tenders linked via fuzzy match
 
-### Tenders API (NEW)
+### Tenders API
 - `GET /api/tenders` - All processed tender documents with summaries
 - `GET /api/tenders?status=completed` - Only completed tenders
 - `GET /api/tenders?format=stats` - Stats summary (count, pages, total value)
+
+### Search & Export APIs
+- `GET /api/search?q=text` - Unified search across projects, contractors, tenders
+- `GET /api/export?format=csv` - CSV export with all filter params (ward, contractor, disruption, search)
 
 ## Disruption Intensity Heatmap Logic
 Map colors represent road disruption status, not just pothole counts:
@@ -186,27 +213,55 @@ For each contractor, we track:
 - **Overdue Count**: Projects past deadline
 - **Ward Cluster**: Which wards they operate in
 - **Avg Days Overdue**: How late they typically are
+- **Linked Tenders**: Count and total value (fuzzy matched)
 
-## Current State (Jan 19, 2026)
-- [x] Map displays roads color-coded by **disruption status** (not just potholes)
+## Fuzzy Matching System
+`src/lib/fuzzy-match.ts` provides name normalization and token-based Jaccard similarity for:
+- **Road-project linking**: Matches road_projects to road geometry in GeoJSON endpoint
+- **Tender-contractor linking**: Matches tender contractor names to road_projects contractors
+- Configurable threshold (default 0.5), 3-phase matching: exact normalized, substring, Jaccard
+
+## Testing
+- **83 tests** across 6 test files, all passing
+- `src/lib/__tests__/fuzzy-match.test.ts` - 30 tests (normalization, similarity, edge cases)
+- `src/app/api/__tests__/export.test.ts` - 7 tests (CSV escaping, headers, filters)
+- `src/app/api/__tests__/search.test.ts` - 7 tests (query handling, response structure)
+- `src/components/__tests__/StatsBar.test.tsx` - 11 tests (rendering, clicks, keyboard)
+- `src/components/__tests__/SearchFilterBar.test.tsx` - 12 tests (debounce, chips, dropdowns)
+- `src/components/__tests__/TenderPanel.test.tsx` - 16 tests (sort, expand, callbacks)
+
+## Current State (Feb 21, 2026)
+- [x] Map displays roads color-coded by **disruption status**
 - [x] Stats bar shows: projects, overdue, neglected, active, disrupted km, contractors
+- [x] **Stats bar cards are clickable** - toggle disruption filters directly
 - [x] Contractor Dossiers panel with efficiency scores and overdue tracking
+- [x] **Contractor list with sort dropdown** (Overdue/Efficiency/Projects/Volume) and Show More
 - [x] Real BMC road project data (2,129 projects scraped and stored)
-- [x] Hover tooltips show project status, expected dates, contractor
+- [x] Hover tooltips show project status, expected dates, contractor (XSS-safe)
 - [x] Supabase `road_projects` table created and populated
-- [x] Pagination implemented to handle Supabase 1000-row limit
+- [x] Pagination implemented to handle Supabase 1000-row limit (all endpoints)
+- [x] **N+1 queries eliminated** - batch fetching across all API routes
 - [x] **PDF tender processing pipeline** - Extract, chunk, summarize with Claude API
+- [x] **PDF pipeline hardened** - retry with backoff, idempotent via SHA-256, resource cleanup
 - [x] Database tables for tender documents, chunks, and summaries
-- [x] **Tested on real BMC tender** - CCTV Surveillance System at Tansa Dam (156 pages, 28 chunks)
-- [x] **Tenders API endpoint** - `/api/tenders` returns processed tenders with summaries
+- [x] **6 tenders processed** - Total value ~₹38 Cr
+- [x] **Tenders API endpoint** with sort (Newest/Value/Pages/Contractor)
 - [x] **Tenders Dashboard Panel** - Tabbed UI with Contractors & Tenders views
-- [x] **6 tenders processed** - Total value ~₹38 Cr (CCTV, Medical, Water mains, Infrastructure)
+- [x] **Fuzzy matching** - road-project linking and tender-contractor linking
+- [x] **SearchFilterBar** - debounced text search, disruption chips, ward/contractor dropdowns
+- [x] **Map filter controls** - filters applied to GeoJSON, "Filtered view" indicator
+- [x] **Unified search API** - `/api/search?q=text` across projects/contractors/tenders
+- [x] **CSV export** - `/api/export?format=csv` with all filter params
+- [x] **Daily refresh cron** - `npm run refresh` with UPSERT (no data loss)
+- [x] **RoadDetailPanel** - disruption data, linked tenders, full repair history
+- [x] **Contractor-tender linking** - clickable contractor names, linked tender counts
+- [x] **Accessibility** - WAI-ARIA tabs, keyboard nav, aria-labels, role=button
+- [x] **React.memo optimization** - MumbaiMap and StatsBar wrapped, stats memoized
+- [x] **83 Vitest tests passing** - components + API routes + fuzzy matching
+- [x] **Zero TypeScript errors** - all pre-existing TS2802/TS2345 errors fixed
+- [x] **next/font** - JetBrains Mono loaded via next/font (no render-blocking CSS import)
 
 ## Remaining Work
-- [ ] Link tender contractors to road_projects (fuzzy name matching)
-- [ ] Match road projects to road geometry (fuzzy name matching) - currently shows gray for unmatched
-- [ ] Add search/filter functionality for roads by ward/contractor
-- [ ] Add cron job for daily BMC data refresh
 - [ ] Scrape tender data from mahatenders.gov.in for cost verification
 - [ ] **Future: Real pothole complaint data** from Twitter/X or RTI requests
 

@@ -9,8 +9,10 @@
 // 5. Store results in Supabase
 
 import * as path from 'path';
+import * as crypto from 'crypto';
+import * as fs from 'fs/promises';
 import * as dotenv from 'dotenv';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import {
   extractAllPages,
   getFileSize,
@@ -44,19 +46,51 @@ function getSupabase() {
   );
 }
 
-// Check if tables exist
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-async function checkTables(supabase: any) {
+async function computeFileHash(filePath: string): Promise<string> {
+  const content = await fs.readFile(filePath);
+  return crypto.createHash('sha256').update(content).digest('hex');
+}
+
+async function checkTables(supabase: SupabaseClient) {
   const tables = ['tender_documents', 'tender_chunks', 'tender_summaries'];
 
   for (const table of tables) {
     const { error } = await supabase.from(table).select('id').limit(1);
-    if (error && error.code === '42P01') {
-      console.error(`Table '${table}' does not exist.`);
-      console.error('Please run the SQL in scripts/sql/tender-tables.sql first.');
+    if (error) {
+      if (error.code === '42P01') {
+        console.error(`Table '${table}' does not exist.`);
+        console.error('Please run the SQL in scripts/sql/tender-tables.sql first.');
+        process.exit(1);
+      }
+      console.error(`Unexpected error checking table '${table}':`, error.message);
       process.exit(1);
     }
   }
+}
+
+async function checkIdempotency(supabase: SupabaseClient, fileHash: string): Promise<boolean> {
+  const { data, error } = await supabase
+    .from('tender_documents')
+    .select('id, status, filename')
+    .eq('file_hash', fileHash)
+    .eq('status', 'completed')
+    .limit(1);
+
+  if (error) {
+    // file_hash column may not exist yet - not fatal, just skip check
+    if (error.code === '42703') {
+      console.warn('   Note: file_hash column not found in tender_documents. Skipping idempotency check.');
+      return false;
+    }
+    console.warn('   Warning: Could not check for existing document:', error.message);
+    return false;
+  }
+
+  if (data && data.length > 0) {
+    console.log(`   Document already processed (ID: ${data[0].id}, file: ${data[0].filename}). Skipping.`);
+    return true;
+  }
+  return false;
 }
 
 async function processPDF(pdfPath: string) {
@@ -77,6 +111,19 @@ async function processPDF(pdfPath: string) {
   console.log();
 
   // =========================================================================
+  // STEP 0: Idempotency check via SHA-256 file hash
+  // =========================================================================
+  console.log('Step 0: Checking if already processed...');
+  const fileHash = await computeFileHash(absolutePath);
+  console.log(`   SHA-256: ${fileHash.substring(0, 16)}...`);
+
+  const alreadyProcessed = await checkIdempotency(supabase, fileHash);
+  if (alreadyProcessed) {
+    return;
+  }
+  console.log();
+
+  // =========================================================================
   // STEP 1: Create document record
   // =========================================================================
   console.log('Step 1: Creating document record...');
@@ -89,6 +136,7 @@ async function processPDF(pdfPath: string) {
     .insert({
       filename,
       file_size_bytes: fileSize,
+      file_hash: fileHash,
       status: 'processing',
     })
     .select()
@@ -122,13 +170,17 @@ async function processPDF(pdfPath: string) {
     }
 
     // Update document with page count
-    await supabase
+    const { error: updateError } = await supabase
       .from('tender_documents')
       .update({
         page_count: extractionResult.totalPages,
         raw_metadata: extractionResult.metadata,
       })
       .eq('id', tenderId);
+
+    if (updateError) {
+      console.error('   Warning: Failed to update page count:', updateError.message);
+    }
 
     console.log();
 
@@ -165,6 +217,7 @@ async function processPDF(pdfPath: string) {
     console.log();
     console.log('   Storing chunks in database...');
 
+    let chunkInsertFailures = 0;
     for (let i = 0; i < chunks.length; i++) {
       const chunk = chunks[i];
       const summary = chunkSummaries[i];
@@ -182,11 +235,12 @@ async function processPDF(pdfPath: string) {
       });
 
       if (chunkError) {
+        chunkInsertFailures++;
         console.error(`   Failed to store chunk ${i}:`, chunkError.message);
       }
     }
 
-    console.log(`   Stored ${chunks.length} chunks`);
+    console.log(`   Stored ${chunks.length - chunkInsertFailures}/${chunks.length} chunks`);
     console.log();
 
     // =========================================================================
@@ -199,6 +253,7 @@ async function processPDF(pdfPath: string) {
     });
 
     // Store final summary
+    let summaryInsertFailed = false;
     const { error: summaryError } = await supabase.from('tender_summaries').insert({
       tender_id: tenderId,
       executive_summary: finalSummary.executiveSummary,
@@ -208,19 +263,32 @@ async function processPDF(pdfPath: string) {
     });
 
     if (summaryError) {
+      summaryInsertFailed = true;
       console.error('   Failed to store summary:', summaryError.message);
     }
 
+    // Determine final status based on failures
+    const hasErrors = chunkInsertFailures > 0 || summaryInsertFailed;
+    const finalStatus = hasErrors ? 'completed_with_errors' : 'completed';
+
+    if (hasErrors) {
+      console.warn(`   ⚠️  Completing with errors: ${chunkInsertFailures} chunk failures, summary ${summaryInsertFailed ? 'failed' : 'ok'}`);
+    }
+
     // Update document with extracted info
-    await supabase
+    const { error: finalUpdateError } = await supabase
       .from('tender_documents')
       .update({
-        status: 'completed',
+        status: finalStatus,
         tender_title: finalSummary.keyFacts.tender_title || null,
         contractor_name: finalSummary.keyFacts.contractor_name || null,
         estimated_cost_rupees: finalSummary.keyFacts.estimated_cost || null,
       })
       .eq('id', tenderId);
+
+    if (finalUpdateError) {
+      console.error('   Failed to update final document status:', finalUpdateError.message);
+    }
 
     console.log();
 

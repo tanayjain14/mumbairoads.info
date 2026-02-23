@@ -12,12 +12,18 @@ export async function GET(request: NextRequest) {
   const supabase = createServerClient();
   const searchParams = request.nextUrl.searchParams;
   const ward = searchParams.get('ward');
-  const disruption = searchParams.get('disruption');
+  const disruptionParam = searchParams.get('disruption');
   const contractor = searchParams.get('contractor');
+  const search = searchParams.get('search');
+
+  // Parse comma-separated disruption values
+  const disruptions = disruptionParam ? disruptionParam.split(',').map(d => d.trim()).filter(Boolean) : [];
 
   // Validate enum params
-  if (disruption && !VALID_DISRUPTIONS.includes(disruption as any)) {
-    return NextResponse.json({ error: `Invalid disruption value. Must be one of: ${VALID_DISRUPTIONS.join(', ')}` }, { status: 400 });
+  for (const d of disruptions) {
+    if (!VALID_DISRUPTIONS.includes(d as any)) {
+      return NextResponse.json({ error: `Invalid disruption value "${d}". Must be one of: ${VALID_DISRUPTIONS.join(', ')}` }, { status: 400 });
+    }
   }
 
   // Paginated fetch for projects (Supabase 1000 row limit)
@@ -30,14 +36,21 @@ export async function GET(request: NextRequest) {
       .from('road_projects')
       .select('*')
       .neq('status', 'Deleted')
-      .order('id', { ascending: true })
-      .range(page * pageSize, (page + 1) * pageSize - 1);
+      .order('id', { ascending: true });
 
     if (ward) projectQuery = projectQuery.eq('ward', ward);
-    if (disruption) projectQuery = projectQuery.eq('disruption_status', disruption);
+    if (disruptions.length === 1) {
+      projectQuery = projectQuery.eq('disruption_status', disruptions[0]);
+    } else if (disruptions.length > 1) {
+      projectQuery = projectQuery.in('disruption_status', disruptions);
+    }
     if (contractor) projectQuery = projectQuery.ilike('contractor_name', `%${contractor}%`);
+    if (search) {
+      const searchTerm = `%${search}%`;
+      projectQuery = projectQuery.or(`road_name.ilike.${searchTerm},contractor_name.ilike.${searchTerm}`);
+    }
 
-    const { data: batch, error: projectError } = await projectQuery;
+    const { data: batch, error: projectError } = await projectQuery.range(page * pageSize, (page + 1) * pageSize - 1);
 
     if (projectError) {
       return NextResponse.json({ error: projectError.message }, { status: 500 });

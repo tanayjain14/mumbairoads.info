@@ -48,7 +48,8 @@ function buildGeoJsonUrl(filters?: FilterState): string {
   const params = new URLSearchParams();
   if (filters?.ward) params.set("ward", filters.ward);
   if (filters?.contractor) params.set("contractor", filters.contractor);
-  if (filters?.disruptions.length === 1) params.set("disruption", filters.disruptions[0]);
+  if (filters?.disruptions && filters.disruptions.length > 0) params.set("disruption", filters.disruptions.join(","));
+  if (filters?.search) params.set("search", filters.search);
   const qs = params.toString();
   return `/api/projects/geojson${qs ? `?${qs}` : ""}`;
 }
@@ -79,7 +80,7 @@ function RoadsLayer({ onRoadSelect, filters }: { onRoadSelect: (id: number | nul
       });
 
     return () => controller.abort();
-  }, [filters?.ward, filters?.contractor, filters?.disruptions.length === 1 ? filters.disruptions[0] : ""]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [filters?.ward, filters?.contractor, JSON.stringify(filters?.disruptions), filters?.search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Disruption Intensity color logic
   const getDisruptionColor = (props: RoadProperties) => {
@@ -231,7 +232,7 @@ function MumbaiMap({ onRoadSelect, filters }: MumbaiMapProps) {
       </MapContainer>
 
       {/* Active filter indicator */}
-      {filters && (filters.ward || filters.contractor || filters.disruptions.length > 0) && (
+      {filters && (filters.ward || filters.contractor || filters.disruptions.length > 0 || filters.search) && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-accent-cyan/20 border border-accent-cyan/50 rounded-lg px-3 py-1.5 z-[1000]">
           <span className="text-xs text-accent-cyan font-medium">Filtered view</span>
         </div>

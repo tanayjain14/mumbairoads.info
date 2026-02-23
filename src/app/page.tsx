@@ -34,10 +34,16 @@ export default function Dashboard() {
   const [showAllContractors, setShowAllContractors] = useState(false);
   const [contractorSort, setContractorSort] = useState<"overdue" | "efficiency" | "projects" | "volume">("overdue");
 
+  // Stats fetch - re-runs when filters change
   useEffect(() => {
     const controller = new AbortController();
+    const params = new URLSearchParams({ format: "stats" });
+    if (filters.ward) params.set("ward", filters.ward);
+    if (filters.contractor) params.set("contractor", filters.contractor);
+    if (filters.disruptions.length > 0) params.set("disruption", filters.disruptions.join(","));
+    if (filters.search) params.set("search", filters.search);
 
-    fetch("/api/projects?format=stats", { signal: controller.signal })
+    fetch(`/api/projects?${params.toString()}`, { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -46,6 +52,15 @@ export default function Dashboard() {
       .catch((err) => {
         if (err.name !== "AbortError") console.error(err);
       });
+
+    setLastUpdated(new Date().toLocaleTimeString());
+
+    return () => controller.abort();
+  }, [filters.ward, filters.contractor, JSON.stringify(filters.disruptions), filters.search]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Contractors fetch - mount only
+  useEffect(() => {
+    const controller = new AbortController();
 
     fetch("/api/contractors/dossiers?sort=overdue", { signal: controller.signal })
       .then((res) => {
@@ -56,8 +71,6 @@ export default function Dashboard() {
       .catch((err) => {
         if (err.name !== "AbortError") console.error(err);
       });
-
-    setLastUpdated(new Date().toLocaleTimeString());
 
     return () => controller.abort();
   }, []);
@@ -89,7 +102,7 @@ export default function Dashboard() {
     const params = new URLSearchParams({ format: "csv" });
     if (filters.ward) params.set("ward", filters.ward);
     if (filters.contractor) params.set("contractor", filters.contractor);
-    if (filters.disruptions.length === 1) params.set("disruption", filters.disruptions[0]);
+    if (filters.disruptions.length > 0) params.set("disruption", filters.disruptions.join(","));
     if (filters.search) params.set("search", filters.search);
     window.open(`/api/export?${params.toString()}`, "_blank");
   }, [filters]);

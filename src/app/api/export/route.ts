@@ -33,15 +33,20 @@ export async function GET(request: NextRequest) {
   const format = searchParams.get('format');
   const ward = searchParams.get('ward');
   const contractor = searchParams.get('contractor');
-  const disruption = searchParams.get('disruption');
+  const disruptionParam = searchParams.get('disruption');
   const search = searchParams.get('search');
 
   if (format !== 'csv') {
     return NextResponse.json({ error: 'Only format=csv is supported' }, { status: 400 });
   }
 
-  if (disruption && !VALID_DISRUPTIONS.includes(disruption as any)) {
-    return NextResponse.json({ error: `Invalid disruption value. Must be one of: ${VALID_DISRUPTIONS.join(', ')}` }, { status: 400 });
+  // Parse comma-separated disruption values
+  const disruptions = disruptionParam ? disruptionParam.split(',').map(d => d.trim()).filter(Boolean) : [];
+
+  for (const d of disruptions) {
+    if (!VALID_DISRUPTIONS.includes(d as any)) {
+      return NextResponse.json({ error: `Invalid disruption value "${d}". Must be one of: ${VALID_DISRUPTIONS.join(', ')}` }, { status: 400 });
+    }
   }
 
   // Paginated fetch
@@ -54,18 +59,21 @@ export async function GET(request: NextRequest) {
       .from('road_projects')
       .select('road_name, contractor_name, ward, status, disruption_status, days_overdue, start_date, end_date, length_m, width_m')
       .neq('status', 'Deleted')
-      .order('id', { ascending: true })
-      .range(page * pageSize, (page + 1) * pageSize - 1);
+      .order('id', { ascending: true });
 
     if (ward) query = query.eq('ward', ward);
     if (contractor) query = query.eq('contractor_name', contractor);
-    if (disruption) query = query.eq('disruption_status', disruption);
+    if (disruptions.length === 1) {
+      query = query.eq('disruption_status', disruptions[0]);
+    } else if (disruptions.length > 1) {
+      query = query.in('disruption_status', disruptions);
+    }
     if (search) {
       const searchTerm = `%${search}%`;
       query = query.or(`road_name.ilike.${searchTerm},contractor_name.ilike.${searchTerm}`);
     }
 
-    const { data: projects, error } = await query;
+    const { data: projects, error } = await query.range(page * pageSize, (page + 1) * pageSize - 1);
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });

@@ -10,13 +10,18 @@ export async function GET(request: NextRequest) {
 
   const ward = searchParams.get('ward');
   const contractor = searchParams.get('contractor');
-  const disruption = searchParams.get('disruption');
+  const disruptionParam = searchParams.get('disruption');
   const format = searchParams.get('format');
   const search = searchParams.get('search');
 
+  // Parse comma-separated disruption values
+  const disruptions = disruptionParam ? disruptionParam.split(',').map(d => d.trim()).filter(Boolean) : [];
+
   // Validate enum params
-  if (disruption && !VALID_DISRUPTIONS.includes(disruption as any)) {
-    return NextResponse.json({ error: `Invalid disruption value. Must be one of: ${VALID_DISRUPTIONS.join(', ')}` }, { status: 400 });
+  for (const d of disruptions) {
+    if (!VALID_DISRUPTIONS.includes(d as any)) {
+      return NextResponse.json({ error: `Invalid disruption value "${d}". Must be one of: ${VALID_DISRUPTIONS.join(', ')}` }, { status: 400 });
+    }
   }
 
   // Return disruption stats summary
@@ -26,11 +31,24 @@ export async function GET(request: NextRequest) {
     const pageSize = 1000;
 
     while (true) {
-      const { data: projects, error } = await supabase
+      let statsQuery = supabase
         .from('road_projects')
         .select('disruption_status, length_m')
-        .order('id', { ascending: true })
-        .range(page * pageSize, (page + 1) * pageSize - 1);
+        .order('id', { ascending: true });
+
+      if (ward) statsQuery = statsQuery.eq('ward', ward);
+      if (contractor) statsQuery = statsQuery.eq('contractor_name', contractor);
+      if (disruptions.length === 1) {
+        statsQuery = statsQuery.eq('disruption_status', disruptions[0]);
+      } else if (disruptions.length > 1) {
+        statsQuery = statsQuery.in('disruption_status', disruptions);
+      }
+      if (search) {
+        const searchTerm = `%${search}%`;
+        statsQuery = statsQuery.or(`road_name.ilike.${searchTerm},contractor_name.ilike.${searchTerm}`);
+      }
+
+      const { data: projects, error } = await statsQuery.range(page * pageSize, (page + 1) * pageSize - 1);
 
       if (error) {
         return NextResponse.json({ error: error.message }, { status: 500 });
@@ -85,18 +103,21 @@ export async function GET(request: NextRequest) {
       .from('road_projects')
       .select('*')
       .neq('status', 'Deleted')
-      .order('id', { ascending: true })
-      .range(listPage * listPageSize, (listPage + 1) * listPageSize - 1);
+      .order('id', { ascending: true });
 
     if (ward) query = query.eq('ward', ward);
     if (contractor) query = query.eq('contractor_name', contractor);
-    if (disruption) query = query.eq('disruption_status', disruption);
+    if (disruptions.length === 1) {
+      query = query.eq('disruption_status', disruptions[0]);
+    } else if (disruptions.length > 1) {
+      query = query.in('disruption_status', disruptions);
+    }
     if (search) {
       const searchTerm = `%${search}%`;
       query = query.or(`road_name.ilike.${searchTerm},contractor_name.ilike.${searchTerm}`);
     }
 
-    const { data: projects, error } = await query;
+    const { data: projects, error } = await query.range(listPage * listPageSize, (listPage + 1) * listPageSize - 1);
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });

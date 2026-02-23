@@ -1,6 +1,6 @@
 -- ============================================================
 -- Fix all Supabase security linter issues
--- Run in Supabase SQL Editor
+-- Run in Supabase SQL Editor (safe to re-run, fully idempotent)
 -- ============================================================
 
 -- ============================================================
@@ -19,37 +19,48 @@ ALTER TABLE public.spatial_ref_sys ENABLE ROW LEVEL SECURITY;
 -- This is a public dashboard. All data is
 -- meant to be publicly readable. Writes only happen via
 -- server scripts using the service_role key (which bypasses RLS).
+--
+-- DROP IF EXISTS makes this idempotent (safe to re-run).
 -- ============================================================
 
 -- road_projects: public read
+DROP POLICY IF EXISTS "Public read access" ON public.road_projects;
 CREATE POLICY "Public read access" ON public.road_projects
   FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "Service role full access" ON public.road_projects;
 CREATE POLICY "Service role full access" ON public.road_projects
   FOR ALL USING (auth.role() = 'service_role');
 
 -- tender_documents: public read
+DROP POLICY IF EXISTS "Public read access" ON public.tender_documents;
 CREATE POLICY "Public read access" ON public.tender_documents
   FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "Service role full access" ON public.tender_documents;
 CREATE POLICY "Service role full access" ON public.tender_documents
   FOR ALL USING (auth.role() = 'service_role');
 
 -- tender_chunks: public read
+DROP POLICY IF EXISTS "Public read access" ON public.tender_chunks;
 CREATE POLICY "Public read access" ON public.tender_chunks
   FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "Service role full access" ON public.tender_chunks;
 CREATE POLICY "Service role full access" ON public.tender_chunks
   FOR ALL USING (auth.role() = 'service_role');
 
 -- tender_summaries: public read
+DROP POLICY IF EXISTS "Public read access" ON public.tender_summaries;
 CREATE POLICY "Public read access" ON public.tender_summaries
   FOR SELECT USING (true);
 
+DROP POLICY IF EXISTS "Service role full access" ON public.tender_summaries;
 CREATE POLICY "Service role full access" ON public.tender_summaries
   FOR ALL USING (auth.role() = 'service_role');
 
 -- spatial_ref_sys: PostGIS system table, read-only
+DROP POLICY IF EXISTS "Public read access" ON public.spatial_ref_sys;
 CREATE POLICY "Public read access" ON public.spatial_ref_sys
   FOR SELECT USING (true);
 
@@ -65,7 +76,7 @@ CREATE OR REPLACE FUNCTION public.get_roads_geojson()
 RETURNS json
 LANGUAGE sql
 STABLE
-SET search_path = public
+SET search_path = public, extensions
 AS $$
   SELECT json_build_object(
     'type', 'FeatureCollection',
@@ -95,7 +106,7 @@ CREATE OR REPLACE FUNCTION public.get_potholes_geojson(
 RETURNS json
 LANGUAGE sql
 STABLE
-SET search_path = public
+SET search_path = public, extensions
 AS $$
   SELECT json_build_object(
     'type', 'FeatureCollection',
@@ -124,7 +135,7 @@ CREATE OR REPLACE FUNCTION public.get_total_spent()
 RETURNS numeric
 LANGUAGE sql
 STABLE
-SET search_path = public
+SET search_path = public, extensions
 AS $$
   SELECT COALESCE(SUM(cost_rupees), 0) FROM public.repairs;
 $$;
@@ -134,7 +145,7 @@ CREATE OR REPLACE FUNCTION public.get_avg_resolution_days()
 RETURNS numeric
 LANGUAGE sql
 STABLE
-SET search_path = public
+SET search_path = public, extensions
 AS $$
   SELECT COALESCE(
     AVG(
@@ -147,7 +158,22 @@ AS $$
 $$;
 
 -- ============================================================
--- 4. Add file_hash column for tender idempotency (new feature)
+-- 4. Move PostGIS extension out of public schema
+--
+-- Supabase recommends extensions live in the "extensions" schema.
+-- This fixes: "Extension `postgis` is installed in the public schema"
+--
+-- NOTE: After moving, PostGIS functions (ST_AsGeoJSON, etc.) are
+-- still accessible because Supabase includes "extensions" in the
+-- default search_path. Our functions explicitly SET search_path
+-- so we add "extensions" there too (see section 3 above).
+-- ============================================================
+
+CREATE SCHEMA IF NOT EXISTS extensions;
+ALTER EXTENSION postgis SET SCHEMA extensions;
+
+-- ============================================================
+-- 5. Add file_hash column for tender idempotency (new feature)
 -- ============================================================
 
 ALTER TABLE public.tender_documents
@@ -157,10 +183,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_tender_documents_hash
   ON public.tender_documents(file_hash);
 
 -- ============================================================
--- 5. Verify everything
+-- 6. Verify everything
 -- ============================================================
 
--- Check RLS is enabled
+-- Check RLS is enabled (all should show rowsecurity = true)
 SELECT tablename, rowsecurity
 FROM pg_tables
 WHERE schemaname = 'public'
@@ -171,3 +197,15 @@ SELECT schemaname, tablename, policyname
 FROM pg_policies
 WHERE schemaname = 'public'
 ORDER BY tablename, policyname;
+
+-- Check PostGIS is no longer in public schema
+SELECT extname, nspname AS schema
+FROM pg_extension e
+JOIN pg_namespace n ON e.extnamespace = n.oid
+WHERE extname = 'postgis';
+
+-- Check function search_paths are set
+SELECT proname, proconfig
+FROM pg_proc
+WHERE proname IN ('get_roads_geojson', 'get_potholes_geojson', 'get_total_spent', 'get_avg_resolution_days')
+  AND pronamespace = 'public'::regnamespace;

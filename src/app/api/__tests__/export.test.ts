@@ -39,6 +39,7 @@ function setupPaginatedMock(firstPageData: unknown[] | null, error: { message: s
     chain.neq = vi.fn(() => chain);
     chain.order = vi.fn(() => chain);
     chain.eq = vi.fn(() => chain);
+    chain.in = vi.fn(() => chain);
     chain.or = vi.fn(() => chain);
 
     return chain;
@@ -156,6 +157,44 @@ describe('GET /api/export', () => {
     const req = makeRequest({ format: 'csv' });
     const res = await GET(req);
     expect(res.status).toBe(500);
+  });
+
+  it('supports comma-separated disruption values', async () => {
+    const mockData = [
+      {
+        road_name: 'Test Road',
+        contractor_name: 'Test Corp',
+        ward: 'K/W',
+        status: 'In Progress',
+        disruption_status: 'overdue',
+        days_overdue: 10,
+        start_date: '2025-01-01',
+        end_date: '2025-06-01',
+        length_m: 500,
+        width_m: 10,
+      },
+    ];
+
+    setupPaginatedMock(mockData);
+
+    const req = makeRequest({ format: 'csv', disruption: 'overdue,neglected' });
+    const res = await GET(req);
+    expect(res.status).toBe(200);
+
+    const csv = await res.text();
+    expect(csv).toContain('Test Road');
+
+    // Verify .in() was called (the mock chain should have been called with .in)
+    const chain = mockFrom.mock.results[0]?.value;
+    expect(chain.in).toHaveBeenCalledWith('disruption_status', ['overdue', 'neglected']);
+  });
+
+  it('returns 400 for invalid value in comma-separated disruption', async () => {
+    const req = makeRequest({ format: 'csv', disruption: 'overdue,bogus' });
+    const res = await GET(req);
+    expect(res.status).toBe(400);
+    const body = await res.json();
+    expect(body.error).toContain('bogus');
   });
 
   it('handles empty result set', async () => {

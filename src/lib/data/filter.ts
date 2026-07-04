@@ -1,4 +1,4 @@
-import { deriveDisruption, todayIST as getTodayIST } from "./derive";
+import { deriveDisruption, missedMonsoonDeadline, todayIST as getTodayIST } from "./derive";
 import type { FilterState, Project } from "./types";
 
 export function applyFilters(
@@ -32,6 +32,10 @@ export function applyFilters(
       if (!disruptionFilter.has(disruption)) {
         return false;
       }
+    }
+
+    if (filters.monsoonMissed && !missedMonsoonDeadline(project, currentTodayIST)) {
+      return false;
     }
 
     return true;

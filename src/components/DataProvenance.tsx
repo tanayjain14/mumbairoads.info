@@ -1,3 +1,6 @@
+"use client";
+
+import { useLayoutEffect, useState } from "react";
 import type { Meta } from "@/lib/data/types";
 import { formatTimestampIST } from "@/lib/format";
 
@@ -6,18 +9,66 @@ interface DataProvenanceProps {
   className?: string;
 }
 
+const STORAGE_KEY = "provenanceCollapsed";
+const ABOUT_PANEL_ID = "data-provenance-about";
+
 function formatMatchRate(meta: Meta | null | undefined): string {
   if (!meta) return "Unavailable";
   return `${(meta.validation.joinMatchRate * 100).toFixed(1)}%`;
 }
 
 export default function DataProvenance({ meta, className = "" }: DataProvenanceProps) {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
   const refreshedAt = formatTimestampIST(meta?.scrapedAt);
   const matchRate = formatMatchRate(meta);
 
+  useLayoutEffect(() => {
+    try {
+      setIsCollapsed(window.localStorage.getItem(STORAGE_KEY) === "true");
+    } catch {
+      setIsCollapsed(false);
+    }
+  }, []);
+
+  function setPersistedCollapsed(nextCollapsed: boolean) {
+    setIsCollapsed(nextCollapsed);
+
+    try {
+      window.localStorage.setItem(STORAGE_KEY, String(nextCollapsed));
+    } catch {
+      // Collapse still works if storage is unavailable.
+    }
+  }
+
+  if (isCollapsed) {
+    return (
+      <div className="bg-background px-3 py-1.5 md:px-6">
+        <button
+          type="button"
+          aria-expanded={false}
+          aria-label="Show data provenance details"
+          onClick={() => {
+            setPersistedCollapsed(false);
+            setIsAboutOpen(true);
+          }}
+          className="pressable inline-flex min-h-11 items-center gap-2 border border-border bg-surface-elevated px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-5 w-5 items-center justify-center rounded-full border border-border-muted font-mono text-[12px] text-civic"
+          >
+            i
+          </span>
+          <span>Data</span>
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <details className={`group text-xs text-text-muted ${className}`}>
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 outline-none md:gap-3 md:px-6">
+    <section className={`text-xs text-text-muted ${className}`} aria-label="Data provenance">
+      <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-2 md:gap-3 md:px-6">
         <span className="min-w-0">
           <span className="md:hidden">Data: BMC · updated daily</span>
           <span className="hidden md:inline">
@@ -25,22 +76,45 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
             <span className="font-medium text-text-secondary">{refreshedAt}</span>
           </span>
         </span>
-        <span className="shrink-0 border border-border bg-surface px-2 py-1 text-[11px] font-semibold text-text-primary shadow-ledger transition-transform group-open:translate-x-px group-open:translate-y-px group-open:shadow-none">
-          <span className="md:hidden">About</span>
-          <span className="hidden md:inline">About this data</span>
-        </span>
-      </summary>
-      <div className="border-t border-border-muted bg-paper px-3 py-3 leading-6 text-text-secondary md:px-6">
-        <p className="mb-2">
-          Data: BMC roads.mcgm.gov.in public dashboard · updated daily · last refreshed{" "}
-          <span className="font-medium text-text-secondary">{refreshedAt}</span>
-        </p>
-        <p>
-          Road records are joined to BMC road-layer geometry at a {matchRate} match rate. Disruption statuses are
-          derived from BMC status plus start and end dates at view time. Deleted projects are excluded from views but
-          kept in the data files.
-        </p>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            aria-label="About this data"
+            aria-expanded={isAboutOpen}
+            aria-controls={ABOUT_PANEL_ID}
+            onClick={() => setIsAboutOpen((open) => !open)}
+            className="pressable min-h-11 border border-border bg-surface px-2 py-1 text-[11px] font-semibold text-text-primary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+          >
+            <span className="md:hidden">About</span>
+            <span className="hidden md:inline">About this data</span>
+          </button>
+          <button
+            type="button"
+            aria-expanded={true}
+            aria-label="Hide data provenance"
+            onClick={() => {
+              setPersistedCollapsed(true);
+              setIsAboutOpen(false);
+            }}
+            className="pressable inline-flex min-h-11 min-w-11 items-center justify-center border border-border bg-surface-elevated px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+          >
+            Hide
+          </button>
+        </div>
       </div>
-    </details>
+      {isAboutOpen && (
+        <div id={ABOUT_PANEL_ID} className="border-t border-border-muted bg-paper px-3 py-3 leading-6 text-text-secondary md:px-6">
+          <p className="mb-2">
+            Data: BMC roads.mcgm.gov.in public dashboard · updated daily · last refreshed{" "}
+            <span className="font-medium text-text-secondary">{refreshedAt}</span>
+          </p>
+          <p>
+            Road records are joined to BMC road-layer geometry at a {matchRate} match rate. Disruption statuses are
+            derived from BMC status plus start and end dates at view time. Deleted projects are excluded from views but
+            kept in the data files.
+          </p>
+        </div>
+      )}
+    </section>
   );
 }

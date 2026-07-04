@@ -1,5 +1,5 @@
 import { describe, expect, it, afterEach, vi } from "vitest";
-import { daysOverdue, deriveDisruption, todayIST } from "./derive";
+import { daysOverdue, deriveDisruption, istDateOfInstant, todayIST } from "./derive";
 import projectsFixtureJson from "./fixtures/projects.fixture.json";
 import type { Project } from "./types";
 
@@ -49,5 +49,16 @@ describe("todayIST", () => {
     vi.setSystemTime(new Date("2026-01-01T20:00:00.000Z"));
 
     expect(todayIST()).toBe("2026-01-02");
+  });
+});
+
+describe("istDateOfInstant", () => {
+  it("converts an instant to the Asia/Kolkata calendar date", () => {
+    expect(istDateOfInstant("2026-01-01T18:29:59.999Z")).toBe("2026-01-01");
+    expect(istDateOfInstant("2026-01-01T18:30:00.000Z")).toBe("2026-01-02");
+  });
+
+  it("throws for invalid instants", () => {
+    expect(() => istDateOfInstant("not-a-date")).toThrow("Invalid ISO instant");
   });
 });

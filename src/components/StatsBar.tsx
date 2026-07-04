@@ -39,7 +39,8 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
       label: "Overdue",
       value: stats.overdueCount,
       color: "text-accent-red",
-      description: "A road that is In Progress and already past its expected end date.",
+      description:
+        "A road that is In Progress, past its expected end date, and whose BMC records do not yet report the road finished.",
       filterKey: "overdue",
       highlight: stats.overdueCount > 0,
     },
@@ -48,7 +49,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
       value: stats.awaitingCloseoutCount,
       color: "text-accent-blue",
       description:
-        "BMC's end date has passed and the status still says In Progress, but BMC's own records show the road finished \u2014 the final concrete (PQC) is at 100%, or BMC recorded a PQC completion date, or BMC attached a completion photo. We treat any of those three as completion evidence and do not count these roads as contractor delay or active disruption; the lag appears to be administrative closeout, not construction.",
+        "BMC's end date has passed and the status still says In Progress, but BMC's own records report the road finished \u2014 the final concrete (PQC) at 100%, a recorded PQC completion date, or a completion photo on file. These roads are counted separately from overdue roads and are not treated as contractor delay or active disruption.",
       filterKey: "awaiting_closeout",
     },
     {
@@ -78,7 +79,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
       value: stats.contractors,
       color: "text-civic",
       description:
-        "The distinct companies BMC assigned to the roads currently in view, after merging work-code suffixes and punctuation variants of the same firm. This dataset is BMC's road-concretisation programme, awarded as a few large zone-wise packages, so a small number of large infrastructure firms account for nearly all of it.",
+        "The distinct contractors BMC assigned to the roads currently in view, after merging work-code suffixes and punctuation variants of the same contractor. This dataset is BMC's road-concretisation programme, awarded as a few large zone-wise packages, so a small number of large infrastructure contractors account for nearly all of it.",
     },
   ];
 

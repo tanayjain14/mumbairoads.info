@@ -40,7 +40,7 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Mumbai Roads Monitor",
-  description: "Track road conditions, contractor information, and public spending on Mumbai's road infrastructure",
+  description: "Track BMC road projects across Mumbai: which contractor is responsible, what BMC lists as In Progress, and which roads are past their expected end dates — from BMC's own public data.",
 };
 
 export default function RootLayout({

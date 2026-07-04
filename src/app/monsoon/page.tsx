@@ -109,7 +109,7 @@ export default function MonsoonReportPage() {
           valueSize="lg"
           cells={[
             {
-              label: context.hasMonsoonArrived ? "BMC-listed roads" : "Due before monsoon",
+              label: context.hasMonsoonArrived ? "Past deadline" : "Due before monsoon",
               value: context.roads.length.toLocaleString("en-IN"),
               tone: "text-civic",
             },
@@ -146,7 +146,7 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
   return (
     <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
-        <h2 className="text-sm font-extrabold tracking-tight">Contractor performance</h2>
+        <h2 className="text-sm font-extrabold tracking-tight">Past-deadline roads by contractor</h2>
       </div>
       {contractors.length > 0 ? (
         <div className="overflow-x-auto">

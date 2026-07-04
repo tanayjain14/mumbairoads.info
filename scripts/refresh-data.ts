@@ -14,6 +14,7 @@ import { assertValidSnapshot } from "../src/lib/data/validation";
 
 const FETCH_ATTEMPTS = 3;
 const FETCH_TIMEOUT_MS = 90_000;
+const BMC_PUBLIC_DASHBOARD_URL = "https://roads.mcgm.gov.in/publicdashboard/";
 const OUTPUT_FILES = {
   roads: "roads.geojson",
   projects: "projects.json",
@@ -39,9 +40,10 @@ async function main(): Promise<void> {
 
   const snapshot = buildDataSnapshot(projectsPayload, roadLayerPayload, {
     scrapedAt,
+    // Served meta must not advertise the raw scraping endpoint; the actual fetch URLs remain the private constants above.
     sources: {
-      projects: PROJECTS_SOURCE_URL,
-      roadLayer: ROAD_LAYER_SOURCE_URL,
+      projects: BMC_PUBLIC_DASHBOARD_URL,
+      roadLayer: BMC_PUBLIC_DASHBOARD_URL,
     },
   });
   const serialized = serializeSnapshot(snapshot);
@@ -59,6 +61,10 @@ async function fetchJson(url: string, label: string): Promise<unknown> {
     try {
       console.log(`Fetching ${label} (${attempt}/${FETCH_ATTEMPTS})`);
       const response = await fetch(url, {
+        headers: {
+          "User-Agent":
+            "MumbaiRoadsMonitor/1.0 (civic accountability dashboard; +https://mumbairoadsmonitor.vercel.app)",
+        },
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       });
 

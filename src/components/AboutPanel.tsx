@@ -29,6 +29,11 @@ const sources = [
       "\"BMC receives bids from same firms in all 7 zones\" — Free Press Journal (Apr 2024): https://www.freepressjournal.in/mumbai/mumbai-news-bmc-receives-bids-from-same-firms-in-all-7-zones-for-road-concretisation-works",
     href: "https://www.freepressjournal.in/mumbai/mumbai-news-bmc-receives-bids-from-same-firms-in-all-7-zones-for-road-concretisation-works",
   },
+  {
+    label:
+      "\"BMC issues ₹1,362 crore tender for concretisation of Mumbai roads\" — Swarajya: https://swarajyamag.com/infrastructure/bmc-issues-rs-1362-crore-tender-for-concretisation-of-mumbai-roads",
+    href: "https://swarajyamag.com/infrastructure/bmc-issues-rs-1362-crore-tender-for-concretisation-of-mumbai-roads",
+  },
 ];
 
 const focusableSelector = [
@@ -199,8 +204,8 @@ export default function AboutPanel() {
                         delays, BMC revised its targets to finish{" "}
                         <strong>Phase I by December 2026 and Phase II by May 2027</strong>. Each year BMC also directs
                         that ongoing works be brought to a safe or completed state before the monsoon (by May). The
-                        programme has faced significant delays, and BMC has terminated and penalised a non-performing
-                        contractor.
+                        programme has faced significant delays, and, per news reports, BMC has terminated and penalised
+                        one contractor for slow progress.
                       </p>
                     </section>
 

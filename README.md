@@ -8,10 +8,10 @@ It shows:
 - Mumbai road projects from the BMC public dashboard API
 - disruption status derived from raw BMC status and the current IST date
 - road geometry on a Leaflet map
-- a "near me" control that finds disrupted roads within 3 km of the user's location
+- a "near me" control that finds active or overdue road works within 3 km of the user's location
 - contractor-level accountability metrics
-- contractor cost checks from linked tender value and delivered kilometres when tender data exists
-- ward report cards with factual counts at `/ward/[slug]`
+- contractor dossiers with delivered kilometres and on-time rates
+- ward road reports at /ward/[slug]
 - a monsoon deadline report at `/monsoon`
 - road detail panels with completion photos and phase timelines where BMC provides them
 - optional tender summaries when `public/data/tenders.json` exists
@@ -35,7 +35,7 @@ Project and road geometry data comes from BMC's public dashboard endpoints:
 - projects: `https://roads.mcgm.gov.in:3000/api/publicdashboard`
 - road layer: `https://roads.mcgm.gov.in:3000/api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer`
 
-The refresh pipeline joins projects to road geometry with a composite key based on normalized road name, ward, and start date. The current generated data has a 99.9% geometry match rate. Ambiguous joins are refused instead of guessed.
+The refresh pipeline joins projects to road geometry with a composite key based on normalized road name, ward, and start date. The match rate is recorded in meta.json on every refresh and displayed on the dashboard. Ambiguous joins are refused instead of guessed.
 
 Deleted projects are kept in `projects.json` for provenance, but default views and aggregations exclude them. Disruption status is not stored in data files; it is derived at render time from `status`, `endDate`, and the current IST date.
 

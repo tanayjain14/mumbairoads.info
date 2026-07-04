@@ -99,8 +99,8 @@ describe("RoadDetailPanel", () => {
     );
 
     expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
-    expect(screen.getByText(/BMC's records show this road finished \(PQC 100%; completion photo\)/)).toBeInTheDocument();
-    expect(screen.getByText(/counted as awaiting closeout, not delay/)).toBeInTheDocument();
+    expect(screen.getByText(/BMC's records report this road finished \(PQC 100%; completion photo\)/)).toBeInTheDocument();
+    expect(screen.getByText(/counted separately from overdue roads/)).toBeInTheDocument();
   });
 
   it("renders malformed BMC dates as N/A with the raw value in the title", () => {

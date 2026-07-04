@@ -52,7 +52,7 @@ describe("TenderPanel", () => {
   it("renders an empty state when no active tenders are passed", () => {
     render(<TenderPanel tenders={[]} />);
 
-    expect(screen.getByText("No open road tenders right now")).toBeInTheDocument();
+    expect(screen.getByText("Open BMC Roads tenders from mahatenders.gov.in will appear here when any are published.")).toBeInTheDocument();
   });
 
   it("renders open tender rows", () => {
@@ -97,6 +97,6 @@ describe("TenderPanel", () => {
 
     const unavailableValueRow = screen.getByText("AC-215").closest("article");
     expect(unavailableValueRow).toHaveTextContent("-");
-    expect(unavailableValueRow).toHaveTextContent("Est. value");
+    expect(unavailableValueRow).toHaveTextContent("Listed value");
   });
 });

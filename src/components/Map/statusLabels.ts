@@ -7,7 +7,7 @@ export const MAP_LEGEND_ITEMS: { key: DisruptionStatus | "unmatched"; label: str
   { key: "active", label: "Active work" },
   { key: "completed", label: "Completed" },
   { key: "on_hold", label: "On Hold" },
-  { key: "unmatched", label: "No active project" },
+  { key: "unmatched", label: "No matched project" },
 ];
 
 export function getStatusDisplayText(disruption: DisruptionStatus | null, overdueDays: number): string {
@@ -25,6 +25,6 @@ export function getStatusDisplayText(disruption: DisruptionStatus | null, overdu
     case "on_hold":
       return "On Hold";
     default:
-      return "No active project";
+      return "No matched project in BMC data";
   }
 }

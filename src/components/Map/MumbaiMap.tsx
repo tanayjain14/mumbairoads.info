@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState, memo } from "react";
-import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
-import type { Feature, Geometry, GeoJsonObject } from "geojson";
+import { useEffect, useMemo, useRef, useState, memo } from "react";
+import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
+import type { Feature, Geometry, GeoJsonObject, Position } from "geojson";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
@@ -47,12 +47,18 @@ const ROAD_VISUAL_TOKENS: Record<
   unmatched: { cssVar: "--status-unmatched", fallback: { dark: "#6b6157", light: "#6f665c" }, weight: 1.25, opacity: 0.28 },
 };
 
+const SELECTED_ROAD_HIGHLIGHT: Record<Theme, string> = {
+  dark: "#7dd3fc",
+  light: "#1d4ed8",
+};
+
 interface MumbaiMapProps {
   onProjectSelect: (projectId: string | null) => void;
   filters: FilterState;
   projects: Project[];
   projectById: Map<string, Project>;
   currentTodayIST: string;
+  selectedProjectId?: string | null;
 }
 
 interface RoadsLayerProps extends MumbaiMapProps {
@@ -66,12 +72,15 @@ function RoadsLayer({
   projects,
   projectById,
   currentTodayIST,
+  selectedProjectId,
   roadVisuals,
   theme,
 }: RoadsLayerProps) {
+  const map = useMap();
   const [roadsData, setRoadsData] = useState<RoadsGeoJson | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dataVersion, setDataVersion] = useState(0);
+  const lastFittedProjectIdRef = useRef<string | null>(null);
   const errorControlRef = useLeafletInteractionContainment<HTMLDivElement>();
   const roadsLoadedControlRef = useLeafletInteractionContainment<HTMLDivElement>();
 
@@ -116,10 +125,11 @@ function RoadsLayer({
       [
         dataVersion,
         currentTodayIST,
+        selectedProjectId ?? "none",
         ...Object.values(getFilterKeyParts(filters)),
         theme,
       ].join(":"),
-    [dataVersion, currentTodayIST, filters, theme]
+    [dataVersion, currentTodayIST, filters, selectedProjectId, theme]
   );
 
   const getProject = (props: RoadFeatureProps): Project | null => {
@@ -132,9 +142,20 @@ function RoadsLayer({
     return roadVisuals[deriveDisruption(project, currentTodayIST)];
   };
 
+  const getDisplayVisual = (project: Project | null) => {
+    const visual = getRoadVisual(project);
+    if (!project || project.id !== selectedProjectId) return visual;
+
+    return {
+      color: SELECTED_ROAD_HIGHLIGHT[theme],
+      weight: Math.max(visual.weight + 3, 7),
+      opacity: 1,
+    };
+  };
+
   const style = (feature: Feature<Geometry, RoadFeatureProps> | undefined) => {
     const project = feature?.properties ? getProject(feature.properties) : null;
-    const visual = getRoadVisual(project);
+    const visual = getDisplayVisual(project);
 
     return {
       color: visual.color,
@@ -148,7 +169,7 @@ function RoadsLayer({
   const onEachFeature = (feature: Feature<Geometry, RoadFeatureProps>, layer: L.Layer) => {
     const project = getProject(feature.properties);
     const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
-    const visual = getRoadVisual(project);
+    const visual = getDisplayVisual(project);
     const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
     const status = getStatusDisplay(disruption, overdueDays, roadVisuals);
     const endDateStr = project?.endDate
@@ -186,6 +207,24 @@ function RoadsLayer({
       });
     });
   };
+
+  useEffect(() => {
+    if (!selectedProjectId) {
+      lastFittedProjectIdRef.current = null;
+      return;
+    }
+
+    if (!roadsData || lastFittedProjectIdRef.current === selectedProjectId) return;
+
+    lastFittedProjectIdRef.current = selectedProjectId;
+    const bounds = getProjectFeatureBounds(roadsData.features, selectedProjectId);
+    if (!bounds) return;
+
+    map.fitBounds(bounds, {
+      padding: [48, 48],
+      maxZoom: 16,
+    });
+  }, [map, roadsData, selectedProjectId]);
 
   if (error) {
     return (
@@ -327,6 +366,63 @@ function getStatusDisplay(disruption: DisruptionStatus | null, overdueDays: numb
       return { text: "On Hold", color: roadVisuals.on_hold.color };
     default:
       return { text: "No active project", color: roadVisuals.unmatched.color };
+  }
+}
+
+function getProjectFeatureBounds(
+  features: readonly Feature<Geometry, RoadFeatureProps>[],
+  projectId: string
+): L.LatLngBounds | null {
+  const bounds = L.latLngBounds([] as L.LatLngExpression[]);
+
+  for (const feature of features) {
+    if (feature.properties.projectId !== projectId) continue;
+    extendGeometryBounds(bounds, feature.geometry);
+  }
+
+  return bounds.isValid() ? bounds : null;
+}
+
+function extendGeometryBounds(bounds: L.LatLngBounds, geometry: Geometry) {
+  switch (geometry.type) {
+    case "Point":
+      extendPositionBounds(bounds, geometry.coordinates);
+      break;
+    case "MultiPoint":
+    case "LineString":
+      extendLineBounds(bounds, geometry.coordinates);
+      break;
+    case "MultiLineString":
+    case "Polygon":
+      for (const line of geometry.coordinates) {
+        extendLineBounds(bounds, line);
+      }
+      break;
+    case "MultiPolygon":
+      for (const polygon of geometry.coordinates) {
+        for (const line of polygon) {
+          extendLineBounds(bounds, line);
+        }
+      }
+      break;
+    case "GeometryCollection":
+      for (const childGeometry of geometry.geometries) {
+        extendGeometryBounds(bounds, childGeometry);
+      }
+      break;
+  }
+}
+
+function extendLineBounds(bounds: L.LatLngBounds, line: Position[]) {
+  for (const position of line) {
+    extendPositionBounds(bounds, position);
+  }
+}
+
+function extendPositionBounds(bounds: L.LatLngBounds, position: Position) {
+  const [lng, lat] = position;
+  if (typeof lat === "number" && typeof lng === "number") {
+    bounds.extend([lat, lng]);
   }
 }
 

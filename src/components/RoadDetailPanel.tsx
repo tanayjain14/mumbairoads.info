@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { wardToSlug } from "@/lib/data/ward-slug";
-import type { DisruptionStatus, Project, Tender } from "@/lib/data/types";
-import { formatCurrency } from "@/lib/format";
+import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline, Tender } from "@/lib/data/types";
+import { bmcImageUrl, formatCurrency } from "@/lib/format";
 
 interface RoadDetailPanelProps {
   project: Project;
@@ -33,6 +34,12 @@ function getDisruptionBadge(status: DisruptionStatus) {
       return { label: "ON HOLD", cls: "bg-accent-yellow/20 text-accent-yellow border-accent-yellow/50" };
   }
 }
+
+const PHASES: { key: keyof Pick<ProjectTimeline, "excavation" | "ducting" | "concreting">; label: string }[] = [
+  { key: "excavation", label: "Excavation" },
+  { key: "ducting", label: "Ducting" },
+  { key: "concreting", label: "Concreting" },
+];
 
 export default function RoadDetailPanel({
   project,
@@ -104,6 +111,10 @@ export default function RoadDetailPanel({
           </div>
         </div>
 
+        <CompletionPhoto key={project.imagePath ?? project.id} project={project} />
+
+        {project.timeline && <TimelineBlock timeline={project.timeline} />}
+
         <div>
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
             Contractor
@@ -165,6 +176,108 @@ export default function RoadDetailPanel({
       </div>
     </aside>
   );
+}
+
+function CompletionPhoto({ project }: { project: Project }) {
+  const [failed, setFailed] = useState(false);
+
+  if (project.status !== "Completed" || !project.imagePath || failed) {
+    return null;
+  }
+
+  return (
+    <div>
+      <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
+        Completion photo (BMC)
+      </h3>
+      <div className="overflow-hidden border border-border bg-surface-elevated shadow-ledger">
+        <Image
+          src={bmcImageUrl(project.imagePath)}
+          alt={`Completion photo for ${project.roadName}`}
+          width={640}
+          height={480}
+          loading="lazy"
+          unoptimized
+          className="block aspect-[4/3] w-full object-cover"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    </div>
+  );
+}
+
+function TimelineBlock({ timeline }: { timeline: ProjectTimeline }) {
+  return (
+    <div>
+      <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
+        Phase Timeline
+      </h3>
+      <div className="space-y-3 border border-border bg-surface-elevated p-4 shadow-ledger">
+        <div className="divide-y divide-border-muted border border-border-muted">
+          {PHASES.map((phase) => (
+            <div key={phase.key} className="grid grid-cols-[6.5rem_1fr] items-center gap-3 px-3 py-2 text-sm">
+              <span className="font-semibold text-text-secondary">{phase.label}</span>
+              <PlannedWindow phaseWindow={timeline[phase.key]} />
+            </div>
+          ))}
+        </div>
+        {timeline.pqcPercentProgress !== null && (
+          <div className="space-y-2 border-t border-border-muted pt-3">
+            <div className="flex items-center justify-between gap-3 text-xs">
+              <span className="font-semibold uppercase tracking-[0.12em] text-text-muted">PQC progress</span>
+              <span className="font-mono font-semibold text-civic">
+                {formatPercent(timeline.pqcPercentProgress)}%
+              </span>
+            </div>
+            <div className="h-2 border border-border bg-paper">
+              <div
+                className="h-full bg-civic"
+                style={{ width: `${timeline.pqcPercentProgress}%` }}
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PlannedWindow({ phaseWindow }: { phaseWindow: PhaseWindow }) {
+  const plannedWindow = formatPlannedWindow(phaseWindow);
+
+  if (!plannedWindow) {
+    return <span className="text-right font-mono text-text-muted">—</span>;
+  }
+
+  return (
+    <span className="inline-flex flex-wrap items-center justify-end gap-2 text-right">
+      <span className="border border-border-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-text-muted">
+        planned
+      </span>
+      <span className="font-mono text-text-secondary">{plannedWindow}</span>
+    </span>
+  );
+}
+
+function formatPlannedWindow(phaseWindow: PhaseWindow): string | null {
+  if (phaseWindow.plannedStart && phaseWindow.plannedEnd) {
+    return `${formatDate(phaseWindow.plannedStart)} to ${formatDate(phaseWindow.plannedEnd)}`;
+  }
+
+  if (phaseWindow.plannedStart) {
+    return `from ${formatDate(phaseWindow.plannedStart)}`;
+  }
+
+  if (phaseWindow.plannedEnd) {
+    return `until ${formatDate(phaseWindow.plannedEnd)}`;
+  }
+
+  return null;
+}
+
+function formatPercent(value: number): string {
+  return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 }).format(value);
 }
 
 function DetailRow({ label, value }: { label: string; value: ReactNode }) {

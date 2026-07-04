@@ -1,6 +1,7 @@
 import type {
   Meta,
   Project,
+  ProjectTimeline,
   RoadFeature,
   RoadFeatureGeometry,
   RoadsGeoJson,
@@ -21,6 +22,7 @@ import {
   stableHash,
   toFiniteNumber,
   toIsoDate,
+  toPercentProgress,
 } from "./normalization";
 
 export const PROJECTS_SOURCE_URL = "https://roads.mcgm.gov.in:3000/api/publicdashboard";
@@ -45,6 +47,7 @@ export interface NormalizedLayerLocation {
   status: string | null;
   startDate: string | null;
   endDate: string | null;
+  timeline: ProjectTimeline | null;
   locationId: string | null;
   sourceFeatureId: string | null;
 }
@@ -222,6 +225,7 @@ export function normalizeRoadLayerFeatures(
         status: locationStatus,
         startDate: toIsoDate(location.startDate),
         endDate: toIsoDate(location.endDate),
+        timeline: normalizeProjectTimeline(location),
         locationId,
         sourceFeatureId,
       } satisfies NormalizedLayerLocation,
@@ -313,6 +317,9 @@ export function joinFeaturesToProjects(
         mutableProject.roadType = mutableProject.roadType ?? layerFeature.location.roadType;
         mutableProject.lengthM = mutableProject.lengthM ?? layerFeature.location.lengthM;
         mutableProject.widthM = mutableProject.widthM ?? layerFeature.location.widthM;
+        if (mutableProject.status === "In Progress" && layerFeature.location.timeline) {
+          mutableProject.timeline ??= layerFeature.location.timeline;
+        }
       }
     }
 
@@ -371,6 +378,41 @@ function normalizeMultiLineStringGeometry(value: unknown, featureIndex: number):
       });
     }),
   };
+}
+
+function normalizeProjectTimeline(location: Record<string, unknown>): ProjectTimeline | null {
+  const timeline: ProjectTimeline = {
+    excavation: {
+      plannedStart: toIsoDate(location.excavationPlannedStartDate),
+      plannedEnd: toIsoDate(location.excavationPlannedEndDate),
+    },
+    ducting: {
+      plannedStart: toIsoDate(location.layingOfDuctPlannedStartDate),
+      plannedEnd: toIsoDate(location.layingOfDuctPlannedEndDate),
+    },
+    concreting: {
+      plannedStart: toIsoDate(location.pqcPlannedStartDate),
+      plannedEnd: toIsoDate(location.pqcPlannedEndDate),
+    },
+    pqcPercentProgress: toPercentProgress(location.pqcPercentProgress),
+    pqcCompletedOn: toIsoDate(location.completionDateOfPQC),
+  };
+
+  return hasTimelineValue(timeline) ? timeline : null;
+}
+
+function hasTimelineValue(timeline: ProjectTimeline): boolean {
+  return (
+    hasPhaseWindowValue(timeline.excavation) ||
+    hasPhaseWindowValue(timeline.ducting) ||
+    hasPhaseWindowValue(timeline.concreting) ||
+    timeline.pqcPercentProgress !== null ||
+    timeline.pqcCompletedOn !== null
+  );
+}
+
+function hasPhaseWindowValue(window: ProjectTimeline["excavation"]): boolean {
+  return window.plannedStart !== null || window.plannedEnd !== null;
 }
 
 function buildWardZoneMap(layerFeatures: NormalizedLayerFeature[]): Map<string, string> {

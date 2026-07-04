@@ -57,7 +57,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446cf5a81d603548baea4a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-02-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-02-02"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-22",
+        "plannedEnd": "2026-02-27"
+      },
+      "pqcPercentProgress": 61.9,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "11th-road-khar-west-including-madhu-park-circle-h-w-2023-04-27",
@@ -97,7 +113,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5503c9892f2d7c2c55b7"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-03",
+        "plannedEnd": "2026-12-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-12-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-22",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 95.83,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "13-40-d-p-road-k-d-compound-kandivali-w-r-s-2025-10-01",
@@ -216,7 +248,23 @@
     "geometryIds": [
       "road-67446cf5a81d603548baea4c-1q0be2i",
       "road-67446cf5a81d603548baea4c-7nyff8"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-23",
+        "plannedEnd": "2026-02-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-02-02"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-24",
+        "plannedEnd": "2026-02-20"
+      },
+      "pqcPercentProgress": 81.82,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "13th-kamathipura-road-e-2026-05-06",
@@ -414,7 +462,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67407fb43e48051fa810ec4e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2027-03-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2027-03-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2027-04-29"
+      },
+      "pqcPercentProgress": 55,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "15th-road-santacruz-west-h-w-2024-12-15",
@@ -475,7 +539,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5504c9892f2d7c2c55be"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-20",
+        "plannedEnd": "2026-12-20"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-15",
+        "plannedEnd": "2026-12-25"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-28",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 63.23,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "16th-road-khar-west-h-w-x",
@@ -555,7 +635,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2fab8aa9071cf82aa441"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2025-05-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-05-05",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 48.28,
+      "pqcCompletedOn": "2026-01-18"
+    }
   },
   {
     "id": "18-30-m-dp-road-parallel-to-eeh-way-f-n-x",
@@ -593,7 +689,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674082cb3e48051fa810f0ac"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-10",
+        "plannedEnd": "2026-08-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-20",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 82.46,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "18-30-wide-d-p-road-from-mahavir-nagar-signal-jn-to-vasant-complex-nala-culvert-r-c-2024-10-01",
@@ -837,7 +949,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5501c9892f2d7c2c55a2"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-12-01"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-11-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 46.39,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "1st-road-tps-vi-h-w-2025-10-03",
@@ -919,7 +1047,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674074793e48051fa810d7ec"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-03-01",
+        "plannedEnd": "2026-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2026-03-05",
+        "plannedEnd": "2026-04-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-20",
+        "plannedEnd": "2026-05-25"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "21st-road-santacruz-w-maru-aai-mandir-to-cd-rd-h-w-2025-03-01",
@@ -995,7 +1139,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5502c9892f2d7c2c55b1"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-25",
+        "plannedEnd": "2026-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-05-25"
+      },
+      "pqcPercentProgress": 90,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "25th-road-h-w-2026-02-08",
@@ -1074,7 +1234,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5501c9892f2d7c2c55a7"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-12-01"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-11-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 26.92,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "2nd-duncan-cross-lane-c-x",
@@ -1114,7 +1290,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744728ba81d603548baf151"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2025-12-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-01-19"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-10",
+        "plannedEnd": "2026-02-20"
+      },
+      "pqcPercentProgress": 21.43,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "2nd-gaothan-lane-h-w-2026-10-01",
@@ -1194,7 +1386,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe6e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-03-31"
+      },
+      "pqcPercentProgress": 34,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "300-tenaments-road-m-e-2025-01-14",
@@ -1254,7 +1462,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca68aa9071cf82a9dba"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-12-01"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-12-01"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 79.41,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "31st-road-h-w-2024-12-26",
@@ -1314,7 +1538,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6740811a3e48051fa810ed40"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-04-17",
+        "plannedEnd": "2027-05-05"
+      },
+      "ducting": {
+        "plannedStart": "2026-04-17",
+        "plannedEnd": "2027-05-05"
+      },
+      "concreting": {
+        "plannedStart": "2026-04-17",
+        "plannedEnd": "2027-05-05"
+      },
+      "pqcPercentProgress": 27.69,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "34th-road-khar-west-h-w-2024-11-07",
@@ -1355,7 +1595,23 @@
     "geometryIds": [
       "road-6740811a3e48051fa810ed41-13fz5se",
       "road-6740811a3e48051fa810ed41-1tr09qu"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-15",
+        "plannedEnd": "2027-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-20",
+        "plannedEnd": "2027-04-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-12-15",
+        "plannedEnd": "2027-05-01"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "37th-road-p-g-kher-marg-khar-west-h-w-2025-03-05",
@@ -1395,7 +1651,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2db"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-05-03"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-20",
+        "plannedEnd": "2025-05-21"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "3rd-kumbharwada-road-c-2025-11-12",
@@ -1415,7 +1687,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2d8"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-07",
+        "plannedEnd": "2027-03-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2027-01-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-18",
+        "plannedEnd": "2027-04-07"
+      },
+      "pqcPercentProgress": 34.21,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "3rd-road-almeda-park-h-w-2026-02-01",
@@ -1750,7 +2038,23 @@
     "geometryIds": [
       "road-674088c93e48051fa810f924-puifpd",
       "road-674088c93e48051fa810f924-wm7clh"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-05",
+        "plannedEnd": "2025-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2026-05-10"
+      },
+      "pqcPercentProgress": 86.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "6th-road-khar-west-h-w-2024-11-07",
@@ -1970,7 +2274,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb26"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-20",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-30",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-15"
+      },
+      "pqcPercentProgress": 94,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "90-feet-road-to-sarvovar-hotel-khadi-no-3-l-2024-03-10",
@@ -2132,7 +2452,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408a7e3e48051fa810fd77"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-15",
+        "plannedEnd": "2027-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-11-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 48.57,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "a-k-nayak-road-a-2025-10-05",
@@ -2354,7 +2690,23 @@
     "geometryIds": [
       "road-65df2ca88aa9071cf82a9dd8-1r0sjy2",
       "road-65df2ca88aa9071cf82a9dd8-5oqnk6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-03",
+        "plannedEnd": "2025-05-12"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-03",
+        "plannedEnd": "2025-04-26"
+      },
+      "concreting": {
+        "plannedStart": "2024-10-07",
+        "plannedEnd": "2025-05-12"
+      },
+      "pqcPercentProgress": 86.21,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "abbasi-marg-e-2025-10-14",
@@ -2494,7 +2846,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf975"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-21",
+        "plannedEnd": "2026-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-26",
+        "plannedEnd": "2026-04-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 70,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "abhuday-nagar-road-no-3-f-s-2025-11-05",
@@ -2514,7 +2882,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf976"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-16",
+        "plannedEnd": "2026-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-26",
+        "plannedEnd": "2026-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-20",
+        "plannedEnd": "2026-05-25"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "abhuday-nagar-road-no-4-f-s-2026-02-01",
@@ -2534,7 +2918,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf977"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-21",
+        "plannedEnd": "2026-12-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-26",
+        "plannedEnd": "2026-12-05"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-12-20"
+      },
+      "pqcPercentProgress": 21.74,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "accomodation-street-a-2024-12-01",
@@ -2595,7 +2995,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5c69c9892f2d7c2c5ab3"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-05",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-05",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-06",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 89.7,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "adarsh-dugdhalya-cross-road-malad-w-p-n-2025-11-01",
@@ -2714,7 +3130,23 @@
     "geometryIds": [
       "road-6740882f3e48051fa810f816-1eat210",
       "road-6740882f3e48051fa810f816-1p52j0n"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-21",
+        "plannedEnd": "2025-05-07"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-14",
+        "plannedEnd": "2025-04-19"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-18",
+        "plannedEnd": "2025-01-25"
+      },
+      "pqcPercentProgress": 79.31,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "agarwal-hospital-road-t-2023-11-02",
@@ -2755,7 +3187,23 @@
     "geometryIds": [
       "road-67407fb43e48051fa810ec4f-15m9m8x",
       "road-67407fb43e48051fa810ec4f-1gibdyj"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-03-15",
+        "plannedEnd": "2027-03-01"
+      },
+      "ducting": {
+        "plannedStart": "2026-03-21",
+        "plannedEnd": "2027-03-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-03-31",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 31.05,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ajmal-road-and-ajmal-cross-road-k-e-2025-01-01",
@@ -2938,7 +3386,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e5"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-04-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-20",
+        "plannedEnd": "2026-04-20"
+      },
+      "pqcPercentProgress": 19.77,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "almeida-park-marg-bandra-west-h-w-2024-10-01",
@@ -3078,7 +3542,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6227c9892f2d7c2c60b6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-08",
+        "plannedEnd": "2025-05-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-22",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 73.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ambedkar-nagar-internal-roads-off-sg-barve-marg-kurla-west-l-2023-12-09",
@@ -3722,7 +4202,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744702ca81d603548baef60"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-03-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-02",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-20",
+        "plannedEnd": "2025-05-10"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "atmiya-marg-ashok-nagar-kandivali-e-r-s-2023-10-12",
@@ -3842,7 +4338,23 @@
     "geometryIds": [
       "road-674474daa81d603548baf879-147aw0p",
       "road-674474daa81d603548baf879-4el08d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-20",
+        "plannedEnd": "2025-05-20"
+      },
+      "pqcPercentProgress": 25,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "axis-bank-lane-k-w-2024-10-01",
@@ -3962,7 +4474,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674088ca3e48051fa810f92b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-20",
+        "plannedEnd": "2025-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2026-01-31"
+      },
+      "pqcPercentProgress": 77.78,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "b-g-kher-marg-d-x",
@@ -4103,7 +4631,23 @@
     "geometryIds": [
       "road-67446c9da81d603548bae94e-12yp0qo",
       "road-67446c9da81d603548bae94e-1wlj57z"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-17",
+        "plannedEnd": "2026-04-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-04-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-03",
+        "plannedEnd": "2026-05-25"
+      },
+      "pqcPercentProgress": 17.07,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "babubhai-chinoy-marg-a-2025-10-01",
@@ -4162,7 +4706,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446c9da81d603548bae953"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-02-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-02-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-05",
+        "plannedEnd": "2026-02-08"
+      },
+      "pqcPercentProgress": 59.39,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "babulnath-2nd-x-lane-d-2025-11-14",
@@ -4202,7 +4762,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446cf5a81d603548baea46"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-02-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-02-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-05",
+        "plannedEnd": "2026-02-08"
+      },
+      "pqcPercentProgress": 65.38,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "babulnath-road-d-x",
@@ -5008,7 +5584,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408c113e48051fa8110194"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-23",
+        "plannedEnd": "2025-03-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-23",
+        "plannedEnd": "2025-03-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-30",
+        "plannedEnd": "2025-05-15"
+      },
+      "pqcPercentProgress": 51.43,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "beasant-road-k-w-2024-10-01",
@@ -5049,7 +5641,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2da58aa9071cf82aa0bb"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-02-15",
+        "plannedEnd": "2025-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-02-15",
+        "plannedEnd": "2025-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2024-02-15",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "best-staff-quarter-road-beside-gorai-pumping-station-r-c-2024-10-01",
@@ -5131,7 +5739,23 @@
     "geometryIds": [
       "road-67447527a81d603548baf972-1s5h81u",
       "road-67447527a81d603548baf972-n4v7f5"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-16",
+        "plannedEnd": "2026-01-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-11",
+        "plannedEnd": "2025-12-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-01-15"
+      },
+      "pqcPercentProgress": 78,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bhagoji-waghmare-marg-g-s-2025-11-08",
@@ -5290,7 +5914,23 @@
     "geometryIds": [
       "road-67447481a81d603548baf771-hbdkdh",
       "road-67447481a81d603548baf771-upcc3z"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2025-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 65.22,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bhandup-village-road-bhandup-west-s-2025-10-01",
@@ -5311,7 +5951,23 @@
     "geometryIds": [
       "road-67408ba73e48051fa8110094-kcjr48",
       "road-67408ba73e48051fa8110094-r8ve1s"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-20",
+        "plannedEnd": "2025-12-14"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-22",
+        "plannedEnd": "2025-12-21"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-30",
+        "plannedEnd": "2025-12-30"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bhanushankar-yadnik-marg-a-x",
@@ -5805,7 +6461,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2d9"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-02",
+        "plannedEnd": "2025-05-07"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-20",
+        "plannedEnd": "2025-05-04"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-05-15"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bombay-hospital-lane-a-2024-10-01",
@@ -5865,7 +6537,23 @@
     "geometryIds": [
       "road-67406e523e48051fa810d3e1-1sghlmr",
       "road-67406e523e48051fa810d3e1-lhg5um"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2025-02-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-02-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-20",
+        "plannedEnd": "2025-03-08"
+      },
+      "pqcPercentProgress": 93.75,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bp-cross-road-no-3-t-2025-11-13",
@@ -6337,7 +7025,23 @@
     "geometryIds": [
       "road-67406dbc3e48051fa810d1d8-1f7w9xg",
       "road-67406dbc3e48051fa810d1d8-uy0rmn"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 78.26,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "captain-samant-marg-rajsarathi-chs-road-k-w-x",
@@ -6357,7 +7061,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5b7cc9892f2d7c2c5a2a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-31",
+        "plannedEnd": "2026-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-31",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-31",
+        "plannedEnd": "2026-02-28"
+      },
+      "pqcPercentProgress": 92.63,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "carter-road-02-r-c-2025-02-01",
@@ -6538,7 +7258,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5b7dc9892f2d7c2c5a2b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-31",
+        "plannedEnd": "2026-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-31",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-31",
+        "plannedEnd": "2026-02-28"
+      },
+      "pqcPercentProgress": 88.44,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "cement-godown-road-goregaon-east-p-s-2023-12-01",
@@ -6731,7 +7467,23 @@
     "geometryIds": [
       "road-6744702ca81d603548baef5b-1uxe0hk",
       "road-6744702ca81d603548baef5b-orj76g"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-25",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2025-04-20"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-24",
+        "plannedEnd": "2025-05-20"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "chandawarkar-road-f-n-x",
@@ -7212,7 +7964,23 @@
     "geometryIds": [
       "road-65df311c8aa9071cf82aa56b-1s3xj33",
       "road-65df311c8aa9071cf82aa56b-79k18k"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "chembur-camp-road-from-mangaldeep-jwellers-to-bmc-toilet-smart-way-beauty-parlour-m-w-x",
@@ -7253,7 +8021,23 @@
     "geometryIds": [
       "road-65ec622bc9892f2d7c2c60e7-1ss9k8h",
       "road-65ec622bc9892f2d7c2c60e7-8efplf"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2025-05-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 45.28,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "chetana-college-road-h-e-2023-11-20",
@@ -7516,7 +8300,23 @@
     "geometryIds": [
       "road-674476c2a81d603548bafc6f-1bdseug",
       "road-674476c2a81d603548bafc6f-1m8efrs"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-03-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-05-15"
+      },
+      "pqcPercentProgress": 32.79,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "church-pakhadi-road-no-2-k-e-2024-12-24",
@@ -7556,7 +8356,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674075583e48051fa810d913"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-20",
+        "plannedEnd": "2027-03-05"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-25",
+        "plannedEnd": "2027-03-05"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-02",
+        "plannedEnd": "2027-03-05"
+      },
+      "pqcPercentProgress": 28.78,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "church-road-dwarka-hotel-lbs-to-holly-cross-church-gate-l-2025-01-27",
@@ -7853,7 +8669,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df311d8aa9071cf82aa57d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2025-05-07"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-07",
+        "plannedEnd": "2025-05-14"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-21",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 57.78,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "collector-colony-road-from-plot-no-89a-collector-colony-nalla-to-plot-no-105b-m-w-2024-10-14",
@@ -7893,7 +8725,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df311d8aa9071cf82aa580"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-23",
+        "plannedEnd": "2025-05-03"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-05-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-06",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 98.18,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "collector-colony-road-from-rochiram-thadani-school-to-plot-no-66b-rukum-villa-m-w-2023-10-02",
@@ -7953,7 +8801,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-69648f764839c35facc74939"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-09",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-09",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-09",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "convent-avenue-road-h-w-x",
@@ -8759,7 +9623,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674470aca81d603548baf048"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-01-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-01-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-23",
+        "plannedEnd": "2026-01-30"
+      },
+      "pqcPercentProgress": 40,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dadishet-road-d-2025-12-10",
@@ -8960,7 +9840,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf872"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-23",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 46.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dargah-road-bhandup-west-s-x",
@@ -9039,7 +9935,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67407f4a3e48051fa810eb49"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-08",
+        "plannedEnd": "2027-04-08"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-08",
+        "plannedEnd": "2027-03-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-14",
+        "plannedEnd": "2027-04-08"
+      },
+      "pqcPercentProgress": 80,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "datta-mandir-road-kandivali-w-r-s-2023-10-10",
@@ -9079,7 +9991,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744735ba81d603548baf465"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-08",
+        "plannedEnd": "2026-04-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-22",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-16",
+        "plannedEnd": "2026-04-21"
+      },
+      "pqcPercentProgress": 53.49,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dattamandir-road-bottel-neck-patche-p-n-2023-11-02",
@@ -9477,7 +10405,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5980c9892f2d7c2c5766"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-05",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-05",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-05",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 81.25,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dayaldas-main-road-part-2-k-e-2023-12-10",
@@ -9578,7 +10522,23 @@
     "geometryIds": [
       "road-674088c93e48051fa810f925-13za1mu",
       "road-674088c93e48051fa810f925-7s05i0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-04",
+        "plannedEnd": "2025-05-17"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-04",
+        "plannedEnd": "2025-05-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-28",
+        "plannedEnd": "2025-05-25"
+      },
+      "pqcPercentProgress": 45,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "derasar-to-dead-r-c-2024-01-09",
@@ -10031,7 +10991,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446cf5a81d603548baea4e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-07",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 79.03,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dog-kennel-road-hindu-smashan-bhumi-deonar-to-dr-apj-abdul-kalam-garden-m-e-2023-10-20",
@@ -10093,7 +11069,23 @@
     "geometryIds": [
       "road-6744730ca81d603548baf35c-riv87a",
       "road-6744730ca81d603548baf35c-tnujvn"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-25",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 21.28,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dr-ambedkar-road-17th-rd-to-silver-rock-h-w-2026-01-21",
@@ -10113,7 +11105,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674074793e48051fa810d7ea"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-01",
+        "plannedEnd": "2026-05-05"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-05",
+        "plannedEnd": "2026-05-07"
+      },
+      "concreting": {
+        "plannedStart": "2026-03-01",
+        "plannedEnd": "2026-05-06"
+      },
+      "pqcPercentProgress": 12.5,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dr-ambedkar-road-h-w-2026-01-21",
@@ -10332,7 +11340,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-12-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-07",
+        "plannedEnd": "2025-11-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-08",
+        "plannedEnd": "2025-12-21"
+      },
+      "pqcPercentProgress": 62.12,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dr-wilson-path-d-2024-10-01",
@@ -10472,7 +11496,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744728ba81d603548baf14e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-10-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-03-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "east-avenue-road-h-w-2025-01-01",
@@ -10512,7 +11552,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32068aa9071cf82aad60"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-10-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-10-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 95.34,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ekta-bhoomi-road-r-c-2024-10-01",
@@ -10612,7 +11668,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408b0b3e48051fa810ff78"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-16",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "evershine-millenium-paradise-road-kandivali-e-r-s-2024-10-01",
@@ -10730,7 +11802,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe71"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-24",
+        "plannedEnd": "2026-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-21",
+        "plannedEnd": "2026-04-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-10",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 84.21,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "fagunmal-motwani-gully-t-2025-10-01",
@@ -10991,7 +12079,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674472aca81d603548baf260"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-25",
+        "plannedEnd": "2026-04-20"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-25",
+        "plannedEnd": "2026-04-20"
+      },
+      "concreting": {
+        "plannedStart": "2026-03-26",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 61.54,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "g-d-somani-cross-lane-2-a-2024-11-29",
@@ -11113,7 +12217,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf970"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-21",
+        "plannedEnd": "2026-05-20"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-11",
+        "plannedEnd": "2026-05-10"
+      },
+      "concreting": {
+        "plannedStart": "2026-03-06",
+        "plannedEnd": "2026-05-25"
+      },
+      "pqcPercentProgress": 29.17,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ganesh-gully-internal-road-f-s-2025-11-05",
@@ -11133,7 +12253,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf971"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-21",
+        "plannedEnd": "2026-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-26",
+        "plannedEnd": "2026-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 95,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ganesh-hari-parundekar-marg-e-x",
@@ -11351,7 +12487,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df318b8aa9071cf82aa7b0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-17",
+        "plannedEnd": "2025-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-24",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 46.17,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "gaondevi-road-kandivali-w-r-s-2023-11-01",
@@ -11371,7 +12523,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5e4ec9892f2d7c2c5ce7"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2025-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2025-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 77.08,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "gaothan-road-no-1-m-w-2026-01-05",
@@ -11593,7 +12761,23 @@
     "geometryIds": [
       "road-674088ca3e48051fa810f928-nf448t",
       "road-674088ca3e48051fa810f928-qkjyth"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-14",
+        "plannedEnd": "2026-03-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-14",
+        "plannedEnd": "2026-01-23"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-29"
+      },
+      "pqcPercentProgress": 13.79,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "gautam-nagar-road-side-strip-m-e-2025-10-01",
@@ -11613,7 +12797,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec622cc9892f2d7c2c60f0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-02",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 50.91,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "gavanpada-road-m-e-x",
@@ -11690,7 +12890,23 @@
     "geometryIds": [
       "road-674474daa81d603548baf867-9lzo10",
       "road-674474daa81d603548baf867-eg6i0x"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-03-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-20",
+        "plannedEnd": "2025-05-15"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "geeta-nagar-approach-road-a-x",
@@ -11752,7 +12968,23 @@
     "geometryIds": [
       "road-674089e63e48051fa810fc46-ba77p7",
       "road-674089e63e48051fa810fc46-umtt51"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2027-04-02"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2027-04-06"
+      },
+      "pqcPercentProgress": 38.5,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ghas-gully-e-x",
@@ -11814,7 +13046,23 @@
     "geometryIds": [
       "road-67446e37a81d603548baeb55-10hmnnv",
       "road-67446e37a81d603548baeb55-1rjj8yl"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-07",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-10",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-11-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 36,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "gilder-cross-lane-d-2025-10-15",
@@ -12034,7 +13282,23 @@
     "geometryIds": [
       "road-67446e37a81d603548baeb58-1f6t1oz",
       "road-67446e37a81d603548baeb58-6anwu"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-13",
+        "plannedEnd": "2026-01-06"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-05",
+        "plannedEnd": "2025-12-18"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-01-24"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "golden-krida-mandal-r-c-x",
@@ -13187,7 +14451,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5e4ec9892f2d7c2c5ce0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 70.83,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "henry-marg-a-x",
@@ -13322,7 +14602,23 @@
     "geometryIds": [
       "road-674089a43e48051fa810fb28-1787jhz",
       "road-674089a43e48051fa810fb28-o3j7a9"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-25",
+        "plannedEnd": "2026-04-17"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-08",
+        "plannedEnd": "2026-05-02"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-05",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "holy-angels-school-road-t-2024-02-01",
@@ -13423,7 +14719,23 @@
     "geometryIds": [
       "road-6744739ca81d603548baf561-11av5fr",
       "road-6744739ca81d603548baf561-gqo112"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 31.25,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "homji-street-a-x",
@@ -13863,7 +15175,23 @@
     "geometryIds": [
       "road-674473fca81d603548baf66d-1awqmdq",
       "road-674473fca81d603548baf66d-fy20pl"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-11",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-25",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 32.07,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "indira-nagar-cross-road-janta-nagar-cross-road-m-e-2026-01-01",
@@ -13883,7 +15211,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe80"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 9.38,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "indira-nagar-road-no-2-mandala-m-e-2026-01-01",
@@ -13903,7 +15247,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408b0a3e48051fa810ff75"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 51.02,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "indiranagar-road-m-e-x",
@@ -14297,7 +15657,23 @@
     "geometryIds": [
       "road-67408ac63e48051fa810fe77-1u72igg",
       "road-67408ac63e48051fa810fe77-fsfd5x"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-01-11"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-02-08"
+      },
+      "pqcPercentProgress": 23.53,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "iraniwadi-road-no-3-kandivali-w-r-s-2026-01-01",
@@ -14338,7 +15714,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446c9da81d603548bae944"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-07",
+        "plannedEnd": "2026-04-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-03-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-21",
+        "plannedEnd": "2026-05-26"
+      },
+      "pqcPercentProgress": 23.23,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "j-b-khot-school-marg-r-c-2025-02-01",
@@ -14520,7 +15912,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2da58aa9071cf82aa0bf"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2023-11-30",
+        "plannedEnd": "2025-11-30"
+      },
+      "ducting": {
+        "plannedStart": "2023-11-30",
+        "plannedEnd": "2025-11-30"
+      },
+      "concreting": {
+        "plannedStart": "2023-12-15",
+        "plannedEnd": "2026-02-01"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jagar-office-cross-road-no-2-goregaon-west-p-s-2024-12-15",
@@ -14998,7 +16406,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe7c"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "janata-nagar-gully-no-3-m-e-2025-10-01",
@@ -15018,7 +16442,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe7b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 64.81,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "janata-nagar-gully-no-4-m-e-2025-10-01",
@@ -15038,7 +16478,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe7e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 36.04,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "janata-nagar-gully-no-5-m-e-2025-10-01",
@@ -15058,7 +16514,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe7f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 22.32,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "janata-nagar-main-road-m-e-x",
@@ -15136,7 +16608,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674078f43e48051fa810e0b0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-18",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-23",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 88.89,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jankalyan-nagar-road-from-police-chowki-dead-end-p-n-2024-10-01",
@@ -15315,7 +16803,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe7d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 84.44,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "janta-nagar-road-no-6-m-e-2025-10-01",
@@ -15707,7 +17211,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408a323e48051fa810fd45"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-23",
+        "plannedEnd": "2025-03-09"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-23",
+        "plannedEnd": "2025-03-09"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-05",
+        "plannedEnd": "2025-05-11"
+      },
+      "pqcPercentProgress": 81.25,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jay-maharashtra-ganesh-maidan-mcgm-school-marg-parsiwadi-n-2024-11-12",
@@ -15905,7 +17425,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa1f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-18",
+        "plannedEnd": "2025-05-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-21",
+        "plannedEnd": "2025-05-26"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-25",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 66.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jhunjhunwala-college-road-n-2023-11-01",
@@ -15925,7 +17461,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ed838dc9892f2d7c2c65f4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-03-23",
+        "plannedEnd": "2025-05-24"
+      },
+      "ducting": {
+        "plannedStart": "2024-03-23",
+        "plannedEnd": "2025-05-24"
+      },
+      "concreting": {
+        "plannedStart": "2024-05-03",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 28,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jijamata-road-sidesstrip-k-e-x",
@@ -16062,7 +17614,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5982c9892f2d7c2c5780"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-02",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-14",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 77.27,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "joggers-park-road-h-w-2024-10-19",
@@ -16180,7 +17748,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674470aca81d603548baf055"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-08",
+        "plannedEnd": "2025-04-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-30",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 75.32,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "juhu-market-road-k-w-2026-02-01",
@@ -16314,7 +17898,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-01-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2025-11-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-25",
+        "plannedEnd": "2026-02-18"
+      },
+      "pqcPercentProgress": 54,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "k-n-gaikwad-marg-m-w-x",
@@ -16354,7 +17954,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406ee43e48051fa810d4de"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-07",
+        "plannedEnd": "2026-11-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-10",
+        "plannedEnd": "2026-11-30"
+      },
+      "concreting": {
+        "plannedStart": "2024-11-01",
+        "plannedEnd": "2026-11-30"
+      },
+      "pqcPercentProgress": 58.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "k-v-thakkar-road-t-2026-01-01",
@@ -16472,7 +18088,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6740811b3e48051fa810ed53"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-04-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-04-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-05-10"
+      },
+      "pqcPercentProgress": 79.17,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kalavidyalay-road-malad-w-p-n-2023-10-18",
@@ -16513,7 +18145,23 @@
     "geometryIds": [
       "road-67406e123e48051fa810d2da-50n2do",
       "road-67406e123e48051fa810d2da-8o273b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2027-03-17"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-04",
+        "plannedEnd": "2027-03-16"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2027-04-03"
+      },
+      "pqcPercentProgress": 57.53,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kalina-village-road-h-e-2024-11-08",
@@ -16716,7 +18364,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6228c9892f2d7c2c60c4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2025-12-22"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2025-12-22"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 62.2,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kamla-nehru-main-road-and-vasanji-lalji-road-kandivali-w-r-s-2023-11-01",
@@ -16932,7 +18596,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e7"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-05-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2025-05-20"
+      },
+      "pqcPercentProgress": 58.42,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kastur-park-layout-r-c-x",
@@ -17074,7 +18754,23 @@
     "geometryIds": [
       "road-674473fca81d603548baf66f-1cl3ogq",
       "road-674473fca81d603548baf66f-fo3bfc"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-12",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-25",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 25,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "keshavrao-borkar-marg-e-x",
@@ -17195,7 +18891,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6229c9892f2d7c2c60ca"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-23",
+        "plannedEnd": "2025-12-27"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-12-27"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-14",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 99.17,
+      "pqcCompletedOn": "2026-01-18"
+    }
   },
   {
     "id": "khanderao-dongri-road-kulupwadi-masjid-r-c-x",
@@ -17234,7 +18946,23 @@
     "geometryIds": [
       "road-674472aca81d603548baf252-29tp3p",
       "road-674472aca81d603548baf252-tityx9"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-31",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-05",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 26.32,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "khandubai-desai-road-k-w-2024-10-01",
@@ -17336,7 +19064,23 @@
     "geometryIds": [
       "road-65ec23dbc9892f2d7c2c545a-fsafok",
       "road-65ec23dbc9892f2d7c2c545a-gq3576"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2025-11-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2025-11-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2025-11-25"
+      },
+      "pqcPercentProgress": 86.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "khareghat-road-f-n-x",
@@ -17417,7 +19161,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446eada81d603548baec61"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 63.04,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kher-nagar-road-no-1-h-e-2025-11-05",
@@ -17438,7 +19198,23 @@
     "geometryIds": [
       "road-65ec23dac9892f2d7c2c5452-17fwrun",
       "road-65ec23dac9892f2d7c2c5452-3rbkz3"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-03",
+        "plannedEnd": "2025-11-08"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-07",
+        "plannedEnd": "2025-11-13"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2025-11-25"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kher-nagar-road-no-2-h-e-2025-11-01",
@@ -17601,7 +19377,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf875"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2027-01-18",
+        "plannedEnd": "2027-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2027-01-08",
+        "plannedEnd": "2027-04-05"
+      },
+      "concreting": {
+        "plannedStart": "2026-05-01",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 88.57,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "khetwadi-12th-lane-khetwadi-back-road-to-khetwadi-main-road-d-x",
@@ -17742,7 +19534,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446c9da81d603548bae950"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-04",
+        "plannedEnd": "2027-01-09"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2027-01-07"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2027-01-25"
+      },
+      "pqcPercentProgress": 35.29,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kisan-kamble-marg-m-w-2026-10-05",
@@ -17964,7 +19772,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5dafc9892f2d7c2c5c28"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-01",
+        "plannedEnd": "2025-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-15",
+        "plannedEnd": "2025-12-16"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-06",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 38.78,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kuber-gally-f-s-x",
@@ -18263,7 +20087,23 @@
     "geometryIds": [
       "road-67406e523e48051fa810d3e0-1270sbl",
       "road-67406e523e48051fa810d3e0-1lpq4yu"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-30",
+        "plannedEnd": "2027-05-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2027-05-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2027-05-28"
+      },
+      "pqcPercentProgress": 4.62,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "lady-pochkhanwala-path-d-2024-10-01",
@@ -18303,7 +20143,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6228c9892f2d7c2c60c7"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-24",
+        "plannedEnd": "2025-11-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-22",
+        "plannedEnd": "2025-11-26"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-20",
+        "plannedEnd": "2025-11-30"
+      },
+      "pqcPercentProgress": 22.22,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "lajpatrai-road-k-w-2024-10-01",
@@ -18345,7 +20201,23 @@
       "road-65df311d8aa9071cf82aa57c-1kogq7q",
       "road-65df311d8aa9071cf82aa57c-cgi2fj",
       "road-65df311d8aa9071cf82aa57c-r56ab1"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 86.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "lala-nigam-road-a-x",
@@ -18386,7 +20258,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe75"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-01",
+        "plannedEnd": "2025-04-26"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 92.86,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "lalmati-road-goregaon-west-p-s-2024-10-15",
@@ -18426,7 +20314,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408b0b3e48051fa810ff82"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-02-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-02-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-17",
+        "plannedEnd": "2026-03-21"
+      },
+      "pqcPercentProgress": 21.05,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "lane-opposite-canara-bank-ghatkopa-east-n-x",
@@ -18903,7 +20807,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2da58aa9071cf82aa0ba"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2023-11-30",
+        "plannedEnd": "2025-11-30"
+      },
+      "ducting": {
+        "plannedStart": "2023-11-15",
+        "plannedEnd": "2025-11-15"
+      },
+      "concreting": {
+        "plannedStart": "2023-12-15",
+        "plannedEnd": "2026-02-01"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "link-road-in-andheri-west-oshiwara-to-adarsh-k-w-2023-10-25",
@@ -19059,7 +20979,23 @@
     "geometryIds": [
       "road-6740760a3e48051fa810da67-1jkqek1",
       "road-6740760a3e48051fa810da67-ey75na"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-04",
+        "plannedEnd": "2027-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2027-03-15"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "lokhandwala-cross-road-no-02-k-w-2024-10-01",
@@ -19275,7 +21211,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae6ebc68894f1bc42d0b67"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-15",
+        "plannedEnd": "2027-03-20"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-15",
+        "plannedEnd": "2027-03-20"
+      },
+      "concreting": {
+        "plannedStart": "2026-03-25",
+        "plannedEnd": "2027-05-15"
+      },
+      "pqcPercentProgress": 21.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "m-e-sarang-street-b-x",
@@ -19377,7 +21329,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb21"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2026-05-16"
+      },
+      "ducting": {
+        "plannedStart": "2025-04-15",
+        "plannedEnd": "2026-05-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-05-02",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 6.77,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "m-g-road-side-strip-k-e-2025-10-30",
@@ -19456,7 +21424,23 @@
     "geometryIds": [
       "road-674089633e48051fa810fa22-17rkuuv",
       "road-674089633e48051fa810fa22-1qb4c0h"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-14",
+        "plannedEnd": "2025-11-22"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-18",
+        "plannedEnd": "2025-11-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-11-30"
+      },
+      "pqcPercentProgress": 78.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "m-s-bldg-internal-road-from-bjp-office-to-bldg-no-19-m-w-2026-02-01",
@@ -19894,7 +21878,23 @@
     "geometryIds": [
       "road-67408ac63e48051fa810fe79-139a2os",
       "road-67408ac63e48051fa810fe79-kuqe0j"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-21",
+        "plannedEnd": "2025-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-21",
+        "plannedEnd": "2025-12-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-07",
+        "plannedEnd": "2026-01-31"
+      },
+      "pqcPercentProgress": 43.58,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "maharashtra-nagar-road-no-1-borivali-east-r-c-2023-12-15",
@@ -19955,7 +21955,23 @@
     "geometryIds": [
       "road-674089a43e48051fa810fb32-1p0q5a0",
       "road-674089a43e48051fa810fb32-wy7vqk"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-01-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-02-04"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-26",
+        "plannedEnd": "2026-02-09"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "maharastra-nagar-road-borivali-west-r-c-2024-10-01",
@@ -20015,7 +22031,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406ee43e48051fa810d4e4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-01",
+        "plannedEnd": "2026-05-05"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-20",
+        "plannedEnd": "2026-04-10"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-12",
+        "plannedEnd": "2026-05-17"
+      },
+      "pqcPercentProgress": 94.6,
+      "pqcCompletedOn": "2026-03-31"
+    }
   },
   {
     "id": "mahatma-society-road-h-e-2026-02-20",
@@ -20556,7 +22588,23 @@
     "geometryIds": [
       "road-6744730ca81d603548baf35a-1hunga7",
       "road-6744730ca81d603548baf35a-2tqno8"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-03-12"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-30",
+        "plannedEnd": "2026-03-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-23",
+        "plannedEnd": "2026-04-14"
+      },
+      "pqcPercentProgress": 45.55,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "manipada-road-h-e-2023-04-27",
@@ -20636,7 +22684,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674476c2a81d603548bafc6a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-20",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-07",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 56.25,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "maratha-colony-road-r-n-2024-10-10",
@@ -20778,7 +22842,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5981c9892f2d7c2c5777"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-26",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 53.1,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "marol-village-road-k-e-2025-02-01",
@@ -20882,7 +22962,23 @@
     "geometryIds": [
       "road-674478d1a81d603548bafe9c-12ax3z5",
       "road-674478d1a81d603548bafe9c-1p88wzb"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-24",
+        "plannedEnd": "2026-11-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-27",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2027-02-27"
+      },
+      "pqcPercentProgress": 94.94,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "marve-road-from-mith-chowky-to-malwani-composite-cemetary-p-n-2024-02-10",
@@ -21020,7 +23116,23 @@
     "geometryIds": [
       "road-6740767e3e48051fa810db60-1141hhb",
       "road-6740767e3e48051fa810db60-1ufc8fb"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-08",
+        "plannedEnd": "2026-05-12"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-28",
+        "plannedEnd": "2026-11-09"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-14",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 5.38,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mastan-tank-lane-e-x",
@@ -21121,7 +23233,23 @@
     "geometryIds": [
       "road-67408ac63e48051fa810fe7a-1mwhhud",
       "road-67408ac63e48051fa810fe7a-1rl6kz0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mathew-road-d-x",
@@ -21497,7 +23625,23 @@
     "geometryIds": [
       "road-67408ac63e48051fa810fe6f-1mc6hi7",
       "road-67408ac63e48051fa810fe6f-dca9f2"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-06",
+        "plannedEnd": "2025-12-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-02-15"
+      },
+      "pqcPercentProgress": 52.94,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mhada-colony-road-natwar-parekh-compound-m-e-2024-11-11",
@@ -21535,7 +23679,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6740797b3e48051fa810e1ce"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-17",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-22",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-30",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 87.14,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mhada-garden-road-in-front-of-filmistan-studio-goregaon-w-p-s-2024-01-01",
@@ -21791,7 +23951,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674087973e48051fa810f72b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-25",
+        "plannedEnd": "2025-04-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-05-07"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-05-24"
+      },
+      "pqcPercentProgress": 76.92,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "milind-nagar-kurla-carshade-road-l-2025-10-10",
@@ -21832,7 +24008,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb2e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-11",
+        "plannedEnd": "2027-03-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-07",
+        "plannedEnd": "2027-02-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-20",
+        "plannedEnd": "2027-04-07"
+      },
+      "pqcPercentProgress": 66.3,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "military-camp-road-h-e-2025-11-01",
@@ -21891,7 +24083,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae709068894f1bc42d0be5"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-05",
+        "plannedEnd": "2026-11-15"
+      },
+      "ducting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "concreting": {
+        "plannedStart": "2026-04-15",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 80,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "minor-road-from-sainagar-nalla-to-sateri-society-bhandup-e-s-2024-10-20",
@@ -21911,7 +24119,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae704468894f1bc42d0bd0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2026-02-20"
+      },
+      "ducting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "concreting": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 75,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mirza-ali-street-b-x",
@@ -21953,7 +24177,23 @@
     "geometryIds": [
       "road-6740882f3e48051fa810f819-1d6y5ws",
       "road-6740882f3e48051fa810f819-1vz4kwg"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-24",
+        "plannedEnd": "2026-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-05-19",
+        "plannedEnd": "2026-04-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-21",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mithagar-road-r-n-2024-10-01",
@@ -22312,7 +24552,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf874"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-03-10"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-20",
+        "plannedEnd": "2026-03-20"
+      },
+      "pqcPercentProgress": 72.73,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "motilal-nagar-no-1-road-no-02-goregaon-west-p-s-2025-10-01",
@@ -22490,7 +24746,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408a7e3e48051fa810fd6e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-04-26"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-03"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-17",
+        "plannedEnd": "2025-05-24"
+      },
+      "pqcPercentProgress": 74.07,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "muddana-shetty-marg-tamarind-lane-a-2025-10-28",
@@ -22528,7 +24800,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e523e48051fa810d3df"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-03-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-03-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-15",
+        "plannedEnd": "2026-04-30"
+      },
+      "pqcPercentProgress": 25,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "muktadevi-mandir-marg-l-x",
@@ -22586,7 +24874,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2df"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-05-09"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-26",
+        "plannedEnd": "2026-05-04"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-05-25"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mumbai-samachar-marg-a-2026-01-05",
@@ -22607,7 +24911,23 @@
     "geometryIds": [
       "road-67446afaa81d603548bae84c-azvfln",
       "road-67446afaa81d603548bae84c-k54tk3"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-05",
+        "plannedEnd": "2027-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-05",
+        "plannedEnd": "2027-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-05",
+        "plannedEnd": "2027-02-28"
+      },
+      "pqcPercentProgress": 41.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "muncipal-school-versova-to-anthony-school-k-w-2025-10-10",
@@ -22688,7 +25008,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb2a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-07",
+        "plannedEnd": "2025-12-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-14",
+        "plannedEnd": "2025-12-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2025-12-20"
+      },
+      "pqcPercentProgress": 70.59,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "muslim-cemetery-to-fire-brigade-marve-road-malad-w-p-n-2024-10-01",
@@ -22832,7 +25168,23 @@
     "geometryIds": [
       "road-674472aca81d603548baf257-c8tkul",
       "road-674472aca81d603548baf257-v1ccy8"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-21",
+        "plannedEnd": "2025-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-11",
+        "plannedEnd": "2025-05-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-16",
+        "plannedEnd": "2025-04-30"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": "2025-12-31"
+    }
   },
   {
     "id": "n-p-thakkar-road-k-e-x",
@@ -22890,7 +25242,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5981c9892f2d7c2c5773"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-03",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-03",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-03",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 11.54,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "n-s-road-c-x",
@@ -23196,7 +25564,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa811009d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-29",
+        "plannedEnd": "2025-03-21"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-29",
+        "plannedEnd": "2025-03-22"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-24",
+        "plannedEnd": "2025-03-24"
+      },
+      "pqcPercentProgress": 83.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nahurgaonthan-road-internal-from-nahurgaon-riksha-stand-to-heera-nagar-t-2026-01-01",
@@ -23236,7 +25620,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df318a8aa9071cf82aa7a4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-02",
+        "plannedEnd": "2025-05-07"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-09",
+        "plannedEnd": "2025-05-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-10",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 93.89,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nakhuda-street-b-x",
@@ -23357,7 +25757,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e523e48051fa810d3ec"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-06",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2024-11-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 26.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nanabhai-moose-marg-a-2025-11-01",
@@ -23415,7 +25831,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5980c9892f2d7c2c576a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-19",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-19",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-19",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 84.85,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nandikeshwar-mandir-marg-l-2023-11-01",
@@ -23495,7 +25927,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-675abf32d15fe12184fd22cd"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-03",
+        "plannedEnd": "2027-03-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2027-02-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-17",
+        "plannedEnd": "2027-03-25"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "narayan-dhuru-street-b-2025-12-01",
@@ -23677,7 +26125,23 @@
     "geometryIds": [
       "road-67446afaa81d603548bae843-1kdtlj9",
       "road-67446afaa81d603548bae843-1omixys"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 59.09,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "narwane-school-road-r-s-2025-12-02",
@@ -23935,7 +26399,23 @@
     "geometryIds": [
       "road-674089e53e48051fa810fc38-14rqzta",
       "road-674089e53e48051fa810fc38-1x5kxxj"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-29",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-29",
+        "plannedEnd": "2025-04-07"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-24",
+        "plannedEnd": "2025-04-25"
+      },
+      "pqcPercentProgress": 64.71,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "navghar-gully-no-2-t-2024-12-22",
@@ -23975,7 +26455,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ed838ec9892f2d7c2c65fc"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-24",
+        "plannedEnd": "2025-12-14"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-26",
+        "plannedEnd": "2025-12-25"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-08",
+        "plannedEnd": "2025-12-30"
+      },
+      "pqcPercentProgress": 66.17,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "navjivan-school-extension-p-n-2023-11-11",
@@ -24072,7 +26568,23 @@
     "geometryIds": [
       "road-67406e523e48051fa810d3ed-10xtybe",
       "road-67406e523e48051fa810d3ed-dj2l2p"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-07",
+        "plannedEnd": "2026-11-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-10",
+        "plannedEnd": "2026-11-30"
+      },
+      "concreting": {
+        "plannedStart": "2024-11-01",
+        "plannedEnd": "2026-11-30"
+      },
+      "pqcPercentProgress": 37.5,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nawab-tank-galli-e-x",
@@ -24194,7 +26706,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5502c9892f2d7c2c55b0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-05",
+        "plannedEnd": "2026-12-01"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-05",
+        "plannedEnd": "2026-12-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 93.9,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "new-link-road-to-hotel-orritel-west-c-t-s-no-650-3-k-w-x",
@@ -24310,7 +26838,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408a7e3e48051fa810fd78"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-11",
+        "plannedEnd": "2026-03-22"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-05-07"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-22",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "new-mill-road-mehtab-lane-to-ramdas-chowk-l-2025-11-01",
@@ -24330,7 +26874,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408a7e3e48051fa810fd79"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-03-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-03-22"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-15"
+      },
+      "pqcPercentProgress": 17.14,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "new-nagardas-road-k-e-2025-01-01",
@@ -24529,7 +27089,23 @@
       "road-65ec622ac9892f2d7c2c60d7-18h3g7q",
       "road-65ec622ac9892f2d7c2c60d7-1fupud4",
       "road-65ec622ac9892f2d7c2c60d7-1saxyyf"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 83.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "noor-masjid-road-goregaon-west-p-s-2026-03-15",
@@ -24590,7 +27166,23 @@
     "geometryIds": [
       "road-674073603e48051fa810d6f2-1jphbzc",
       "road-674073603e48051fa810d6f2-1pacqiu"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2026-05-22"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2026-05-26"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-08",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 86.11,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "north-bombay-school-road-n-2024-11-12",
@@ -24978,7 +27570,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb35"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-09",
+        "plannedEnd": "2025-12-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-12",
+        "plannedEnd": "2025-12-26"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-12",
+        "plannedEnd": "2025-12-26"
+      },
+      "pqcPercentProgress": 40.94,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "off-nehru-road-k-e-x",
@@ -25058,7 +27666,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa2b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-13",
+        "plannedEnd": "2025-05-16"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-21",
+        "plannedEnd": "2025-05-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-28",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 69.17,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "off-rhb-road-t-2026-01-01",
@@ -25278,7 +27902,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67407f4a3e48051fa810eb45"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-05",
+        "plannedEnd": "2025-12-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-10",
+        "plannedEnd": "2025-12-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-15",
+        "plannedEnd": "2025-12-30"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "old-hanuman-lane-c-x",
@@ -25499,7 +28139,23 @@
     "geometryIds": [
       "road-6740823e3e48051fa810ef42-1kqvvwn",
       "road-6740823e3e48051fa810ef42-szct8r"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-05",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-09",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 78.65,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "p-balu-marg-g-s-x",
@@ -25541,7 +28197,23 @@
     "geometryIds": [
       "road-67406e123e48051fa810d2d6-1tup8iz",
       "road-67406e123e48051fa810d2d6-fzo7vi"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-17",
+        "plannedEnd": "2027-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-18",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 47.19,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "p-godrej-marg-junction-to-sai-enclave-building-vikhroli-east-s-2026-03-15",
@@ -25561,7 +28233,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae6f4a68894f1bc42d0b99"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2027-03-30"
+      },
+      "ducting": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2027-03-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-05-05",
+        "plannedEnd": "2027-05-15"
+      },
+      "pqcPercentProgress": 14.81,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "p-l-deshpande-k-w-x",
@@ -25619,7 +28307,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6229c9892f2d7c2c60cf"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 79.8,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "p-m-road-h-w-2023-01-12",
@@ -25695,7 +28399,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32088aa9071cf82aad83"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-14",
+        "plannedEnd": "2025-12-12"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-20",
+        "plannedEnd": "2025-12-18"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-05",
+        "plannedEnd": "2026-01-05"
+      },
+      "pqcPercentProgress": 85.42,
+      "pqcCompletedOn": "2026-12-15"
+    }
   },
   {
     "id": "p-y-thorat-marg-from-chembur-station-skywalk-to-m-w-boundary-m-w-2025-10-01",
@@ -25715,7 +28435,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec622ac9892f2d7c2c60da"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2025-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-08",
+        "plannedEnd": "2025-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-28"
+      },
+      "pqcPercentProgress": 50,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "paanch-mandir-road-s-x",
@@ -25836,7 +28572,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5dafc9892f2d7c2c5c2b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-11",
+        "plannedEnd": "2025-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-31",
+        "plannedEnd": "2025-12-16"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2026-01-10"
+      },
+      "pqcPercentProgress": 97.62,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pais-street-e-2025-12-01",
@@ -25857,7 +28609,23 @@
     "geometryIds": [
       "road-67446e37a81d603548baeb57-1eeu2tq",
       "road-67446e37a81d603548baeb57-1o6rksy"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-07",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-11-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 37.5,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pal-nagar-road-forest-area-p-n-2023-11-20",
@@ -25938,7 +28706,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6228c9892f2d7c2c60c3"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2025-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2025-05-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 50,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "panch-kutir-junction-acp-office-to-jvlr-powai-s-2024-12-07",
@@ -25998,7 +28782,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408c113e48051fa8110195"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-05-06"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-29",
+        "plannedEnd": "2025-05-06"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-11",
+        "plannedEnd": "2025-05-16"
+      },
+      "pqcPercentProgress": 32.61,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pandey-road-a-2024-11-13",
@@ -26077,7 +28877,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e9"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2027-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2027-05-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2027-05-30"
+      },
+      "pqcPercentProgress": 6.62,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "panditlal-tiwari-road-r-s-2025-10-01",
@@ -26115,7 +28931,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744735ba81d603548baf464"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-25",
+        "plannedEnd": "2026-03-14"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-25",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "pqcPercentProgress": 87.12,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pandurang-wadi-cross-road-1-goregaon-e-p-s-2024-01-01",
@@ -26197,7 +29029,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df318b8aa9071cf82aa7b4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2023-05-15",
+        "plannedEnd": "2025-12-16"
+      },
+      "ducting": {
+        "plannedStart": "2023-05-07",
+        "plannedEnd": "2025-12-10"
+      },
+      "concreting": {
+        "plannedStart": "2023-05-27",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 77.51,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pandurangwadi-road-no-03-goregaon-east-p-s-2024-10-01",
@@ -26277,7 +29125,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744728ba81d603548baf14d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-10-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-03-30",
+        "plannedEnd": "2026-05-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-05-20",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 53.8,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pankaj-shah-marg-goregaon-e-p-s-x",
@@ -26496,7 +29360,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae6fa068894f1bc42d0ba6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-15"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-11-25",
+        "plannedEnd": "2027-05-15"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "parishramalaya-road-h-e-2026-02-15",
@@ -26715,7 +29595,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae6efd68894f1bc42d0b8c"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-03-15",
+        "plannedEnd": "2026-11-15"
+      },
+      "ducting": {
+        "plannedStart": "2026-03-15",
+        "plannedEnd": "2026-11-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-04-05",
+        "plannedEnd": "2026-12-25"
+      },
+      "pqcPercentProgress": 83.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "patan-jain-mandal-marg-f-road-a-2025-10-29",
@@ -26812,7 +29708,23 @@
     "geometryIds": [
       "road-67446c9da81d603548bae949-1d6yle6",
       "road-67446c9da81d603548bae949-1rqef8n"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-09",
+        "plannedEnd": "2026-01-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2026-01-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-02-07"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "patilwadi-market-road-m-e-2024-01-10",
@@ -26991,7 +29903,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6229c9892f2d7c2c60cd"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "ducting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "concreting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "pqcPercentProgress": 51.16,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pestonji-stt-a-2024-12-19",
@@ -27092,7 +30020,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa1e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-13",
+        "plannedEnd": "2026-02-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-06",
+        "plannedEnd": "2025-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-03-08"
+      },
+      "pqcPercentProgress": 18.18,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pmp-road-goregaon-e-p-s-2023-11-01",
@@ -27232,7 +30176,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744728ba81d603548baf14b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-09",
+        "plannedEnd": "2025-12-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-01-19"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-08",
+        "plannedEnd": "2026-02-20"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "porbandar-complex-road-t-2024-12-21",
@@ -27509,7 +30469,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446e37a81d603548baeb5b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-13",
+        "plannedEnd": "2026-01-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-07",
+        "plannedEnd": "2026-01-12"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-18",
+        "plannedEnd": "2026-02-18"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pranay-nagar-road-borivali-west-r-c-2023-12-08",
@@ -27713,7 +30689,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec622ac9892f2d7c2c60dd"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-11",
+        "plannedEnd": "2025-11-22"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-11",
+        "plannedEnd": "2025-11-22"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-23",
+        "plannedEnd": "2025-11-30"
+      },
+      "pqcPercentProgress": 53.38,
+      "pqcCompletedOn": "2026-01-16"
+    }
   },
   {
     "id": "premjyot-society-road-m-e-2025-10-01",
@@ -27733,7 +30725,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674088c93e48051fa810f91a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-04-07",
+        "plannedEnd": "2026-03-22"
+      },
+      "ducting": {
+        "plannedStart": "2025-04-07",
+        "plannedEnd": "2026-03-22"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-14",
+        "plannedEnd": "2026-03-22"
+      },
+      "pqcPercentProgress": 97.5,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "prerna-nagar-road-borivali-west-r-c-2023-12-08",
@@ -27793,7 +30801,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec622cc9892f2d7c2c60eb"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 80,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "principal-vamanrao-mahadik-road-f-s-x",
@@ -28018,7 +31042,23 @@
     "geometryIds": [
       "road-67408ba73e48051fa8110096-6ua6xg",
       "road-67408ba73e48051fa8110096-gmd74t"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2026-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-14",
+        "plannedEnd": "2026-12-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-21",
+        "plannedEnd": "2027-01-21"
+      },
+      "pqcPercentProgress": 8.33,
+      "pqcCompletedOn": "2027-01-21"
+    }
   },
   {
     "id": "r-b-mehta-side-strip-ghatkopar-e-n-2024-12-02",
@@ -28038,7 +31078,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6227c9892f2d7c2c60bb"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-02",
+        "plannedEnd": "2025-05-07"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-16",
+        "plannedEnd": "2025-05-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 83.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "r-c-patel-road-r-c-2024-11-15",
@@ -28158,7 +31214,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa21"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-01-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-17",
+        "plannedEnd": "2026-01-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-22",
+        "plannedEnd": "2026-01-28"
+      },
+      "pqcPercentProgress": 31.82,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "r-s-naik-cross-road-e-2024-11-08",
@@ -28198,7 +31270,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744728ba81d603548baf14a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2025-01-15"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-24",
+        "plannedEnd": "2025-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-03-05"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "r-t-o-office-road-r-n-2024-10-01",
@@ -28300,7 +31388,23 @@
     "geometryIds": [
       "road-6740882f3e48051fa810f81e-3y43tt",
       "road-6740882f3e48051fa810f81e-z7hma"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-18",
+        "plannedEnd": "2025-05-17"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-01-11"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2025-05-24"
+      },
+      "pqcPercentProgress": 58.14,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "raghavan-pannikar-road-goregaon-west-p-s-2024-11-15",
@@ -28602,7 +31706,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca88aa9071cf82a9dd5"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-22",
+        "plannedEnd": "2025-05-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "rajendra-nagar-dp-road-narhari-sonar-road-r-c-2025-12-01",
@@ -28660,7 +31780,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df318c8aa9071cf82aa7c7"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-03-21",
+        "plannedEnd": "2025-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-01-28",
+        "plannedEnd": "2025-03-20"
+      },
+      "concreting": {
+        "plannedStart": "2024-03-28",
+        "plannedEnd": "2025-04-15"
+      },
+      "pqcPercentProgress": 90.1,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "raju-badekar-marg-jai-durga-seva-mandal-to-municipal-utkal-school-l-x",
@@ -28722,7 +31858,23 @@
     "geometryIds": [
       "road-67446f56a81d603548baed64-1ipr9yo",
       "road-67446f56a81d603548baed64-hoxj26"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 22.73,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "rajyogi-jaymalsingh-marg-f-n-2024-12-10",
@@ -28844,7 +31996,23 @@
     "geometryIds": [
       "road-67447527a81d603548baf97a-1ehiccm",
       "road-67447527a81d603548baf97a-n0v6gw"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-21",
+        "plannedEnd": "2026-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-11",
+        "plannedEnd": "2026-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 21.9,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ramabai-chemburkar-marg-k-e-x",
@@ -29024,7 +32192,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe76"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2026-04-19"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2026-04-19"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-10",
+        "plannedEnd": "2026-05-17"
+      },
+      "pqcPercentProgress": 13.51,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ramji-ashar-gulli-n-2024-12-01",
@@ -29265,7 +32449,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674470aca81d603548baf057"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-04-06",
+        "plannedEnd": "2026-02-26"
+      },
+      "ducting": {
+        "plannedStart": "2026-04-06",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-04-06",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 28.25,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ratansi-chapsi-marg-c-2025-12-05",
@@ -29385,7 +32585,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408c113e48051fa8110192"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-05",
+        "plannedEnd": "2025-05-16"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-05",
+        "plannedEnd": "2025-05-16"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-07",
+        "plannedEnd": "2025-05-24"
+      },
+      "pqcPercentProgress": 66.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "remaining-portion-of-upper-govind-nagar-goregaon-east-p-s-2025-10-01",
@@ -29405,7 +32621,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674082cb3e48051fa810f0ae"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-22",
+        "plannedEnd": "2026-05-17"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-24",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-05",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 57.97,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "resurfacing-of-panjarapol-junction-in-mastic-asphalt-m-w-2026-02-01",
@@ -29524,7 +32756,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67447609a81d603548bafb72"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-08",
+        "plannedEnd": "2026-03-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-22",
+        "plannedEnd": "2026-03-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-16",
+        "plannedEnd": "2026-04-07"
+      },
+      "pqcPercentProgress": 42.19,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-along-tilak-udyan-01-k-w-2024-10-01",
@@ -29867,7 +33115,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa811008f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2026-04-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2026-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-07",
+        "plannedEnd": "2026-05-14"
+      },
+      "pqcPercentProgress": 49.38,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-from-bhindiwadi-naka-to-shashikant-decorators-malad-w-p-n-2023-10-18",
@@ -30163,7 +33427,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa27"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-18",
+        "plannedEnd": "2025-05-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-04",
+        "plannedEnd": "2025-05-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-13",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 66.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-from-h-s-rupwate-road-to-laxam-kamble-road-goregaon-west-p-s-2025-03-01",
@@ -30223,7 +33503,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec622ac9892f2d7c2c60d6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-17",
+        "plannedEnd": "2025-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-17",
+        "plannedEnd": "2025-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-17",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 70.18,
+      "pqcCompletedOn": "2026-01-18"
+    }
   },
   {
     "id": "road-from-hall-road-to-sclr-l-2025-10-01",
@@ -30556,7 +33852,23 @@
     "geometryIds": [
       "road-6740823e3e48051fa810ef40-12hs23v",
       "road-6740823e3e48051fa810ef40-tyh8k9"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2027-02-27"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2027-01-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2027-03-01"
+      },
+      "pqcPercentProgress": 74,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-from-mg-to-maharashtra-vidyalay-road-goregaon-west-p-s-2025-10-01",
@@ -30734,7 +34046,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674088c93e48051fa810f91d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2025-12-18"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2025-12-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-17",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 30.56,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-from-plot-no-22-to-plot-no-16-garodia-nagar-n-x",
@@ -31047,7 +34375,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674478d1a81d603548bafe8e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-22",
+        "plannedEnd": "2027-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2027-02-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-07",
+        "plannedEnd": "2027-02-28"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-from-vidyalankar-college-to-shivshankar-nagar-f-n-x",
@@ -31200,7 +34544,23 @@
     "geometryIds": [
       "road-674088c93e48051fa810f91e-1fesnsx",
       "road-674088c93e48051fa810f91e-1stf97y"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2026-05-17"
+      },
+      "ducting": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2026-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-07",
+        "plannedEnd": "2026-05-25"
+      },
+      "pqcPercentProgress": 94.79,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-near-chitrawani-blg-malad-east-p-n-x",
@@ -31361,7 +34721,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca58aa9071cf82a9dac"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-16",
+        "plannedEnd": "2025-05-19"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-17",
+        "plannedEnd": "2025-05-22"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 48.08,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-no-04-tps-v-h-e-2024-12-01",
@@ -31927,7 +35303,23 @@
     "geometryIds": [
       "road-67446eada81d603548baec52-bqodeq",
       "road-67446eada81d603548baec52-dhseck"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-07-10",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-17",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-22",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 66.22,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-no-24b-f-n-2024-11-27",
@@ -31948,7 +35340,23 @@
     "geometryIds": [
       "road-6744756da81d603548bafa79-11jylsw",
       "road-6744756da81d603548bafa79-bkh6sh"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-09",
+        "plannedEnd": "2025-01-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-30",
+        "plannedEnd": "2025-02-12"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-04-15"
+      },
+      "pqcPercentProgress": 89.39,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-no-25-f-n-2024-10-15",
@@ -31969,7 +35377,23 @@
     "geometryIds": [
       "road-6744730ca81d603548baf35f-165ovwn",
       "road-6744730ca81d603548baf35f-1xlflxu"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 24.24,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-no-25c-f-n-2024-12-04",
@@ -32171,7 +35595,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec23dbc9892f2d7c2c5459"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2025-12-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2025-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2026-01-08"
+      },
+      "pqcPercentProgress": 55,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-no-8-from-uaday-society-to-road-no-6-goregaon-w-p-s-2024-03-04",
@@ -32551,7 +35991,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf870"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2024-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-28",
+        "plannedEnd": "2025-01-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-10",
+        "plannedEnd": "2025-01-31"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "royal-complex-road-borivali-west-r-c-2023-11-24",
@@ -34437,7 +37893,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5501c9892f2d7c2c55a8"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-12-20"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-10",
+        "plannedEnd": "2026-12-25"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 49.24,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "s-g-barve-e-marg-side-stripes-bad-patch-l-2024-02-02",
@@ -34457,7 +37929,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6228c9892f2d7c2c60c9"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-06",
+        "plannedEnd": "2025-12-25"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-06",
+        "plannedEnd": "2025-12-15"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-06",
+        "plannedEnd": "2025-12-25"
+      },
+      "pqcPercentProgress": 30.77,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "s-k-patil-marg-c-2024-11-19",
@@ -34477,7 +37965,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744728ba81d603548baf153"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-02-20"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2025-03-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2025-03-20"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "s-k-rathod-marg-d-x",
@@ -34517,7 +38021,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67446e37a81d603548baeb5c"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-13",
+        "plannedEnd": "2026-01-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-07",
+        "plannedEnd": "2026-01-12"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-18",
+        "plannedEnd": "2026-02-28"
+      },
+      "pqcPercentProgress": 55.56,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "s-n-dubey-road-dahisar-e-r-n-2025-10-10",
@@ -34655,7 +38175,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5501c9892f2d7c2c55a4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-12-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-12-20"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 46.09,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "s-s-of-road-no-1-tps-v-h-e-2025-11-01",
@@ -34795,7 +38331,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2da68aa9071cf82aa0c1"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2023-11-01",
+        "plannedEnd": "2025-11-15"
+      },
+      "ducting": {
+        "plannedStart": "2023-11-15",
+        "plannedEnd": "2025-12-25"
+      },
+      "concreting": {
+        "plannedStart": "2023-12-15",
+        "plannedEnd": "2026-01-31"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "s-v-road-side-strip-from-oshiwara-to-j-p-road-k-w-2023-11-10",
@@ -34871,7 +38423,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674470aca81d603548baf04b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-08",
+        "plannedEnd": "2025-05-07"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2025-05-15"
+      },
+      "pqcPercentProgress": 22.73,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sadbhakiti-road-k-e-2023-10-01",
@@ -35128,7 +38696,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df318c8aa9071cf82aa7ba"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-12-16"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2025-12-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 64.86,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "saibaba-lane-ghatkopar-east-n-x",
@@ -35166,7 +38750,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca58aa9071cf82a9db4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-05",
+        "plannedEnd": "2026-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-25",
+        "plannedEnd": "2026-05-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 54.05,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "saibaba-nagar-main-road-side-strip-r-c-x",
@@ -35306,7 +38906,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf978"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-06",
+        "plannedEnd": "2026-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-16",
+        "plannedEnd": "2026-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-21",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 43.75,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "saki-vihar-sauccer-portion-near-petrol-pump-junction-l-2025-10-01",
@@ -35326,7 +38942,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2fab8aa9071cf82aa43f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-05-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-05-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 87.78,
+      "pqcCompletedOn": "2026-01-18"
+    }
   },
   {
     "id": "salpadevi-pada-road-t-2025-11-19",
@@ -35407,7 +39039,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa8110095"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-21",
+        "plannedEnd": "2026-04-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-07",
+        "plannedEnd": "2026-12-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2026-05-15"
+      },
+      "pqcPercentProgress": 61.43,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "samarth-nagar-road-road-taken-for-widening-existing-width-6m-wide-road-k-e-x",
@@ -35465,7 +39113,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32058aa9071cf82aad59"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2023-10-17",
+        "plannedEnd": "2025-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "samata-nagar-road-kandivali-e-r-s-2025-10-01",
@@ -35647,7 +39311,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb24"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-14",
+        "plannedEnd": "2025-04-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-14",
+        "plannedEnd": "2025-05-15"
+      },
+      "pqcPercentProgress": 66.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sane-guruji-road-goregaon-west-p-s-2024-10-15",
@@ -36005,7 +39685,23 @@
     "geometryIds": [
       "road-674089633e48051fa810fa30-1071fjo",
       "road-674089633e48051fa810fa30-t0y4j1"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2026-05-13"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-05",
+        "plannedEnd": "2026-05-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-17",
+        "plannedEnd": "2026-05-27"
+      },
+      "pqcPercentProgress": 75.64,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sant-savta-mali-road-r-n-2024-10-10",
@@ -36047,7 +39743,23 @@
     "geometryIds": [
       "road-674089e53e48051fa810fc43-10kbma0",
       "road-674089e53e48051fa810fc43-1cqdzk2"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-03",
+        "plannedEnd": "2026-01-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-16",
+        "plannedEnd": "2026-02-06"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-24",
+        "plannedEnd": "2026-02-08"
+      },
+      "pqcPercentProgress": 30.19,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sant-tukaram-road-y-m-road-to-devji-ratansing-marg-b-2025-11-01",
@@ -36326,7 +40038,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6740882f3e48051fa810f827"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-01",
+        "plannedEnd": "2025-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2026-01-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2026-02-28"
+      },
+      "pqcPercentProgress": 95.83,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "satya-nagar-cross-road-1-r-c-2024-10-01",
@@ -36408,7 +40136,23 @@
     "geometryIds": [
       "road-674088c93e48051fa810f921-d6dvpq",
       "road-674088c93e48051fa810f921-vwvy39"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-17",
+        "plannedEnd": "2026-03-22"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-24",
+        "plannedEnd": "2026-03-31"
+      },
+      "pqcPercentProgress": 98,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "savtamali-to-n-g-park-dahisar-e-thakkar-avenue-bldg-to-n-g-park-bldg-no-03-r-n-x",
@@ -36563,7 +40307,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406ee43e48051fa810d4ea"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-01",
+        "plannedEnd": "2025-05-05"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-20",
+        "plannedEnd": "2025-04-10"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-12",
+        "plannedEnd": "2025-05-17"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": "2025-05-31"
+    }
   },
   {
     "id": "sg-barve-marg-side-strips-drain-from-kurla-west-station-to-sclr-l-2025-10-01",
@@ -36583,7 +40343,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6228c9892f2d7c2c60c6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "0025-12-07",
+        "plannedEnd": "2025-12-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-12-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 18.75,
+      "pqcCompletedOn": "2026-01-18"
+    }
   },
   {
     "id": "shahaji-raje-marg-side-strip-k-e-x",
@@ -36685,7 +40461,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744702ca81d603548baef5f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-25",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-22",
+        "plannedEnd": "2025-04-20"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-17",
+        "plannedEnd": "2025-05-20"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shailendra-nagar-school-road-r-n-2024-10-10",
@@ -36746,7 +40538,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2de"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-21",
+        "plannedEnd": "2027-04-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-09",
+        "plannedEnd": "2027-03-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-17",
+        "plannedEnd": "2027-04-27"
+      },
+      "pqcPercentProgress": 30.22,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shamrao-vitthal-marg-d-2025-11-01",
@@ -36846,7 +40654,23 @@
     "geometryIds": [
       "road-6744735ba81d603548baf45c-1poffju",
       "road-6744735ba81d603548baf45c-jtzqyd"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2027-03-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-30",
+        "plannedEnd": "2027-01-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-01",
+        "plannedEnd": "2027-04-15"
+      },
+      "pqcPercentProgress": 39.65,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shankarrao-pupla-marg-e-2026-04-24",
@@ -37343,7 +41167,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674478d1a81d603548bafe98"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-09",
+        "plannedEnd": "2026-11-06"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-14",
+        "plannedEnd": "2026-05-11"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-16",
+        "plannedEnd": "2026-11-30"
+      },
+      "pqcPercentProgress": 92.86,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shiv-vallab-cross-road-dahisar-e-gokuland-hotel-to-umesh-apt-r-n-x",
@@ -37421,7 +41261,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df311d8aa9071cf82aa574"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-16",
+        "plannedEnd": "2025-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-23",
+        "plannedEnd": "2025-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-04-30"
+      },
+      "pqcPercentProgress": 42.5,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shivaji-nagar-colony-internal-road-h-e-2025-12-03",
@@ -37501,7 +41357,23 @@
     "geometryIds": [
       "road-67408ac63e48051fa810fe73-11kvpeh",
       "road-67408ac63e48051fa810fe73-1kr107l"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-18",
+        "plannedEnd": "2026-01-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-12-27"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2026-01-31"
+      },
+      "pqcPercentProgress": 31.48,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shivaji-nagar-road-no-13-anjuman-bharat-nagar-masjid-to-90-road-m-e-2026-10-01",
@@ -37541,7 +41413,23 @@
       "road-65df311c8aa9071cf82aa573-1te9iic",
       "road-65df311c8aa9071cf82aa573-7f4e12",
       "road-65df311c8aa9071cf82aa573-rj40m9"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-18",
+        "plannedEnd": "2025-01-19"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-18",
+        "plannedEnd": "2025-01-26"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-16",
+        "plannedEnd": "2025-02-09"
+      },
+      "pqcPercentProgress": 96.77,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shivaji-nagar-road-no-2-malad-east-p-n-2023-10-31",
@@ -37620,7 +41508,23 @@
     "geometryIds": [
       "road-6740882f3e48051fa810f817-19zf7bw",
       "road-6740882f3e48051fa810f817-1f8zl8u"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-25",
+        "plannedEnd": "2025-05-18"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-25",
+        "plannedEnd": "2025-05-18"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-05-25"
+      },
+      "pqcPercentProgress": 34.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shivaji-nagar-road-no-9-m-e-2025-10-01",
@@ -37761,7 +41665,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674087973e48051fa810f72d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-07",
+        "plannedEnd": "2026-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 18.39,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shivshrusti-road-side-stripes-of-both-side-from-s-g-barve-marg-to-swami-vivekanand-school-l-2023-01-15",
@@ -37802,7 +41722,23 @@
     "geometryIds": [
       "road-67446eada81d603548baec56-3bv8vm",
       "road-67446eada81d603548baec56-h0kk9r"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-11-18",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-11-30",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2027-01-05",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 30.56,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shradhanand-x-road-f-n-2025-11-03",
@@ -37823,7 +41759,23 @@
     "geometryIds": [
       "road-6744730ca81d603548baf364-1k8jj4n",
       "road-6744730ca81d603548baf364-1vtitlr"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-22",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-17",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 83.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shree-hanuman-mandir-road-old-mhb-colony-internal-road-r-c-2024-10-01",
@@ -38495,7 +42447,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32048aa9071cf82aad48"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "ducting": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "concreting": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 84.06,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "side-strip-of-c-d-road-h-w-2023-04-27",
@@ -38555,7 +42523,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32048aa9071cf82aad49"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "ducting": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "concreting": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 57.14,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "side-strip-of-dr-ambedkar-road-h-w-2024-02-01",
@@ -38596,7 +42580,23 @@
     "geometryIds": [
       "road-65df32098aa9071cf82aad86-urykof",
       "road-65df32098aa9071cf82aad86-xbp9k6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-14",
+        "plannedEnd": "2025-12-12"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-23",
+        "plannedEnd": "2025-12-17"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-07",
+        "plannedEnd": "2026-01-06"
+      },
+      "pqcPercentProgress": 60.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "side-strip-of-k-c-marg-h-w-2023-10-01",
@@ -38616,7 +42616,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca68aa9071cf82a9dbf"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-07",
+        "plannedEnd": "2026-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-02",
+        "plannedEnd": "2026-05-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-14",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 84.77,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "side-strip-of-k-t-soni-road-kandivali-w-r-s-2023-11-01",
@@ -38656,7 +42672,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32048aa9071cf82aad47"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "ducting": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "concreting": {
+        "plannedStart": "2023-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 96.1,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "side-strip-of-kalina-kurla-road-h-e-x",
@@ -38697,7 +42729,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca58aa9071cf82a9db2"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-15",
+        "plannedEnd": "2026-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-05",
+        "plannedEnd": "2026-05-28"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-25",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 65.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "side-strip-of-lokhandwala-complex-road-kandivali-e-r-s-2023-11-22",
@@ -38818,7 +42866,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32058aa9071cf82aad57"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 88.69,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "side-strip-of-rajguru-flyover-kandivali-e-r-s-2023-11-25",
@@ -38879,7 +42943,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca68aa9071cf82a9db8"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-12-05",
+        "plannedEnd": "2026-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-25",
+        "plannedEnd": "2026-05-28"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 97.4,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "side-strip-of-runwal-bhandup-west-s-2023-10-20",
@@ -38959,7 +43039,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca78aa9071cf82a9dc7"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-05",
+        "plannedEnd": "2025-12-26"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-08",
+        "plannedEnd": "2025-12-30"
+      },
+      "concreting": {
+        "plannedStart": "2024-10-12",
+        "plannedEnd": "2026-01-13"
+      },
+      "pqcPercentProgress": 98.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sidestrip-of-juhu-road-h-w-x",
@@ -38979,7 +43075,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca58aa9071cf82a9db1"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-05-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-05-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 77,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sikowa-industrial-road-n-x",
@@ -39000,7 +43112,23 @@
     "geometryIds": [
       "road-65ec622dc9892f2d7c2c60f5-1ehoynk",
       "road-65ec622dc9892f2d7c2c60f5-nw1a95"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-04",
+        "plannedEnd": "2025-05-17"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-18",
+        "plannedEnd": "2025-05-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-25",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 21.54,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sindhi-society-internal-road-from-plot-no-40-to-vaishnodevi-marg-junction-m-w-2025-11-01",
@@ -39324,7 +43452,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744702ca81d603548baef5e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-19",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-20"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "slaughter-house-road-h-w-2025-11-01",
@@ -39344,7 +43488,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5501c9892f2d7c2c55a5"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-11-25"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-10",
+        "plannedEnd": "2026-11-01"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 21.11,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "slip-road-from-midc-central-rd-to-jvlr-k-e-2024-11-14",
@@ -39405,7 +43565,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf973"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2025-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 93.75,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "smt-shobha-bhaskar-joshi-marg-h-w-2024-10-17",
@@ -39466,7 +43642,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408a7e3e48051fa810fd75"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-03-09"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-03-09"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-21",
+        "plannedEnd": "2025-03-31"
+      },
+      "pqcPercentProgress": 89.8,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "somnath-lane-h-w-x",
@@ -39887,7 +44079,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa811008d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2026-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-07",
+        "plannedEnd": "2026-04-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2026-04-30"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "st-anthony-road-h-e-2023-12-01",
@@ -39908,7 +44116,23 @@
     "geometryIds": [
       "road-65df2ca88aa9071cf82a9dd3-18kce63",
       "road-65df2ca88aa9071cf82a9dd3-jxqdgb"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-05",
+        "plannedEnd": "2025-12-15"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-07",
+        "plannedEnd": "2025-12-17"
+      },
+      "concreting": {
+        "plannedStart": "2024-11-01",
+        "plannedEnd": "2026-01-10"
+      },
+      "pqcPercentProgress": 97.92,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "st-atif-road-h-w-2024-10-18",
@@ -40279,7 +44503,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6744735ba81d603548baf462"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-08",
+        "plannedEnd": "2026-03-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-22",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-16",
+        "plannedEnd": "2026-03-21"
+      },
+      "pqcPercentProgress": 68,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "subhash-cross-road-k-e-2025-10-01",
@@ -40299,7 +44539,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5983c9892f2d7c2c5784"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-11",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-11",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-11",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 66.94,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "subhash-lane-kandivali-w-r-s-2024-10-01",
@@ -40378,7 +44634,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674478d1a81d603548bafe91"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-04-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-22",
+        "plannedEnd": "2025-03-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 92.68,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "subhash-nagar-road-ring-road-m-w-2024-11-14",
@@ -40420,7 +44692,23 @@
     "geometryIds": [
       "road-65df32098aa9071cf82aad88-185t06u",
       "road-65df32098aa9071cf82aad88-ug7zeq"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-13",
+        "plannedEnd": "2025-12-13"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2025-12-17"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-07",
+        "plannedEnd": "2026-01-04"
+      },
+      "pqcPercentProgress": 55.26,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "subhash-road-side-strip-k-e-2025-10-01",
@@ -40614,7 +44902,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6226c9892f2d7c2c60b3"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-10-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-17",
+        "plannedEnd": "2025-10-23"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-10-31"
+      },
+      "pqcPercentProgress": 62.96,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sundar-vihar-road-pratiksha-nagar-f-n-2026-10-13",
@@ -40812,7 +45116,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa8110098"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-07",
+        "plannedEnd": "2026-04-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-14",
+        "plannedEnd": "2026-04-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-21",
+        "plannedEnd": "2026-05-15"
+      },
+      "pqcPercentProgress": 50,
+      "pqcCompletedOn": "2027-01-21"
+    }
   },
   {
     "id": "sv-road-malad-w-p-n-2024-10-01",
@@ -41137,7 +45457,23 @@
     "geometryIds": [
       "road-67447609a81d603548bafb66-1tuiuy7",
       "road-67447609a81d603548bafb66-w8j29p"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-03",
+        "plannedEnd": "2026-03-11"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-06",
+        "plannedEnd": "2026-02-20"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-20",
+        "plannedEnd": "2026-04-15"
+      },
+      "pqcPercentProgress": 37.04,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "swapnlok-apartment-road-malad-e-p-n-2024-10-01",
@@ -41177,7 +45513,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e523e48051fa810d3e6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-20",
+        "plannedEnd": "2026-11-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-01",
+        "plannedEnd": "2026-11-30"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-15",
+        "plannedEnd": "2026-11-30"
+      },
+      "pqcPercentProgress": 85.71,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "t-j-road-f-s-2024-11-18",
@@ -41197,7 +45549,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406ee43e48051fa810d4e2"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-01",
+        "plannedEnd": "2026-05-05"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-20",
+        "plannedEnd": "2026-04-10"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-12",
+        "plannedEnd": "2026-05-17"
+      },
+      "pqcPercentProgress": 77.67,
+      "pqcCompletedOn": "2026-05-31"
+    }
   },
   {
     "id": "tadwadi-road-c-2024-12-22",
@@ -41218,7 +45586,23 @@
     "geometryIds": [
       "road-6744702ca81d603548baef5d-iybsqs",
       "road-6744702ca81d603548baef5d-yuqpy8"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-03-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-15"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "takshila-marg-h-e-2024-10-01",
@@ -41502,7 +45886,23 @@
     "geometryIds": [
       "road-6740767e3e48051fa810db69-1e830aa",
       "road-6740767e3e48051fa810db69-a99sza"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2025-10-11"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-09",
+        "plannedEnd": "2025-05-21"
+      },
+      "concreting": {
+        "plannedStart": "2024-11-23",
+        "plannedEnd": "2025-10-16"
+      },
+      "pqcPercentProgress": 85.71,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "tata-power-road-r-c-x",
@@ -41698,7 +46098,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa811008e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-14",
+        "plannedEnd": "2026-12-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-12-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-07",
+        "plannedEnd": "2027-03-07"
+      },
+      "pqcPercentProgress": 7.76,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "temkar-street-e-x",
@@ -41757,7 +46173,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408a7e3e48051fa810fd7a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-08",
+        "plannedEnd": "2025-11-23"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-12-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 53.33,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "thakur-stadium-road-kandivali-e-r-s-2023-11-01",
@@ -41798,7 +46230,23 @@
     "geometryIds": [
       "road-67406dbc3e48051fa810d1e3-1ob14j0",
       "road-67406dbc3e48051fa810d1e3-ohl5mw"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-19",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-22",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 38.31,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "thanawala-lane-k-e-2023-10-04",
@@ -42175,7 +46623,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408c123e48051fa811019b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-29",
+        "plannedEnd": "2025-03-21"
+      },
+      "ducting": {
+        "plannedStart": "2024-12-29",
+        "plannedEnd": "2025-03-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-24",
+        "plannedEnd": "2025-03-22"
+      },
+      "pqcPercentProgress": 50,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "trimurti-road-p-n-2024-10-01",
@@ -42535,7 +46999,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa8110097"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2026-04-14"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-07",
+        "plannedEnd": "2026-04-14"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2026-04-30"
+      },
+      "pqcPercentProgress": 69.85,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "v-b-worlikar-marg-g-s-2026-01-10",
@@ -42697,7 +47177,23 @@
     "geometryIds": [
       "road-67408ac63e48051fa810fe78-1k60hxb",
       "road-67408ac63e48051fa810fe78-jua7ow"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2026-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2026-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-10",
+        "plannedEnd": "2026-05-24"
+      },
+      "pqcPercentProgress": 60.15,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "v-n-purav-marg-to-govandi-police-station-road-m-e-2025-10-01",
@@ -42773,7 +47269,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67612abaaff5682c4888d8ad"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-20",
+        "plannedEnd": "2025-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2025-04-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-05",
+        "plannedEnd": "2025-05-25"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "v-p-road-d-2025-01-15",
@@ -42793,7 +47305,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e523e48051fa810d3dd"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2025-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-05-30"
+      },
+      "pqcPercentProgress": 29.87,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "v-p-road-k-w-2023-11-01",
@@ -42916,7 +47444,23 @@
     "geometryIds": [
       "road-6744739ca81d603548baf567-hgv3va",
       "road-6744739ca81d603548baf567-wltwzn"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 75,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "v-v-rao-marg-cross-lane-a-2024-11-20",
@@ -43039,7 +47583,23 @@
       "road-65ec622ac9892f2d7c2c60d8-1ow3rh8",
       "road-65ec622ac9892f2d7c2c60d8-bm3qno",
       "road-65ec622ac9892f2d7c2c60d8-upy9vp"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 52,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "vakola-masjid-lane-h-e-2024-11-08",
@@ -43234,7 +47794,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df320a8aa9071cf82aad97"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-25",
+        "plannedEnd": "2025-12-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-12-22"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2026-01-06"
+      },
+      "pqcPercentProgress": 65.69,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "veera-desai-road-k-w-2023-11-01",
@@ -43557,7 +48133,23 @@
     "geometryIds": [
       "road-65ec23dbc9892f2d7c2c545c-1f7oe76",
       "road-65ec23dbc9892f2d7c2c545c-qeo7ly"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-27",
+        "plannedEnd": "2026-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2026-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-18",
+        "plannedEnd": "2026-05-15"
+      },
+      "pqcPercentProgress": 36.67,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "vijaykumar-walimbe-road-f-s-x",
@@ -43617,7 +48209,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32088aa9071cf82aad84"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-15",
+        "plannedEnd": "2025-12-14"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-20",
+        "plannedEnd": "2025-12-18"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-06",
+        "plannedEnd": "2026-01-07"
+      },
+      "pqcPercentProgress": 57.89,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "vinaykumar-amrutlal-oza-road-f-n-2025-11-01",
@@ -43790,7 +48398,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674082cb3e48051fa810f0ad"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-27",
+        "plannedEnd": "2026-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-19",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-09",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 68,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "vitthal-chavan-road-f-s-2024-11-18",
@@ -43811,7 +48435,23 @@
     "geometryIds": [
       "road-67406ee43e48051fa810d4e5-10bqp4q",
       "road-67406ee43e48051fa810d4e5-15m6hrg"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-01",
+        "plannedEnd": "2025-05-05"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-20",
+        "plannedEnd": "2025-04-10"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-12",
+        "plannedEnd": "2025-05-17"
+      },
+      "pqcPercentProgress": 64,
+      "pqcCompletedOn": "2025-12-31"
+    }
   },
   {
     "id": "vitthalwadi-road-c-2025-11-28",
@@ -43832,7 +48472,23 @@
     "geometryIds": [
       "road-67447481a81d603548baf773-13nj6fv",
       "road-67447481a81d603548baf773-u2ph1q"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2025-12-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 63.49,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "vivek-kambali-road-r-n-2024-10-10",
@@ -43914,7 +48570,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa8110091"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-06",
+        "plannedEnd": "2026-03-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-07",
+        "plannedEnd": "2026-04-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-07",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 28.57,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "wadarwada-road-k-e-x",
@@ -43973,7 +48645,23 @@
     "geometryIds": [
       "road-6744728ba81d603548baf158-p23pb2",
       "road-6744728ba81d603548baf158-wizizu"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-20",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-20",
+        "plannedEnd": "2025-05-20"
+      },
+      "pqcPercentProgress": 74.35,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "walbhatt-road-remaining-portion-goregaon-e-p-s-2023-12-01",
@@ -44193,7 +48881,23 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6227c9892f2d7c2c60b4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-11-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-11-27"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-08",
+        "plannedEnd": "2025-11-30"
+      },
+      "pqcPercentProgress": 85.19,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "women-s-graduates-marg-roadside-strip-footpath-a-2025-11-01",

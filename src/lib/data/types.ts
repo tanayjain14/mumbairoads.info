@@ -14,6 +14,19 @@ export type DisruptionStatus =
   | "completed"
   | "on_hold";
 
+export interface PhaseWindow {
+  plannedStart: string | null;
+  plannedEnd: string | null;
+}
+
+export interface ProjectTimeline {
+  excavation: PhaseWindow;
+  ducting: PhaseWindow;
+  concreting: PhaseWindow;
+  pqcPercentProgress: number | null;
+  pqcCompletedOn: string | null;
+}
+
 /** Data refresh produces one normalized BMC road project; all dashboard views consume it. */
 export interface Project {
   // Deterministic slug of roadName|ward|startDate; null fields use literal "x".
@@ -34,6 +47,7 @@ export interface Project {
   imagePath: string | null;
   hasGeometry: boolean;
   geometryIds: string[]; // feature ids in roads.geojson
+  timeline?: ProjectTimeline; // only emitted for matched In Progress projects with BMC phase data
 }
 
 /** Data refresh writes this on each GeoJSON feature; map and joins consume it. */

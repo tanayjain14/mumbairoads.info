@@ -34,10 +34,10 @@ describe("computeStats", () => {
 
     const stats = computeStats(projectsFixture, today);
 
-    expect(stats.total_projects).toBe(9);
+    expect(stats.total_projects).toBe(10);
     expect(stats.completed_count).toBe(6);
     expect(stats.neglected_count).toBe(1);
-    expect(stats.active_count).toBe(0);
+    expect(stats.active_count).toBe(1);
     expect(stats.overdue_count).toBe(0);
   });
 
@@ -47,9 +47,9 @@ describe("computeStats", () => {
       (project) => project.status !== "Deleted" && project.hasGeometry
     );
 
-    expect(nonDeletedWithGeometry).toHaveLength(4);
-    expect(stats.total_projects).toBe(9);
-    expect(stats.total_disrupted_km).toBe(0.045);
+    expect(nonDeletedWithGeometry).toHaveLength(5);
+    expect(stats.total_projects).toBe(10);
+    expect(stats.total_disrupted_km).toBe(0.425);
   });
 
   it("derives overdue counts and disrupted kilometers from live today", () => {
@@ -102,7 +102,10 @@ describe("computeDossiers", () => {
   });
 
   it("does not collapse duplicate road names with different contractors and work codes", () => {
-    const dossiers = computeDossiers(projectsFixture, tendersFixture.tenders, today);
+    const postOfficeProjects = projectsFixture.filter((project) =>
+      ["post-office-road-m-e-2026-02-25", "post-office-road-r-c-2025-02-01"].includes(project.id),
+    );
+    const dossiers = computeDossiers(postOfficeProjects, tendersFixture.tenders, today);
     const eagle = dossiers.find((dossier) => dossier.name === "M/s Eagle Infra India Pvt Ltd");
     const bscpl = dossiers.find((dossier) => dossier.name === "M/s BSCPL Infrastructure Ltd");
 

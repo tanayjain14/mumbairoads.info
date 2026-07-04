@@ -226,6 +226,20 @@ export default function Dashboard() {
     }
   }, [setSidePanelCollapsed]);
 
+  useEffect(() => {
+    const roadId = new URLSearchParams(window.location.search).get("road");
+    if (roadId) {
+      handleProjectSelect(roadId);
+    }
+  }, [handleProjectSelect]);
+
+  useEffect(() => {
+    if (loading || !selectedProjectId) return;
+    if (!projectById.has(selectedProjectId)) {
+      setSelectedProjectId(null);
+    }
+  }, [loading, projectById, selectedProjectId]);
+
   const sortedContractors = useMemo(() => {
     const sorted = [...contractors];
     switch (contractorSort) {
@@ -311,6 +325,7 @@ export default function Dashboard() {
                 projects={projects}
                 projectById={projectById}
                 currentTodayIST={currentTodayIST}
+                selectedProjectId={selectedProjectId}
               />
             </section>
 

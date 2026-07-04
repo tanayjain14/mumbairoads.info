@@ -210,15 +210,27 @@ export default function AboutPanel() {
                       </p>
                     </section>
 
-                    <Link
-                      href="/how-road-work-happens"
-                      onClick={close}
-                      className="mt-5 block border border-border bg-paper p-4 text-sm leading-6 text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-text-primary"
-                    >
-                      Want the deeper story?{" "}
-                      <strong className="font-extrabold text-text-primary">How road work happens in Mumbai</strong> —
-                      an educational guide to the tendering chain, the monsoon rhythm, and the contractor guarantee.
-                    </Link>
+                    <section className="mt-5" aria-labelledby="about-further-reading">
+                      <h3 id="about-further-reading" className="text-base font-extrabold leading-tight text-text-primary">
+                        Further reading
+                      </h3>
+                      <ul className="mt-2 space-y-2">
+                        <li>
+                          <Link
+                            href="/how-road-work-happens"
+                            onClick={close}
+                            className="break-words font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+                          >
+                            How road work happens in Mumbai
+                          </Link>
+                          <p className="mt-1 text-sm leading-6 text-text-secondary">
+                            An educational guide to how BMC plans, tenders, builds, and guarantees the city&apos;s roads
+                            — the tendering chain, the monsoon rhythm, the unmapped-utilities problem, and the
+                            contractor guarantee.
+                          </p>
+                        </li>
+                      </ul>
+                    </section>
 
                     <section className="mt-5" aria-labelledby="about-sources-documents">
                       <h3 id="about-sources-documents" className="text-base font-extrabold leading-tight text-text-primary">

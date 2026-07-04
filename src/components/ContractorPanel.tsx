@@ -96,6 +96,7 @@ export default function ContractorPanel({
                     <InfoTip term="On-time rate">
                       Of this contractor&apos;s roads that were due (completed + overdue), the share delivered without
                       going past BMC&apos;s end date. Roads not yet due, not started, or awaiting closeout are not counted.
+                      Status filters on the dashboard don&apos;t change these figures; search, ward, and contractor filters do.
                     </InfoTip>
                   </div>
                 </div>

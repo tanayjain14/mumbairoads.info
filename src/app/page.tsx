@@ -9,7 +9,7 @@ import TenderPanel from "@/components/TenderPanel";
 import DataProvenance from "@/components/DataProvenance";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
-import { daysOverdue, deriveDisruption, todayIST } from "@/lib/data/derive";
+import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
 import { applyFilters } from "@/lib/data/filter";
 import { loadDashboardData } from "@/lib/data/load";
 import { formatCurrency, formatTimestampIST } from "@/lib/format";
@@ -36,6 +36,7 @@ const defaultFilters: FilterState = {
   disruptions: [],
   ward: null,
   contractor: null,
+  monsoonMissed: false,
 };
 
 export default function Dashboard() {
@@ -121,6 +122,12 @@ export default function Dashboard() {
       new Set(projects.filter((project) => project.status !== "Deleted").map((project) => project.contractor))
     ).sort();
   }, [projects]);
+
+  const monsoonMissedCount = useMemo(() => {
+    return projects.filter(
+      (project) => project.status !== "Deleted" && missedMonsoonDeadline(project, currentTodayIST)
+    ).length;
+  }, [projects, currentTodayIST]);
 
   const handleFilterChange = useCallback((newFilters: FilterState) => {
     setFilters(newFilters);
@@ -235,6 +242,7 @@ export default function Dashboard() {
             contractors={contractorNames}
             filters={filters}
             onFilterChange={handleFilterChange}
+            monsoonMissedCount={monsoonMissedCount}
           />
 
           <DataProvenance meta={meta} className="border-b border-border-muted bg-surface" />

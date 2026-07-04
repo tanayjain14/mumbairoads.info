@@ -41,6 +41,24 @@ export function deriveDisruption(
   }
 }
 
+export function monsoonDeadline(year: number): string {
+  return `${year}-05-31`;
+}
+
+export function missedMonsoonDeadline(
+  project: Pick<Project, "status" | "endDate">,
+  currentTodayIST: string
+): boolean {
+  const deadline = monsoonDeadline(Number(currentTodayIST.slice(0, 4)));
+
+  return (
+    project.status === "In Progress" &&
+    currentTodayIST > deadline &&
+    project.endDate !== null &&
+    project.endDate <= deadline
+  );
+}
+
 export function daysOverdue(
   project: Pick<Project, "status" | "endDate">,
   currentTodayIST: string

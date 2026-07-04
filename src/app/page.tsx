@@ -8,6 +8,7 @@ import RoadDetailPanel from "@/components/RoadDetailPanel";
 import TenderPanel from "@/components/TenderPanel";
 import DataProvenance from "@/components/DataProvenance";
 import ContractorPanel from "@/components/ContractorPanel";
+import SidePanelShell from "@/components/SidePanelShell";
 import ThemeToggle from "@/components/ThemeToggle";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
@@ -33,6 +34,40 @@ const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
 
 type SidePanelTab = "contractors" | "tenders";
 
+const SIDE_PANEL_COLLAPSED_KEY = "sidePanelCollapsed";
+
+const sidePanelInitScript = `
+(function () {
+  try {
+    var stored = window.localStorage.getItem("${SIDE_PANEL_COLLAPSED_KEY}");
+    var root = document.documentElement;
+    if (stored === "true") {
+      root.classList.add("side-panel-collapsed");
+      return;
+    }
+    root.classList.remove("side-panel-collapsed");
+    if (stored && stored !== "false") {
+      window.localStorage.removeItem("${SIDE_PANEL_COLLAPSED_KEY}");
+    }
+  } catch (_) {
+    document.documentElement.classList.remove("side-panel-collapsed");
+  }
+})();
+`;
+
+const sidePanelHydrationStyle = `
+@media (min-width: 768px) {
+  html.side-panel-collapsed .side-panel-collapsible-shell {
+    transform: translateX(100%);
+  }
+
+  html.side-panel-collapsed .side-panel-collapsible-content {
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+`;
+
 const defaultFilters: FilterState = {
   search: "",
   disruptions: [],
@@ -55,6 +90,7 @@ export default function Dashboard() {
   const [showAllContractors, setShowAllContractors] = useState(false);
   const [contractorSort, setContractorSort] = useState<ContractorSort>("overdue");
   const [isMobileDossierOpen, setIsMobileDossierOpen] = useState(false);
+  const [sidePanelCollapsed, setSidePanelCollapsedState] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -174,10 +210,28 @@ export default function Dashboard() {
     setFilters((prev) => ({ ...prev, contractor: name }));
   }, []);
 
+  useEffect(() => {
+    setSidePanelCollapsedState(document.documentElement.classList.contains("side-panel-collapsed"));
+  }, []);
+
+  const setSidePanelCollapsed = useCallback((collapsed: boolean) => {
+    setSidePanelCollapsedState(collapsed);
+    document.documentElement.classList.toggle("side-panel-collapsed", collapsed);
+
+    try {
+      window.localStorage.setItem(SIDE_PANEL_COLLAPSED_KEY, collapsed ? "true" : "false");
+    } catch {
+      // The visible state still applies if storage is unavailable.
+    }
+  }, []);
+
   const handleProjectSelect = useCallback((projectId: string | null) => {
     setSelectedProjectId(projectId);
-    if (projectId) setIsMobileDossierOpen(false);
-  }, []);
+    if (projectId) {
+      setIsMobileDossierOpen(false);
+      setSidePanelCollapsed(false);
+    }
+  }, [setSidePanelCollapsed]);
 
   const sortedContractors = useMemo(() => {
     const sorted = [...contractors];
@@ -199,7 +253,10 @@ export default function Dashboard() {
   }, [contractors, contractorSort]);
 
   return (
-    <div className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-text-primary md:h-[100dvh] md:overflow-hidden">
+    <>
+      <style dangerouslySetInnerHTML={{ __html: sidePanelHydrationStyle }} />
+      <script dangerouslySetInnerHTML={{ __html: sidePanelInitScript }} />
+      <div className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-text-primary md:h-[100dvh] md:overflow-hidden">
       <header className="border-b-2 border-border bg-surface px-3 py-2 md:px-6 md:py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
@@ -262,29 +319,54 @@ export default function Dashboard() {
             </section>
 
             {selectedProject ? (
-              <RoadDetailPanel
-                project={selectedProject}
-                linkedTenders={selectedProjectTenders}
-                disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
-                daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
-                onClose={() => setSelectedProjectId(null)}
-              />
+              <>
+                <div className="md:hidden">
+                  <RoadDetailPanel
+                    project={selectedProject}
+                    linkedTenders={selectedProjectTenders}
+                    disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
+                    daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
+                    onClose={() => setSelectedProjectId(null)}
+                  />
+                </div>
+                <SidePanelShell
+                  panelId="desktop-road-detail-panel"
+                  label="road details panel"
+                  collapsed={sidePanelCollapsed}
+                  onCollapsedChange={setSidePanelCollapsed}
+                >
+                  <RoadDetailPanel
+                    project={selectedProject}
+                    linkedTenders={selectedProjectTenders}
+                    disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
+                    daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
+                    onClose={() => setSelectedProjectId(null)}
+                  />
+                </SidePanelShell>
+              </>
             ) : (
-              <DossierPanel
-                idPrefix="desktop"
-                className="hidden md:flex"
-                activeTab={activeTab}
-                onActiveTabChange={setActiveTab}
-                sortedContractors={sortedContractors}
-                selectedContractor={selectedContractor}
-                showAllContractors={showAllContractors}
-                contractorSort={contractorSort}
-                onContractorSortChange={setContractorSort}
-                onContractorSelect={setSelectedContractor}
-                onShowAllContractorsChange={setShowAllContractors}
-                tenders={tenders}
-                onTenderContractorClick={handleTenderContractorClick}
-              />
+              <SidePanelShell
+                panelId="desktop-dossier-panel"
+                label="contractors and tenders panel"
+                collapsed={sidePanelCollapsed}
+                onCollapsedChange={setSidePanelCollapsed}
+              >
+                <DossierPanel
+                  idPrefix="desktop"
+                  className="flex h-full"
+                  activeTab={activeTab}
+                  onActiveTabChange={setActiveTab}
+                  sortedContractors={sortedContractors}
+                  selectedContractor={selectedContractor}
+                  showAllContractors={showAllContractors}
+                  contractorSort={contractorSort}
+                  onContractorSortChange={setContractorSort}
+                  onContractorSelect={setSelectedContractor}
+                  onShowAllContractorsChange={setShowAllContractors}
+                  tenders={tenders}
+                  onTenderContractorClick={handleTenderContractorClick}
+                />
+              </SidePanelShell>
             )}
 
             {!selectedProject && (
@@ -350,7 +432,8 @@ export default function Dashboard() {
           </div>
         </main>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

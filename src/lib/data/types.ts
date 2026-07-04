@@ -143,9 +143,12 @@ export interface ContractorDossier {
   not_started_projects: number;
   overdue_projects: number;
   total_length_km: number;
+  delivered_km: number;
+  in_progress_km: number;
   efficiency_score: number; // % completed
   wards: string[];
   avg_days_overdue: number;
   linked_tenders_count: number;
   total_tender_value: number;
+  cost_per_km_rupees: number | null;
 }

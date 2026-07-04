@@ -1,8 +1,11 @@
+# BMC's API rejects connections from GitHub-hosted runners (foreign cloud IPs);
+# the daily refresh runs from a local machine via launchd
+# (~/.local/bin/mrm-refresh.sh on the maintainer's machine), which scrapes,
+# commits, pushes, and deploys via Vercel CLI. This workflow remains for manual
+# dispatch if that ever changes.
 name: Refresh static data
 
 on:
-  schedule:
-    - cron: "30 1 * * *"
   workflow_dispatch:
 
 permissions:

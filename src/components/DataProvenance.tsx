@@ -43,7 +43,7 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
 
   if (isCollapsed) {
     return (
-      <div className="bg-background px-3 py-1.5 md:px-6">
+      <div className="bg-background px-3 py-0 md:px-6">
         <button
           type="button"
           aria-expanded={false}
@@ -52,11 +52,11 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
             setPersistedCollapsed(false);
             setIsAboutOpen(true);
           }}
-          className="pressable inline-flex min-h-11 items-center gap-2 border border-border bg-surface-elevated px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+          className="pressable relative inline-flex h-6 items-center gap-1.5 border border-border bg-surface-elevated px-2 text-[10px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors before:absolute before:-inset-x-2 before:-inset-y-2.5 hover:border-civic hover:text-civic"
         >
           <span
             aria-hidden="true"
-            className="flex h-5 w-5 items-center justify-center rounded-full border border-border-muted font-mono text-[12px] text-civic"
+            className="flex h-4 w-4 items-center justify-center rounded-full border border-border-muted font-mono text-[10px] text-civic"
           >
             i
           </span>

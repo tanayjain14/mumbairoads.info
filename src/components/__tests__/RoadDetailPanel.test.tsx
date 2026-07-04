@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import RoadDetailPanel from "../RoadDetailPanel";
-import type { DisruptionStatus, Project } from "@/lib/data/types";
+import type { DisruptionStatus, Project, Tender } from "@/lib/data/types";
 
 const baseProject: Project = {
   id: "test-road",
@@ -22,11 +22,16 @@ const baseProject: Project = {
   geometryIds: ["road-1"],
 };
 
-function renderPanel(project: Project, disruptionStatus: DisruptionStatus = "active", daysOverdue = 0) {
+function renderPanel(
+  project: Project,
+  disruptionStatus: DisruptionStatus = "active",
+  daysOverdue = 0,
+  linkedTenders: Tender[] = []
+) {
   return render(
     <RoadDetailPanel
       project={project}
-      linkedTenders={[]}
+      linkedTenders={linkedTenders}
       disruptionStatus={disruptionStatus}
       daysOverdue={daysOverdue}
       onClose={vi.fn()}
@@ -76,11 +81,12 @@ describe("RoadDetailPanel", () => {
     expect(screen.getByRole("tooltip")).toHaveTextContent("the actual concrete road surface");
   });
 
-  it("shows the awaiting closeout badge and administrative closeout note", () => {
+  it("shows the awaiting closeout badge and names the matching completion evidence", () => {
     renderPanel(
       {
         ...baseProject,
         endDate: "2026-07-01",
+        imagePath: "LocationCompletedRoads/test-road-complete.jpg",
         timeline: {
           excavation: { plannedStart: null, plannedEnd: null },
           ducting: { plannedStart: null, plannedEnd: null },
@@ -93,8 +99,8 @@ describe("RoadDetailPanel", () => {
     );
 
     expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
-    expect(screen.getByText(/Concrete laid \(PQC 100%\)/)).toBeInTheDocument();
-    expect(screen.getByText(/not active delay/)).toBeInTheDocument();
+    expect(screen.getByText(/BMC's records show this road finished \(PQC 100%; completion photo\)/)).toBeInTheDocument();
+    expect(screen.getByText(/counted as awaiting closeout, not delay/)).toBeInTheDocument();
   });
 
   it("renders malformed BMC dates as N/A with the raw value in the title", () => {
@@ -106,6 +112,18 @@ describe("RoadDetailPanel", () => {
     expect(malformedDate).toHaveAttribute("title", "0206-03-28");
   });
 
+  it("renders BMC's inconsistent date-pair flag when start date is after end date", () => {
+    renderPanel({ ...baseProject, startDate: "2026-11-01", endDate: "2026-05-30" });
+
+    expect(screen.getByText("BMC-listed dates are inconsistent for this record.")).toBeInTheDocument();
+  });
+
+  it("does not render the inconsistent date-pair flag for ordered dates", () => {
+    renderPanel({ ...baseProject, startDate: "2026-01-01", endDate: "2026-05-30" });
+
+    expect(screen.queryByText("BMC-listed dates are inconsistent for this record.")).not.toBeInTheDocument();
+  });
+
   it("explains the days-overdue caveat from the overdue badge", () => {
     renderPanel({ ...baseProject, endDate: "2026-05-31" }, "overdue", 34);
 
@@ -113,5 +131,26 @@ describe("RoadDetailPanel", () => {
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("BMC's own end date");
     expect(screen.getByRole("tooltip")).toHaveTextContent("pre-monsoon target");
+  });
+
+  it("labels linked tender executive summaries as AI-generated", () => {
+    const tender: Tender = {
+      id: "tender-1",
+      filename: "tender.pdf",
+      pageCount: 3,
+      title: "Road tender",
+      contractor: baseProject.contractor,
+      contractorRaw: baseProject.contractorRaw,
+      estimatedCostRupees: 1000000,
+      executiveSummary: "Tender summary text.",
+      scopeOfWork: "Road work",
+      keyFacts: {},
+      processedAt: "2026-07-04T00:00:00.000Z",
+    };
+
+    renderPanel(baseProject, "active", 0, [tender]);
+
+    expect(screen.getByText("AI-generated summary")).toBeInTheDocument();
+    expect(screen.getByText("Tender summary text.")).toBeInTheDocument();
   });
 });

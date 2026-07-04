@@ -207,6 +207,74 @@
     "geometryIds": []
   },
   {
+    "id": "photo-only-closeout-road-g-n-2026-01-15",
+    "roadName": "Photo-only Closeout Road",
+    "workCode": "CLOSE-PHOTO",
+    "contractor": "M/s Closeout Photo Builder",
+    "contractorRaw": "M/s Closeout Photo Builder",
+    "ward": "G/N",
+    "zone": "City",
+    "roadType": "Mega CC Road",
+    "lengthM": 160,
+    "widthM": 8,
+    "status": "In Progress",
+    "startDate": "2026-01-15",
+    "endDate": "2026-05-31",
+    "imagePath": "LocationCompletedRoads/photo_only_completed_1750000000000.jpg",
+    "hasGeometry": false,
+    "geometryIds": [],
+    "timeline": {
+      "excavation": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "ducting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "concreting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "pqcPercentProgress": 44,
+      "pqcCompletedOn": null
+    }
+  },
+  {
+    "id": "pqc-completed-on-closeout-road-g-s-2026-01-20",
+    "roadName": "PQC Completed On Closeout Road",
+    "workCode": "CLOSE-DATE",
+    "contractor": "M/s Closeout Date Builder",
+    "contractorRaw": "M/s Closeout Date Builder",
+    "ward": "G/S",
+    "zone": "City",
+    "roadType": "Mega CC Road",
+    "lengthM": 90,
+    "widthM": 7,
+    "status": "In Progress",
+    "startDate": "2026-01-20",
+    "endDate": "2026-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": [],
+    "timeline": {
+      "excavation": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "ducting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "concreting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "pqcPercentProgress": 44,
+      "pqcCompletedOn": "2026-06-15"
+    }
+  },
+  {
     "id": "road-near-shivaji-ground-maidan-kaju-pada-l-x",
     "roadName": "Road near Shivaji Ground (Maidan), Kaju Pada",
     "workCode": null,

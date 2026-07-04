@@ -28,6 +28,7 @@ const bmcDateFormatter = new Intl.DateTimeFormat("en-IN", {
 });
 
 export const MALFORMED_BMC_DATE_LABEL = "N/A (malformed source date)";
+export const INCONSISTENT_BMC_DATE_RANGE_LABEL = "BMC-listed dates are inconsistent for this record.";
 
 export interface FormattedBmcDate {
   label: string;
@@ -60,6 +61,16 @@ export function formatBmcDate(date: string | null): FormattedBmcDate {
   }
 
   return { label: bmcDateFormatter.format(parsed), isMalformed: false };
+}
+
+export function hasInconsistentBmcDateRange(startDate: string | null, endDate: string | null): boolean {
+  if (!startDate || !endDate) return false;
+
+  const start = formatBmcDate(startDate);
+  const end = formatBmcDate(endDate);
+  if (start.isMalformed || end.isMalformed) return false;
+
+  return startDate > endDate;
 }
 
 export function bmcImageUrl(imagePath: string): string {

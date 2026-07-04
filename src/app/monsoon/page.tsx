@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DataProvenance from "@/components/DataProvenance";
+import ThemeToggle from "@/components/ThemeToggle";
 import { StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
 import { daysOverdue, istDateOfInstant, missedMonsoonDeadline, monsoonDeadline } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
@@ -85,8 +86,11 @@ export default function MonsoonReportPage() {
             </h1>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-text-secondary">{context.summary}</p>
           </div>
-          <div className="border border-border bg-paper px-3 py-2 text-sm text-text-muted shadow-ledger">
-            as of <span className="text-text-secondary">{formatTimestampIST(context.meta.scrapedAt)}</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="border border-border bg-paper px-3 py-2 text-sm text-text-muted shadow-ledger">
+              as of <span className="text-text-secondary">{formatTimestampIST(context.meta.scrapedAt)}</span>
+            </div>
+            <ThemeToggle />
           </div>
         </div>
       </header>

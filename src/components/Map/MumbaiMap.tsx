@@ -25,13 +25,25 @@ const MUMBAI_BOUNDS: [[number, number], [number, number]] = [
   [19.4, 73.2],
 ];
 
-const ROAD_VISUALS: Record<DisruptionStatus | "unmatched", { color: string; weight: number; opacity: number }> = {
-  overdue: { color: "#d2261f", weight: 6, opacity: 1 },
-  neglected: { color: "#c25716", weight: 5.5, opacity: 0.98 },
-  active: { color: "#157a3f", weight: 4, opacity: 0.72 },
-  completed: { color: "#8aa6a0", weight: 2.5, opacity: 0.46 },
-  on_hold: { color: "#8a6700", weight: 4, opacity: 0.72 },
-  unmatched: { color: "#9b9388", weight: 1.5, opacity: 0.32 },
+type Theme = "dark" | "light";
+type RoadVisual = { color: string; weight: number; opacity: number };
+type RoadVisuals = Record<DisruptionStatus | "unmatched", RoadVisual>;
+
+const TILE_URLS: Record<Theme, string> = {
+  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+};
+
+const ROAD_VISUAL_TOKENS: Record<
+  DisruptionStatus | "unmatched",
+  { cssVar: string; fallback: Record<Theme, string>; weight: number; opacity: number }
+> = {
+  overdue: { cssVar: "--status-overdue", fallback: { dark: "#ff7568", light: "#c9342b" }, weight: 6, opacity: 1 },
+  neglected: { cssVar: "--status-neglected", fallback: { dark: "#e5974f", light: "#b6531c" }, weight: 5.5, opacity: 0.98 },
+  active: { cssVar: "--status-active", fallback: { dark: "#75bf88", light: "#157a3f" }, weight: 4, opacity: 0.78 },
+  completed: { cssVar: "--status-completed", fallback: { dark: "#8baaa4", light: "#007985" }, weight: 2.5, opacity: 0.5 },
+  on_hold: { cssVar: "--status-on-hold", fallback: { dark: "#d7b65c", light: "#8a6700" }, weight: 4, opacity: 0.74 },
+  unmatched: { cssVar: "--status-unmatched", fallback: { dark: "#74685c", light: "#9b9388" }, weight: 1.5, opacity: 0.36 },
 };
 
 interface MumbaiMapProps {
@@ -42,13 +54,20 @@ interface MumbaiMapProps {
   currentTodayIST: string;
 }
 
+interface RoadsLayerProps extends MumbaiMapProps {
+  roadVisuals: RoadVisuals;
+  theme: Theme;
+}
+
 function RoadsLayer({
   onProjectSelect,
   filters,
   projects,
   projectById,
   currentTodayIST,
-}: MumbaiMapProps) {
+  roadVisuals,
+  theme,
+}: RoadsLayerProps) {
   const [roadsData, setRoadsData] = useState<RoadsGeoJson | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dataVersion, setDataVersion] = useState(0);
@@ -98,8 +117,9 @@ function RoadsLayer({
         filters.ward ?? "",
         filters.contractor ?? "",
         filters.disruptions.join("|"),
+        theme,
       ].join(":"),
-    [dataVersion, currentTodayIST, filters]
+    [dataVersion, currentTodayIST, filters, theme]
   );
 
   const getProject = (props: RoadFeatureProps): Project | null => {
@@ -108,8 +128,8 @@ function RoadsLayer({
   };
 
   const getRoadVisual = (project: Project | null) => {
-    if (!project) return ROAD_VISUALS.unmatched;
-    return ROAD_VISUALS[deriveDisruption(project, currentTodayIST)];
+    if (!project) return roadVisuals.unmatched;
+    return roadVisuals[deriveDisruption(project, currentTodayIST)];
   };
 
   const style = (feature: Feature<Geometry, RoadFeatureProps> | undefined) => {
@@ -130,7 +150,7 @@ function RoadsLayer({
     const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
     const visual = getRoadVisual(project);
     const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
-    const status = getStatusDisplay(disruption, overdueDays);
+    const status = getStatusDisplay(disruption, overdueDays, roadVisuals);
     const endDateStr = project?.endDate
       ? new Date(project.endDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
       : "";
@@ -207,6 +227,8 @@ function RoadsLayer({
 function MumbaiMap(props: MumbaiMapProps) {
   const [mounted, setMounted] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
+  const theme = useHtmlTheme();
+  const roadVisuals = useMemo(() => getRoadVisuals(theme), [theme]);
   const { filters } = props;
 
   useEffect(() => {
@@ -231,13 +253,14 @@ function MumbaiMap(props: MumbaiMapProps) {
         zoom={11}
         maxBounds={MUMBAI_BOUNDS}
         preferCanvas
-        style={{ height: "100%", width: "100%", background: "#f1eadc" }}
+        style={{ height: "100%", width: "100%", background: "var(--map-background)" }}
       >
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+          key={theme}
+          url={TILE_URLS[theme]}
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
         />
-        <RoadsLayer {...props} />
+        <RoadsLayer {...props} roadVisuals={roadVisuals} theme={theme} />
       </MapContainer>
 
       {(filters.ward || filters.contractor || filters.disruptions.length > 0 || filters.search) && (
@@ -259,12 +282,12 @@ function MumbaiMap(props: MumbaiMapProps) {
           </button>
           {legendOpen && (
             <div className="space-y-2 border-t border-border-muted px-3 py-3">
-              <LegendRow visual={ROAD_VISUALS.overdue} label="Overdue (Critical)" />
-              <LegendRow visual={ROAD_VISUALS.neglected} label="Not Started (Neglected)" />
-              <LegendRow visual={ROAD_VISUALS.active} label="Active Work (On Schedule)" />
-              <LegendRow visual={ROAD_VISUALS.completed} label="Recently Completed" />
-              <LegendRow visual={ROAD_VISUALS.on_hold} label="On Hold" />
-              <LegendRow visual={ROAD_VISUALS.unmatched} label="No Active Project" />
+              <LegendRow visual={roadVisuals.overdue} label="Overdue (Critical)" />
+              <LegendRow visual={roadVisuals.neglected} label="Not Started (Neglected)" />
+              <LegendRow visual={roadVisuals.active} label="Active Work (On Schedule)" />
+              <LegendRow visual={roadVisuals.completed} label="Recently Completed" />
+              <LegendRow visual={roadVisuals.on_hold} label="On Hold" />
+              <LegendRow visual={roadVisuals.unmatched} label="No Active Project" />
             </div>
           )}
         </div>
@@ -273,7 +296,7 @@ function MumbaiMap(props: MumbaiMapProps) {
   );
 }
 
-function LegendRow({ visual, label }: { visual: { color: string; weight: number; opacity: number }; label: string }) {
+function LegendRow({ visual, label }: { visual: RoadVisual; label: string }) {
   return (
     <div className="flex items-center gap-2">
       <div
@@ -289,21 +312,73 @@ function LegendRow({ visual, label }: { visual: { color: string; weight: number;
   );
 }
 
-function getStatusDisplay(disruption: DisruptionStatus | null, overdueDays: number) {
+function getStatusDisplay(disruption: DisruptionStatus | null, overdueDays: number, roadVisuals: RoadVisuals) {
   switch (disruption) {
     case "overdue":
-      return { text: `OVERDUE by ${overdueDays} days`, color: ROAD_VISUALS.overdue.color };
+      return { text: `OVERDUE by ${overdueDays} days`, color: roadVisuals.overdue.color };
     case "neglected":
-      return { text: "NOT STARTED (Approved)", color: ROAD_VISUALS.neglected.color };
+      return { text: "NOT STARTED (Approved)", color: roadVisuals.neglected.color };
     case "active":
-      return { text: "Active work", color: ROAD_VISUALS.active.color };
+      return { text: "Active work", color: roadVisuals.active.color };
     case "completed":
-      return { text: "Recently completed", color: ROAD_VISUALS.completed.color };
+      return { text: "Recently completed", color: roadVisuals.completed.color };
     case "on_hold":
-      return { text: "On Hold", color: ROAD_VISUALS.on_hold.color };
+      return { text: "On Hold", color: roadVisuals.on_hold.color };
     default:
-      return { text: "No active project", color: ROAD_VISUALS.unmatched.color };
+      return { text: "No active project", color: roadVisuals.unmatched.color };
   }
+}
+
+function readThemeFromDom(): Theme {
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.classList.contains("light") ? "light" : "dark";
+}
+
+function useHtmlTheme(): Theme {
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncTheme = () => setTheme(readThemeFromDom());
+    syncTheme();
+
+    if (typeof MutationObserver === "undefined") return;
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+
+    return () => observer.disconnect();
+  }, []);
+
+  return theme;
+}
+
+function cssColor(varName: string, fallback: string): string {
+  if (typeof window === "undefined") return fallback;
+
+  const value = window.getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+  return value || fallback;
+}
+
+function roadVisual(key: DisruptionStatus | "unmatched", theme: Theme): RoadVisual {
+  const visual = ROAD_VISUAL_TOKENS[key];
+
+  return {
+    color: cssColor(visual.cssVar, visual.fallback[theme]),
+    weight: visual.weight,
+    opacity: visual.opacity,
+  };
+}
+
+function getRoadVisuals(theme: Theme): RoadVisuals {
+  return {
+    overdue: roadVisual("overdue", theme),
+    neglected: roadVisual("neglected", theme),
+    active: roadVisual("active", theme),
+    completed: roadVisual("completed", theme),
+    on_hold: roadVisual("on_hold", theme),
+    unmatched: roadVisual("unmatched", theme),
+  };
 }
 
 export default memo(MumbaiMap);

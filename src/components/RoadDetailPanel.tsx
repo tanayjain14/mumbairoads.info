@@ -80,7 +80,7 @@ export default function RoadDetailPanel({
         <button
           onClick={onClose}
           aria-label="Close road details"
-          className="min-h-11 min-w-11 border border-border bg-surface-elevated p-2 text-text-muted shadow-ledger transition-colors hover:text-text-primary"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-muted shadow-ledger transition-colors hover:text-text-primary"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

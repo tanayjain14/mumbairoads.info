@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import type { FilterState } from "@/lib/types";
+import type { DisruptionStatus, FilterState } from "@/lib/data/types";
 
 interface SearchFilterBarProps {
   wards: string[];
@@ -41,7 +41,7 @@ export default function SearchFilterBar({ wards, contractors, filters, onFilterC
     setSearchInput(filters.search);
   }, [filters.search]);
 
-  const toggleDisruption = useCallback((key: string) => {
+  const toggleDisruption = useCallback((key: DisruptionStatus) => {
     const next = filters.disruptions.includes(key)
       ? filters.disruptions.filter((d) => d !== key)
       : [...filters.disruptions, key];

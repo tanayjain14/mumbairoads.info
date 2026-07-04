@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useState, memo } from "react";
-import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
-import type { GeoJsonObject, Feature, Geometry } from "geojson";
+import { useEffect, useMemo, useState, memo } from "react";
+import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
+import type { Feature, Geometry, GeoJsonObject } from "geojson";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import type { FilterState } from "@/lib/types";
+import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
+import { applyFilters } from "@/lib/data/filter";
+import { loadRoadsGeoJson } from "@/lib/data/load";
+import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
 
 const escapeHtml = (str: string): string =>
   str
@@ -22,143 +25,134 @@ const MUMBAI_BOUNDS: [[number, number], [number, number]] = [
 ];
 
 interface MumbaiMapProps {
-  onRoadSelect: (roadId: number | null) => void;
-  filters?: FilterState;
+  onProjectSelect: (projectId: string | null) => void;
+  filters: FilterState;
+  projects: Project[];
+  projectById: Map<string, Project>;
+  currentTodayIST: string;
 }
 
-interface RoadProperties {
-  id: number;
-  name: string;
-  ward: string | null;
-  zone: string | null;
-  length_km: number | null;
-  contractor_name: string | null;
-  pothole_count: number;
-  active_potholes: number;
-  // Disruption data (from road projects)
-  has_project?: boolean;
-  project_status?: string | null;
-  disruption_status?: 'overdue' | 'neglected' | 'active' | 'completed' | 'on_hold' | null;
-  days_overdue?: number;
-  start_date?: string | null;
-  end_date?: string | null;
-}
-
-function buildGeoJsonUrl(filters?: FilterState): string {
-  const params = new URLSearchParams();
-  if (filters?.ward) params.set("ward", filters.ward);
-  if (filters?.contractor) params.set("contractor", filters.contractor);
-  if (filters?.disruptions && filters.disruptions.length > 0) params.set("disruption", filters.disruptions.join(","));
-  if (filters?.search) params.set("search", filters.search);
-  const qs = params.toString();
-  return `/api/projects/geojson${qs ? `?${qs}` : ""}`;
-}
-
-// Component to handle road data loading
-function RoadsLayer({ onRoadSelect, filters }: { onRoadSelect: (id: number | null) => void; filters?: FilterState }) {
-  const map = useMap();
-  const [roadsData, setRoadsData] = useState<GeoJsonObject | null>(null);
-  const [roadCount, setRoadCount] = useState(0);
+function RoadsLayer({
+  onProjectSelect,
+  filters,
+  projects,
+  projectById,
+  currentTodayIST,
+}: MumbaiMapProps) {
+  const [roadsData, setRoadsData] = useState<RoadsGeoJson | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [dataVersion, setDataVersion] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    const url = buildGeoJsonUrl(filters);
 
-    fetch(url, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
+    loadRoadsGeoJson({ signal: controller.signal })
       .then((data) => {
         setRoadsData(data);
-        setRoadCount(data.features?.length || 0);
-        setDataVersion((v) => v + 1);
+        setError(null);
+        setDataVersion((version) => version + 1);
       })
       .catch((err) => {
-        if (err.name !== "AbortError") console.error(err);
+        if (err.name === "AbortError") return;
+        setError(err instanceof Error ? err.message : "Failed to load road geometry");
       });
 
     return () => controller.abort();
-  }, [filters?.ward, filters?.contractor, JSON.stringify(filters?.disruptions), filters?.search]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
-  // Disruption Intensity color logic
-  const getDisruptionColor = (props: RoadProperties) => {
-    if (!props.has_project || !props.disruption_status) {
-      if (props.active_potholes > 5) return "#f97316"; // Orange
-      return "#4b5563"; // Gray - no active work
-    }
+  const visibleProjectIds = useMemo(() => {
+    return new Set(applyFilters(projects, filters, currentTodayIST).map((project) => project.id));
+  }, [projects, filters, currentTodayIST]);
 
-    switch (props.disruption_status) {
-      case 'overdue':
-        return "#ef4444"; // Red - Critical
-      case 'neglected':
-        return "#f97316"; // Orange - Warning
-      case 'active':
-        return "#22c55e"; // Green - Active work on schedule
-      case 'completed':
-        return "#06b6d4"; // Cyan - Recently completed
-      case 'on_hold':
-        return "#eab308"; // Yellow - On hold
-      default:
-        return "#4b5563"; // Gray
+  const hasActiveFilters = filters.search !== "" || filters.disruptions.length > 0 || filters.ward !== null || filters.contractor !== null;
+
+  const filteredRoadsData = useMemo(() => {
+    if (!roadsData) return null;
+
+    return {
+      ...roadsData,
+      features: roadsData.features.filter((feature) => {
+        const projectId = feature.properties.projectId;
+        if (projectId) return visibleProjectIds.has(projectId);
+        return !hasActiveFilters;
+      }),
+    };
+  }, [roadsData, visibleProjectIds, hasActiveFilters]);
+
+  const filterKey = useMemo(
+    () =>
+      [
+        dataVersion,
+        currentTodayIST,
+        filters.search,
+        filters.ward ?? "",
+        filters.contractor ?? "",
+        filters.disruptions.join("|"),
+      ].join(":"),
+    [dataVersion, currentTodayIST, filters]
+  );
+
+  const getProject = (props: RoadFeatureProps): Project | null => {
+    if (!props.projectId) return null;
+    return projectById.get(props.projectId) ?? null;
+  };
+
+  const getDisruptionColor = (project: Project | null) => {
+    if (!project) return "#4b5563";
+
+    switch (deriveDisruption(project, currentTodayIST)) {
+      case "overdue":
+        return "#ef4444";
+      case "neglected":
+        return "#f97316";
+      case "active":
+        return "#22c55e";
+      case "completed":
+        return "#06b6d4";
+      case "on_hold":
+        return "#eab308";
     }
   };
 
-  const style = (feature: Feature<Geometry, RoadProperties> | undefined) => ({
-    color: getDisruptionColor(feature?.properties ?? ({} as RoadProperties)),
-    weight: feature?.properties?.has_project ? 4 : 2,
-    opacity: feature?.properties?.has_project ? 0.9 : 0.5,
-  });
+  const style = (feature: Feature<Geometry, RoadFeatureProps> | undefined) => {
+    const project = feature?.properties ? getProject(feature.properties) : null;
 
-  const onEachFeature = (feature: Feature<Geometry, RoadProperties>, layer: L.Layer) => {
-    const props = feature.properties;
-
-    const getStatusDisplay = () => {
-      if (!props.has_project || !props.disruption_status) {
-        return { text: 'No active project', color: '#666' };
-      }
-      switch (props.disruption_status) {
-        case 'overdue':
-          return { text: `🔴 OVERDUE by ${props.days_overdue} days`, color: '#ef4444' };
-        case 'neglected':
-          return { text: '🟠 NOT STARTED (Approved)', color: '#f97316' };
-        case 'active':
-          return { text: '🟢 Active work', color: '#22c55e' };
-        case 'completed':
-          return { text: '✅ Recently completed', color: '#06b6d4' };
-        case 'on_hold':
-          return { text: '⏸️ On Hold', color: '#eab308' };
-        default:
-          return { text: props.project_status || 'Unknown', color: '#666' };
-      }
+    return {
+      color: getDisruptionColor(project),
+      weight: project ? 4 : 2,
+      opacity: project ? 0.9 : 0.5,
     };
+  };
 
-    const status = getStatusDisplay();
-    const endDateStr = props.end_date
-      ? new Date(props.end_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-      : '';
+  const onEachFeature = (feature: Feature<Geometry, RoadFeatureProps>, layer: L.Layer) => {
+    const project = getProject(feature.properties);
+    const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
+    const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
+    const status = getStatusDisplay(disruption, overdueDays);
+    const endDateStr = project?.endDate
+      ? new Date(project.endDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+      : "";
 
-    // Escape user-provided data to prevent XSS
-    const safeName = escapeHtml(props.name || "Unknown Road");
-    const safeWard = escapeHtml(props.ward || "N/A");
-    const safeContractor = escapeHtml(props.contractor_name || "No contractor assigned");
+    const safeName = escapeHtml(project?.roadName ?? "Unmatched road segment");
+    const safeWard = escapeHtml(project?.ward ?? "N/A");
+    const safeContractor = escapeHtml(project?.contractorRaw || project?.contractor || "No contractor assigned");
+    const lengthKm = project?.lengthM ? project.lengthM / 1000 : null;
 
     layer.bindTooltip(`
       <div style="font-family: monospace; font-size: 12px; max-width: 280px;">
         <strong>${safeName}</strong><br/>
         <span style="color: #888;">Ward ${safeWard}</span>
-        ${props.length_km ? ` · ${props.length_km.toFixed(2)} km` : ""}<br/>
+        ${lengthKm ? ` · ${lengthKm.toFixed(2)} km` : ""}<br/>
         <div style="margin: 4px 0; padding: 4px 0; border-top: 1px solid #333;">
           <span style="color: ${status.color}; font-weight: bold;">${status.text}</span>
         </div>
-        ${props.end_date ? `<span style="color: #888;">Expected: ${endDateStr}</span><br/>` : ''}
+        ${project?.endDate ? `<span style="color: #888;">Expected: ${endDateStr}</span><br/>` : ""}
         <span style="color: #06b6d4; font-size: 11px;">${safeContractor}</span>
       </div>
     `, { sticky: true });
 
     layer.on("click", () => {
-      onRoadSelect(props.id);
+      onProjectSelect(project?.id ?? null);
     });
 
     layer.on("mouseover", (e) => {
@@ -166,20 +160,42 @@ function RoadsLayer({ onRoadSelect, filters }: { onRoadSelect: (id: number | nul
     });
     layer.on("mouseout", (e) => {
       (e.target as L.Path).setStyle({
-        weight: props.has_project ? 4 : 2,
-        opacity: props.has_project ? 0.9 : 0.5,
+        weight: project ? 4 : 2,
+        opacity: project ? 0.9 : 0.5,
       });
     });
   };
 
-  if (!roadsData) {
+  if (error) {
+    return (
+      <div className="leaflet-top leaflet-left" style={{ marginTop: "80px", marginLeft: "10px" }}>
+        <div className="leaflet-control" style={{
+          background: "#1a1a1a",
+          border: "1px solid #ef4444",
+          borderRadius: "8px",
+          padding: "8px 12px",
+          color: "#ef4444",
+          fontSize: "12px",
+          fontFamily: "monospace",
+        }}>
+          {error}
+        </div>
+      </div>
+    );
+  }
+
+  if (!filteredRoadsData) {
     return null;
   }
 
   return (
     <>
-      <GeoJSON key={dataVersion} data={roadsData} style={style} onEachFeature={onEachFeature} />
-      {/* Road count indicator */}
+      <GeoJSON
+        key={filterKey}
+        data={filteredRoadsData as GeoJsonObject}
+        style={style}
+        onEachFeature={onEachFeature}
+      />
       <div className="leaflet-bottom leaflet-left" style={{ marginBottom: "120px", marginLeft: "10px" }}>
         <div className="leaflet-control" style={{
           background: "#1a1a1a",
@@ -190,15 +206,16 @@ function RoadsLayer({ onRoadSelect, filters }: { onRoadSelect: (id: number | nul
           fontSize: "12px",
           fontFamily: "monospace",
         }}>
-          {roadCount.toLocaleString()} roads loaded
+          {filteredRoadsData.features.length.toLocaleString()} roads loaded
         </div>
       </div>
     </>
   );
 }
 
-function MumbaiMap({ onRoadSelect, filters }: MumbaiMapProps) {
+function MumbaiMap(props: MumbaiMapProps) {
   const [mounted, setMounted] = useState(false);
+  const { filters } = props;
 
   useEffect(() => {
     setMounted(true);
@@ -221,24 +238,22 @@ function MumbaiMap({ onRoadSelect, filters }: MumbaiMapProps) {
         center={MUMBAI_CENTER}
         zoom={11}
         maxBounds={MUMBAI_BOUNDS}
+        preferCanvas
         style={{ height: "100%", width: "100%", background: "#0a0a0a" }}
       >
-        {/* Dark tile layer - CartoDB Dark Matter */}
         <TileLayer
           url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
         />
-        <RoadsLayer onRoadSelect={onRoadSelect} filters={filters} />
+        <RoadsLayer {...props} />
       </MapContainer>
 
-      {/* Active filter indicator */}
-      {filters && (filters.ward || filters.contractor || filters.disruptions.length > 0 || filters.search) && (
+      {(filters.ward || filters.contractor || filters.disruptions.length > 0 || filters.search) && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-accent-cyan/20 border border-accent-cyan/50 rounded-lg px-3 py-1.5 z-[1000]">
           <span className="text-xs text-accent-cyan font-medium">Filtered view</span>
         </div>
       )}
 
-      {/* Map Legend - Disruption Intensity */}
       <div className="absolute bottom-4 left-4 bg-surface-elevated border border-border rounded-lg p-4 z-[1000]">
         <div className="text-xs text-text-muted uppercase tracking-wider mb-2">
           Disruption Status
@@ -261,13 +276,30 @@ function MumbaiMap({ onRoadSelect, filters }: MumbaiMapProps) {
             <span className="text-xs text-text-secondary">Recently Completed</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-1 rounded" style={{ backgroundColor: '#4b5563' }} />
+            <div className="w-4 h-1 rounded" style={{ backgroundColor: "#4b5563" }} />
             <span className="text-xs text-text-secondary">No Active Project</span>
           </div>
         </div>
       </div>
     </div>
   );
+}
+
+function getStatusDisplay(disruption: DisruptionStatus | null, overdueDays: number) {
+  switch (disruption) {
+    case "overdue":
+      return { text: `OVERDUE by ${overdueDays} days`, color: "#ef4444" };
+    case "neglected":
+      return { text: "NOT STARTED (Approved)", color: "#f97316" };
+    case "active":
+      return { text: "Active work", color: "#22c55e" };
+    case "completed":
+      return { text: "Recently completed", color: "#06b6d4" };
+    case "on_hold":
+      return { text: "On Hold", color: "#eab308" };
+    default:
+      return { text: "No active project", color: "#666" };
+  }
 }
 
 export default memo(MumbaiMap);

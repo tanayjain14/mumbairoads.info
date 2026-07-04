@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 import {
   appendTenderRecord,
   buildTenderRecord,
-  canonicalizeTenderContractor,
   readTendersFile,
   writeTendersFileAtomic,
 } from '../process-tender-pdf';
+import { canonicalizeContractor } from '../../src/lib/data/normalization';
 import type { ExtractionResult, FinalSummaryResult } from '../../src/lib/pdf';
 import type { Tender } from '../../src/lib/data/types';
 
@@ -61,13 +61,16 @@ function makeTender(id: string): Tender {
 }
 
 describe('process-tender-pdf static storage helpers', () => {
-  it('canonicalizes contractor names with the data pipeline work-code rule', () => {
-    expect(canonicalizeTenderContractor('M/s N.C.C Ltd')).toBe('M/s NCC Ltd');
-    expect(canonicalizeTenderContractor('M/s NCC Ltd. W-421')).toBe('M/s NCC Ltd');
-    expect(canonicalizeTenderContractor('M/s. Eagle Infra India Pvt. Ltd. E-289.')).toBe(
+  it('uses the shared data pipeline contractor canonicalization', () => {
+    const tender = makeTender('hash');
+
+    expect(tender.contractor).toBe(
+      canonicalizeContractor('M/s N.C.C Ltd. W-421.').contractor
+    );
+    expect(canonicalizeContractor('M/s. Eagle Infra India Pvt. Ltd. E-289.').contractor).toBe(
       'M/s Eagle Infra India Pvt Ltd'
     );
-    expect(canonicalizeTenderContractor('   ')).toBeNull();
+    expect(canonicalizeContractor('   ').contractor).toBe('');
   });
 
   it('builds a Tender record and compacts nullable key facts for the static contract', () => {
@@ -94,6 +97,22 @@ describe('process-tender-pdf static storage helpers', () => {
       work_location: 'Mumbai',
       key_specifications: ['cement concrete road work'],
     });
+  });
+
+  it('maps empty shared contractor canonicalization to null for the tender contract', () => {
+    const finalSummary = makeFinalSummary();
+    finalSummary.keyFacts.contractor_name = '   ';
+
+    const tender = buildTenderRecord({
+      id: 'hash',
+      filename: 'sample.pdf',
+      extractionResult: makeExtractionResult(),
+      finalSummary,
+      processedAt: '2026-07-04T00:00:00.000Z',
+    });
+
+    expect(canonicalizeContractor('   ').contractor).toBe('');
+    expect(tender.contractor).toBeNull();
   });
 
   it('initializes, appends, and atomically writes a TendersFile', async () => {

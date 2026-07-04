@@ -164,9 +164,9 @@ describe("TenderPanel", () => {
   it("formats currency correctly in card values", () => {
     render(<TenderPanel tenders={mockTenders} />);
 
-    expect(screen.getByText("₹15.00 Cr")).toBeInTheDocument();
-    expect(screen.getByText("₹23.00 Cr")).toBeInTheDocument();
-    expect(screen.getByText("₹50.00 L")).toBeInTheDocument();
+    expect(screen.getByText("₹15.0 Cr")).toBeInTheDocument();
+    expect(screen.getByText("₹23.0 Cr")).toBeInTheDocument();
+    expect(screen.getByText("₹50.0 L")).toBeInTheDocument();
   });
 
   it("shows work location when available", () => {

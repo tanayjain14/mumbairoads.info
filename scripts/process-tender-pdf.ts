@@ -30,6 +30,7 @@ import type {
   FinalSummaryResult,
   FinalSummaryKeyFacts,
 } from '../src/lib/pdf';
+import { canonicalizeContractor } from '../src/lib/data/normalization';
 import type { Tender, TenderKeyFacts, TendersFile } from '../src/lib/data/types';
 
 dotenv.config({ path: '.env.local', quiet: true });
@@ -55,16 +56,6 @@ interface CliArgs {
 
 function nowIso(now: () => Date): string {
   return now().toISOString();
-}
-
-// Keep this in sync with the static data pipeline contractor normalization.
-export function canonicalizeTenderContractor(raw: string | null | undefined): string | null {
-  const trimmed = raw?.trim();
-  if (!trimmed) return null;
-
-  const withoutWorkCode = trimmed.replace(/[\s.]*[A-Z]{1,2}-\d+\.?\s*$/, '');
-  const canonical = withoutWorkCode.replace(/\./g, '').replace(/\s+/g, ' ').trim();
-  return canonical || null;
 }
 
 function validateEnv(options: ProcessTenderOptions) {
@@ -198,7 +189,7 @@ export function buildTenderRecord(params: {
     filename: params.filename,
     pageCount: params.extractionResult.totalPages,
     title,
-    contractor: canonicalizeTenderContractor(contractorRaw),
+    contractor: canonicalizeContractor(contractorRaw).contractor || null,
     contractorRaw,
     estimatedCostRupees: typeof estimatedCost === 'number' ? estimatedCost : null,
     executiveSummary: params.finalSummary.executiveSummary,

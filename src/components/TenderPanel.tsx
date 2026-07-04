@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import type { Tender } from "@/lib/data/types";
+import { formatCurrency } from "@/lib/format";
 
 interface TenderPanelProps {
   tenders: Tender[];
@@ -38,12 +39,6 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
     }
     return sorted;
   }, [tenders, tenderSort]);
-
-  const formatCurrency = (amount: number) => {
-    if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(2)} Cr`;
-    if (amount >= 100000) return `₹${(amount / 100000).toFixed(2)} L`;
-    return `₹${amount.toLocaleString("en-IN")}`;
-  };
 
   return (
     <div className="flex flex-col h-full">

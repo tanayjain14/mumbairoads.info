@@ -1,101 +1,81 @@
 # Mumbai Roads Monitor
 
-A Next.js dashboard application for monitoring Mumbai's road infrastructure, tracking potholes, contractor information, and public spending.
+Mumbai Roads Monitor is a Next.js dashboard for BMC road project data. It shows:
 
-## Features
+- Mumbai road projects from the BMC public dashboard API
+- contractor-level contractor metrics
+- disruption status derived in the browser from raw BMC status and the current IST date
+- road geometry on a Leaflet map
+- optional tender summaries when `public/data/tenders.json` exists
 
-- 🗺️ **Interactive Map**: Mapbox-powered map showing Mumbai roads with real-time pothole density visualization
-- 📊 **Statistics Dashboard**: Track total roads, active potholes, spending, and contractor metrics
-- 🏗️ **Contractor Information**: View contractor ratings, assigned roads, and repair history
-- 💰 **Spending Transparency**: Track repair costs and total spending per road
-- 🎨 **Dark Theme**: Modern "situation room" aesthetic with custom color scheme
+## Architecture
 
-## Tech Stack
+- Static data files live in `public/data`.
+- `public/data/projects.json` contains normalized BMC project records.
+- `public/data/roads.geojson` contains slim road geometries with project ids.
+- `public/data/meta.json` contains scrape provenance, counts, and validation notes.
+- `public/data/tenders.json` is produced separately by the tender PDF CLI and may be absent.
+- A daily GitHub Action runs `scripts/refresh-data.ts`, fetches BMC data, validates it, commits changed static files, and lets Vercel rebuild.
+- The app is a Next.js static build. Client code loads JSON files directly from `/data/...`.
+- The map uses Leaflet with CartoDB tiles.
 
-- **Next.js 14** (App Router)
-- **TypeScript**
-- **Tailwind CSS** (custom dark theme)
-- **Mapbox GL JS** (mapping)
-- **Zustand** (state management - available)
-- **Vercel Postgres** (database - available)
+The binding data contract is [src/lib/data/types.ts](src/lib/data/types.ts).
 
-## Getting Started
+## Data Provenance
 
-### Prerequisites
+Project and road geometry data comes from BMC's public dashboard endpoints:
 
-- Node.js 18+ 
-- npm or yarn
-- Mapbox account and access token
+- projects: `https://roads.mcgm.gov.in:3000/api/publicdashboard`
+- road layer: `https://roads.mcgm.gov.in:3000/api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer`
 
-### Installation
+The refresh pipeline joins projects to road geometry with a composite key based on normalized road name, ward, and start date. The current generated data has a 99.9% geometry match rate. Ambiguous joins are refused instead of guessed.
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+Deleted projects are kept in `projects.json` for provenance, but default views and aggregations exclude them. Disruption status is not stored in data files; it is derived at render time from `status`, `endDate`, and the current IST date.
 
-3. Create `.env.local` file:
-   ```env
-   NEXT_PUBLIC_MAPBOX_TOKEN=your_mapbox_token_here
-   ```
+Tender data is auxiliary. The dashboard renders without `public/data/tenders.json`.
 
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
+## Commands
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+```bash
+npm run dev
+npm run test:run
+npm run build
+npm run refresh-data
 
-## Project Structure
-
-```
-src/
-├── app/
-│   ├── layout.tsx      # Root layout
-│   ├── page.tsx         # Main dashboard page
-│   └── globals.css      # Global styles and theme
-├── components/
-│   ├── Map/
-│   │   └── MumbaiMap.tsx    # Mapbox map component
-│   ├── RoadDetailPanel.tsx  # Road details side panel
-│   └── StatsBar.tsx         # Statistics bar
+npx tsc --noEmit
+npx vitest run
+npx next build
 ```
 
-## Current Status
+Refresh BMC static data:
 
-- ✅ Map visualization with color-coded roads
-- ✅ Road detail panel with mock data
-- ✅ Statistics dashboard
-- ✅ Dark theme implementation
-- ⏳ API integration (pending)
-- ⏳ Database integration (pending)
-- ⏳ Real-time updates (pending)
+```bash
+npm run refresh-data
+```
+
+Process a tender PDF:
+
+```bash
+npx tsx scripts/process-tender-pdf.ts data/tenders/example.pdf
+npx tsx scripts/process-tender-pdf.ts --dry-run data/tenders/example.pdf
+```
+
+The tender CLI appends to `public/data/tenders.json` by default. It is idempotent by PDF SHA-256 hash.
+
+## Environment Variables
+
+Only tender processing needs an environment variable:
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+The dashboard and BMC data refresh do not require app runtime secrets.
 
 ## Development Notes
 
-### Recent Fixes
-- Fixed infinite re-render issue in `MumbaiMap.tsx` by properly managing useEffect dependencies
-- Memoized callbacks to prevent unnecessary re-renders
-
-### Map Configuration
-- Center: Mumbai (72.8777, 19.076)
-- Default zoom: 11
-- Style: Mapbox Dark v11
-
-### Color Coding
-- **Green** (0-5 potholes): Low density
-- **Yellow** (6-15 potholes): Medium density
-- **Orange** (16-30 potholes): High density
-- **Red** (30+ potholes): Critical density
-
-## Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
-
-## License
-
-Private project
+- Tests run with Vitest and `happy-dom`.
+- `scripts/refresh-data.ts` includes the BMC TLS workaround needed for the source API's self-signed certificate.
+- `src/lib/data/derive.ts` owns disruption derivation.
+- `src/lib/data/normalization.ts` owns contractor and ward canonicalization.
+- `src/lib/data/validation.ts` rejects incomplete or low-quality refresh output before files are written.

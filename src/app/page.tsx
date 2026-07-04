@@ -11,6 +11,7 @@ import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, todayIST } from "@/lib/data/derive";
 import { applyFilters } from "@/lib/data/filter";
 import { loadDashboardData } from "@/lib/data/load";
+import { formatCurrency, formatTimestampIST } from "@/lib/format";
 import type { ContractorDossier, DisruptionStatus, FilterState, Meta, Project, Tender } from "@/lib/data/types";
 
 // Dynamic import with SSR disabled - required for Leaflet
@@ -195,7 +196,7 @@ export default function Dashboard() {
         </div>
         <div className="flex items-center gap-4">
           <span className="text-text-muted text-sm">
-            Last updated: {formatScrapedAt(meta?.scrapedAt)}
+            Last updated: {formatTimestampIST(meta?.scrapedAt)}
           </span>
           <button
             onClick={handleExport}
@@ -280,7 +281,6 @@ export default function Dashboard() {
 
                 {activeTab === "contractors" ? (
                   <ContractorPanel
-                    contractors={contractors}
                     sortedContractors={sortedContractors}
                     selectedContractor={selectedContractor}
                     showAllContractors={showAllContractors}
@@ -304,7 +304,6 @@ export default function Dashboard() {
 }
 
 function ContractorPanel({
-  contractors,
   sortedContractors,
   selectedContractor,
   showAllContractors,
@@ -313,7 +312,6 @@ function ContractorPanel({
   onContractorSelect,
   onShowAllContractorsChange,
 }: {
-  contractors: ContractorDossier[];
   sortedContractors: ContractorDossier[];
   selectedContractor: string | null;
   showAllContractors: boolean;
@@ -339,7 +337,7 @@ function ContractorPanel({
           </select>
         </div>
         <p className="text-text-muted text-xs mt-1">
-          {contractors.length} contractors. Click to expand details.
+          {sortedContractors.length} contractors. Click to expand details.
         </p>
       </div>
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
@@ -428,12 +426,12 @@ function ContractorPanel({
             )}
           </div>
         ))}
-        {contractors.length > 10 && (
+        {sortedContractors.length > 10 && (
           <button
             onClick={() => onShowAllContractorsChange(!showAllContractors)}
             className="w-full py-2 text-xs text-text-muted hover:text-accent-cyan border border-border rounded-lg hover:border-accent-cyan/50 transition-colors"
           >
-            {showAllContractors ? "Show Less" : `Show All ${contractors.length} Contractors`}
+            {showAllContractors ? "Show Less" : `Show All ${sortedContractors.length} Contractors`}
           </button>
         )}
       </div>
@@ -450,26 +448,4 @@ function DashboardState({ label, detail }: { label: string; detail?: string }) {
       </div>
     </div>
   );
-}
-
-function formatScrapedAt(scrapedAt: string | undefined): string {
-  if (!scrapedAt) return "Unavailable";
-
-  const date = new Date(scrapedAt);
-  if (Number.isNaN(date.getTime())) return scrapedAt;
-
-  return `${new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date)} IST`;
-}
-
-function formatCurrency(amount: number): string {
-  if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr`;
-  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} L`;
-  return `₹${amount.toLocaleString("en-IN")}`;
 }

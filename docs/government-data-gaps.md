@@ -190,6 +190,35 @@ handle these independently — most won't, and will silently repeat the error.
 
 ---
 
+## 8. Project dates are bulk programme milestones, and status lags physical completion
+
+**Severity: Partial (distorts how "late" reads)**
+
+Two related data-quality issues in BMC's project records, both of which a naive reading gets
+wrong:
+
+- **End dates are administrative deadlines, not per-road estimates.** Among 340 In-Progress
+  roads, **90 (26%) end exactly on 31 May 2026** (the monsoon deadline), with further clusters
+  on 31 May 2027 (49), 31 Dec 2026 (38), and 31 Mar 2027 (21). BMC stamps roads with programme
+  milestone dates en masse rather than estimating each road.
+- **Phase windows aren't real sequential sub-schedules.** The excavation and ducting planned
+  windows are *identical* on ~17% of roads (50/291) and heavily overlap on most of the rest —
+  the same coarse outer window repeated across phases. So a phase showing "30 Nov 2023 → 30 Nov
+  2025" does not mean excavation physically takes two years.
+- **Status lags physical completion.** 34 In-Progress roads report **PQC (Pavement Quality
+  Concrete — the final concrete road surface) at 100%**; of those, 28 are already past their end
+  date and 32 carry no recorded completion date. The concrete is laid, but BMC still lists the
+  project as In Progress.
+
+Verified 2026-07-04 against the served snapshot.
+
+**Why it matters:** deriving "overdue" purely from status + end date can **over-state a
+contractor's delay** for roads whose concrete is already down — a road can read "overdue by 400
+days" while its PQC is 100%. This dashboard therefore distinguishes those cases (concrete laid,
+pending BMC closeout) rather than lumping them with genuinely delayed work.
+
+---
+
 ## What works well (for balance)
 
 Not everything is broken. Credit where due, verified 2026-07-04:

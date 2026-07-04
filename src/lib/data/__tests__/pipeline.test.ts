@@ -48,6 +48,13 @@ describe("data refresh pipeline", () => {
     expect(khernagar?.geometryIds).toHaveLength(2);
     expect(khernagar?.hasGeometry).toBe(true);
 
+    const subhash = snapshot.projects.find(
+      (project) => project.id === "subhash-road-bhandup-west-s-x",
+    );
+    expect(subhash?.timeline).toEqual(
+      projectsFixture.find((project) => project.id === "subhash-road-bhandup-west-s-x")?.timeline,
+    );
+
     const nccProjects = snapshot.projects.filter((project) => project.contractor === "M/s NCC Ltd");
     expect(nccProjects.map((project) => project.contractorRaw)).toEqual(
       expect.arrayContaining(["M/s NCC Ltd. W-421", "M/s N.C.C Ltd"]),
@@ -87,6 +94,110 @@ describe("data refresh pipeline", () => {
     expect(snapshot.joinStats.matched).toBe(0);
     expect(snapshot.roads.features[0]?.properties.projectId).toBeNull();
   });
+
+  it("parses phase timelines defensively for in-progress matches", () => {
+    const subhashFeature = roadsFixture.features.find(
+      (roadFeature) => roadFeature.properties.projectId === "subhash-road-bhandup-west-s-x",
+    )!;
+
+    const snapshot = buildDataSnapshot(
+      toRawProjectsPayload(projectsFixture),
+      toRawRoadLayerPayload(projectsFixture, [subhashFeature], {}, {
+        [subhashFeature.properties.id]: {
+          excavationPlannedStartDate: "not a date",
+          excavationPlannedEndDate: "2025-12-13T00:00:00.000Z",
+          layingOfDuctPlannedStartDate: "2024-11-21",
+          layingOfDuctPlannedEndDate: "bad date",
+          pqcPlannedStartDate: null,
+          pqcPlannedEndDate: "",
+          pqcPercentProgress: "101.52",
+          completionDateOfPQC: "2026-02-01T00:00:00.000Z",
+        },
+      }),
+      {
+        scrapedAt: "2026-07-04T01:30:00.000Z",
+        sources: FIXTURE_SOURCES,
+      },
+    );
+
+    const subhash = snapshot.projects.find(
+      (project) => project.id === "subhash-road-bhandup-west-s-x",
+    );
+    expect(subhash?.timeline).toEqual({
+      excavation: {
+        plannedStart: null,
+        plannedEnd: "2025-12-13",
+      },
+      ducting: {
+        plannedStart: "2024-11-21",
+        plannedEnd: null,
+      },
+      concreting: {
+        plannedStart: null,
+        plannedEnd: null,
+      },
+      pqcPercentProgress: null,
+      pqcCompletedOn: "2026-02-01",
+    });
+  });
+
+  it("omits empty timelines and never attaches them to completed projects", () => {
+    const subhashFeature = roadsFixture.features.find(
+      (roadFeature) => roadFeature.properties.projectId === "subhash-road-bhandup-west-s-x",
+    )!;
+    const completedFeature = roadsFixture.features.find(
+      (roadFeature) => roadFeature.properties.projectId === "post-office-road-m-e-2026-02-25",
+    )!;
+
+    const emptySnapshot = buildDataSnapshot(
+      toRawProjectsPayload(projectsFixture),
+      toRawRoadLayerPayload(projectsFixture, [subhashFeature], {}, {
+        [subhashFeature.properties.id]: {
+          excavationPlannedStartDate: "",
+          excavationPlannedEndDate: "bad date",
+          layingOfDuctPlannedStartDate: null,
+          layingOfDuctPlannedEndDate: undefined,
+          pqcPlannedStartDate: "",
+          pqcPlannedEndDate: "bad date",
+          pqcPercentProgress: 112.5,
+          completionDateOfPQC: "not a date",
+        },
+      }),
+      {
+        scrapedAt: "2026-07-04T01:30:00.000Z",
+        sources: FIXTURE_SOURCES,
+      },
+    );
+    const emptyTimelineProject = emptySnapshot.projects.find(
+      (project) => project.id === "subhash-road-bhandup-west-s-x",
+    );
+    expect(emptyTimelineProject).not.toHaveProperty("timeline");
+
+    const completedSnapshot = buildDataSnapshot(
+      toRawProjectsPayload(projectsFixture),
+      toRawRoadLayerPayload(projectsFixture, [completedFeature], {}, {
+        [completedFeature.properties.id]: {
+          excavationPlannedStartDate: "2025-01-01T00:00:00.000Z",
+          excavationPlannedEndDate: "2025-01-31T00:00:00.000Z",
+          layingOfDuctPlannedStartDate: "2025-02-01T00:00:00.000Z",
+          layingOfDuctPlannedEndDate: "2025-02-28T00:00:00.000Z",
+          pqcPlannedStartDate: "2025-03-01T00:00:00.000Z",
+          pqcPlannedEndDate: "2025-03-31T00:00:00.000Z",
+          pqcPercentProgress: 100,
+          completionDateOfPQC: "2025-04-01T00:00:00.000Z",
+        },
+      }),
+      {
+        scrapedAt: "2026-07-04T01:30:00.000Z",
+        sources: FIXTURE_SOURCES,
+      },
+    );
+    const completedProject = completedSnapshot.projects.find(
+      (project) => project.id === "post-office-road-m-e-2026-02-25",
+    );
+    expect(completedProject?.status).toBe("Completed");
+    expect(completedProject).not.toHaveProperty("timeline");
+  });
 });
 
 function toRawProjectsPayload(projects: Project[]): { data: Record<string, unknown>[] } {
@@ -110,6 +221,7 @@ function toRawRoadLayerPayload(
   projects: Project[],
   roadFeatures: RoadFeature[],
   startDateOverrides: Record<string, string> = {},
+  locationOverrides: Record<string, Record<string, unknown>> = {},
 ): { type: "FeatureCollection"; features: Record<string, unknown>[] } {
   const projectsById = new Map(projects.map((project) => [project.id, project]));
 
@@ -142,6 +254,8 @@ function toRawRoadLayerPayload(
                 roadType: project.roadType,
                 startDate: toBmcDate(startDateOverrides[feature.properties.id] ?? project.startDate),
                 endDate: toBmcDate(project.endDate),
+                ...toRawTimelineFields(project.timeline),
+                ...locationOverrides[feature.properties.id],
               }
             : {
                 _id: `loc-${feature.properties.id}`,
@@ -150,10 +264,28 @@ function toRawRoadLayerPayload(
                   wardName: "D",
                   zoneName: "City",
                 },
+                ...locationOverrides[feature.properties.id],
               },
         },
       };
     }),
+  };
+}
+
+function toRawTimelineFields(timeline: Project["timeline"]): Record<string, unknown> {
+  if (!timeline) {
+    return {};
+  }
+
+  return {
+    excavationPlannedStartDate: toBmcDate(timeline.excavation.plannedStart),
+    excavationPlannedEndDate: toBmcDate(timeline.excavation.plannedEnd),
+    layingOfDuctPlannedStartDate: toBmcDate(timeline.ducting.plannedStart),
+    layingOfDuctPlannedEndDate: toBmcDate(timeline.ducting.plannedEnd),
+    pqcPlannedStartDate: toBmcDate(timeline.concreting.plannedStart),
+    pqcPlannedEndDate: toBmcDate(timeline.concreting.plannedEnd),
+    pqcPercentProgress: timeline.pqcPercentProgress,
+    completionDateOfPQC: toBmcDate(timeline.pqcCompletedOn),
   };
 }
 

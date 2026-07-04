@@ -81,6 +81,42 @@
     ]
   },
   {
+    "id": "subhash-road-bhandup-west-s-x",
+    "roadName": "Subhash road, Bhandup(West)",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "S",
+    "zone": "ES",
+    "roadType": "Mega CC Road",
+    "lengthM": 380,
+    "widthM": 14.3,
+    "status": "In Progress",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-e289-subhash-road-bhandup-west"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-11-13",
+        "plannedEnd": "2025-12-13"
+      },
+      "ducting": {
+        "plannedStart": "2024-11-21",
+        "plannedEnd": "2025-12-17"
+      },
+      "concreting": {
+        "plannedStart": "2024-12-07",
+        "plannedEnd": "2026-01-04"
+      },
+      "pqcPercentProgress": 55.26,
+      "pqcCompletedOn": null
+    }
+  },
+  {
     "id": "patel-wadi-road-malad-west-p-n-2025-10-10",
     "roadName": "Patel wadi Road , Malad (West)",
     "workCode": "W-414",

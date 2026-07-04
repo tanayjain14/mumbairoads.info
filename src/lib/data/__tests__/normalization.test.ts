@@ -5,6 +5,7 @@ import {
   normalizeNameForJoin,
   projectSlugId,
   toIsoDate,
+  toPercentProgress,
 } from "../normalization";
 
 describe("data normalization", () => {
@@ -48,5 +49,13 @@ describe("data normalization", () => {
     expect(normalizeNameForJoin(" Patel wadi Road , Malad (West) ")).toBe(
       "patel wadi road malad west",
     );
+  });
+
+  it("parses PQC progress only inside 0-100 bounds", () => {
+    expect(toPercentProgress(55.26)).toBe(55.26);
+    expect(toPercentProgress("100")).toBe(100);
+    expect(toPercentProgress(-1)).toBeNull();
+    expect(toPercentProgress(100.01)).toBeNull();
+    expect(toPercentProgress("not a number")).toBeNull();
   });
 });

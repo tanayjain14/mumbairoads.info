@@ -122,6 +122,7 @@ export interface FilterState {
   disruptions: DisruptionStatus[];
   ward: string | null;
   contractor: string | null;
+  monsoonMissed: boolean;
 }
 
 /** Client-side aggregation produces this summary; dashboard stat cards consume it. */

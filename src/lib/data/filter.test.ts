@@ -9,6 +9,7 @@ const defaultFilters: FilterState = {
   disruptions: [],
   ward: null,
   contractor: null,
+  monsoonMissed: false,
 };
 
 describe("applyFilters", () => {
@@ -65,5 +66,43 @@ describe("applyFilters", () => {
     expect(filtered).toHaveLength(7);
     expect(filtered.some((project) => project.status === "Not Started")).toBe(true);
     expect(filtered.every((project) => project.status === "Completed" || project.status === "Not Started")).toBe(true);
+  });
+
+  it("filters missed monsoon projects as an additional AND condition", () => {
+    const missedProject = {
+      ...projectsFixture[0],
+      id: "missed-monsoon",
+      roadName: "May End Road",
+      contractor: "M/s Monsoon Contractor",
+      ward: "A",
+      status: "In Progress",
+      endDate: "2026-05-31",
+    } satisfies Project;
+    const lateButNotMonsoon = {
+      ...projectsFixture[0],
+      id: "late-after-monsoon",
+      roadName: "June End Road",
+      contractor: "M/s Monsoon Contractor",
+      ward: "A",
+      status: "In Progress",
+      endDate: "2026-06-01",
+    } satisfies Project;
+    const differentWardMissed = {
+      ...projectsFixture[0],
+      id: "different-ward-missed",
+      roadName: "Other Ward Road",
+      contractor: "M/s Other Contractor",
+      ward: "B",
+      status: "In Progress",
+      endDate: "2026-05-31",
+    } satisfies Project;
+
+    const filtered = applyFilters(
+      [missedProject, lateButNotMonsoon, differentWardMissed],
+      { ...defaultFilters, ward: "A", monsoonMissed: true },
+      "2026-06-01"
+    );
+
+    expect(filtered.map((project) => project.id)).toEqual(["missed-monsoon"]);
   });
 });

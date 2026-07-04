@@ -1,6 +1,26 @@
 import { deriveDisruption, missedMonsoonDeadline, todayIST as getTodayIST } from "./derive";
 import type { FilterState, Project } from "./types";
 
+export function isFilterActive(filters: FilterState): boolean {
+  return (
+    filters.search !== "" ||
+    filters.disruptions.length > 0 ||
+    filters.ward !== null ||
+    filters.contractor !== null ||
+    filters.monsoonMissed
+  );
+}
+
+export function getFilterKeyParts(filters: FilterState): Record<keyof FilterState, string> {
+  return {
+    search: filters.search,
+    disruptions: filters.disruptions.join("|"),
+    ward: filters.ward ?? "",
+    contractor: filters.contractor ?? "",
+    monsoonMissed: filters.monsoonMissed ? "monsoon" : "",
+  };
+}
+
 export function applyFilters(
   projects: readonly Project[],
   filters: FilterState,

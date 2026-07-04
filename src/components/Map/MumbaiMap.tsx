@@ -40,6 +40,7 @@ const ROAD_VISUAL_TOKENS: Record<
   { cssVar: string; fallback: Record<Theme, string>; weight: number; opacity: number }
 > = {
   overdue: { cssVar: "--status-overdue", fallback: { dark: "#ff5347", light: "#c92f2a" }, weight: 6, opacity: 1 },
+  awaiting_closeout: { cssVar: "--status-awaiting-closeout", fallback: { dark: "#6aa9e0", light: "#2f6fb0" }, weight: 3, opacity: 0.9 },
   neglected: { cssVar: "--status-neglected", fallback: { dark: "#ff9a2f", light: "#b95500" }, weight: 5, opacity: 1 },
   active: { cssVar: "--status-active", fallback: { dark: "#3ddc84", light: "#117a41" }, weight: 3.5, opacity: 0.95 },
   completed: { cssVar: "--status-completed", fallback: { dark: "#5f8a86", light: "#2f7672" }, weight: 2, opacity: 0.6 },
@@ -323,7 +324,8 @@ function MumbaiMap(props: MumbaiMapProps) {
           {legendOpen && (
             <div className="space-y-2 border-t border-border-muted px-3 py-3">
               <LegendRow visual={roadVisuals.overdue} label="Overdue (Critical)" />
-              <LegendRow visual={roadVisuals.neglected} label="Not Started (Neglected)" />
+              <LegendRow visual={roadVisuals.awaiting_closeout} label="Awaiting closeout" />
+              <LegendRow visual={roadVisuals.neglected} label="Not Started" />
               <LegendRow visual={roadVisuals.active} label="Active Work (On Schedule)" />
               <LegendRow visual={roadVisuals.completed} label="Recently Completed" />
               <LegendRow visual={roadVisuals.on_hold} label="On Hold" />
@@ -356,8 +358,10 @@ function getStatusDisplay(disruption: DisruptionStatus | null, overdueDays: numb
   switch (disruption) {
     case "overdue":
       return { text: `OVERDUE by ${overdueDays} days`, color: roadVisuals.overdue.color };
+    case "awaiting_closeout":
+      return { text: "Concrete laid \u2014 awaiting closeout", color: roadVisuals.awaiting_closeout.color };
     case "neglected":
-      return { text: "NOT STARTED (Approved)", color: roadVisuals.neglected.color };
+      return { text: "Not Started", color: roadVisuals.neglected.color };
     case "active":
       return { text: "Active work", color: roadVisuals.active.color };
     case "completed":
@@ -470,6 +474,7 @@ function roadVisual(key: DisruptionStatus | "unmatched", theme: Theme): RoadVisu
 function getRoadVisuals(theme: Theme): RoadVisuals {
   return {
     overdue: roadVisual("overdue", theme),
+    awaiting_closeout: roadVisual("awaiting_closeout", theme),
     neglected: roadVisual("neglected", theme),
     active: roadVisual("active", theme),
     completed: roadVisual("completed", theme),

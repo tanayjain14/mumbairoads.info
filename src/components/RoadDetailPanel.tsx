@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import InfoTip from "@/components/InfoTip";
 import { wardOffice } from "@/lib/data/ward-offices";
 import { wardToSlug } from "@/lib/data/ward-slug";
 import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline, Tender } from "@/lib/data/types";
@@ -25,6 +26,8 @@ function getDisruptionBadge(status: DisruptionStatus) {
   switch (status) {
     case "overdue":
       return { label: "OVERDUE", cls: "bg-accent-red/20 text-accent-red border-accent-red/50" };
+    case "awaiting_closeout":
+      return { label: "Awaiting closeout", cls: "bg-accent-blue/20 text-accent-blue border-accent-blue/50" };
     case "neglected":
       return { label: "NOT STARTED", cls: "bg-accent-orange/20 text-accent-orange border-accent-orange/50" };
     case "active":
@@ -110,6 +113,12 @@ export default function RoadDetailPanel({
             <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />
             <DetailRow label="Start Date" value={formatDate(project.startDate)} />
             <DetailRow label="Expected End" value={formatDate(project.endDate)} />
+            {disruptionStatus === "awaiting_closeout" && (
+              <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
+                Concrete laid (PQC 100%); BMC still lists this In Progress — likely an administrative closeout lag,
+                not active delay.
+              </div>
+            )}
           </div>
         </div>
 
@@ -244,7 +253,13 @@ function TimelineBlock({ timeline }: { timeline: ProjectTimeline }) {
         {timeline.pqcPercentProgress !== null && (
           <div className="space-y-2 border-t border-border-muted pt-3">
             <div className="flex items-center justify-between gap-3 text-xs">
-              <span className="font-semibold uppercase tracking-[0.12em] text-text-muted">PQC progress</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.12em] text-text-muted">
+                PQC progress
+                <InfoTip term="PQC progress">
+                  PQC — Pavement Quality Concrete: the final concrete pavement layer, i.e. the actual concrete road
+                  surface, laid last. 100% means the concrete surface is fully poured.
+                </InfoTip>
+              </span>
               <span className="font-mono font-semibold text-civic">
                 {formatPercent(timeline.pqcPercentProgress)}%
               </span>

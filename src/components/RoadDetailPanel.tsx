@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { wardToSlug } from "@/lib/data/ward-slug";
 import type { DisruptionStatus, Project, Tender } from "@/lib/data/types";
 import { formatCurrency } from "@/lib/format";
 
@@ -39,6 +42,16 @@ export default function RoadDetailPanel({
   onClose,
 }: RoadDetailPanelProps) {
   const badge = getDisruptionBadge(disruptionStatus);
+  const wardValue = project.ward ? (
+    <Link
+      href={`/ward/${wardToSlug(project.ward)}`}
+      className="underline underline-offset-4 transition-colors hover:text-accent-cyan"
+    >
+      {project.ward}
+    </Link>
+  ) : (
+    "N/A"
+  );
 
   return (
     <div className="w-96 bg-surface border-l border-border flex flex-col h-full overflow-hidden">
@@ -106,7 +119,7 @@ export default function RoadDetailPanel({
             Road Details
           </h3>
           <div className="bg-surface-elevated border border-border rounded-lg p-4 space-y-2">
-            <DetailRow label="Ward" value={project.ward ?? "N/A"} />
+            <DetailRow label="Ward" value={wardValue} />
             <DetailRow label="Zone" value={project.zone ?? "N/A"} />
             <DetailRow label="Road Type" value={project.roadType ?? "N/A"} />
             <DetailRow label="Length" value={project.lengthM ? `${project.lengthM.toLocaleString("en-IN")} m` : "N/A"} />
@@ -150,7 +163,7 @@ export default function RoadDetailPanel({
   );
 }
 
-function DetailRow({ label, value }: { label: string; value: string }) {
+function DetailRow({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4 text-sm">
       <span className="text-text-muted">{label}</span>

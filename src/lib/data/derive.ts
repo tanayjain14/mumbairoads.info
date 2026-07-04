@@ -13,6 +13,15 @@ export function todayIST(): string {
   return istDateFormatter.format(new Date());
 }
 
+export function istDateOfInstant(iso: string): string {
+  const instant = new Date(iso);
+  if (Number.isNaN(instant.getTime())) {
+    throw new Error(`Invalid ISO instant: ${iso}`);
+  }
+
+  return istDateFormatter.format(instant);
+}
+
 export function deriveDisruption(
   project: Pick<Project, "status" | "endDate">,
   currentTodayIST: string

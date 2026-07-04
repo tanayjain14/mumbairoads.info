@@ -14,16 +14,19 @@ const projectsFixture = projectsFixtureJson as Project[];
 const baseProject: Project = projectsFixture[0];
 
 function projectWith(overrides: Partial<Project>): Project {
-  return { ...baseProject, ...overrides };
+  return { ...baseProject, imagePath: null, timeline: undefined, ...overrides };
 }
 
-function inProgressTimeline(pqcPercentProgress: number | null): Project["timeline"] {
+function inProgressTimeline(
+  pqcPercentProgress: number | null,
+  pqcCompletedOn: string | null = null
+): Project["timeline"] {
   return {
     excavation: { plannedStart: null, plannedEnd: null },
     ducting: { plannedStart: null, plannedEnd: null },
     concreting: { plannedStart: null, plannedEnd: null },
     pqcPercentProgress,
-    pqcCompletedOn: null,
+    pqcCompletedOn,
   };
 }
 
@@ -66,6 +69,29 @@ describe("deriveDisruption", () => {
     expect(daysOverdue(project, "2026-07-04")).toBe(0);
   });
 
+  it("marks past-end In Progress roads with a PQC completion date as awaiting closeout", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      timeline: inProgressTimeline(75, "2026-07-02"),
+    });
+
+    expect(deriveDisruption(project, "2026-07-04")).toBe("awaiting_closeout");
+    expect(daysOverdue(project, "2026-07-04")).toBe(0);
+  });
+
+  it("marks past-end In Progress roads with a BMC completion photo as awaiting closeout", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      imagePath: "LocationCompletedRoads/photo-only-closeout.jpg",
+      timeline: inProgressTimeline(75),
+    });
+
+    expect(deriveDisruption(project, "2026-07-04")).toBe("awaiting_closeout");
+    expect(daysOverdue(project, "2026-07-04")).toBe(0);
+  });
+
   it("keeps past-end In Progress roads with PQC below 100 or missing as overdue", () => {
     const partialPqc = projectWith({
       status: "In Progress",
@@ -84,15 +110,30 @@ describe("deriveDisruption", () => {
     expect(daysOverdue(missingPqc, "2026-07-04")).toBe(3);
   });
 
-  it("keeps future-end In Progress roads active even when PQC is 100", () => {
-    const project = projectWith({
-      status: "In Progress",
-      endDate: "2026-07-05",
-      timeline: inProgressTimeline(100),
-    });
+  it("keeps future-end In Progress roads active even when completion evidence exists", () => {
+    const projects = [
+      projectWith({
+        status: "In Progress",
+        endDate: "2026-07-05",
+        timeline: inProgressTimeline(100),
+      }),
+      projectWith({
+        status: "In Progress",
+        endDate: "2026-07-05",
+        timeline: inProgressTimeline(75, "2026-07-02"),
+      }),
+      projectWith({
+        status: "In Progress",
+        endDate: "2026-07-05",
+        imagePath: "LocationCompletedRoads/photo-only-closeout.jpg",
+        timeline: inProgressTimeline(75),
+      }),
+    ];
 
-    expect(deriveDisruption(project, "2026-07-04")).toBe("active");
-    expect(daysOverdue(project, "2026-07-04")).toBe(0);
+    for (const project of projects) {
+      expect(deriveDisruption(project, "2026-07-04")).toBe("active");
+      expect(daysOverdue(project, "2026-07-04")).toBe(0);
+    }
   });
 });
 
@@ -136,6 +177,17 @@ describe("missedMonsoonDeadline", () => {
       status: "In Progress",
       endDate: "2026-05-31",
       timeline: inProgressTimeline(100),
+    });
+
+    expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(false);
+  });
+
+  it("does not mark photo-only completed roads as missed monsoon delay", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-05-31",
+      imagePath: "LocationCompletedRoads/photo-only-closeout.jpg",
+      timeline: inProgressTimeline(75),
     });
 
     expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(false);

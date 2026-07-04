@@ -10,6 +10,7 @@ import { applyFilters, getFilterKeyParts, isFilterActive } from "@/lib/data/filt
 import { loadRoadsGeoJson } from "@/lib/data/load";
 import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
 import NearMeRoadsControl from "./NearMeRoadsControl";
+import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "./statusLabels";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 
 const escapeHtml = (str: string): string =>
@@ -143,6 +144,10 @@ function RoadsLayer({
     return roadVisuals[deriveDisruption(project, currentTodayIST)];
   };
 
+  const getStatusColor = (disruption: DisruptionStatus | null) => {
+    return disruption ? roadVisuals[disruption].color : roadVisuals.unmatched.color;
+  };
+
   const getDisplayVisual = (project: Project | null) => {
     const visual = getRoadVisual(project);
     if (!project || project.id !== selectedProjectId) return visual;
@@ -172,7 +177,8 @@ function RoadsLayer({
     const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
     const visual = getDisplayVisual(project);
     const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
-    const status = getStatusDisplay(disruption, overdueDays, roadVisuals);
+    const statusText = getStatusDisplayText(disruption, overdueDays);
+    const statusColor = getStatusColor(disruption);
     const endDateStr = project?.endDate
       ? new Date(project.endDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
       : "";
@@ -187,7 +193,7 @@ function RoadsLayer({
         <strong class="road-tooltip-title">${safeName}</strong>
         <div class="road-tooltip-meta">Ward ${safeWard}${lengthKm ? `, ${lengthKm.toFixed(2)} km` : ""}</div>
         <div class="road-tooltip-rule">
-          <span style="color: ${status.color}; font-weight: 700;">${status.text}</span>
+          <span style="color: ${statusColor}; font-weight: 700;">${statusText}</span>
         </div>
         ${project?.endDate ? `<div class="road-tooltip-meta">Expected: ${endDateStr}</div>` : ""}
         <div class="road-tooltip-contractor">${safeContractor}</div>
@@ -323,13 +329,9 @@ function MumbaiMap(props: MumbaiMapProps) {
           </button>
           {legendOpen && (
             <div className="space-y-2 border-t border-border-muted px-3 py-3">
-              <LegendRow visual={roadVisuals.overdue} label="Overdue (Critical)" />
-              <LegendRow visual={roadVisuals.awaiting_closeout} label="Awaiting closeout" />
-              <LegendRow visual={roadVisuals.neglected} label="Not Started" />
-              <LegendRow visual={roadVisuals.active} label="Active Work (On Schedule)" />
-              <LegendRow visual={roadVisuals.completed} label="Recently Completed" />
-              <LegendRow visual={roadVisuals.on_hold} label="On Hold" />
-              <LegendRow visual={roadVisuals.unmatched} label="No Active Project" />
+              {MAP_LEGEND_ITEMS.map((item) => (
+                <LegendRow key={item.key} visual={roadVisuals[item.key]} label={item.label} />
+              ))}
             </div>
           )}
         </div>
@@ -352,25 +354,6 @@ function LegendRow({ visual, label }: { visual: RoadVisual; label: string }) {
       <span className="text-xs text-text-secondary">{label}</span>
     </div>
   );
-}
-
-function getStatusDisplay(disruption: DisruptionStatus | null, overdueDays: number, roadVisuals: RoadVisuals) {
-  switch (disruption) {
-    case "overdue":
-      return { text: `OVERDUE by ${overdueDays} days`, color: roadVisuals.overdue.color };
-    case "awaiting_closeout":
-      return { text: "Concrete laid \u2014 awaiting closeout", color: roadVisuals.awaiting_closeout.color };
-    case "neglected":
-      return { text: "Not Started", color: roadVisuals.neglected.color };
-    case "active":
-      return { text: "Active work", color: roadVisuals.active.color };
-    case "completed":
-      return { text: "Recently completed", color: roadVisuals.completed.color };
-    case "on_hold":
-      return { text: "On Hold", color: roadVisuals.on_hold.color };
-    default:
-      return { text: "No active project", color: roadVisuals.unmatched.color };
-  }
 }
 
 function getProjectFeatureBounds(

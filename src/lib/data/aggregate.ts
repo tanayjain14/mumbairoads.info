@@ -126,8 +126,6 @@ export function computeDossiers(
     const deliveredKm = roundTo(dossier.deliveredKm, 2);
     const inProgressKm = roundTo(dossier.inProgressKm, 2);
     const totalTenderValue = tenderStats?.totalValue ?? 0;
-    const costPerKmRupees =
-      totalTenderValue > 0 && deliveredKm > 0 ? totalTenderValue / deliveredKm : null;
     const dueProjects = dossier.completedProjects + dossier.overdueProjects;
 
     return {
@@ -147,7 +145,6 @@ export function computeDossiers(
         dossier.overdueProjects > 0 ? Math.round(dossier.totalDaysOverdue / dossier.overdueProjects) : 0,
       linked_tenders_count: tenderStats?.count ?? 0,
       total_tender_value: totalTenderValue,
-      cost_per_km_rupees: costPerKmRupees,
     };
   });
 }

@@ -10,6 +10,7 @@ import { applyFilters } from "@/lib/data/filter";
 import { loadRoadsGeoJson } from "@/lib/data/load";
 import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
 import NearMeRoadsControl from "./NearMeRoadsControl";
+import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 
 const escapeHtml = (str: string): string =>
   str
@@ -71,6 +72,8 @@ function RoadsLayer({
   const [roadsData, setRoadsData] = useState<RoadsGeoJson | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dataVersion, setDataVersion] = useState(0);
+  const errorControlRef = useLeafletInteractionContainment<HTMLDivElement>();
+  const roadsLoadedControlRef = useLeafletInteractionContainment<HTMLDivElement>();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -189,7 +192,7 @@ function RoadsLayer({
 
   if (error) {
     return (
-      <div className="leaflet-top leaflet-left mt-20 ml-3">
+      <div ref={errorControlRef} className="leaflet-top leaflet-left mt-20 ml-3">
         <div className="leaflet-control map-control-card px-3 py-2 text-xs font-semibold text-accent-red">
           {error}
         </div>
@@ -215,7 +218,7 @@ function RoadsLayer({
         currentTodayIST={currentTodayIST}
         onProjectSelect={onProjectSelect}
       />
-      <div className="leaflet-bottom leaflet-right mb-8 mr-3">
+      <div ref={roadsLoadedControlRef} className="leaflet-bottom leaflet-right mb-8 mr-3">
         <div className="leaflet-control map-control-card px-3 py-2 font-mono text-xs text-text-muted">
           {filteredRoadsData.features.length.toLocaleString()} roads loaded
         </div>
@@ -230,6 +233,7 @@ function MumbaiMap(props: MumbaiMapProps) {
   const theme = useHtmlTheme();
   const roadVisuals = useMemo(() => getRoadVisuals(theme), [theme]);
   const { filters } = props;
+  const legendRef = useLeafletInteractionContainment<HTMLDivElement>();
 
   useEffect(() => {
     setMounted(true);
@@ -269,7 +273,7 @@ function MumbaiMap(props: MumbaiMapProps) {
         </div>
       )}
 
-      <div className="absolute bottom-3 left-3 z-map max-w-[calc(100%-1.5rem)]">
+      <div ref={legendRef} className="absolute bottom-3 left-3 z-map max-w-[calc(100%-1.5rem)]">
         <div className="map-control-card bg-surface">
           <button
             type="button"

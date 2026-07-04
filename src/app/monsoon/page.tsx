@@ -7,7 +7,7 @@ import RoadsTableClient from "./RoadsTableClient";
 import {
   DAYS_OVERDUE_CAVEAT,
   daysOverdue,
-  deriveDisruption,
+  hasBmcCompletionEvidence,
   istDateOfInstant,
   missedMonsoonDeadline,
   monsoonDeadline,
@@ -46,9 +46,14 @@ interface MonsoonReportContext {
 export function generateMetadata(): Metadata {
   const context = getMonsoonReportContext();
   const title = "Monsoon deadline report - Mumbai Roads Monitor";
+  const currentTodayIST = istDateOfInstant(context.meta.scrapedAt);
+  const deadline = monsoonDeadline(Number(currentTodayIST.slice(0, 4)));
+  const deadlineLabel = formatDate(deadline);
+  const count = context.roads.length.toLocaleString("en-IN");
+  const timestamp = formatTimestampIST(context.meta.scrapedAt);
   const description = context.hasMonsoonArrived
-    ? `${context.roads.length.toLocaleString("en-IN")} roads BMC still lists as In Progress past the pre-monsoon deadline as of ${formatTimestampIST(context.meta.scrapedAt)}.`
-    : `${context.roads.length.toLocaleString("en-IN")} roads BMC lists as due before the monsoon as of ${formatTimestampIST(context.meta.scrapedAt)}.`;
+    ? `${count} roads past the ${deadlineLabel} pre-monsoon deadline with no completion evidence in BMC's records, as of ${timestamp}.`
+    : `${count} roads BMC lists as due before the monsoon with no completion evidence on file, as of ${timestamp}.`;
   const url = `${SITE_URL}/monsoon`;
 
   return {
@@ -89,8 +94,8 @@ export default function MonsoonReportPage() {
               {context.headline}
             </h1>
             <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
-              Roads whose BMC records show completion (final concrete done or a completion photo on file) are not
-              counted.
+              Roads whose BMC records show completion evidence — final concrete (PQC) reported 100%, a recorded PQC
+              completion date, or a completion photo on file — are not counted.
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-text-secondary">{context.summary}</p>
           </div>
@@ -152,26 +157,26 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
         <div className="wide-table-scroll overflow-x-auto">
           <table className="w-full min-w-[480px] table-fixed text-left text-sm">
             <colgroup>
-              <col className="w-[50%]" />
+              <col className="w-[39%]" />
               <col className="w-[13%]" />
               <col className="w-[13%]" />
-              <col className="w-[24%]" />
+              <col className="w-[35%]" />
             </colgroup>
             <thead className="border-b border-border bg-paper text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
               <tr>
-                <th className="px-4 py-3 font-medium">Contractor</th>
-                <th className="px-4 py-3 text-right font-medium">Roads</th>
-                <th className="px-4 py-3 text-right font-medium">Km</th>
-                <th className="px-4 py-3 text-right font-medium">Avg overdue</th>
+                <th className="px-3 py-3 font-medium">Contractor</th>
+                <th className="px-3 py-3 text-right font-medium">Roads</th>
+                <th className="px-3 py-3 text-right font-medium">Km</th>
+                <th className="whitespace-nowrap px-3 py-3 text-right font-medium">Avg days overdue</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {contractors.map((contractor) => (
                 <tr key={contractor.name} className="align-top">
-                  <td className="break-words px-4 py-3 font-medium text-text-primary">{contractor.name}</td>
-                  <td className="px-4 py-3 text-right font-mono font-semibold text-civic">{contractor.count}</td>
-                  <td className="px-4 py-3 text-right font-mono text-text-secondary">{contractor.totalKm.toFixed(1)}</td>
-                  <td className="px-4 py-3 text-right font-mono font-semibold text-accent-red">
+                  <td className="break-words px-3 py-3 font-medium text-text-primary">{contractor.name}</td>
+                  <td className="px-3 py-3 text-right font-mono font-semibold text-civic">{contractor.count}</td>
+                  <td className="px-3 py-3 text-right font-mono text-text-secondary">{contractor.totalKm.toFixed(1)}</td>
+                  <td className="px-3 py-3 text-right font-mono font-semibold text-accent-red">
                     {contractor.avgDaysOverdue}
                   </td>
                 </tr>
@@ -197,7 +202,7 @@ function getMonsoonReportContext(): MonsoonReportContext {
     .filter((project) =>
       hasMonsoonArrived
         ? missedMonsoonDeadline(project, currentTodayIST)
-        : isDueBeforeMonsoon(project, deadline, currentTodayIST)
+        : isDueBeforeMonsoon(project, deadline)
     )
     .map((project) => ({
       ...project,
@@ -206,8 +211,8 @@ function getMonsoonReportContext(): MonsoonReportContext {
     .sort((a, b) => b.overdueDays - a.overdueDays || a.roadName.localeCompare(b.roadName));
   const count = roads.length.toLocaleString("en-IN");
   const headline = hasMonsoonArrived
-    ? `${count} roads BMC still lists as In Progress past the pre-monsoon deadline`
-    : `${count} roads BMC lists as due before the monsoon`;
+    ? `${count} roads past the pre-monsoon deadline with no completion evidence in BMC's records`
+    : `${count} roads BMC lists as due before the monsoon with no completion evidence on file`;
   const summary = hasMonsoonArrived
     ? `BMC lists these In Progress roads with end dates on or before ${deadlineLabel}, and BMC's records do not yet show completion evidence.`
     : `The ${deadlineLabel} deadline has not passed in the scraped data yet; this page shows roads BMC lists as In Progress and due before the monsoon, excluding roads whose records already show completion.`;
@@ -227,11 +232,10 @@ function getMonsoonReportContext(): MonsoonReportContext {
 function isDueBeforeMonsoon(
   project: Pick<Project, "status" | "endDate" | "imagePath" | "timeline">,
   deadline: string,
-  currentTodayIST: string
 ): boolean {
   return (
     project.status === "In Progress" &&
-    deriveDisruption(project, currentTodayIST) !== "awaiting_closeout" &&
+    !hasBmcCompletionEvidence(project) &&
     project.endDate !== null &&
     project.endDate <= deadline
   );

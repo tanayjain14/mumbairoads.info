@@ -72,7 +72,7 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
             value={tenderSort}
             onChange={(e) => setTenderSort(e.target.value as typeof tenderSort)}
             aria-label="Sort tenders"
-            className="min-h-11 border border-border bg-surface-elevated px-2 text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
+            className="select-control min-h-11 border border-border bg-surface-elevated text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
           >
             <option value="newest">Newest</option>
             <option value="value">Highest Value</option>

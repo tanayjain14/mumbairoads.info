@@ -5,6 +5,7 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
   const stats: DisruptionStats = {
     total_projects: 0,
     overdue_count: 0,
+    awaiting_closeout_count: 0,
     neglected_count: 0,
     active_count: 0,
     completed_count: 0,
@@ -22,6 +23,9 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
       case "overdue":
         stats.overdue_count++;
         stats.total_disrupted_km += lengthKm;
+        break;
+      case "awaiting_closeout":
+        stats.awaiting_closeout_count++;
         break;
       case "neglected":
         stats.neglected_count++;
@@ -66,6 +70,7 @@ export function computeDossiers(
       inProgressProjects: number;
       notStartedProjects: number;
       overdueProjects: number;
+      awaitingCloseoutProjects: number;
       totalLengthKm: number;
       deliveredKm: number;
       inProgressKm: number;
@@ -83,6 +88,7 @@ export function computeDossiers(
       inProgressProjects: 0,
       notStartedProjects: 0,
       overdueProjects: 0,
+      awaitingCloseoutProjects: 0,
       totalLengthKm: 0,
       deliveredKm: 0,
       inProgressKm: 0,
@@ -105,11 +111,13 @@ export function computeDossiers(
     }
     if (project.status === "Not Started") current.notStartedProjects++;
 
+    const disruption = deriveDisruption(project, currentTodayIST);
     const overdueDays = daysOverdue(project, currentTodayIST);
-    if (deriveDisruption(project, currentTodayIST) === "overdue") {
+    if (disruption === "overdue") {
       current.overdueProjects++;
       current.totalDaysOverdue += overdueDays;
     }
+    if (disruption === "awaiting_closeout") current.awaitingCloseoutProjects++;
 
     dossierMap.set(project.contractor, current);
   }
@@ -129,6 +137,7 @@ export function computeDossiers(
       in_progress_projects: dossier.inProgressProjects,
       not_started_projects: dossier.notStartedProjects,
       overdue_projects: dossier.overdueProjects,
+      awaiting_closeout_projects: dossier.awaitingCloseoutProjects,
       total_length_km: roundTo(dossier.totalLengthKm, 2),
       delivered_km: deliveredKm,
       in_progress_km: inProgressKm,

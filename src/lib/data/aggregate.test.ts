@@ -19,6 +19,16 @@ function projectWith(id: string, overrides: Partial<Project>): Project {
   };
 }
 
+function timelineWithPqc(pqcPercentProgress: number | null): Project["timeline"] {
+  return {
+    excavation: { plannedStart: null, plannedEnd: null },
+    ducting: { plannedStart: null, plannedEnd: null },
+    concreting: { plannedStart: null, plannedEnd: null },
+    pqcPercentProgress,
+    pqcCompletedOn: null,
+  };
+}
+
 function tenderWith(id: string, overrides: Partial<Tender>): Tender {
   return {
     ...tendersFixture.tenders[0],
@@ -39,6 +49,7 @@ describe("computeStats", () => {
     expect(stats.neglected_count).toBe(1);
     expect(stats.active_count).toBe(1);
     expect(stats.overdue_count).toBe(0);
+    expect(stats.awaiting_closeout_count).toBe(0);
   });
 
   it("keeps geometry-less projects in stats and tables", () => {
@@ -64,6 +75,12 @@ describe("computeStats", () => {
         endDate: "2026-07-04",
         lengthM: 250,
       }),
+      projectWith("closeout-road", {
+        status: "In Progress",
+        endDate: "2026-07-01",
+        lengthM: 500,
+        timeline: timelineWithPqc(100),
+      }),
       projectWith("deleted-road", {
         status: "Deleted",
         endDate: "2026-07-01",
@@ -72,8 +89,9 @@ describe("computeStats", () => {
     ];
 
     expect(computeStats(projects, today)).toEqual({
-      total_projects: 2,
+      total_projects: 3,
       overdue_count: 1,
+      awaiting_closeout_count: 1,
       neglected_count: 0,
       active_count: 1,
       completed_count: 0,
@@ -121,13 +139,23 @@ describe("computeDossiers", () => {
         contractor: "M/s Late Builder",
         status: "In Progress",
         endDate: "2026-07-01",
+        lengthM: 100,
         ward: "A",
       }),
       projectWith("active-road", {
         contractor: "M/s Late Builder",
         status: "In Progress",
         endDate: "2026-07-04",
+        lengthM: 200,
         ward: "B",
+      }),
+      projectWith("closeout-road", {
+        contractor: "M/s Late Builder",
+        status: "In Progress",
+        endDate: "2026-07-01",
+        lengthM: 300,
+        timeline: timelineWithPqc(100),
+        ward: "C",
       }),
     ];
 
@@ -135,13 +163,14 @@ describe("computeDossiers", () => {
 
     expect(dossier).toMatchObject({
       name: "M/s Late Builder",
-      total_projects: 2,
-      in_progress_projects: 2,
+      total_projects: 3,
+      in_progress_projects: 3,
       delivered_km: 0,
-      in_progress_km: 1.09,
+      in_progress_km: 0.6,
       overdue_projects: 1,
+      awaiting_closeout_projects: 1,
       avg_days_overdue: 3,
-      wards: ["A", "B"],
+      wards: ["A", "B", "C"],
     });
   });
 

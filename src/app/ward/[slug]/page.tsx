@@ -58,7 +58,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: WardPageProps): Metadata {
   const context = getWardReportContext(params.slug);
   const title = `Ward ${context.ward} road report - Mumbai Roads Monitor`;
-  const description = `Ward ${context.ward}: ${context.stats.overdue_count} overdue, ${context.stats.neglected_count} not started, ${context.stats.active_count} active, ${context.stats.completed_count} completed projects as of ${formatTimestampIST(context.meta.scrapedAt)}.`;
+  const description = `Ward ${context.ward}: ${context.stats.overdue_count} overdue, ${context.stats.awaiting_closeout_count} awaiting closeout, ${context.stats.neglected_count} not started, ${context.stats.active_count} active, ${context.stats.completed_count} completed projects as of ${formatTimestampIST(context.meta.scrapedAt)}.`;
   const url = `${SITE_URL}/ward/${wardToSlug(context.ward)}`;
 
   return {
@@ -126,7 +126,12 @@ export default function WardReportPage({ params }: WardPageProps) {
                 tone: "text-accent-red",
               },
               {
-                label: "Neglected",
+                label: "Awaiting closeout",
+                value: context.stats.awaiting_closeout_count.toLocaleString("en-IN"),
+                tone: "text-accent-blue",
+              },
+              {
+                label: "Not Started",
                 value: context.stats.neglected_count.toLocaleString("en-IN"),
                 tone: "text-accent-orange",
               },

@@ -129,7 +129,8 @@ Road geometry:
 | Color | Status | Meaning |
 | --- | --- | --- |
 | Red | `overdue` | `In Progress` and past expected end date |
-| Orange | `neglected` | `Not Started` |
+| Blue | `awaiting_closeout` | `In Progress`, past expected end date, and PQC 100%; display: `Awaiting closeout` |
+| Orange | `neglected` | Display: `Not Started`; internal key remains `neglected` |
 | Green | `active` | `In Progress` and not past expected end date |
 | Cyan | `completed` | `Completed` |
 | Yellow | `on_hold` | `On Hold` |

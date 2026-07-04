@@ -129,6 +129,13 @@ export default function ContractorPanel({
                       <span className="text-text-muted">In Progress:</span>{" "}
                       <span className="text-accent-green">{contractor.in_progress_projects}</span>
                     </div>
+                    {contractor.awaiting_closeout_projects > 0 && (
+                      <div className="col-span-2">
+                        <span className="text-accent-blue">
+                          Awaiting closeout: {contractor.awaiting_closeout_projects}
+                        </span>
+                      </div>
+                    )}
                     {contractor.overdue_projects > 0 && (
                       <div className="col-span-2">
                         <span className="font-semibold text-accent-red">
@@ -144,7 +151,7 @@ export default function ContractorPanel({
                     {contractor.not_started_projects > 0 && (
                       <div className="col-span-2">
                         <span className="text-accent-orange">
-                          {contractor.not_started_projects} not started
+                          Not Started: {contractor.not_started_projects}
                         </span>
                       </div>
                     )}

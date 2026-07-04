@@ -1,0 +1,62 @@
+{
+  "generatedAt": "2026-07-04T00:45:00+05:30",
+  "modelUsed": "claude-sonnet-4-5",
+  "tenders": [
+    {
+      "id": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+      "filename": "khernagar-road-no-04-tender.pdf",
+      "pageCount": 32,
+      "title": "Khernagar Road No. 04 Cement Concrete Road Work",
+      "contractor": "M/s NCC Ltd",
+      "contractorRaw": "M/s NCC Ltd. W-421",
+      "estimatedCostRupees": 18500000,
+      "executiveSummary": "Tender summary for cement concrete road work on Khernagar Road no. 04.",
+      "scopeOfWork": "Concrete pavement, allied drainage adjustments, and site restoration.",
+      "keyFacts": {
+        "tender_number": "W-421/HE/2025-26",
+        "tender_title": "Khernagar Road No. 04 Cement Concrete Road Work",
+        "issuing_authority": "Brihanmumbai Municipal Corporation",
+        "contractor_name": "M/s NCC Ltd. W-421",
+        "estimated_cost": 18500000,
+        "earnest_money_deposit": 185000,
+        "completion_period_days": 388,
+        "bid_submission_deadline": "2025-01-01",
+        "work_location": "Khernagar Road no. 04, H/E ward",
+        "key_specifications": [
+          "cement concrete road work",
+          "traffic-safe barricading",
+          "post-work reinstatement"
+        ]
+      },
+      "processedAt": "2026-07-04T00:42:00+05:30"
+    },
+    {
+      "id": "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7",
+      "filename": "post-office-road-rc-tender.pdf",
+      "pageCount": 18,
+      "title": "Post Office Road R/C Ward Improvement Work",
+      "contractor": "M/s BSCPL Infrastructure Ltd",
+      "contractorRaw": "M/s. BSCPL Infrastructure Ltd.",
+      "estimatedCostRupees": 9200000,
+      "executiveSummary": "Tender summary for the R/C ward Post Office Road improvement package.",
+      "scopeOfWork": "Road surface improvement and associated ward-level civil works.",
+      "keyFacts": {
+        "tender_number": "W-447/RC/2025-26",
+        "tender_title": "Post Office Road R/C Ward Improvement Work",
+        "issuing_authority": "Brihanmumbai Municipal Corporation",
+        "contractor_name": "M/s. BSCPL Infrastructure Ltd.",
+        "estimated_cost": 9200000,
+        "earnest_money_deposit": 92000,
+        "completion_period_days": 180,
+        "bid_submission_deadline": "2025-02-01",
+        "work_location": "Post Office Road, R/C ward",
+        "key_specifications": [
+          "road surface improvement",
+          "quality assurance records",
+          "site clearance"
+        ]
+      },
+      "processedAt": "2026-07-04T00:44:00+05:30"
+    }
+  ]
+}

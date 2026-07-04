@@ -15,7 +15,8 @@ interface SearchFilterBarProps {
 
 const DISRUPTION_CHIPS = [
   { key: "overdue", label: "Overdue", color: "bg-accent-red/20 border-accent-red/50 text-accent-red" },
-  { key: "neglected", label: "Neglected", color: "bg-accent-orange/20 border-accent-orange/50 text-accent-orange" },
+  { key: "awaiting_closeout", label: "Awaiting closeout", color: "bg-accent-blue/20 border-accent-blue/50 text-accent-blue" },
+  { key: "neglected", label: "Not Started", color: "bg-accent-orange/20 border-accent-orange/50 text-accent-orange" },
   { key: "active", label: "Active", color: "bg-accent-green/20 border-accent-green/50 text-accent-green" },
   { key: "completed", label: "Completed", color: "bg-accent-cyan/20 border-accent-cyan/50 text-accent-cyan" },
 ] as const;

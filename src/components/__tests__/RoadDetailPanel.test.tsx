@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import RoadDetailPanel from "../RoadDetailPanel";
-import type { Project } from "@/lib/data/types";
+import type { DisruptionStatus, Project } from "@/lib/data/types";
 
 const baseProject: Project = {
   id: "test-road",
@@ -22,12 +22,12 @@ const baseProject: Project = {
   geometryIds: ["road-1"],
 };
 
-function renderPanel(project: Project) {
+function renderPanel(project: Project, disruptionStatus: DisruptionStatus = "active") {
   return render(
     <RoadDetailPanel
       project={project}
       linkedTenders={[]}
-      disruptionStatus="active"
+      disruptionStatus={disruptionStatus}
       daysOverdue={0}
       onClose={vi.fn()}
     />,
@@ -55,5 +55,45 @@ describe("RoadDetailPanel", () => {
 
     expect(screen.queryByText("Ward office of record:")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /@mcgm\.gov\.in/ })).not.toBeInTheDocument();
+  });
+
+  it("explains PQC progress from the timeline block", () => {
+    renderPanel({
+      ...baseProject,
+      timeline: {
+        excavation: { plannedStart: null, plannedEnd: null },
+        ducting: { plannedStart: null, plannedEnd: null },
+        concreting: { plannedStart: null, plannedEnd: null },
+        pqcPercentProgress: 100,
+        pqcCompletedOn: null,
+      },
+    });
+
+    const pqcInfo = screen.getByRole("button", { name: "About PQC progress" });
+    fireEvent.focus(pqcInfo);
+
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Pavement Quality Concrete");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("the actual concrete road surface");
+  });
+
+  it("shows the awaiting closeout badge and administrative closeout note", () => {
+    renderPanel(
+      {
+        ...baseProject,
+        endDate: "2026-07-01",
+        timeline: {
+          excavation: { plannedStart: null, plannedEnd: null },
+          ducting: { plannedStart: null, plannedEnd: null },
+          concreting: { plannedStart: null, plannedEnd: null },
+          pqcPercentProgress: 100,
+          pqcCompletedOn: null,
+        },
+      },
+      "awaiting_closeout",
+    );
+
+    expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
+    expect(screen.getByText(/Concrete laid \(PQC 100%\)/)).toBeInTheDocument();
+    expect(screen.getByText(/not active delay/)).toBeInTheDocument();
   });
 });

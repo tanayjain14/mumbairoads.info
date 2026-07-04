@@ -1,5 +1,5 @@
 import { daysOverdue, deriveDisruption } from "./derive";
-import type { Project } from "./types";
+import type { DisruptionStatus, Project } from "./types";
 
 const BOM = "\uFEFF";
 
@@ -26,7 +26,7 @@ export function projectsToCsv(projects: readonly Project[], currentTodayIST: str
         project.contractorRaw || project.contractor,
         project.ward,
         project.status,
-        deriveDisruption(project, currentTodayIST),
+        disruptionLabel(deriveDisruption(project, currentTodayIST)),
         daysOverdue(project, currentTodayIST),
         project.startDate,
         project.endDate,
@@ -38,6 +38,23 @@ export function projectsToCsv(projects: readonly Project[], currentTodayIST: str
     );
 
   return `${BOM}${[header, ...rows].join("\n")}`;
+}
+
+function disruptionLabel(status: DisruptionStatus): string {
+  switch (status) {
+    case "overdue":
+      return "Overdue";
+    case "awaiting_closeout":
+      return "Awaiting closeout";
+    case "neglected":
+      return "Not Started";
+    case "active":
+      return "Active";
+    case "completed":
+      return "Completed";
+    case "on_hold":
+      return "On Hold";
+  }
 }
 
 function escapeCsv(value: string | number | null | undefined): string {

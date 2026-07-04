@@ -11,7 +11,7 @@ It shows:
 - a "near me" control that finds disrupted roads within 3 km of the user's location
 - contractor-level contractor metrics
 - contractor cost checks from linked tender value and delivered kilometres when tender data exists
-- ward report cards at `/ward/[slug]`
+- ward report cards with factual counts at `/ward/[slug]`
 - a monsoon deadline report at `/monsoon`
 - road detail panels with completion photos and phase timelines where BMC provides them
 - optional tender summaries when `public/data/tenders.json` exists
@@ -78,7 +78,7 @@ npx next build
 npm run lint
 ```
 
-Current expected test count: 101 passing tests.
+Current expected test count: 138 passing tests.
 
 Refresh BMC static data from the current checkout:
 

@@ -3,13 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DataProvenance from "@/components/DataProvenance";
 import ThemeToggle from "@/components/ThemeToggle";
-import { StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
+import { DateText, StatsGrid } from "@/components/report/ReportPrimitives";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
-import { daysOverdue, deriveDisruption, istDateOfInstant } from "@/lib/data/derive";
+import { DAYS_OVERDUE_CAVEAT, daysOverdue, deriveDisruption, istDateOfInstant } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
 import type { ContractorDossier, DisruptionStats, Meta, Project } from "@/lib/data/types";
-import { WARD_GRADE_RULE, wardGrade } from "@/lib/data/ward-grade";
-import type { WardGradeResult, WardLetterGrade } from "@/lib/data/ward-grade";
 import { slugToWard, wardToSlug } from "@/lib/data/ward-slug";
 import { formatTimestampIST } from "@/lib/format";
 
@@ -34,18 +32,9 @@ interface WardReportContext {
   meta: Meta;
   stats: DisruptionStats;
   onHoldCount: number;
-  grade: WardGradeResult;
   lateProjects: LateProject[];
   contractors: ContractorDossier[];
 }
-
-const gradeTone: Record<WardLetterGrade, string> = {
-  A: "border-accent-green/50 bg-accent-green/10 text-accent-green",
-  B: "border-accent-cyan/50 bg-accent-cyan/10 text-accent-cyan",
-  C: "border-accent-yellow/50 bg-accent-yellow/10 text-accent-yellow",
-  D: "border-accent-orange/50 bg-accent-orange/10 text-accent-orange",
-  F: "border-accent-red/50 bg-accent-red/10 text-accent-red",
-};
 
 export function generateStaticParams() {
   const { projects } = loadStaticRoadData();
@@ -112,8 +101,7 @@ export default function WardReportPage({ params }: WardPageProps) {
       </header>
 
       <div className="mx-auto max-w-6xl px-5 py-6 md:px-8 md:py-8">
-        <section className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
-          <GradePanel grade={context.grade} />
+        <section>
           <StatsGrid
             cells={[
               {
@@ -179,36 +167,12 @@ export default function WardReportPage({ params }: WardPageProps) {
   );
 }
 
-function GradePanel({ grade }: { grade: WardGradeResult }) {
-  const scorePercent = `${(grade.score * 100).toFixed(1)}%`;
-
-  return (
-    <section className="border border-border bg-surface-elevated p-5 shadow-ledger">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">Ward Grade</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-text-secondary">{WARD_GRADE_RULE}</p>
-        </div>
-        {grade.grade ? (
-          <div className={`min-w-28 border px-5 py-4 text-center shadow-ledger ${gradeTone[grade.grade]}`}>
-            <div className="font-mono text-5xl font-semibold leading-none">{grade.grade}</div>
-            <div className="mt-2 text-xs font-semibold uppercase tracking-[0.12em]">score {scorePercent}</div>
-          </div>
-        ) : (
-          <div className="min-w-48 border border-border bg-surface px-5 py-4 text-center text-sm font-semibold text-text-secondary shadow-ledger">
-            Not enough data
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
 function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LateProject[]; hiddenCount: number }) {
   return (
     <section className="border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
         <h2 className="text-sm font-extrabold tracking-tight">Late projects</h2>
+        <p className="mt-2 text-xs leading-5 text-text-muted">{DAYS_OVERDUE_CAVEAT}</p>
       </div>
       {lateProjects.length > 0 ? (
         <div className="overflow-x-auto">
@@ -227,7 +191,9 @@ function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LatePr
                   <td className="max-w-72 px-4 py-3 font-medium text-text-primary">{project.roadName}</td>
                   <td className="max-w-64 px-4 py-3 text-text-secondary">{project.contractor}</td>
                   <td className="px-4 py-3 text-right font-mono font-semibold text-accent-red">{project.overdueDays}</td>
-                  <td className="px-4 py-3 text-text-secondary">{formatDate(project.endDate)}</td>
+                  <td className="px-4 py-3 text-text-secondary">
+                    <DateText date={project.endDate} />
+                  </td>
                 </tr>
               ))}
               {hiddenCount > 0 && (
@@ -259,7 +225,11 @@ function ContractorList({ contractors }: { contractors: ContractorDossier[] }) {
             <li key={contractor.name} className="p-4">
               <div className="font-medium leading-5">{contractor.name}</div>
               <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
-                <Metric label="Efficiency" value={`${contractor.efficiency_score}%`} />
+                <Metric
+                  label="On-time rate"
+                  value={formatOnTimeRate(contractor.on_time_rate)}
+                  tone={onTimeRateTone(contractor.on_time_rate)}
+                />
                 <Metric
                   label="Overdue"
                   value={contractor.overdue_projects.toLocaleString("en-IN")}
@@ -307,7 +277,7 @@ function getWardReportContext(slug: string): WardReportContext {
   const contractors = computeDossiers(wardProjects, [], currentTodayIST).sort(
     (a, b) =>
       b.overdue_projects - a.overdue_projects ||
-      a.efficiency_score - b.efficiency_score ||
+      compareOnTimeRate(a.on_time_rate, b.on_time_rate) ||
       b.total_projects - a.total_projects ||
       a.name.localeCompare(b.name)
   );
@@ -318,10 +288,27 @@ function getWardReportContext(slug: string): WardReportContext {
     meta,
     stats,
     onHoldCount,
-    grade: wardGrade(stats),
     lateProjects,
     contractors,
   };
+}
+
+function formatOnTimeRate(rate: number | null): string {
+  return rate === null ? "\u2014" : `${rate}%`;
+}
+
+function onTimeRateTone(rate: number | null): string {
+  if (rate === null) return "text-text-muted";
+  if (rate < 60) return "text-accent-red";
+  if (rate < 85) return "text-accent-orange";
+  return "text-accent-green";
+}
+
+function compareOnTimeRate(a: number | null, b: number | null): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return a - b;
 }
 
 function getReportableWards(projects: readonly Project[]): string[] {

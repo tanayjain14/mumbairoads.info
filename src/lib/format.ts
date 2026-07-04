@@ -20,8 +20,58 @@ export function formatCurrency(amount: number): string {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
 
+const bmcDateFormatter = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "UTC",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+export const MALFORMED_BMC_DATE_LABEL = "N/A (malformed source date)";
+
+export interface FormattedBmcDate {
+  label: string;
+  title?: string;
+  isMalformed: boolean;
+}
+
+export function formatBmcDate(date: string | null): FormattedBmcDate {
+  if (!date) return { label: "N/A", isMalformed: false };
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!match) return malformedBmcDate(date);
+
+  const [, rawYear, rawMonth, rawDay] = match;
+  const year = Number(rawYear);
+  const month = Number(rawMonth);
+  const day = Number(rawDay);
+  const currentYear = new Date().getFullYear();
+
+  if (year < 2015 || year > currentYear + 3) return malformedBmcDate(date);
+
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    parsed.getUTCFullYear() !== year ||
+    parsed.getUTCMonth() !== month - 1 ||
+    parsed.getUTCDate() !== day
+  ) {
+    return malformedBmcDate(date);
+  }
+
+  return { label: bmcDateFormatter.format(parsed), isMalformed: false };
+}
+
 export function bmcImageUrl(imagePath: string): string {
   const normalizedPath = imagePath.replace(/^\/+/, "");
   const encodedPath = normalizedPath.split("/").map(encodeURIComponent).join("/");
   return `https://roads.mcgm.gov.in:3000/${encodedPath}`;
+}
+
+function malformedBmcDate(rawValue: string): FormattedBmcDate {
+  return {
+    label: MALFORMED_BMC_DATE_LABEL,
+    title: rawValue,
+    isMalformed: true,
+  };
 }

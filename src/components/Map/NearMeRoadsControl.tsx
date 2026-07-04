@@ -21,14 +21,13 @@ const GREATER_MUMBAI_BBOX = {
   maxLat: 19.4,
 };
 
-const DISRUPTED_STATUSES = new Set<DisruptionStatus>(["overdue", "neglected", "active"]);
+const DISRUPTED_STATUSES = new Set<DisruptionStatus>(["overdue", "active"]);
 
 const STATUS_META: Record<
-  "overdue" | "neglected" | "active",
+  "overdue" | "active",
   { label: string; colorClass: string; dotClass: string }
 > = {
   overdue: { label: "Overdue", colorClass: "text-accent-red", dotClass: "bg-accent-red" },
-  neglected: { label: "Not Started", colorClass: "text-accent-orange", dotClass: "bg-accent-orange" },
   active: { label: "Active", colorClass: "text-accent-green", dotClass: "bg-accent-green" },
 };
 
@@ -55,7 +54,7 @@ interface NearbyRoad {
   projectId: string;
   roadName: string;
   distanceMeters: number;
-  disruption: "overdue" | "neglected" | "active";
+  disruption: "overdue" | "active";
   overdueDays: number;
   firstCoordinate: LonLat;
 }
@@ -296,7 +295,7 @@ function findNearestDisruptedRoads({
     .slice(0, RESULT_LIMIT);
 }
 
-function isDisruptedStatus(disruption: DisruptionStatus): disruption is "overdue" | "neglected" | "active" {
+function isDisruptedStatus(disruption: DisruptionStatus): disruption is "overdue" | "active" {
   return DISRUPTED_STATUSES.has(disruption);
 }
 

@@ -2,8 +2,9 @@
 
 import type { ContractorDossier } from "@/lib/data/types";
 import { formatCurrency } from "@/lib/format";
+import InfoTip from "@/components/InfoTip";
 
-export type ContractorSort = "overdue" | "efficiency" | "projects" | "volume";
+export type ContractorSort = "overdue" | "onTimeRate" | "projects" | "volume";
 
 interface ContractorPanelProps {
   panelId: string;
@@ -40,7 +41,7 @@ export default function ContractorPanel({
             className="select-control min-h-11 border border-border bg-surface-elevated text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
           >
             <option value="overdue">Sort: Overdue</option>
-            <option value="efficiency">Sort: Efficiency</option>
+            <option value="onTimeRate">Sort: On-time rate</option>
             <option value="projects">Sort: Projects</option>
             <option value="volume">Sort: Volume</option>
           </select>
@@ -96,17 +97,17 @@ export default function ContractorPanel({
                 <div className="pr-2 text-sm font-semibold leading-tight">{contractor.name}</div>
                 <div className="flex-shrink-0 text-right">
                   <div
-                    className={`font-mono text-lg font-semibold ${
-                      contractor.efficiency_score < 30
-                        ? "text-accent-red"
-                        : contractor.efficiency_score < 60
-                          ? "text-accent-orange"
-                          : "text-accent-green"
-                    }`}
+                    className={`font-mono text-lg font-semibold ${onTimeRateTone(contractor.on_time_rate)}`}
                   >
-                    {contractor.efficiency_score}%
+                    {formatOnTimeRate(contractor.on_time_rate)}
                   </div>
-                  <div className="text-xs text-text-muted">efficiency</div>
+                  <div className="flex items-center justify-end gap-1 text-xs text-text-muted">
+                    <span>on-time rate</span>
+                    <InfoTip term="On-time rate">
+                      Of this contractor&apos;s roads that were due (completed + overdue), the share delivered without
+                      going past BMC&apos;s end date. Roads not yet due, not started, or awaiting closeout are not counted.
+                    </InfoTip>
+                  </div>
                 </div>
               </div>
 
@@ -197,4 +198,15 @@ export default function ContractorPanel({
       </div>
     </div>
   );
+}
+
+function formatOnTimeRate(rate: number | null): string {
+  return rate === null ? "\u2014" : `${rate}%`;
+}
+
+function onTimeRateTone(rate: number | null): string {
+  if (rate === null) return "text-text-muted";
+  if (rate < 60) return "text-accent-red";
+  if (rate < 85) return "text-accent-orange";
+  return "text-accent-green";
 }

@@ -187,7 +187,7 @@ export interface ContractorDossier {
   total_length_km: number;
   delivered_km: number;
   in_progress_km: number;
-  efficiency_score: number; // % completed
+  on_time_rate: number | null;
   wards: string[];
   avg_days_overdue: number;
   linked_tenders_count: number;

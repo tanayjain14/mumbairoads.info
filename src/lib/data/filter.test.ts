@@ -125,4 +125,39 @@ describe("applyFilters", () => {
 
     expect(filtered.map((project) => project.id)).toEqual(["missed-monsoon"]);
   });
+
+  it("does not include awaiting-closeout roads in the missed monsoon filter", () => {
+    const awaitingCloseout = {
+      ...projectsFixture[0],
+      id: "closeout-monsoon",
+      roadName: "Closeout Monsoon Road",
+      contractor: "M/s Monsoon Contractor",
+      status: "In Progress",
+      endDate: "2026-05-31",
+      timeline: {
+        excavation: { plannedStart: null, plannedEnd: null },
+        ducting: { plannedStart: null, plannedEnd: null },
+        concreting: { plannedStart: null, plannedEnd: null },
+        pqcPercentProgress: 100,
+        pqcCompletedOn: null,
+      },
+    } satisfies Project;
+    const missed = {
+      ...awaitingCloseout,
+      id: "missed-monsoon",
+      roadName: "Missed Monsoon Road",
+      timeline: {
+        ...awaitingCloseout.timeline,
+        pqcPercentProgress: 99.9,
+      },
+    } satisfies Project;
+
+    const filtered = applyFilters(
+      [awaitingCloseout, missed],
+      { ...defaultFilters, monsoonMissed: true },
+      "2026-06-01"
+    );
+
+    expect(filtered.map((project) => project.id)).toEqual(["missed-monsoon"]);
+  });
 });

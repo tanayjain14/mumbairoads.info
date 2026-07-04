@@ -71,7 +71,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
       value: stats.disruptedKm,
       color: "text-accent-yellow",
       description:
-        "Total kilometres of road currently disrupted: the combined length of active, overdue, and Not Started roads in view.",
+        "Total kilometres of road physically disrupted right now: the combined length of active and overdue works. Roads BMC has not started and roads awaiting closeout are not counted.",
     },
     {
       label: "Contractors",

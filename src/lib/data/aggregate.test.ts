@@ -60,7 +60,7 @@ describe("computeStats", () => {
 
     expect(nonDeletedWithGeometry).toHaveLength(5);
     expect(stats.total_projects).toBe(10);
-    expect(stats.total_disrupted_km).toBe(0.425);
+    expect(stats.total_disrupted_km).toBe(0.38);
   });
 
   it("derives overdue counts and disrupted kilometers from live today", () => {
@@ -81,6 +81,11 @@ describe("computeStats", () => {
         lengthM: 500,
         timeline: timelineWithPqc(100),
       }),
+      projectWith("not-started-road", {
+        status: "Not Started",
+        endDate: "2026-07-01",
+        lengthM: 750,
+      }),
       projectWith("deleted-road", {
         status: "Deleted",
         endDate: "2026-07-01",
@@ -89,10 +94,10 @@ describe("computeStats", () => {
     ];
 
     expect(computeStats(projects, today)).toEqual({
-      total_projects: 3,
+      total_projects: 4,
       overdue_count: 1,
       awaiting_closeout_count: 1,
-      neglected_count: 0,
+      neglected_count: 1,
       active_count: 1,
       completed_count: 0,
       total_disrupted_km: 0.35,
@@ -111,7 +116,7 @@ describe("computeDossiers", () => {
       total_length_km: 0.69,
       delivered_km: 0.69,
       in_progress_km: 0,
-      efficiency_score: 100,
+      on_time_rate: 100,
       wards: ["A", "H/E"],
       linked_tenders_count: 1,
       total_tender_value: 18500000,
@@ -171,6 +176,86 @@ describe("computeDossiers", () => {
       awaiting_closeout_projects: 1,
       avg_days_overdue: 3,
       wards: ["A", "B", "C"],
+    });
+  });
+
+  it("computes on-time rate from completed and derived-overdue projects only", () => {
+    const contractor = "M/s Due Work Builder";
+    const projects = [
+      projectWith("completed-a", {
+        contractor,
+        status: "Completed",
+      }),
+      projectWith("completed-b", {
+        contractor,
+        status: "Completed",
+      }),
+      projectWith("completed-c", {
+        contractor,
+        status: "Completed",
+      }),
+      projectWith("overdue-road", {
+        contractor,
+        status: "In Progress",
+        endDate: "2026-07-01",
+      }),
+      projectWith("active-road", {
+        contractor,
+        status: "In Progress",
+        endDate: "2026-07-04",
+      }),
+      projectWith("not-started-road", {
+        contractor,
+        status: "Not Started",
+      }),
+    ];
+
+    const [dossier] = computeDossiers(projects, [], today);
+
+    expect(dossier.on_time_rate).toBe(75);
+  });
+
+  it("sets on-time rate to null when a contractor has no completed or overdue work", () => {
+    const contractor = "M/s Not Yet Due Builder";
+    const projects = [
+      projectWith("active-road", {
+        contractor,
+        status: "In Progress",
+        endDate: "2026-07-04",
+      }),
+      projectWith("not-started-road", {
+        contractor,
+        status: "Not Started",
+      }),
+    ];
+
+    const [dossier] = computeDossiers(projects, [], today);
+
+    expect(dossier.on_time_rate).toBeNull();
+  });
+
+  it("excludes awaiting-closeout projects from both sides of on-time rate", () => {
+    const contractor = "M/s Closeout Builder";
+    const projects = [
+      projectWith("completed-road", {
+        contractor,
+        status: "Completed",
+      }),
+      projectWith("closeout-road", {
+        contractor,
+        status: "In Progress",
+        endDate: "2026-07-01",
+        timeline: timelineWithPqc(100),
+      }),
+    ];
+
+    const [dossier] = computeDossiers(projects, [], today);
+
+    expect(dossier).toMatchObject({
+      completed_projects: 1,
+      awaiting_closeout_projects: 1,
+      overdue_projects: 0,
+      on_time_rate: 100,
     });
   });
 

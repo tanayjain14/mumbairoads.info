@@ -16,7 +16,7 @@ import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "
 import { applyFilters } from "@/lib/data/filter";
 import { loadDashboardData } from "@/lib/data/load";
 import { formatTimestampIST } from "@/lib/format";
-import type { ContractorDossier, DisruptionStatus, FilterState, Meta, Project, Tender } from "@/lib/data/types";
+import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project, Tender } from "@/lib/data/types";
 import type { ContractorSort } from "@/components/ContractorPanel";
 
 // Dynamic import with SSR disabled - required for Leaflet
@@ -79,6 +79,7 @@ const defaultFilters: FilterState = {
 export default function Dashboard() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [tenders, setTenders] = useState<Tender[]>([]);
+  const [activeTenders, setActiveTenders] = useState<ActiveTender[]>([]);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [loading, setLoading] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -100,6 +101,7 @@ export default function Dashboard() {
         setProjects(data.projects);
         setMeta(data.meta);
         setTenders(data.tenders);
+        setActiveTenders(data.activeTenders);
         setDataError(null);
       })
       .catch((err) => {
@@ -204,11 +206,6 @@ export default function Dashboard() {
       contractors: contractors.length,
     };
   }, [stats, contractors.length]);
-
-  const handleTenderContractorClick = useCallback((name: string) => {
-    setActiveTab("contractors");
-    setFilters((prev) => ({ ...prev, contractor: name }));
-  }, []);
 
   useEffect(() => {
     setSidePanelCollapsedState(document.documentElement.classList.contains("side-panel-collapsed"));
@@ -363,8 +360,7 @@ export default function Dashboard() {
                   onContractorSortChange={setContractorSort}
                   onContractorSelect={setSelectedContractor}
                   onShowAllContractorsChange={setShowAllContractors}
-                  tenders={tenders}
-                  onTenderContractorClick={handleTenderContractorClick}
+                  activeTenders={activeTenders}
                 />
               </SidePanelShell>
             )}
@@ -422,8 +418,7 @@ export default function Dashboard() {
                       onContractorSortChange={setContractorSort}
                       onContractorSelect={setSelectedContractor}
                       onShowAllContractorsChange={setShowAllContractors}
-                      tenders={tenders}
-                      onTenderContractorClick={handleTenderContractorClick}
+                      activeTenders={activeTenders}
                     />
                   </div>
                 </div>
@@ -449,8 +444,7 @@ function DossierPanel({
   onContractorSortChange,
   onContractorSelect,
   onShowAllContractorsChange,
-  tenders,
-  onTenderContractorClick,
+  activeTenders,
 }: {
   idPrefix: string;
   className: string;
@@ -463,8 +457,7 @@ function DossierPanel({
   onContractorSortChange: (sort: ContractorSort) => void;
   onContractorSelect: (name: string | null) => void;
   onShowAllContractorsChange: (show: boolean) => void;
-  tenders: Tender[];
-  onTenderContractorClick: (name: string) => void;
+  activeTenders: ActiveTender[];
 }) {
   const contractorTabId = `${idPrefix}-tab-contractors`;
   const tenderTabId = `${idPrefix}-tab-tenders`;
@@ -518,7 +511,7 @@ function DossierPanel({
         />
       ) : (
         <div role="tabpanel" id={tenderPanelId} aria-labelledby={tenderTabId} className="flex min-h-0 flex-1 flex-col overflow-hidden">
-          <TenderPanel tenders={tenders} onContractorClick={onTenderContractorClick} />
+          <TenderPanel tenders={activeTenders} />
         </div>
       )}
     </aside>

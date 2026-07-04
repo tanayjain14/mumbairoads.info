@@ -1,0 +1,76 @@
+{
+  "scrapedAt": "2026-07-04T15:14:22.035Z",
+  "source": "https://mahatenders.gov.in",
+  "tenders": [
+    {
+      "refNo": "AMC(P)/684",
+      "tenderId": "2026_MCGM_1299887_2",
+      "title": "supply of coldmix for monsoon",
+      "workDescription": "Supply of Cold Mix for filling potholes in the jurisdiction BMC of 26 wards offices for monsoon period of 2026.",
+      "category": "Miscellaneous Works / Supply of Coldmix",
+      "estValueRupees": 30000000,
+      "emdRupees": 300000,
+      "ePublishedDate": "30-Jun-2026 11:00 AM",
+      "closingDate": "06-Jul-2026 04:00 PM",
+      "openingDate": "07-Jul-2026 04:00 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+      "wardHint": null
+    },
+    {
+      "refNo": "PPL at CTS No 50 Village Vikhroli at LBS Marg in N ward",
+      "tenderId": "2026_MCGM_1310585_1",
+      "title": "Operation Maintenance and Management of Public Parking Lot PPL on plot bearing CTS No. 50 50-1 to 7 and 50-35 to 44 of Village Vikhroli at L.B.S. Marg Vikhroli W in N ward. Category B",
+      "workDescription": "Operation Maintenance and Management of Public Parking Lot PPL on plot bearing CTS No. 50 50-1 to 7 and 50-35 to 44 of Village Vikhroli at L.B.S. Marg Vikhroli W in N ward. Category B",
+      "category": "Miscellaneous Services / Pay and Park Services",
+      "estValueRupees": 59603280,
+      "emdRupees": 1192066,
+      "ePublishedDate": "25-Jun-2026 11:00 AM",
+      "closingDate": "06-Jul-2026 04:00 PM",
+      "openingDate": "07-Jul-2026 04:00 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Traffic)",
+      "wardHint": "N"
+    },
+    {
+      "refNo": "AC-215",
+      "tenderId": "2026_MCGM_1313999_1",
+      "title": "AC-215- Attending Pothole-Bad Patches by usingMastic Asphalt Pre-Monsoon, during and post-monsoon on various roads having width more than 9mtrs. in A, B, C, D and E Wards in Zone-I in City Division.",
+      "workDescription": "AC-215- Attending Pothole-Bad Patches by usingMastic Asphalt Pre-Monsoon, during and post-monsoon on various roads having width more than 9mtrs. in A, B, C, D and E Wards in Zone-I in City Division.",
+      "category": "Civil Works - Roads / Attending Pothole-Bad Patches",
+      "estValueRupees": null,
+      "emdRupees": 204000,
+      "ePublishedDate": "04-Jul-2026 11:00 AM",
+      "closingDate": "11-Jul-2026 04:00 PM",
+      "openingDate": "13-Jul-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+      "wardHint": "A/B/C/D/E"
+    },
+    {
+      "refNo": "AC-216",
+      "tenderId": "2026_MCGM_1314001_1",
+      "title": "AC-216- Attending Pothole-Bad Patches by using Mastic Asphalt Pre-Monsoon, during and post-monsoon on various roads having width less than 9 mtrs.-including roads having width less than 6 mtrs. -in A, B, C, D and E Wards in Zone-I in City Division.",
+      "workDescription": "AC-216- Attending Pothole-Bad Patches by using Mastic Asphalt Pre-Monsoon, during and post-monsoon on various roads having width less than 9 mtrs.-including roads having width less than 6 mtrs. -in A, B, C, D and E Wards in Zone-I in City Division.",
+      "category": "Civil Works - Roads / Attending Pothole-Bad Patches",
+      "estValueRupees": 18500000,
+      "emdRupees": 185000,
+      "ePublishedDate": "04-Jul-2026 11:00 AM",
+      "closingDate": "11-Jul-2026 04:00 PM",
+      "openingDate": "13-Jul-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+      "wardHint": "A/B/C/D/E"
+    },
+    {
+      "refNo": "On street pay and park at 21st road and 2nd road Chembur in M west ward",
+      "tenderId": "2026_MCGM_1306818_1",
+      "title": "To Run on Street Pay and Park scheme at 21st and 2nd Road in M-West ward, Category-A for Unreserved category",
+      "workDescription": "To Run on Street Pay and Park scheme at 21st and 2nd Road in M-West ward, Category-A for Unreserved category",
+      "category": "Miscellaneous Services / To Run Pay amd Park scheme",
+      "estValueRupees": 3050664,
+      "emdRupees": 61014,
+      "ePublishedDate": "11-Jun-2026 11:00 AM",
+      "closingDate": "14-Jul-2026 04:00 PM",
+      "openingDate": "15-Jul-2026 04:00 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Traffic)",
+      "wardHint": "M/W"
+    }
+  ]
+}

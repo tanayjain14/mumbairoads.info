@@ -140,8 +140,7 @@ fields).
 
 **Why it matters:** You can see *which* road a contractor is building and whether it's
 late, but not *how much public money* it costs. Cost-per-km comparison across contractors —
-the single most powerful contractor metric — is impossible from the published road data
-alone. (The `contractorName` field even carries a trailing contract/work code like `W-421`,
+a key contractor metric — is impossible from the published road data alone. (The `contractorName` field even carries a trailing contract/work code like `W-421`,
 hinting the money data exists internally keyed to these codes; it is just not published
 alongside the road.)
 
@@ -186,7 +185,7 @@ check of 2,237 projects).
 
 **Why it matters:** Small upstream errors can misattribute a contract to the wrong party.
 Because BMC publishes no corrections mechanism, every downstream user must detect and
-handle these independently — most won't, and will silently repeat the error.
+handle these independently.
 
 ---
 

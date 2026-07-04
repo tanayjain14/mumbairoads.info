@@ -29,7 +29,7 @@ export default function RoadsTableClient({ roads }: RoadsTableClientProps) {
   return (
     <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
-        <h2 className="text-sm font-extrabold tracking-tight">Roads still open</h2>
+        <h2 className="text-sm font-extrabold tracking-tight">Roads BMC lists In Progress</h2>
       </div>
       {roads.length > 0 ? (
         <>

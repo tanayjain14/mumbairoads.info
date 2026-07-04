@@ -72,6 +72,24 @@ describe("SearchFilterBar", () => {
     expect(screen.getByRole("tooltip")).toHaveTextContent("Mumbai's municipal administration");
   });
 
+  it("explains the missed monsoon methodology", () => {
+    render(
+      <SearchFilterBar
+        wards={wards}
+        contractors={contractors}
+        filters={defaultFilters}
+        onFilterChange={vi.fn()}
+      />
+    );
+
+    const monsoonInfo = screen.getByRole("button", { name: "About Missed monsoon" });
+    fireEvent.focus(monsoonInfo);
+
+    expect(screen.getByRole("tooltip")).toHaveTextContent("BMC still lists as In Progress");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("completion photo");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("not counted");
+  });
+
   it("debounces search input and calls onFilterChange after 300ms", async () => {
     const onChange = vi.fn();
     render(

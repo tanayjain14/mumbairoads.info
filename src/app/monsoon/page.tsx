@@ -46,9 +46,9 @@ interface MonsoonReportContext {
 export function generateMetadata(): Metadata {
   const context = getMonsoonReportContext();
   const title = "Monsoon deadline report - Mumbai Roads Monitor";
-  const description = `${context.roads.length.toLocaleString("en-IN")} roads ${
-    context.hasMonsoonArrived ? "missed the monsoon deadline" : "are due before the monsoon"
-  } as of ${formatTimestampIST(context.meta.scrapedAt)}.`;
+  const description = context.hasMonsoonArrived
+    ? `${context.roads.length.toLocaleString("en-IN")} roads BMC still lists as In Progress past the pre-monsoon deadline as of ${formatTimestampIST(context.meta.scrapedAt)}.`
+    : `${context.roads.length.toLocaleString("en-IN")} roads BMC lists as due before the monsoon as of ${formatTimestampIST(context.meta.scrapedAt)}.`;
   const url = `${SITE_URL}/monsoon`;
 
   return {
@@ -89,7 +89,8 @@ export default function MonsoonReportPage() {
               {context.headline}
             </h1>
             <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
-              Roads whose final concrete is laid but which await BMC closeout are not counted.
+              Roads whose BMC records show completion (final concrete done or a completion photo on file) are not
+              counted.
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-text-secondary">{context.summary}</p>
           </div>
@@ -108,16 +109,16 @@ export default function MonsoonReportPage() {
           valueSize="lg"
           cells={[
             {
-              label: context.hasMonsoonArrived ? "Missed deadline" : "Due by deadline",
+              label: context.hasMonsoonArrived ? "BMC-listed roads" : "Due before monsoon",
               value: context.roads.length.toLocaleString("en-IN"),
               tone: "text-civic",
             },
             {
-              label: "Total km",
+              label: "BMC-listed km",
               value: context.totalKm.toFixed(1),
             },
             {
-              label: "Wards affected",
+              label: "Wards listed",
               value: context.wardsAffected.toLocaleString("en-IN"),
               tone: "text-accent-red",
             },
@@ -205,11 +206,11 @@ function getMonsoonReportContext(): MonsoonReportContext {
     .sort((a, b) => b.overdueDays - a.overdueDays || a.roadName.localeCompare(b.roadName));
   const count = roads.length.toLocaleString("en-IN");
   const headline = hasMonsoonArrived
-    ? `${count} roads were still under work when the monsoon arrived`
-    : `${count} roads due before the monsoon are still under work`;
+    ? `${count} roads BMC still lists as In Progress past the pre-monsoon deadline`
+    : `${count} roads BMC lists as due before the monsoon`;
   const summary = hasMonsoonArrived
-    ? `BMC listed these In Progress roads with end dates on or before ${deadlineLabel}, before this year's monsoon.`
-    : `The ${deadlineLabel} deadline has not passed in the scraped data yet; this page shows In Progress roads due before the monsoon.`;
+    ? `BMC lists these In Progress roads with end dates on or before ${deadlineLabel}, and BMC's records do not yet show completion evidence.`
+    : `The ${deadlineLabel} deadline has not passed in the scraped data yet; this page shows roads BMC lists as In Progress and due before the monsoon, excluding roads whose records already show completion.`;
 
   return {
     meta,
@@ -224,7 +225,7 @@ function getMonsoonReportContext(): MonsoonReportContext {
 }
 
 function isDueBeforeMonsoon(
-  project: Pick<Project, "status" | "endDate" | "timeline">,
+  project: Pick<Project, "status" | "endDate" | "imagePath" | "timeline">,
   deadline: string,
   currentTodayIST: string
 ): boolean {

@@ -20,7 +20,6 @@ function dossierWith(name: string, overrides: Partial<ContractorDossier> = {}): 
     avg_days_overdue: 0,
     linked_tenders_count: 0,
     total_tender_value: 0,
-    cost_per_km_rupees: null,
     ...overrides,
   };
 }

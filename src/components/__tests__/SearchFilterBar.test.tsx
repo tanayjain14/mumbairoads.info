@@ -39,7 +39,7 @@ describe("SearchFilterBar", () => {
     expect(screen.getByText("Not Started")).toBeInTheDocument();
     expect(screen.getByText("Active")).toBeInTheDocument();
     expect(screen.getByText("Completed")).toBeInTheDocument();
-    expect(screen.getByText("Missed monsoon deadline")).toBeInTheDocument();
+    expect(screen.getByText("Past monsoon deadline")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Monsoon report" })).toHaveAttribute("href", "/monsoon");
 
     // Ward dropdown
@@ -82,7 +82,7 @@ describe("SearchFilterBar", () => {
       />
     );
 
-    const monsoonInfo = screen.getByRole("button", { name: "About Missed monsoon" });
+    const monsoonInfo = screen.getByRole("button", { name: "About Past monsoon deadline" });
     fireEvent.focus(monsoonInfo);
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("BMC still lists as In Progress");
@@ -209,7 +209,7 @@ describe("SearchFilterBar", () => {
       />
     );
 
-    fireEvent.click(screen.getByText("Missed monsoon (87)"));
+    fireEvent.click(screen.getByText("Past monsoon deadline (87)"));
     expect(onChange).toHaveBeenCalledWith({
       ...defaultFilters,
       monsoonMissed: true,
@@ -340,7 +340,7 @@ describe("SearchFilterBar", () => {
     const neglectedBtn = screen.getByText("Not Started");
     expect(neglectedBtn).toHaveAttribute("aria-pressed", "false");
 
-    const monsoonBtn = screen.getByText("Missed monsoon deadline");
+    const monsoonBtn = screen.getByText("Past monsoon deadline");
     expect(monsoonBtn).toHaveAttribute("aria-pressed", "true");
   });
 });

@@ -114,17 +114,24 @@ export default function SearchFilterBar({
                 </button>
               );
             })}
-            <button
-              onClick={toggleMonsoonMissed}
-              aria-pressed={filters.monsoonMissed}
-              className={`min-h-11 border px-3 py-2 text-xs font-semibold transition-colors ${
-                filters.monsoonMissed
-                  ? "border-civic/50 bg-civic/10 text-civic"
-                  : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
-              }`}
-            >
-              {monsoonLabel}
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={toggleMonsoonMissed}
+                aria-pressed={filters.monsoonMissed}
+                className={`min-h-11 border px-3 py-2 text-xs font-semibold transition-colors ${
+                  filters.monsoonMissed
+                    ? "border-civic/50 bg-civic/10 text-civic"
+                    : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
+                }`}
+              >
+                {monsoonLabel}
+              </button>
+              <InfoTip term="Missed monsoon">
+                Roads BMC still lists as In Progress whose end date fell on or before 31 May - the pre-monsoon
+                deadline. Roads whose BMC records already show completion (PQC done or a completion photo) are not
+                counted.
+              </InfoTip>
+            </div>
             <Link
               href="/monsoon"
               className="inline-flex min-h-11 items-center border border-border bg-paper px-3 py-2 text-xs font-semibold text-civic shadow-ledger transition-colors hover:border-civic hover:bg-surface"

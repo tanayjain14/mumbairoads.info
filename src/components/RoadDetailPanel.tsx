@@ -4,11 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import InfoTip from "@/components/InfoTip";
-import { DAYS_OVERDUE_CAVEAT } from "@/lib/data/derive";
+import { bmcCompletionEvidenceLabels, DAYS_OVERDUE_CAVEAT } from "@/lib/data/derive";
 import { wardOffice } from "@/lib/data/ward-offices";
 import { wardToSlug } from "@/lib/data/ward-slug";
 import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline, Tender } from "@/lib/data/types";
-import { bmcImageUrl, formatBmcDate, formatCurrency } from "@/lib/format";
+import {
+  bmcImageUrl,
+  formatBmcDate,
+  formatCurrency,
+  hasInconsistentBmcDateRange,
+  INCONSISTENT_BMC_DATE_RANGE_LABEL,
+} from "@/lib/format";
 
 interface RoadDetailPanelProps {
   project: Project;
@@ -50,6 +56,8 @@ export default function RoadDetailPanel({
 }: RoadDetailPanelProps) {
   const badge = getDisruptionBadge(disruptionStatus);
   const office = wardOffice(project.ward);
+  const hasInconsistentDates = hasInconsistentBmcDateRange(project.startDate, project.endDate);
+  const completionEvidence = bmcCompletionEvidenceLabels(project);
   const wardValue = project.ward ? (
     <Link
       href={`/ward/${wardToSlug(project.ward)}`}
@@ -109,11 +117,19 @@ export default function RoadDetailPanel({
             <DetailRow label="BMC Status" value={project.status} />
             <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />
             <DetailRow label="Start Date" value={<BmcDateText date={project.startDate} />} />
-            <DetailRow label="Expected End" value={<BmcDateText date={project.endDate} />} />
+            <DetailRow
+              label="Expected End"
+              value={
+                <span className="inline-flex flex-col items-end gap-1">
+                  <BmcDateText date={project.endDate} />
+                  {hasInconsistentDates && <BmcDateRangeFlag />}
+                </span>
+              }
+            />
             {disruptionStatus === "awaiting_closeout" && (
               <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
-                Concrete laid (PQC 100%); BMC still lists this In Progress — likely an administrative closeout lag,
-                not active delay.
+                BMC&apos;s records show this road finished ({formatEvidenceList(completionEvidence)}) while its status
+                remains In Progress - counted as awaiting closeout, not delay.
               </div>
             )}
           </div>
@@ -191,6 +207,9 @@ export default function RoadDetailPanel({
                   </div>
                   {tender.executiveSummary && (
                     <div className="text-xs text-text-secondary mt-2 leading-relaxed">
+                      <div className="mb-1 font-semibold uppercase tracking-[0.12em] text-text-muted">
+                        AI-generated summary
+                      </div>
                       {tender.executiveSummary}
                     </div>
                   )}
@@ -207,7 +226,7 @@ export default function RoadDetailPanel({
 function CompletionPhoto({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
 
-  if (project.status !== "Completed" || !project.imagePath || failed) {
+  if (!project.imagePath || failed) {
     return null;
   }
 
@@ -324,6 +343,14 @@ function BmcDateText({ date }: { date: string | null }) {
   const formatted = formatBmcDate(date);
 
   return <span title={formatted.title}>{formatted.label}</span>;
+}
+
+function BmcDateRangeFlag() {
+  return <span className="text-[11px] leading-4 text-text-muted">{INCONSISTENT_BMC_DATE_RANGE_LABEL}</span>;
+}
+
+function formatEvidenceList(labels: string[]): string {
+  return labels.length > 0 ? labels.join("; ") : "completion evidence";
 }
 
 function formatPercent(value: number): string {

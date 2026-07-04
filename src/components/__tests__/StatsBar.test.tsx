@@ -142,6 +142,16 @@ describe("StatsBar", () => {
     expect(toggle).not.toHaveBeenCalled();
   });
 
+  it("explains all three awaiting-closeout evidence signals", () => {
+    render(<StatsBar stats={baseStats} />);
+
+    fireEvent.focus(screen.getByRole("button", { name: "About Awaiting closeout" }));
+
+    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC completion date");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("completion photo");
+  });
+
   it("marks a disruption card as pressed when active", () => {
     const toggle = vi.fn();
     render(

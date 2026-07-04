@@ -260,7 +260,7 @@ function RoadsLayer({
         currentTodayIST={currentTodayIST}
         onProjectSelect={onProjectSelect}
       />
-      <div ref={roadsLoadedControlRef} className="leaflet-bottom leaflet-right mb-8 mr-3">
+      <div ref={roadsLoadedControlRef} className="roads-loaded-control leaflet-bottom leaflet-right mb-8 mr-3">
         <div className="leaflet-control map-control-card px-3 py-2 font-mono text-xs text-text-muted">
           {filteredRoadsData.features.length.toLocaleString("en-IN")} road segments shown
         </div>

@@ -17,6 +17,7 @@ interface InfoTipProps {
   term: string;
   children?: ReactNode;
   content?: ReactNode;
+  hitArea?: "default" | "compact";
 }
 
 interface TooltipPosition {
@@ -28,7 +29,12 @@ const GAP_PX = 8;
 const VIEWPORT_MARGIN_PX = 12;
 const FALLBACK_TOOLTIP_WIDTH_PX = 288;
 
-export default function InfoTip({ term, children, content }: InfoTipProps) {
+const HIT_AREA_CLASS = {
+  default: "-m-3.5 h-11 w-11",
+  compact: "-m-1.5 h-7 w-7",
+} as const;
+
+export default function InfoTip({ term, children, content, hitArea = "default" }: InfoTipProps) {
   const tooltipId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
@@ -183,7 +189,7 @@ export default function InfoTip({ term, children, content }: InfoTipProps) {
         type="button"
         aria-label={`About ${term}`}
         aria-describedby={isOpen ? tooltipId : undefined}
-        className="relative -m-3.5 inline-flex h-11 w-11 shrink-0 items-center justify-center normal-case tracking-normal text-text-muted transition-colors hover:text-civic focus-visible:text-civic"
+        className={`relative inline-flex shrink-0 items-center justify-center normal-case tracking-normal text-text-muted transition-colors hover:text-civic focus-visible:text-civic ${HIT_AREA_CLASS[hitArea]}`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onFocus={handleFocus}

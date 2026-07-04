@@ -29,7 +29,7 @@ describe("projectsToCsv", () => {
     expect(csv).toContain("\"M/s Example, \"\"Infra\"\" Ltd\"");
   });
 
-  it("adds derived disruption and days overdue columns", () => {
+  it("adds derived disruption display labels and days overdue columns", () => {
     const project: Project = {
       ...projectsFixture[0],
       status: "In Progress",
@@ -38,7 +38,38 @@ describe("projectsToCsv", () => {
 
     const csv = projectsToCsv([project], today);
 
-    expect(csv.split("\n")[1]).toContain(",In Progress,overdue,3,");
+    expect(csv.split("\n")[1]).toContain(",In Progress,Overdue,3,");
+  });
+
+  it("exports Awaiting closeout with zero days overdue", () => {
+    const project: Project = {
+      ...projectsFixture[0],
+      status: "In Progress",
+      endDate: "2026-07-01",
+      timeline: {
+        excavation: { plannedStart: null, plannedEnd: null },
+        ducting: { plannedStart: null, plannedEnd: null },
+        concreting: { plannedStart: null, plannedEnd: null },
+        pqcPercentProgress: 100,
+        pqcCompletedOn: null,
+      },
+    };
+
+    const csv = projectsToCsv([project], today);
+
+    expect(csv.split("\n")[1]).toContain(",In Progress,Awaiting closeout,0,");
+  });
+
+  it("exports Not Started for the internal neglected status", () => {
+    const project: Project = {
+      ...projectsFixture[0],
+      status: "Not Started",
+      startDate: null,
+    };
+
+    const csv = projectsToCsv([project], today);
+
+    expect(csv.split("\n")[1]).toContain(",Not Started,Not Started,0,");
   });
 
   it("excludes Deleted projects while source data still includes them", () => {

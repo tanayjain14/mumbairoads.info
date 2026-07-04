@@ -1,6 +1,7 @@
 import type { DisruptionStatus, Project } from "./types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+type DisruptionProject = Pick<Project, "status" | "endDate" | "timeline">;
 
 const istDateFormatter = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata",
@@ -23,7 +24,7 @@ export function istDateOfInstant(iso: string): string {
 }
 
 export function deriveDisruption(
-  project: Pick<Project, "status" | "endDate">,
+  project: DisruptionProject,
   currentTodayIST: string
 ): DisruptionStatus {
   switch (project.status) {
@@ -32,9 +33,11 @@ export function deriveDisruption(
     case "On Hold":
       return "on_hold";
     case "Not Started":
+      // Keep the historical internal key; display as "Not Started" because BMC publishes no start dates.
       return "neglected";
     case "In Progress":
-      return project.endDate && project.endDate < currentTodayIST ? "overdue" : "active";
+      if (!project.endDate || project.endDate >= currentTodayIST) return "active";
+      return project.timeline?.pqcPercentProgress === 100 ? "awaiting_closeout" : "overdue";
     case "Deleted":
       // Callers must exclude Deleted projects; this is only a defensive exhaustive fallback.
       return "on_hold";
@@ -46,13 +49,13 @@ export function monsoonDeadline(year: number): string {
 }
 
 export function missedMonsoonDeadline(
-  project: Pick<Project, "status" | "endDate">,
+  project: DisruptionProject,
   currentTodayIST: string
 ): boolean {
   const deadline = monsoonDeadline(Number(currentTodayIST.slice(0, 4)));
 
   return (
-    project.status === "In Progress" &&
+    deriveDisruption(project, currentTodayIST) === "overdue" &&
     currentTodayIST > deadline &&
     project.endDate !== null &&
     project.endDate <= deadline
@@ -60,10 +63,10 @@ export function missedMonsoonDeadline(
 }
 
 export function daysOverdue(
-  project: Pick<Project, "status" | "endDate">,
+  project: DisruptionProject,
   currentTodayIST: string
 ): number {
-  if (project.status !== "In Progress" || !project.endDate || project.endDate >= currentTodayIST) {
+  if (deriveDisruption(project, currentTodayIST) !== "overdue" || !project.endDate) {
     return 0;
   }
 

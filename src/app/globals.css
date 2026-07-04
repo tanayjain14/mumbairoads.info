@@ -15,6 +15,7 @@
   --color-civic: 223 120 165;
   --color-accent-blue: 133 166 214;
   --color-status-overdue: 255 83 71;
+  --color-status-awaiting-closeout: 106 169 224;
   --color-status-neglected: 255 154 47;
   --color-status-active: 61 220 132;
   --color-status-completed: 95 138 134;
@@ -34,6 +35,7 @@
   --accent-civic: rgb(var(--color-civic));
   --accent-blue: rgb(var(--color-accent-blue));
   --status-overdue: rgb(var(--color-status-overdue));
+  --status-awaiting-closeout: rgb(var(--color-status-awaiting-closeout));
   --status-neglected: rgb(var(--color-status-neglected));
   --status-active: rgb(var(--color-status-active));
   --status-completed: rgb(var(--color-status-completed));
@@ -69,6 +71,7 @@ html.light {
   --color-civic: 183 67 121;
   --color-accent-blue: 47 95 156;
   --color-status-overdue: 201 47 42;
+  --color-status-awaiting-closeout: 47 111 176;
   --color-status-neglected: 185 85 0;
   --color-status-active: 17 122 65;
   --color-status-completed: 47 118 114;

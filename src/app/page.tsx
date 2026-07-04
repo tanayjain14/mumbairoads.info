@@ -126,14 +126,27 @@ export default function Dashboard() {
     [projects, filters, currentTodayIST]
   );
 
+  const { search, ward, contractor } = filters;
+  const dossierProjects = useMemo(() => {
+    const dossierFilters: FilterState = {
+      search,
+      disruptions: [],
+      ward,
+      contractor,
+      monsoonMissed: false,
+    };
+
+    return applyFilters(projects, dossierFilters, currentTodayIST);
+  }, [projects, search, ward, contractor, currentTodayIST]);
+
   const stats = useMemo(
     () => computeStats(filteredProjects, currentTodayIST),
     [filteredProjects, currentTodayIST]
   );
 
   const contractors = useMemo(
-    () => computeDossiers(filteredProjects, tenders, currentTodayIST),
-    [filteredProjects, tenders, currentTodayIST]
+    () => computeDossiers(dossierProjects, tenders, currentTodayIST),
+    [dossierProjects, tenders, currentTodayIST]
   );
 
   const projectById = useMemo(() => {

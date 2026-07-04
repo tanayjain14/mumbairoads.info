@@ -40,3 +40,12 @@ next-env.d.ts
 
 # Data files (large PDFs)
 /data/tenders/*.pdf
+.env*
+
+# Local tooling (agent skills, Claude Code local state)
+.agents/
+.claude/
+skills-lock.json
+
+# Tender data pending real road tenders (M1-F3)
+public/data/tenders.json

@@ -3,15 +3,14 @@ import Link from "next/link";
 import DataProvenance from "@/components/DataProvenance";
 import ThemeToggle from "@/components/ThemeToggle";
 import { StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
+import RoadsTableClient from "./RoadsTableClient";
 import { daysOverdue, istDateOfInstant, missedMonsoonDeadline, monsoonDeadline } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
 import type { Meta, Project } from "@/lib/data/types";
-import { wardToSlug } from "@/lib/data/ward-slug";
 import { formatTimestampIST } from "@/lib/format";
 
 const SITE_URL = "https://mumbairoadsmonitor.vercel.app";
 const CONTRACTOR_LIMIT = 10;
-const ROAD_LIMIT = 30;
 
 export const dynamic = "force-static";
 
@@ -67,8 +66,6 @@ export function generateMetadata(): Metadata {
 
 export default function MonsoonReportPage() {
   const context = getMonsoonReportContext();
-  const visibleRoads = context.roads.slice(0, ROAD_LIMIT);
-  const hiddenRoads = context.roads.length - visibleRoads.length;
 
   return (
     <main className="min-h-[100dvh] bg-background text-text-primary">
@@ -119,7 +116,7 @@ export default function MonsoonReportPage() {
 
         <section className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
           <ContractorTable contractors={context.contractors.slice(0, CONTRACTOR_LIMIT)} />
-          <RoadsTable roads={visibleRoads} hiddenCount={hiddenRoads} />
+          <RoadsTableClient roads={context.roads} />
         </section>
 
         <footer className="mt-8 space-y-4 border-t-2 border-border pt-5">
@@ -137,7 +134,7 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
   return (
     <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
-        <h2 className="text-sm font-extrabold tracking-tight">Worst contractors</h2>
+        <h2 className="text-sm font-extrabold tracking-tight">Contractor performance</h2>
       </div>
       {contractors.length > 0 ? (
         <div className="overflow-x-auto">
@@ -177,67 +174,6 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
   );
 }
 
-function RoadsTable({ roads, hiddenCount }: { roads: MonsoonProject[]; hiddenCount: number }) {
-  return (
-    <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
-      <div className="border-b border-border bg-surface p-4">
-        <h2 className="text-sm font-extrabold tracking-tight">Roads still open</h2>
-      </div>
-      {roads.length > 0 ? (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[600px] table-fixed text-left text-sm">
-            <colgroup>
-              <col className="w-[34%]" />
-              <col className="w-[14%]" />
-              <col className="w-[32%]" />
-              <col className="w-[20%]" />
-            </colgroup>
-            <thead className="border-b border-border bg-paper text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-              <tr>
-                <th className="px-4 py-3 font-medium">Road</th>
-                <th className="px-4 py-3 font-medium">Ward</th>
-                <th className="px-4 py-3 font-medium">Contractor</th>
-                <th className="px-4 py-3 text-right font-medium">Days overdue</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {roads.map((road) => (
-                <tr key={road.id} className="align-top">
-                  <td className="break-words px-4 py-3 font-medium text-text-primary">{road.roadName}</td>
-                  <td className="px-4 py-3 text-text-secondary">{formatWard(road.ward)}</td>
-                  <td className="break-words px-4 py-3 text-text-secondary">{road.contractor}</td>
-                  <td className="px-4 py-3 text-right font-mono font-semibold text-accent-red">
-                    {road.overdueDays}
-                  </td>
-                </tr>
-              ))}
-              {hiddenCount > 0 && (
-                <tr>
-                  <td className="px-4 py-3 text-text-muted" colSpan={4}>
-                    +{hiddenCount.toLocaleString("en-IN")} more roads
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="p-5 text-sm text-text-muted">No roads match this monsoon deadline view.</div>
-      )}
-    </section>
-  );
-}
-
-function formatWard(ward: string | null) {
-  if (!ward) return <span>Unavailable</span>;
-
-  return (
-    <Link href={`/ward/${wardToSlug(ward)}`} className="font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary">
-      {ward}
-    </Link>
-  );
-}
-
 function getMonsoonReportContext(): MonsoonReportContext {
   const { projects, meta } = loadStaticRoadData();
   const currentTodayIST = istDateOfInstant(meta.scrapedAt);
@@ -268,7 +204,7 @@ function getMonsoonReportContext(): MonsoonReportContext {
     headline,
     summary,
     roads,
-    contractors: getWorstContractors(roads),
+    contractors: getContractorPerformance(roads),
     totalKm: sumKm(roads),
     wardsAffected: new Set(roads.map((road) => road.ward).filter(Boolean)).size,
   };
@@ -278,7 +214,7 @@ function isDueBeforeMonsoon(project: Pick<Project, "status" | "endDate">, deadli
   return project.status === "In Progress" && project.endDate !== null && project.endDate <= deadline;
 }
 
-function getWorstContractors(roads: readonly MonsoonProject[]): ContractorDeadlineRow[] {
+function getContractorPerformance(roads: readonly MonsoonProject[]): ContractorDeadlineRow[] {
   const rows = new Map<string, { totalM: number; totalDaysOverdue: number; count: number }>();
 
   for (const road of roads) {

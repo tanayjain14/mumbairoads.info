@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-07-04T15:14:22.035Z",
+  "scrapedAt": "2026-07-04T15:29:38.699Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
     {
@@ -15,20 +15,6 @@
       "openingDate": "07-Jul-2026 04:00 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
       "wardHint": null
-    },
-    {
-      "refNo": "PPL at CTS No 50 Village Vikhroli at LBS Marg in N ward",
-      "tenderId": "2026_MCGM_1310585_1",
-      "title": "Operation Maintenance and Management of Public Parking Lot PPL on plot bearing CTS No. 50 50-1 to 7 and 50-35 to 44 of Village Vikhroli at L.B.S. Marg Vikhroli W in N ward. Category B",
-      "workDescription": "Operation Maintenance and Management of Public Parking Lot PPL on plot bearing CTS No. 50 50-1 to 7 and 50-35 to 44 of Village Vikhroli at L.B.S. Marg Vikhroli W in N ward. Category B",
-      "category": "Miscellaneous Services / Pay and Park Services",
-      "estValueRupees": 59603280,
-      "emdRupees": 1192066,
-      "ePublishedDate": "25-Jun-2026 11:00 AM",
-      "closingDate": "06-Jul-2026 04:00 PM",
-      "openingDate": "07-Jul-2026 04:00 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Traffic)",
-      "wardHint": "N"
     },
     {
       "refNo": "AC-215",
@@ -57,20 +43,6 @@
       "openingDate": "13-Jul-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
       "wardHint": "A/B/C/D/E"
-    },
-    {
-      "refNo": "On street pay and park at 21st road and 2nd road Chembur in M west ward",
-      "tenderId": "2026_MCGM_1306818_1",
-      "title": "To Run on Street Pay and Park scheme at 21st and 2nd Road in M-West ward, Category-A for Unreserved category",
-      "workDescription": "To Run on Street Pay and Park scheme at 21st and 2nd Road in M-West ward, Category-A for Unreserved category",
-      "category": "Miscellaneous Services / To Run Pay amd Park scheme",
-      "estValueRupees": 3050664,
-      "emdRupees": 61014,
-      "ePublishedDate": "11-Jun-2026 11:00 AM",
-      "closingDate": "14-Jul-2026 04:00 PM",
-      "openingDate": "15-Jul-2026 04:00 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Traffic)",
-      "wardHint": "M/W"
     }
   ]
 }

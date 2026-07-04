@@ -7,13 +7,15 @@ import SearchFilterBar from "@/components/SearchFilterBar";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
 import TenderPanel from "@/components/TenderPanel";
 import DataProvenance from "@/components/DataProvenance";
+import ContractorPanel from "@/components/ContractorPanel";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
 import { applyFilters } from "@/lib/data/filter";
 import { loadDashboardData } from "@/lib/data/load";
-import { formatCurrency, formatTimestampIST } from "@/lib/format";
+import { formatTimestampIST } from "@/lib/format";
 import type { ContractorDossier, DisruptionStatus, FilterState, Meta, Project, Tender } from "@/lib/data/types";
+import type { ContractorSort } from "@/components/ContractorPanel";
 
 // Dynamic import with SSR disabled - required for Leaflet
 const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
@@ -29,7 +31,6 @@ const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
 });
 
 type SidePanelTab = "contractors" | "tenders";
-type ContractorSort = "overdue" | "efficiency" | "projects" | "volume";
 
 const defaultFilters: FilterState = {
   search: "",
@@ -436,173 +437,6 @@ function DossierPanel({
         </div>
       )}
     </aside>
-  );
-}
-
-function ContractorPanel({
-  panelId,
-  labelledBy,
-  sortedContractors,
-  selectedContractor,
-  showAllContractors,
-  contractorSort,
-  onContractorSortChange,
-  onContractorSelect,
-  onShowAllContractorsChange,
-}: {
-  panelId: string;
-  labelledBy: string;
-  sortedContractors: ContractorDossier[];
-  selectedContractor: string | null;
-  showAllContractors: boolean;
-  contractorSort: ContractorSort;
-  onContractorSortChange: (sort: ContractorSort) => void;
-  onContractorSelect: (name: string | null) => void;
-  onShowAllContractorsChange: (show: boolean) => void;
-}) {
-  return (
-    <div role="tabpanel" id={panelId} aria-labelledby={labelledBy} className="flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="border-b border-border bg-surface px-4 py-3">
-        <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-extrabold tracking-tight">Contractor dossiers</h2>
-          <select
-            value={contractorSort}
-            onChange={(e) => onContractorSortChange(e.target.value as ContractorSort)}
-            aria-label="Sort contractors"
-            className="min-h-11 border border-border bg-surface-elevated px-2 text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
-          >
-            <option value="overdue">Sort: Overdue</option>
-            <option value="efficiency">Sort: Efficiency</option>
-            <option value="projects">Sort: Projects</option>
-            <option value="volume">Sort: Volume</option>
-          </select>
-        </div>
-        <p className="text-text-muted text-xs mt-1">
-          {sortedContractors.length} contractors. Click to expand details.
-        </p>
-      </div>
-      <div className="flex-1 space-y-3 overflow-y-auto bg-paper p-4">
-        {(showAllContractors ? sortedContractors : sortedContractors.slice(0, 10)).map((c) => {
-          const summaryFragments: string[] = [];
-
-          if (c.total_tender_value > 0) {
-            const costPerKm =
-              c.cost_per_km_rupees !== null ? ` (\u20b9/km: ${formatCurrency(c.cost_per_km_rupees)})` : "";
-            summaryFragments.push(`${formatCurrency(c.total_tender_value)} in linked tenders${costPerKm}`);
-          }
-          if (c.delivered_km > 0) {
-            summaryFragments.push(`${c.delivered_km} km delivered`);
-          }
-          if (c.overdue_projects > 0 && c.avg_days_overdue > 0) {
-            summaryFragments.push(
-              `${c.overdue_projects} project${c.overdue_projects !== 1 ? "s" : ""} late by avg ${c.avg_days_overdue} days`
-            );
-          }
-
-          return (
-            <div
-              key={c.name}
-              role="button"
-              tabIndex={0}
-              aria-expanded={selectedContractor === c.name}
-              className={`pressable cursor-pointer border bg-surface-elevated p-4 shadow-ledger transition-colors hover:border-civic ${
-                c.overdue_projects > 0 ? "border-accent-red/30" : "border-border"
-              }`}
-              onClick={() => onContractorSelect(c.name === selectedContractor ? null : c.name)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onContractorSelect(c.name === selectedContractor ? null : c.name);
-                }
-              }}
-            >
-              <div className="flex items-start justify-between">
-                <div className="pr-2 text-sm font-semibold leading-tight">{c.name}</div>
-                <div className="text-right flex-shrink-0">
-                  <div className={`font-mono text-lg font-semibold ${c.efficiency_score < 30 ? "text-accent-red" : c.efficiency_score < 60 ? "text-accent-orange" : "text-accent-green"}`}>
-                    {c.efficiency_score}%
-                  </div>
-                  <div className="text-xs text-text-muted">efficiency</div>
-                </div>
-              </div>
-
-              {selectedContractor === c.name && (
-                <div className="mt-3 space-y-2 border-t border-border-muted pt-3">
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div>
-                      <span className="text-text-muted">Volume:</span>{" "}
-                      <span className="text-text-secondary">{c.total_length_km} km</span>
-                    </div>
-                    <div>
-                      <span className="text-text-muted">Projects:</span>{" "}
-                      <span className="text-text-secondary">{c.total_projects}</span>
-                    </div>
-                    <div>
-                      <span className="text-text-muted">Completed:</span>{" "}
-                      <span className="text-accent-green">{c.completed_projects}</span>
-                    </div>
-                    <div>
-                      <span className="text-text-muted">In Progress:</span>{" "}
-                      <span className="text-accent-green">{c.in_progress_projects}</span>
-                    </div>
-                    {c.overdue_projects > 0 && (
-                      <div className="col-span-2">
-                        <span className="text-accent-red font-semibold">
-                          {c.overdue_projects} OVERDUE
-                        </span>
-                        {c.avg_days_overdue > 0 && (
-                          <span className="text-text-muted ml-1">
-                            (avg {c.avg_days_overdue} days late)
-                          </span>
-                        )}
-                      </div>
-                    )}
-                    {c.not_started_projects > 0 && (
-                      <div className="col-span-2">
-                        <span className="text-accent-orange">
-                          {c.not_started_projects} not started
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="text-xs text-text-muted">
-                    Wards: {c.wards.slice(0, 5).join(", ")}{c.wards.length > 5 ? ` +${c.wards.length - 5} more` : ""}
-                  </div>
-                  {c.linked_tenders_count > 0 && (
-                    <div className="border-t border-border-muted pt-2">
-                      <span className="text-xs font-semibold text-civic">
-                        {c.linked_tenders_count} linked tender{c.linked_tenders_count !== 1 ? "s" : ""}
-                      </span>
-                      {c.total_tender_value > 0 && (
-                        <span className="text-xs text-text-muted ml-1">
-                          (total value: {formatCurrency(c.total_tender_value)})
-                        </span>
-                      )}
-                    </div>
-                  )}
-                  {summaryFragments.length > 0 && (
-                    <div className="border-t border-border-muted pt-2">
-                      <div className="text-xs font-semibold text-text-secondary">Responsibility</div>
-                      <div className="text-xs text-text-muted mt-1">
-                        {summaryFragments.join(" \u00b7 ")}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          );
-        })}
-        {sortedContractors.length > 10 && (
-          <button
-            onClick={() => onShowAllContractorsChange(!showAllContractors)}
-            className="pressable min-h-11 w-full border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-text-muted shadow-ledger transition-colors hover:border-civic hover:text-civic"
-          >
-            {showAllContractors ? "Show Less" : `Show All ${sortedContractors.length} Contractors`}
-          </button>
-        )}
-      </div>
-    </div>
   );
 }
 

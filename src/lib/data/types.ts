@@ -16,9 +16,11 @@ export type DisruptionStatus =
 
 /** Data refresh produces one normalized BMC road project; all dashboard views consume it. */
 export interface Project {
-  id: string; // stable: workCode if present, else slug of roadName|ward|startDate
+  // Deterministic slug of roadName|ward|startDate; null fields use literal "x".
+  // Slug rule: lowercase, non-alphanumerics -> single hyphen, trim hyphens.
+  id: string;
   roadName: string;
-  workCode: string | null; // "W-414" style, extracted from contractorName or layer
+  workCode: string | null; // package-level code like "W-414"; never identity
   contractor: string; // canonicalized (W-code stripped, normalized)
   contractorRaw: string; // exactly as BMC sent it
   ward: string | null; // canonical ward code, e.g. "K/W"

@@ -1,8 +1,8 @@
 {
   "scrapedAt": "2026-07-04T00:30:00+05:30",
   "sources": {
-    "projects": "https://roads.mcgm.gov.in/api/mega-cc-road-projects",
-    "roadLayer": "https://roads.mcgm.gov.in/api/road-layer"
+    "projects": "https://roads.mcgm.gov.in:3000/api/publicdashboard",
+    "roadLayer": "https://roads.mcgm.gov.in:3000/api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer"
   },
   "counts": {
     "projects": 10,

@@ -118,10 +118,6 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
       </div>
       {isAboutOpen && (
         <div id={ABOUT_PANEL_ID} className="border-t border-border-muted bg-paper px-3 py-3 leading-6 text-text-secondary md:px-6">
-          <p className="mb-2">
-            Data: <BmcDashboardLink /> · updated daily · last refreshed{" "}
-            <span className="font-medium text-text-secondary">{refreshedAt}</span>
-          </p>
           <p>
             Road records are joined to BMC road-layer geometry at a {matchRate} match rate. Disruption statuses are
             derived from BMC status plus start and end dates at view time. Deleted projects are excluded from views but

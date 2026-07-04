@@ -5,6 +5,7 @@ import type { DisruptionStatus } from "@/lib/data/types";
 interface DisruptionStats {
   totalProjects: number;
   overdueCount: number;
+  awaitingCloseoutCount: number;
   neglectedCount: number;
   activeCount: number;
   completedCount: number;
@@ -43,10 +44,19 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
       highlight: stats.overdueCount > 0,
     },
     {
-      label: "Neglected",
+      label: "Awaiting closeout",
+      value: stats.awaitingCloseoutCount,
+      color: "text-accent-blue",
+      description:
+        "The final concrete surface (PQC) is 100% laid, but BMC still lists the road In Progress and its end date has passed. Physically complete, awaiting BMC's administrative closeout \u2014 so it is not counted as contractor delay or as active disruption.",
+      filterKey: "awaiting_closeout",
+    },
+    {
+      label: "Not Started",
       value: stats.neglectedCount,
       color: "text-accent-orange",
-      description: "A road BMC lists in the programme but has marked Not Started.",
+      description:
+        "BMC lists these roads in the programme but marks them Not Started. BMC provides no start date for them, so it is not possible to tell whether work is overdue to begin or simply not yet scheduled.",
       filterKey: "neglected",
     },
     {
@@ -61,7 +71,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
       value: stats.disruptedKm,
       color: "text-accent-yellow",
       description:
-        "Total kilometres of road currently disrupted: the combined length of active, overdue, and neglected roads in view.",
+        "Total kilometres of road currently disrupted: the combined length of active, overdue, and Not Started roads in view.",
     },
     {
       label: "Contractors",
@@ -75,7 +85,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
   return (
     <section className="border-b-2 border-border bg-surface px-3 py-1.5 md:px-6 md:py-2" aria-label="Road disruption summary">
       <div className="-mx-3 overflow-x-auto px-3 md:mx-0 md:overflow-visible md:px-0">
-        <div className="grid min-w-[820px] grid-cols-6 divide-x divide-border border border-border bg-surface-elevated shadow-ledger md:min-w-0">
+        <div className="grid min-w-[1040px] grid-cols-7 divide-x divide-border border border-border bg-surface-elevated shadow-ledger md:min-w-0">
           {statItems.map((item) => {
             const isFilterActive = item.filterKey && activeDisruptions.includes(item.filterKey);
             const isClickable = !!item.filterKey && !!onDisruptionToggle;

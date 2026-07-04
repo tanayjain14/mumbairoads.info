@@ -5,6 +5,7 @@ import StatsBar from "../StatsBar";
 const baseStats = {
   totalProjects: 2129,
   overdueCount: 45,
+  awaitingCloseoutCount: 12,
   neglectedCount: 120,
   activeCount: 800,
   completedCount: 1000,
@@ -12,14 +13,22 @@ const baseStats = {
   contractors: 87,
 };
 
-const metricLabels = ["Road Projects", "Overdue", "Neglected", "Active Work", "Disrupted", "Contractors"];
+const metricLabels = [
+  "Road Projects",
+  "Overdue",
+  "Awaiting closeout",
+  "Not Started",
+  "Active Work",
+  "Disrupted",
+  "Contractors",
+];
 
 function getStatCardButtons(container: HTMLElement) {
   return Array.from(container.querySelectorAll('.stat-card[role="button"]'));
 }
 
 describe("StatsBar", () => {
-  it("renders all 6 stat cards with correct values", () => {
+  it("renders all 7 stat cards with correct values", () => {
     render(<StatsBar stats={baseStats} />);
 
     expect(screen.getByText("2129")).toBeInTheDocument();
@@ -28,8 +37,11 @@ describe("StatsBar", () => {
     expect(screen.getByText("45")).toBeInTheDocument();
     expect(screen.getByText("Overdue")).toBeInTheDocument();
 
+    expect(screen.getByText("12")).toBeInTheDocument();
+    expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
+
     expect(screen.getByText("120")).toBeInTheDocument();
-    expect(screen.getByText("Neglected")).toBeInTheDocument();
+    expect(screen.getByText("Not Started")).toBeInTheDocument();
 
     expect(screen.getByText("800")).toBeInTheDocument();
     expect(screen.getByText("Active Work")).toBeInTheDocument();
@@ -48,8 +60,8 @@ describe("StatsBar", () => {
     );
 
     const buttons = getStatCardButtons(container);
-    // Overdue, Neglected, Active Work have filterKeys
-    expect(buttons).toHaveLength(3);
+    // Overdue, Awaiting closeout, Not Started, Active Work have filterKeys
+    expect(buttons).toHaveLength(4);
   });
 
   it("does not mark stat cards as role=button when onDisruptionToggle is absent", () => {
@@ -74,7 +86,10 @@ describe("StatsBar", () => {
     fireEvent.click(screen.getByText("Overdue").closest('[role="button"]')!);
     expect(toggle).toHaveBeenCalledWith("overdue");
 
-    fireEvent.click(screen.getByText("Neglected").closest('[role="button"]')!);
+    fireEvent.click(screen.getByText("Awaiting closeout").closest('[role="button"]')!);
+    expect(toggle).toHaveBeenCalledWith("awaiting_closeout");
+
+    fireEvent.click(screen.getByText("Not Started").closest('[role="button"]')!);
     expect(toggle).toHaveBeenCalledWith("neglected");
 
     fireEvent.click(screen.getByText("Active Work").closest('[role="button"]')!);
@@ -98,7 +113,7 @@ describe("StatsBar", () => {
       <StatsBar stats={baseStats} onDisruptionToggle={toggle} />
     );
 
-    const neglectedBtn = screen.getByText("Neglected").closest('[role="button"]')!;
+    const neglectedBtn = screen.getByText("Not Started").closest('[role="button"]')!;
     fireEvent.keyDown(neglectedBtn, { key: " " });
     expect(toggle).toHaveBeenCalledWith("neglected");
   });
@@ -151,7 +166,7 @@ describe("StatsBar", () => {
       />
     );
 
-    const neglectedCard = screen.getByText("Neglected").closest('[role="button"]')!;
+    const neglectedCard = screen.getByText("Not Started").closest('[role="button"]')!;
     expect(neglectedCard).toHaveAttribute("aria-pressed", "false");
   });
 

@@ -9,6 +9,7 @@ export type BmcStatus =
 /** UI derives this from BmcStatus and todayIST; views and filters consume it. */
 export type DisruptionStatus =
   | "overdue"
+  | "awaiting_closeout"
   | "active"
   | "neglected"
   | "completed"
@@ -167,6 +168,7 @@ export interface FilterState {
 export interface DisruptionStats {
   total_projects: number;
   overdue_count: number;
+  awaiting_closeout_count: number;
   neglected_count: number;
   active_count: number;
   completed_count: number;
@@ -181,6 +183,7 @@ export interface ContractorDossier {
   in_progress_projects: number;
   not_started_projects: number;
   overdue_projects: number;
+  awaiting_closeout_projects: number;
   total_length_km: number;
   delivered_km: number;
   in_progress_km: number;

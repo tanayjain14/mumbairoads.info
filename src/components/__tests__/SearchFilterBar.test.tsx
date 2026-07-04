@@ -35,7 +35,8 @@ describe("SearchFilterBar", () => {
 
     expect(screen.getByPlaceholderText("Search roads, contractors...")).toBeInTheDocument();
     expect(screen.getByText("Overdue")).toBeInTheDocument();
-    expect(screen.getByText("Neglected")).toBeInTheDocument();
+    expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
+    expect(screen.getByText("Not Started")).toBeInTheDocument();
     expect(screen.getByText("Active")).toBeInTheDocument();
     expect(screen.getByText("Completed")).toBeInTheDocument();
     expect(screen.getByText("Missed monsoon deadline")).toBeInTheDocument();
@@ -135,6 +136,24 @@ describe("SearchFilterBar", () => {
     expect(onChange).toHaveBeenCalledWith({
       ...defaultFilters,
       disruptions: ["overdue"],
+    });
+  });
+
+  it("toggles the awaiting closeout chip on click", () => {
+    const onChange = vi.fn();
+    render(
+      <SearchFilterBar
+        wards={wards}
+        contractors={contractors}
+        filters={defaultFilters}
+        onFilterChange={onChange}
+      />
+    );
+
+    fireEvent.click(screen.getByText("Awaiting closeout"));
+    expect(onChange).toHaveBeenCalledWith({
+      ...defaultFilters,
+      disruptions: ["awaiting_closeout"],
     });
   });
 
@@ -297,7 +316,10 @@ describe("SearchFilterBar", () => {
     const overdueBtn = screen.getByText("Overdue");
     expect(overdueBtn).toHaveAttribute("aria-pressed", "true");
 
-    const neglectedBtn = screen.getByText("Neglected");
+    const closeoutBtn = screen.getByText("Awaiting closeout");
+    expect(closeoutBtn).toHaveAttribute("aria-pressed", "false");
+
+    const neglectedBtn = screen.getByText("Not Started");
     expect(neglectedBtn).toHaveAttribute("aria-pressed", "false");
 
     const monsoonBtn = screen.getByText("Missed monsoon deadline");

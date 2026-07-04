@@ -31,7 +31,7 @@ describe("InfoTip", () => {
   it("closes when clicking outside", () => {
     render(
       <div>
-        <InfoTip term="Disrupted">Active, overdue, and neglected length</InfoTip>
+        <InfoTip term="Disrupted">Active, overdue, and not-started length</InfoTip>
         <button type="button">Outside</button>
       </div>,
     );

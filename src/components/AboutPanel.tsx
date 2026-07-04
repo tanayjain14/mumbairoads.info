@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -208,6 +209,16 @@ export default function AboutPanel() {
                         one contractor for slow progress.
                       </p>
                     </section>
+
+                    <Link
+                      href="/how-road-work-happens"
+                      onClick={close}
+                      className="mt-5 block border border-border bg-paper p-4 text-sm leading-6 text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-text-primary"
+                    >
+                      Want the deeper story?{" "}
+                      <strong className="font-extrabold text-text-primary">How road work happens in Mumbai</strong> —
+                      an educational guide to the tendering chain, the monsoon rhythm, and the contractor guarantee.
+                    </Link>
 
                     <section className="mt-5" aria-labelledby="about-sources-documents">
                       <h3 id="about-sources-documents" className="text-base font-extrabold leading-tight text-text-primary">

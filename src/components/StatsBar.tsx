@@ -56,7 +56,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
               } : undefined}
               className={`stat-card min-h-14 border-0 bg-surface-elevated px-2.5 py-2 text-left md:min-h-[72px] md:px-3 md:py-3 ${
                 isFilterActive
-                  ? 'border-civic bg-[#f7e3ec] ring-1 ring-inset ring-civic/25'
+                  ? 'stat-filter-active'
                   : item.highlight
                     ? 'border-accent-red/50 bg-accent-red/10'
                     : 'border-border'

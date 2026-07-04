@@ -6,7 +6,12 @@ import StatsBar from "@/components/StatsBar";
 import SearchFilterBar from "@/components/SearchFilterBar";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
 import TenderPanel from "@/components/TenderPanel";
-import type { ContractorDossier, DisruptionStats, FilterState } from "@/lib/types";
+import { computeDossiers, computeStats } from "@/lib/data/aggregate";
+import { projectsToCsv } from "@/lib/data/csv";
+import { daysOverdue, deriveDisruption, todayIST } from "@/lib/data/derive";
+import { applyFilters } from "@/lib/data/filter";
+import { loadDashboardData } from "@/lib/data/load";
+import type { ContractorDossier, DisruptionStatus, FilterState, Meta, Project, Tender } from "@/lib/data/types";
 
 // Dynamic import with SSR disabled - required for Leaflet
 const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
@@ -22,74 +27,103 @@ const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
 });
 
 type SidePanelTab = "contractors" | "tenders";
+type ContractorSort = "overdue" | "efficiency" | "projects" | "volume";
+
+const defaultFilters: FilterState = {
+  search: "",
+  disruptions: [],
+  ward: null,
+  contractor: null,
+};
 
 export default function Dashboard() {
-  const [selectedRoad, setSelectedRoad] = useState<number | null>(null);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [tenders, setTenders] = useState<Tender[]>([]);
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [dataError, setDataError] = useState<string | null>(null);
+  const [currentTodayIST, setCurrentTodayIST] = useState(() => todayIST());
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedContractor, setSelectedContractor] = useState<string | null>(null);
-  const [stats, setStats] = useState<DisruptionStats | null>(null);
-  const [contractors, setContractors] = useState<ContractorDossier[]>([]);
-  const [lastUpdated, setLastUpdated] = useState<string>("");
   const [activeTab, setActiveTab] = useState<SidePanelTab>("contractors");
-  const [filters, setFilters] = useState<FilterState>({ search: "", disruptions: [], ward: null, contractor: null });
+  const [filters, setFilters] = useState<FilterState>(defaultFilters);
   const [showAllContractors, setShowAllContractors] = useState(false);
-  const [contractorSort, setContractorSort] = useState<"overdue" | "efficiency" | "projects" | "volume">("overdue");
+  const [contractorSort, setContractorSort] = useState<ContractorSort>("overdue");
 
-  // Stats fetch - re-runs when filters change
-  useEffect(() => {
-    const controller = new AbortController();
-    const params = new URLSearchParams({ format: "stats" });
-    if (filters.ward) params.set("ward", filters.ward);
-    if (filters.contractor) params.set("contractor", filters.contractor);
-    if (filters.disruptions.length > 0) params.set("disruption", filters.disruptions.join(","));
-    if (filters.search) params.set("search", filters.search);
-
-    fetch(`/api/projects?${params.toString()}`, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data) => setStats(data))
-      .catch((err) => {
-        if (err.name !== "AbortError") console.error(err);
-      });
-
-    setLastUpdated(new Date().toLocaleTimeString());
-
-    return () => controller.abort();
-  }, [filters.ward, filters.contractor, JSON.stringify(filters.disruptions), filters.search]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Contractors fetch - mount only
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch("/api/contractors/dossiers?sort=overdue", { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
+    loadDashboardData({ signal: controller.signal })
+      .then((data) => {
+        setProjects(data.projects);
+        setMeta(data.meta);
+        setTenders(data.tenders);
+        setDataError(null);
       })
-      .then((data) => setContractors(data))
       .catch((err) => {
-        if (err.name !== "AbortError") console.error(err);
+        if (err.name === "AbortError") return;
+        setDataError(err instanceof Error ? err.message : "Failed to load dashboard data");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       });
 
     return () => controller.abort();
   }, []);
 
-  const handleRoadSelect = useCallback((roadId: number | null) => {
-    setSelectedRoad(roadId);
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrentTodayIST(todayIST());
+    }, 60 * 60 * 1000);
+
+    return () => window.clearInterval(timer);
   }, []);
+
+  const filteredProjects = useMemo(
+    () => applyFilters(projects, filters, currentTodayIST),
+    [projects, filters, currentTodayIST]
+  );
+
+  const stats = useMemo(
+    () => computeStats(filteredProjects, currentTodayIST),
+    [filteredProjects, currentTodayIST]
+  );
+
+  const contractors = useMemo(
+    () => computeDossiers(filteredProjects, tenders, currentTodayIST),
+    [filteredProjects, tenders, currentTodayIST]
+  );
+
+  const projectById = useMemo(() => {
+    return new Map(projects.map((project) => [project.id, project]));
+  }, [projects]);
+
+  const selectedProject = selectedProjectId ? projectById.get(selectedProjectId) ?? null : null;
+
+  const selectedProjectTenders = useMemo(() => {
+    if (!selectedProject) return [];
+    return tenders.filter((tender) => tender.contractor === selectedProject.contractor);
+  }, [selectedProject, tenders]);
+
+  const wardList = useMemo(() => {
+    return Array.from(
+      new Set(projects.filter((project) => project.status !== "Deleted" && project.ward).map((project) => project.ward!))
+    ).sort();
+  }, [projects]);
+
+  const contractorNames = useMemo(() => {
+    return Array.from(
+      new Set(projects.filter((project) => project.status !== "Deleted").map((project) => project.contractor))
+    ).sort();
+  }, [projects]);
 
   const handleFilterChange = useCallback((newFilters: FilterState) => {
     setFilters(newFilters);
   }, []);
 
-  const wardList = useMemo(() => {
-    const allWards = new Set<string>();
-    contractors.forEach((c) => c.wards.forEach((w) => allWards.add(w)));
-    return Array.from(allWards).sort();
-  }, [contractors]);
-
-  const handleDisruptionToggle = useCallback((disruption: string) => {
+  const handleDisruptionToggle = useCallback((disruption: DisruptionStatus) => {
     setFilters((prev) => ({
       ...prev,
       disruptions: prev.disruptions.includes(disruption)
@@ -99,21 +133,19 @@ export default function Dashboard() {
   }, []);
 
   const handleExport = useCallback(() => {
-    const params = new URLSearchParams({ format: "csv" });
-    if (filters.ward) params.set("ward", filters.ward);
-    if (filters.contractor) params.set("contractor", filters.contractor);
-    if (filters.disruptions.length > 0) params.set("disruption", filters.disruptions.join(","));
-    if (filters.search) params.set("search", filters.search);
-    window.open(`/api/export?${params.toString()}`, "_blank");
-  }, [filters]);
-
-  const contractorNames = useMemo(
-    () => contractors.map((c) => c.name),
-    [contractors]
-  );
+    const csv = projectsToCsv(filteredProjects, currentTodayIST);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `mumbai-road-projects-${currentTodayIST}.csv`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  }, [filteredProjects, currentTodayIST]);
 
   const statsBarPayload = useMemo(() => {
-    if (!stats) return null;
     return {
       totalProjects: stats.total_projects,
       overdueCount: stats.overdue_count,
@@ -151,7 +183,6 @@ export default function Dashboard() {
 
   return (
     <div className="h-screen flex flex-col overflow-hidden">
-      {/* Header */}
       <header className="bg-surface border-b border-border px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-2 h-2 bg-accent-green rounded-full animate-pulse" />
@@ -164,210 +195,281 @@ export default function Dashboard() {
         </div>
         <div className="flex items-center gap-4">
           <span className="text-text-muted text-sm">
-            Last updated: {lastUpdated}
+            Last updated: {formatScrapedAt(meta?.scrapedAt)}
           </span>
           <button
             onClick={handleExport}
-            className="px-4 py-2 bg-surface-elevated border border-border rounded-lg text-sm hover:bg-border transition-colors"
+            disabled={loading || !!dataError}
+            className="px-4 py-2 bg-surface-elevated border border-border rounded-lg text-sm hover:bg-border transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Export CSV
           </button>
         </div>
       </header>
 
-      {/* Stats Bar */}
-      {statsBarPayload && (
-        <StatsBar
-          stats={statsBarPayload}
-          activeDisruptions={filters.disruptions}
-          onDisruptionToggle={handleDisruptionToggle}
-        />
-      )}
-
-      {/* Search & Filter Bar */}
-      <SearchFilterBar
-        wards={wardList}
-        contractors={contractorNames}
-        filters={filters}
-        onFilterChange={handleFilterChange}
-      />
-
-      {/* Main Content */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* Map */}
-        <div className="flex-1 relative">
-          <MumbaiMap onRoadSelect={handleRoadSelect} filters={filters} />
-        </div>
-
-        {/* Side Panel - Road Detail or Tabbed View */}
-        {selectedRoad ? (
-          <RoadDetailPanel
-            roadId={selectedRoad}
-            onClose={() => setSelectedRoad(null)}
+      {loading ? (
+        <DashboardState label="Loading dashboard data..." />
+      ) : dataError ? (
+        <DashboardState label="Data files could not be loaded" detail={dataError} />
+      ) : (
+        <>
+          <StatsBar
+            stats={statsBarPayload}
+            activeDisruptions={filters.disruptions}
+            onDisruptionToggle={handleDisruptionToggle}
           />
-        ) : (
-          <div className="w-96 bg-surface border-l border-border flex flex-col h-full overflow-hidden">
-            {/* Tabs */}
-            <div className="flex border-b border-border" role="tablist">
-              <button
-                role="tab"
-                id="tab-contractors"
-                aria-selected={activeTab === "contractors"}
-                aria-controls="tabpanel-contractors"
-                className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
-                  activeTab === "contractors"
-                    ? "text-accent-cyan border-b-2 border-accent-cyan bg-surface-elevated"
-                    : "text-text-muted hover:text-text-secondary"
-                }`}
-                onClick={() => setActiveTab("contractors")}
-              >
-                Contractors
-              </button>
-              <button
-                role="tab"
-                id="tab-tenders"
-                aria-selected={activeTab === "tenders"}
-                aria-controls="tabpanel-tenders"
-                className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
-                  activeTab === "tenders"
-                    ? "text-accent-cyan border-b-2 border-accent-cyan bg-surface-elevated"
-                    : "text-text-muted hover:text-text-secondary"
-                }`}
-                onClick={() => setActiveTab("tenders")}
-              >
-                Tenders
-              </button>
+
+          <SearchFilterBar
+            wards={wardList}
+            contractors={contractorNames}
+            filters={filters}
+            onFilterChange={handleFilterChange}
+          />
+
+          <div className="flex-1 flex overflow-hidden">
+            <div className="flex-1 relative">
+              <MumbaiMap
+                onProjectSelect={setSelectedProjectId}
+                filters={filters}
+                projects={projects}
+                projectById={projectById}
+                currentTodayIST={currentTodayIST}
+              />
             </div>
 
-            {/* Tab Content */}
-            {activeTab === "contractors" ? (
-              <div role="tabpanel" id="tabpanel-contractors" aria-labelledby="tab-contractors" className="flex flex-col flex-1 overflow-hidden">
-                <div className="p-4 border-b border-border">
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-semibold text-lg">Contractor Dossiers</h2>
-                    <select
-                      value={contractorSort}
-                      onChange={(e) => setContractorSort(e.target.value as typeof contractorSort)}
-                      className="px-2 py-1 bg-surface-elevated border border-border rounded text-xs text-text-secondary focus:outline-none focus:border-accent-cyan/50"
-                    >
-                      <option value="overdue">Sort: Overdue</option>
-                      <option value="efficiency">Sort: Efficiency</option>
-                      <option value="projects">Sort: Projects</option>
-                      <option value="volume">Sort: Volume</option>
-                    </select>
-                  </div>
-                  <p className="text-text-muted text-xs mt-1">
-                    {contractors.length} contractors. Click to expand details.
-                  </p>
-                </div>
-                <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                  {(showAllContractors ? sortedContractors : sortedContractors.slice(0, 10)).map((c) => (
-                    <div
-                      key={c.name}
-                      role="button"
-                      tabIndex={0}
-                      aria-expanded={selectedContractor === c.name}
-                      className={`bg-surface-elevated border rounded-lg p-4 cursor-pointer hover:border-accent-cyan/50 transition-colors ${
-                        c.overdue_projects > 0 ? 'border-accent-red/30' : 'border-border'
-                      }`}
-                      onClick={() => setSelectedContractor(c.name === selectedContractor ? null : c.name)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setSelectedContractor(c.name === selectedContractor ? null : c.name);
-                        }
-                      }}
-                    >
-                      <div className="flex items-start justify-between">
-                        <div className="font-medium text-sm leading-tight pr-2">{c.name}</div>
-                        <div className="text-right flex-shrink-0">
-                          <div className={`text-lg font-bold ${c.efficiency_score < 30 ? 'text-accent-red' : c.efficiency_score < 60 ? 'text-accent-orange' : 'text-accent-green'}`}>
-                            {c.efficiency_score}%
-                          </div>
-                          <div className="text-xs text-text-muted">efficiency</div>
-                        </div>
-                      </div>
-
-                      {selectedContractor === c.name && (
-                        <div className="mt-3 pt-3 border-t border-border space-y-2">
-                          <div className="grid grid-cols-2 gap-2 text-xs">
-                            <div>
-                              <span className="text-text-muted">Volume:</span>{' '}
-                              <span className="text-text-secondary">{c.total_length_km} km</span>
-                            </div>
-                            <div>
-                              <span className="text-text-muted">Projects:</span>{' '}
-                              <span className="text-text-secondary">{c.total_projects}</span>
-                            </div>
-                            <div>
-                              <span className="text-text-muted">Completed:</span>{' '}
-                              <span className="text-accent-green">{c.completed_projects}</span>
-                            </div>
-                            <div>
-                              <span className="text-text-muted">In Progress:</span>{' '}
-                              <span className="text-accent-cyan">{c.in_progress_projects}</span>
-                            </div>
-                            {c.overdue_projects > 0 && (
-                              <div className="col-span-2">
-                                <span className="text-accent-red font-semibold">
-                                  {c.overdue_projects} OVERDUE
-                                </span>
-                                {c.avg_days_overdue > 0 && (
-                                  <span className="text-text-muted ml-1">
-                                    (avg {c.avg_days_overdue} days late)
-                                  </span>
-                                )}
-                              </div>
-                            )}
-                            {c.not_started_projects > 0 && (
-                              <div className="col-span-2">
-                                <span className="text-accent-orange">
-                                  {c.not_started_projects} not started
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                          <div className="text-xs text-text-muted">
-                            Wards: {c.wards.slice(0, 5).join(', ')}{c.wards.length > 5 ? ` +${c.wards.length - 5} more` : ''}
-                          </div>
-                          {c.linked_tenders_count > 0 && (
-                            <div className="pt-2 border-t border-border">
-                              <span className="text-xs text-accent-cyan">
-                                {c.linked_tenders_count} linked tender{c.linked_tenders_count !== 1 ? 's' : ''}
-                              </span>
-                              {c.total_tender_value > 0 && (
-                                <span className="text-xs text-text-muted ml-1">
-                                  (total value: {c.total_tender_value >= 10000000
-                                    ? `₹${(c.total_tender_value / 10000000).toFixed(1)} Cr`
-                                    : c.total_tender_value >= 100000
-                                      ? `₹${(c.total_tender_value / 100000).toFixed(1)} L`
-                                      : `₹${c.total_tender_value.toLocaleString("en-IN")}`})
-                                </span>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                  {contractors.length > 10 && (
-                    <button
-                      onClick={() => setShowAllContractors((prev) => !prev)}
-                      className="w-full py-2 text-xs text-text-muted hover:text-accent-cyan border border-border rounded-lg hover:border-accent-cyan/50 transition-colors"
-                    >
-                      {showAllContractors ? `Show Less` : `Show All ${contractors.length} Contractors`}
-                    </button>
-                  )}
-                </div>
-              </div>
+            {selectedProject ? (
+              <RoadDetailPanel
+                project={selectedProject}
+                linkedTenders={selectedProjectTenders}
+                disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
+                daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
+                onClose={() => setSelectedProjectId(null)}
+              />
             ) : (
-              <div role="tabpanel" id="tabpanel-tenders" aria-labelledby="tab-tenders" className="flex flex-col flex-1 overflow-hidden">
-                <TenderPanel onContractorClick={handleTenderContractorClick} />
+              <div className="w-96 bg-surface border-l border-border flex flex-col h-full overflow-hidden">
+                <div className="flex border-b border-border" role="tablist">
+                  <button
+                    role="tab"
+                    id="tab-contractors"
+                    aria-selected={activeTab === "contractors"}
+                    aria-controls="tabpanel-contractors"
+                    className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
+                      activeTab === "contractors"
+                        ? "text-accent-cyan border-b-2 border-accent-cyan bg-surface-elevated"
+                        : "text-text-muted hover:text-text-secondary"
+                    }`}
+                    onClick={() => setActiveTab("contractors")}
+                  >
+                    Contractors
+                  </button>
+                  <button
+                    role="tab"
+                    id="tab-tenders"
+                    aria-selected={activeTab === "tenders"}
+                    aria-controls="tabpanel-tenders"
+                    className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
+                      activeTab === "tenders"
+                        ? "text-accent-cyan border-b-2 border-accent-cyan bg-surface-elevated"
+                        : "text-text-muted hover:text-text-secondary"
+                    }`}
+                    onClick={() => setActiveTab("tenders")}
+                  >
+                    Tenders
+                  </button>
+                </div>
+
+                {activeTab === "contractors" ? (
+                  <ContractorPanel
+                    contractors={contractors}
+                    sortedContractors={sortedContractors}
+                    selectedContractor={selectedContractor}
+                    showAllContractors={showAllContractors}
+                    contractorSort={contractorSort}
+                    onContractorSortChange={setContractorSort}
+                    onContractorSelect={setSelectedContractor}
+                    onShowAllContractorsChange={setShowAllContractors}
+                  />
+                ) : (
+                  <div role="tabpanel" id="tabpanel-tenders" aria-labelledby="tab-tenders" className="flex flex-col flex-1 overflow-hidden">
+                    <TenderPanel tenders={tenders} onContractorClick={handleTenderContractorClick} />
+                  </div>
+                )}
               </div>
             )}
           </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function ContractorPanel({
+  contractors,
+  sortedContractors,
+  selectedContractor,
+  showAllContractors,
+  contractorSort,
+  onContractorSortChange,
+  onContractorSelect,
+  onShowAllContractorsChange,
+}: {
+  contractors: ContractorDossier[];
+  sortedContractors: ContractorDossier[];
+  selectedContractor: string | null;
+  showAllContractors: boolean;
+  contractorSort: ContractorSort;
+  onContractorSortChange: (sort: ContractorSort) => void;
+  onContractorSelect: (name: string | null) => void;
+  onShowAllContractorsChange: (show: boolean) => void;
+}) {
+  return (
+    <div role="tabpanel" id="tabpanel-contractors" aria-labelledby="tab-contractors" className="flex flex-col flex-1 overflow-hidden">
+      <div className="p-4 border-b border-border">
+        <div className="flex items-center justify-between">
+          <h2 className="font-semibold text-lg">Contractor Dossiers</h2>
+          <select
+            value={contractorSort}
+            onChange={(e) => onContractorSortChange(e.target.value as ContractorSort)}
+            className="px-2 py-1 bg-surface-elevated border border-border rounded text-xs text-text-secondary focus:outline-none focus:border-accent-cyan/50"
+          >
+            <option value="overdue">Sort: Overdue</option>
+            <option value="efficiency">Sort: Efficiency</option>
+            <option value="projects">Sort: Projects</option>
+            <option value="volume">Sort: Volume</option>
+          </select>
+        </div>
+        <p className="text-text-muted text-xs mt-1">
+          {contractors.length} contractors. Click to expand details.
+        </p>
+      </div>
+      <div className="flex-1 overflow-y-auto p-4 space-y-3">
+        {(showAllContractors ? sortedContractors : sortedContractors.slice(0, 10)).map((c) => (
+          <div
+            key={c.name}
+            role="button"
+            tabIndex={0}
+            aria-expanded={selectedContractor === c.name}
+            className={`bg-surface-elevated border rounded-lg p-4 cursor-pointer hover:border-accent-cyan/50 transition-colors ${
+              c.overdue_projects > 0 ? "border-accent-red/30" : "border-border"
+            }`}
+            onClick={() => onContractorSelect(c.name === selectedContractor ? null : c.name)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onContractorSelect(c.name === selectedContractor ? null : c.name);
+              }
+            }}
+          >
+            <div className="flex items-start justify-between">
+              <div className="font-medium text-sm leading-tight pr-2">{c.name}</div>
+              <div className="text-right flex-shrink-0">
+                <div className={`text-lg font-bold ${c.efficiency_score < 30 ? "text-accent-red" : c.efficiency_score < 60 ? "text-accent-orange" : "text-accent-green"}`}>
+                  {c.efficiency_score}%
+                </div>
+                <div className="text-xs text-text-muted">efficiency</div>
+              </div>
+            </div>
+
+            {selectedContractor === c.name && (
+              <div className="mt-3 pt-3 border-t border-border space-y-2">
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <span className="text-text-muted">Volume:</span>{" "}
+                    <span className="text-text-secondary">{c.total_length_km} km</span>
+                  </div>
+                  <div>
+                    <span className="text-text-muted">Projects:</span>{" "}
+                    <span className="text-text-secondary">{c.total_projects}</span>
+                  </div>
+                  <div>
+                    <span className="text-text-muted">Completed:</span>{" "}
+                    <span className="text-accent-green">{c.completed_projects}</span>
+                  </div>
+                  <div>
+                    <span className="text-text-muted">In Progress:</span>{" "}
+                    <span className="text-accent-cyan">{c.in_progress_projects}</span>
+                  </div>
+                  {c.overdue_projects > 0 && (
+                    <div className="col-span-2">
+                      <span className="text-accent-red font-semibold">
+                        {c.overdue_projects} OVERDUE
+                      </span>
+                      {c.avg_days_overdue > 0 && (
+                        <span className="text-text-muted ml-1">
+                          (avg {c.avg_days_overdue} days late)
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {c.not_started_projects > 0 && (
+                    <div className="col-span-2">
+                      <span className="text-accent-orange">
+                        {c.not_started_projects} not started
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <div className="text-xs text-text-muted">
+                  Wards: {c.wards.slice(0, 5).join(", ")}{c.wards.length > 5 ? ` +${c.wards.length - 5} more` : ""}
+                </div>
+                {c.linked_tenders_count > 0 && (
+                  <div className="pt-2 border-t border-border">
+                    <span className="text-xs text-accent-cyan">
+                      {c.linked_tenders_count} linked tender{c.linked_tenders_count !== 1 ? "s" : ""}
+                    </span>
+                    {c.total_tender_value > 0 && (
+                      <span className="text-xs text-text-muted ml-1">
+                        (total value: {formatCurrency(c.total_tender_value)})
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+        {contractors.length > 10 && (
+          <button
+            onClick={() => onShowAllContractorsChange(!showAllContractors)}
+            className="w-full py-2 text-xs text-text-muted hover:text-accent-cyan border border-border rounded-lg hover:border-accent-cyan/50 transition-colors"
+          >
+            {showAllContractors ? "Show Less" : `Show All ${contractors.length} Contractors`}
+          </button>
         )}
       </div>
     </div>
   );
+}
+
+function DashboardState({ label, detail }: { label: string; detail?: string }) {
+  return (
+    <div className="flex-1 flex items-center justify-center bg-background">
+      <div className="bg-surface-elevated border border-border rounded-lg p-6 max-w-md text-center">
+        <div className="text-text-secondary font-medium">{label}</div>
+        {detail && <div className="text-text-muted text-sm mt-2">{detail}</div>}
+      </div>
+    </div>
+  );
+}
+
+function formatScrapedAt(scrapedAt: string | undefined): string {
+  if (!scrapedAt) return "Unavailable";
+
+  const date = new Date(scrapedAt);
+  if (Number.isNaN(date.getTime())) return scrapedAt;
+
+  return `${new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date)} IST`;
+}
+
+function formatCurrency(amount: number): string {
+  if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr`;
+  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} L`;
+  return `₹${amount.toLocaleString("en-IN")}`;
 }

@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { load, type CheerioAPI } from "cheerio";
+import { parseMahatendersClosingMs } from "../src/lib/data/mahatenders-date";
 import type { ActiveTender, ActiveTendersFile } from "../src/lib/data/types";
 
 export const MAHATENDERS_SOURCE = "https://mahatenders.gov.in";
@@ -13,6 +14,7 @@ const FETCH_TIMEOUT_MS = 90_000;
 const DETAIL_DELAY_MS = 500;
 const MCGM_ORGANISATION = "Municipal Corporation of Greater Mumbai";
 const ROADS_DEPARTMENT = "Roads and Traffic Department";
+const TRAFFIC_SUBDEPARTMENT = /\(Traffic\)/;
 const DESKTOP_USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 
@@ -207,6 +209,8 @@ export function parseRoadTenderListing(html: string): MahatendersListingRow[] {
 
     const orgChain = cleanText(cells.eq(columns.orgChain).text());
     if (!orgChain.includes(ROADS_DEPARTMENT)) continue;
+    // Road works are under "(Roads)"; "(Traffic)" is parking and signals, out of scope for road works.
+    if (TRAFFIC_SUBDEPARTMENT.test(orgChain)) continue;
 
     const titleCell = cells.eq(columns.titleAndIds);
     const href = titleCell.find("a[href*='FrontEndViewTender'][href*='sp=']").first().attr("href");
@@ -441,27 +445,10 @@ function combineCategory(productCategory: string | null, subCategory: string | n
 
 function sortByClosingDate(tenders: ActiveTender[]): ActiveTender[] {
   return [...tenders].sort((a, b) => {
-    const aTime = parseMahatendersDate(a.closingDate);
-    const bTime = parseMahatendersDate(b.closingDate);
+    const aTime = parseMahatendersClosingMs(a.closingDate);
+    const bTime = parseMahatendersClosingMs(b.closingDate);
     return aTime - bTime || a.tenderId.localeCompare(b.tenderId);
   });
-}
-
-function parseMahatendersDate(value: string): number {
-  const match = value.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})\s+(\d{1,2}):(\d{2})\s+(AM|PM)$/);
-  if (!match) return Number.MAX_SAFE_INTEGER;
-
-  const [, day, monthName, year, hourText, minuteText, meridiem] = match;
-  const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(
-    monthName.toLowerCase(),
-  );
-  if (month === -1) return Number.MAX_SAFE_INTEGER;
-
-  let hour = Number(hourText);
-  if (meridiem === "PM" && hour !== 12) hour += 12;
-  if (meridiem === "AM" && hour === 12) hour = 0;
-
-  return Date.UTC(Number(year), month, Number(day), hour, Number(minuteText));
 }
 
 async function writeActiveTendersFile(payload: ActiveTendersFile): Promise<void> {
@@ -482,13 +469,8 @@ async function writeActiveTendersFile(payload: ActiveTendersFile): Promise<void>
 function printSummary(payload: ActiveTendersFile): void {
   console.log("");
   console.log("Active tender refresh complete");
-  console.log("Reached mahatenders live: yes");
-  console.log(`Source: ${payload.source}`);
   console.log(`Tenders: ${payload.tenders.length}`);
   console.log(`Output: public/data/${OUTPUT_FILE}`);
-  console.log("Data shape: { scrapedAt, source, tenders: ActiveTender[] }");
-  console.log("Dependency added: cheerio@1.0.0");
-  console.log("TLS: mahatenders certificate validated from this environment; no TLS bypass was used.");
   console.log("Sample rows:");
 
   for (const tender of payload.tenders.slice(0, 3)) {

@@ -16,7 +16,7 @@ Live site: https://mumbairoadsmonitor.vercel.app
 
 M0 through M3 are shipped. The app uses committed static data under `public/data`, excludes `Deleted` projects from default views, and tolerates missing `tenders.json` because tender reprocessing is separate from the BMC refresh.
 
-Current gate baseline: 101 passing tests, TypeScript clean, lint clean, and `next build` generating the dashboard, `/monsoon`, and static ward report routes.
+Current gate baseline: 138 passing tests, TypeScript clean, lint clean, and `next build` generating the dashboard, `/monsoon`, and static ward report routes.
 
 ## Architecture V2: Static Data
 
@@ -37,7 +37,7 @@ The app derives disruption status at render time from raw BMC status plus `today
 
 - `src/app/page.tsx`: client dashboard shell, filters, map/detail state, side-panel orchestration
 - `src/app/monsoon/page.tsx`: static monsoon deadline report
-- `src/app/ward/[slug]/page.tsx`: static ward report cards and grade pages
+- `src/app/ward/[slug]/page.tsx`: static ward report cards with factual counts
 - `src/components/StatsBar.tsx`: top dashboard KPI bar
 - `src/components/SearchFilterBar.tsx`: search, ward, contractor, disruption, and monsoon filters
 - `src/components/ContractorPanel.tsx`: contractor dossier tab
@@ -55,7 +55,6 @@ The app derives disruption status at render time from raw BMC status plus `today
 - `src/lib/data/derive.ts`: render-time disruption derivation
 - `src/lib/data/filter.ts`: default view filtering, including `Deleted` exclusion
 - `src/lib/data/aggregate.ts`: stats and contractor dossiers
-- `src/lib/data/ward-grade.ts`: ward report-card grading
 - `src/lib/data/ward-slug.ts`: ward route slug conversion
 
 ## Running The Project

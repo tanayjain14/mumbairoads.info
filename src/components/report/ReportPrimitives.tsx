@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { formatBmcDate } from "@/lib/format";
 
 interface StatCellItem {
   label: string;
@@ -11,13 +12,6 @@ interface StatsGridProps {
   mobileColumns?: 1 | 2;
   valueSize?: "md" | "lg";
 }
-
-const dateFormatter = new Intl.DateTimeFormat("en-IN", {
-  timeZone: "UTC",
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
 
 const DESKTOP_COLUMNS = 3;
 
@@ -80,10 +74,11 @@ export function StatCell({
 }
 
 export function formatDate(date: string | null): string {
-  if (!date) return "N/A";
+  return formatBmcDate(date).label;
+}
 
-  const parsed = new Date(`${date}T00:00:00.000Z`);
-  if (Number.isNaN(parsed.getTime())) return date;
+export function DateText({ date }: { date: string | null }) {
+  const formatted = formatBmcDate(date);
 
-  return dateFormatter.format(parsed);
+  return <span title={formatted.title}>{formatted.label}</span>;
 }

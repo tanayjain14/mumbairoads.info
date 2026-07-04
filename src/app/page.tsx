@@ -6,6 +6,7 @@ import StatsBar from "@/components/StatsBar";
 import SearchFilterBar from "@/components/SearchFilterBar";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
 import TenderPanel from "@/components/TenderPanel";
+import DataProvenance from "@/components/DataProvenance";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, todayIST } from "@/lib/data/derive";
@@ -18,10 +19,10 @@ import type { ContractorDossier, DisruptionStatus, FilterState, Meta, Project, T
 const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full flex items-center justify-center bg-background">
-      <div className="text-center">
-        <div className="w-8 h-8 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin mx-auto" />
-        <div className="text-text-muted text-sm mt-2">Loading map...</div>
+    <div className="flex h-full w-full items-center justify-center bg-paper">
+      <div className="border border-border bg-surface px-5 py-4 text-center shadow-ledger">
+        <div className="mx-auto h-2 w-24 animate-pulse bg-civic" />
+        <div className="mt-3 text-sm font-medium text-text-secondary">Loading map</div>
       </div>
     </div>
   ),
@@ -50,6 +51,7 @@ export default function Dashboard() {
   const [filters, setFilters] = useState<FilterState>(defaultFilters);
   const [showAllContractors, setShowAllContractors] = useState(false);
   const [contractorSort, setContractorSort] = useState<ContractorSort>("overdue");
+  const [isMobileDossierOpen, setIsMobileDossierOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -163,6 +165,11 @@ export default function Dashboard() {
     setFilters((prev) => ({ ...prev, contractor: name }));
   }, []);
 
+  const handleProjectSelect = useCallback((projectId: string | null) => {
+    setSelectedProjectId(projectId);
+    if (projectId) setIsMobileDossierOpen(false);
+  }, []);
+
   const sortedContractors = useMemo(() => {
     const sorted = [...contractors];
     switch (contractorSort) {
@@ -183,37 +190,39 @@ export default function Dashboard() {
   }, [contractors, contractorSort]);
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden">
-      <header className="bg-surface border-b border-border px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-2 h-2 bg-accent-green rounded-full animate-pulse" />
-          <h1 className="text-xl font-semibold tracking-tight">
-            MUMBAI ROADS MONITOR
-          </h1>
-          <span className="text-xs text-text-muted bg-surface-elevated px-2 py-1 rounded">
-            Contractor Accountability
-          </span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="text-text-muted text-sm">
-            Last updated: {formatTimestampIST(meta?.scrapedAt)}
-          </span>
-          <button
-            onClick={handleExport}
-            disabled={loading || !!dataError}
-            className="px-4 py-2 bg-surface-elevated border border-border rounded-lg text-sm hover:bg-border transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            Export CSV
-          </button>
+    <div className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-text-primary md:h-[100dvh] md:overflow-hidden">
+      <header className="border-b-2 border-border bg-surface px-4 py-3 md:px-6">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-civic">
+              Contractor accountability
+            </div>
+            <h1 className="mt-1 text-2xl font-extrabold leading-none tracking-tight md:text-3xl">
+              Mumbai Roads Monitor
+            </h1>
+          </div>
+          <div className="flex flex-col gap-2 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between lg:justify-end">
+            <span>
+              Last refreshed{" "}
+              <span className="font-medium text-text-secondary">{formatTimestampIST(meta?.scrapedAt)}</span>
+            </span>
+            <button
+              onClick={handleExport}
+              disabled={loading || !!dataError}
+              className="pressable min-h-11 border border-border bg-surface-elevated px-4 py-2 text-sm font-semibold text-text-primary shadow-ledger transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              Export CSV
+            </button>
+          </div>
         </div>
       </header>
 
       {loading ? (
-        <DashboardState label="Loading dashboard data..." />
+        <DashboardState label="Loading dashboard data" />
       ) : dataError ? (
         <DashboardState label="Data files could not be loaded" detail={dataError} />
       ) : (
-        <>
+        <main className="flex min-h-0 flex-1 flex-col">
           <StatsBar
             stats={statsBarPayload}
             activeDisruptions={filters.disruptions}
@@ -227,16 +236,18 @@ export default function Dashboard() {
             onFilterChange={handleFilterChange}
           />
 
-          <div className="flex-1 flex overflow-hidden">
-            <div className="flex-1 relative">
+          <DataProvenance meta={meta} className="border-b border-border-muted bg-surface" />
+
+          <div className="relative flex min-h-0 flex-1 flex-col md:flex-row md:overflow-hidden">
+            <section className="relative min-h-[360px] flex-1 border-b-2 border-border md:min-h-0 md:border-b-0" aria-label="Mumbai road disruption map">
               <MumbaiMap
-                onProjectSelect={setSelectedProjectId}
+                onProjectSelect={handleProjectSelect}
                 filters={filters}
                 projects={projects}
                 projectById={projectById}
                 currentTodayIST={currentTodayIST}
               />
-            </div>
+            </section>
 
             {selectedProject ? (
               <RoadDetailPanel
@@ -247,63 +258,181 @@ export default function Dashboard() {
                 onClose={() => setSelectedProjectId(null)}
               />
             ) : (
-              <div className="w-96 bg-surface border-l border-border flex flex-col h-full overflow-hidden">
-                <div className="flex border-b border-border" role="tablist">
-                  <button
-                    role="tab"
-                    id="tab-contractors"
-                    aria-selected={activeTab === "contractors"}
-                    aria-controls="tabpanel-contractors"
-                    className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
-                      activeTab === "contractors"
-                        ? "text-accent-cyan border-b-2 border-accent-cyan bg-surface-elevated"
-                        : "text-text-muted hover:text-text-secondary"
-                    }`}
-                    onClick={() => setActiveTab("contractors")}
-                  >
-                    Contractors
-                  </button>
-                  <button
-                    role="tab"
-                    id="tab-tenders"
-                    aria-selected={activeTab === "tenders"}
-                    aria-controls="tabpanel-tenders"
-                    className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
-                      activeTab === "tenders"
-                        ? "text-accent-cyan border-b-2 border-accent-cyan bg-surface-elevated"
-                        : "text-text-muted hover:text-text-secondary"
-                    }`}
-                    onClick={() => setActiveTab("tenders")}
-                  >
-                    Tenders
-                  </button>
-                </div>
+              <DossierPanel
+                idPrefix="desktop"
+                className="hidden md:flex"
+                activeTab={activeTab}
+                onActiveTabChange={setActiveTab}
+                sortedContractors={sortedContractors}
+                selectedContractor={selectedContractor}
+                showAllContractors={showAllContractors}
+                contractorSort={contractorSort}
+                onContractorSortChange={setContractorSort}
+                onContractorSelect={setSelectedContractor}
+                onShowAllContractorsChange={setShowAllContractors}
+                tenders={tenders}
+                onTenderContractorClick={handleTenderContractorClick}
+              />
+            )}
 
-                {activeTab === "contractors" ? (
-                  <ContractorPanel
-                    sortedContractors={sortedContractors}
-                    selectedContractor={selectedContractor}
-                    showAllContractors={showAllContractors}
-                    contractorSort={contractorSort}
-                    onContractorSortChange={setContractorSort}
-                    onContractorSelect={setSelectedContractor}
-                    onShowAllContractorsChange={setShowAllContractors}
-                  />
-                ) : (
-                  <div role="tabpanel" id="tabpanel-tenders" aria-labelledby="tab-tenders" className="flex flex-col flex-1 overflow-hidden">
-                    <TenderPanel tenders={tenders} onContractorClick={handleTenderContractorClick} />
-                  </div>
-                )}
+            {!selectedProject && (
+              <div className="border-t border-border bg-surface px-4 py-3 md:hidden">
+                <button
+                  type="button"
+                  aria-expanded={isMobileDossierOpen}
+                  aria-controls="mobile-dossier-panel"
+                  onClick={() => setIsMobileDossierOpen(true)}
+                  className="pressable flex min-h-11 w-full items-center justify-between border border-border bg-surface-elevated px-4 py-2 text-sm font-semibold text-text-primary shadow-ledger"
+                >
+                  <span>Contractors and tenders</span>
+                  <span className="text-civic">{sortedContractors.length.toLocaleString("en-IN")}</span>
+                </button>
               </div>
             )}
+
+            {!selectedProject && isMobileDossierOpen && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Close dossier panel"
+                  className="fixed inset-0 z-backdrop bg-text-primary/25 md:hidden"
+                  onClick={() => setIsMobileDossierOpen(false)}
+                />
+                <div
+                  id="mobile-dossier-panel"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Contractor and tender dossiers"
+                  className="fixed inset-x-0 bottom-0 z-sheet h-[78dvh] border-t-2 border-border bg-surface shadow-[0_-2px_0_#24211c] md:hidden"
+                >
+                  <div className="flex h-full flex-col">
+                    <div className="flex min-h-12 items-center justify-between border-b border-border px-4">
+                      <div className="text-sm font-semibold">Contractors and tenders</div>
+                      <button
+                        type="button"
+                        onClick={() => setIsMobileDossierOpen(false)}
+                        className="min-h-11 px-3 text-sm font-semibold text-civic"
+                      >
+                        Close
+                      </button>
+                    </div>
+                    <DossierPanel
+                      idPrefix="mobile"
+                      className="flex min-h-0 flex-1"
+                      activeTab={activeTab}
+                      onActiveTabChange={setActiveTab}
+                      sortedContractors={sortedContractors}
+                      selectedContractor={selectedContractor}
+                      showAllContractors={showAllContractors}
+                      contractorSort={contractorSort}
+                      onContractorSortChange={setContractorSort}
+                      onContractorSelect={setSelectedContractor}
+                      onShowAllContractorsChange={setShowAllContractors}
+                      tenders={tenders}
+                      onTenderContractorClick={handleTenderContractorClick}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </div>
-        </>
+        </main>
       )}
     </div>
   );
 }
 
+function DossierPanel({
+  idPrefix,
+  className,
+  activeTab,
+  onActiveTabChange,
+  sortedContractors,
+  selectedContractor,
+  showAllContractors,
+  contractorSort,
+  onContractorSortChange,
+  onContractorSelect,
+  onShowAllContractorsChange,
+  tenders,
+  onTenderContractorClick,
+}: {
+  idPrefix: string;
+  className: string;
+  activeTab: SidePanelTab;
+  onActiveTabChange: (tab: SidePanelTab) => void;
+  sortedContractors: ContractorDossier[];
+  selectedContractor: string | null;
+  showAllContractors: boolean;
+  contractorSort: ContractorSort;
+  onContractorSortChange: (sort: ContractorSort) => void;
+  onContractorSelect: (name: string | null) => void;
+  onShowAllContractorsChange: (show: boolean) => void;
+  tenders: Tender[];
+  onTenderContractorClick: (name: string) => void;
+}) {
+  const contractorTabId = `${idPrefix}-tab-contractors`;
+  const tenderTabId = `${idPrefix}-tab-tenders`;
+  const contractorPanelId = `${idPrefix}-tabpanel-contractors`;
+  const tenderPanelId = `${idPrefix}-tabpanel-tenders`;
+
+  return (
+    <aside className={`w-full flex-col overflow-hidden border-border bg-surface md:w-96 md:border-l-2 ${className}`}>
+      <div className="grid grid-cols-2 border-b-2 border-border bg-paper" role="tablist" aria-label="Dossier sections">
+        <button
+          role="tab"
+          id={contractorTabId}
+          aria-selected={activeTab === "contractors"}
+          aria-controls={contractorPanelId}
+          className={`min-h-12 border-r border-border px-4 py-3 text-sm font-semibold transition-colors ${
+            activeTab === "contractors"
+              ? "bg-surface-elevated text-civic shadow-[inset_0_-3px_0_#b74379]"
+              : "text-text-muted hover:bg-surface hover:text-text-secondary"
+          }`}
+          onClick={() => onActiveTabChange("contractors")}
+        >
+          Contractors
+        </button>
+        <button
+          role="tab"
+          id={tenderTabId}
+          aria-selected={activeTab === "tenders"}
+          aria-controls={tenderPanelId}
+          className={`min-h-12 px-4 py-3 text-sm font-semibold transition-colors ${
+            activeTab === "tenders"
+              ? "bg-surface-elevated text-civic shadow-[inset_0_-3px_0_#b74379]"
+              : "text-text-muted hover:bg-surface hover:text-text-secondary"
+          }`}
+          onClick={() => onActiveTabChange("tenders")}
+        >
+          Tenders
+        </button>
+      </div>
+
+      {activeTab === "contractors" ? (
+        <ContractorPanel
+          panelId={contractorPanelId}
+          labelledBy={contractorTabId}
+          sortedContractors={sortedContractors}
+          selectedContractor={selectedContractor}
+          showAllContractors={showAllContractors}
+          contractorSort={contractorSort}
+          onContractorSortChange={onContractorSortChange}
+          onContractorSelect={onContractorSelect}
+          onShowAllContractorsChange={onShowAllContractorsChange}
+        />
+      ) : (
+        <div role="tabpanel" id={tenderPanelId} aria-labelledby={tenderTabId} className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          <TenderPanel tenders={tenders} onContractorClick={onTenderContractorClick} />
+        </div>
+      )}
+    </aside>
+  );
+}
+
 function ContractorPanel({
+  panelId,
+  labelledBy,
   sortedContractors,
   selectedContractor,
   showAllContractors,
@@ -312,6 +441,8 @@ function ContractorPanel({
   onContractorSelect,
   onShowAllContractorsChange,
 }: {
+  panelId: string;
+  labelledBy: string;
   sortedContractors: ContractorDossier[];
   selectedContractor: string | null;
   showAllContractors: boolean;
@@ -321,14 +452,15 @@ function ContractorPanel({
   onShowAllContractorsChange: (show: boolean) => void;
 }) {
   return (
-    <div role="tabpanel" id="tabpanel-contractors" aria-labelledby="tab-contractors" className="flex flex-col flex-1 overflow-hidden">
-      <div className="p-4 border-b border-border">
-        <div className="flex items-center justify-between">
-          <h2 className="font-semibold text-lg">Contractor Dossiers</h2>
+    <div role="tabpanel" id={panelId} aria-labelledby={labelledBy} className="flex min-h-0 flex-1 flex-col overflow-hidden">
+      <div className="border-b border-border bg-surface px-4 py-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base font-extrabold tracking-tight">Contractor dossiers</h2>
           <select
             value={contractorSort}
             onChange={(e) => onContractorSortChange(e.target.value as ContractorSort)}
-            className="px-2 py-1 bg-surface-elevated border border-border rounded text-xs text-text-secondary focus:outline-none focus:border-accent-cyan/50"
+            aria-label="Sort contractors"
+            className="min-h-11 border border-border bg-surface-elevated px-2 text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
           >
             <option value="overdue">Sort: Overdue</option>
             <option value="efficiency">Sort: Efficiency</option>
@@ -340,7 +472,7 @@ function ContractorPanel({
           {sortedContractors.length} contractors. Click to expand details.
         </p>
       </div>
-      <div className="flex-1 overflow-y-auto p-4 space-y-3">
+      <div className="flex-1 space-y-3 overflow-y-auto bg-paper p-4">
         {(showAllContractors ? sortedContractors : sortedContractors.slice(0, 10)).map((c) => {
           const accountabilityFragments: string[] = [];
 
@@ -364,7 +496,7 @@ function ContractorPanel({
               role="button"
               tabIndex={0}
               aria-expanded={selectedContractor === c.name}
-              className={`bg-surface-elevated border rounded-lg p-4 cursor-pointer hover:border-accent-cyan/50 transition-colors ${
+              className={`pressable cursor-pointer border bg-surface-elevated p-4 shadow-ledger transition-colors hover:border-civic ${
                 c.overdue_projects > 0 ? "border-accent-red/30" : "border-border"
               }`}
               onClick={() => onContractorSelect(c.name === selectedContractor ? null : c.name)}
@@ -376,9 +508,9 @@ function ContractorPanel({
               }}
             >
               <div className="flex items-start justify-between">
-                <div className="font-medium text-sm leading-tight pr-2">{c.name}</div>
+                <div className="pr-2 text-sm font-semibold leading-tight">{c.name}</div>
                 <div className="text-right flex-shrink-0">
-                  <div className={`text-lg font-bold ${c.efficiency_score < 30 ? "text-accent-red" : c.efficiency_score < 60 ? "text-accent-orange" : "text-accent-green"}`}>
+                  <div className={`font-mono text-lg font-semibold ${c.efficiency_score < 30 ? "text-accent-red" : c.efficiency_score < 60 ? "text-accent-orange" : "text-accent-green"}`}>
                     {c.efficiency_score}%
                   </div>
                   <div className="text-xs text-text-muted">efficiency</div>
@@ -386,7 +518,7 @@ function ContractorPanel({
               </div>
 
               {selectedContractor === c.name && (
-                <div className="mt-3 pt-3 border-t border-border space-y-2">
+                <div className="mt-3 space-y-2 border-t border-border-muted pt-3">
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div>
                       <span className="text-text-muted">Volume:</span>{" "}
@@ -402,7 +534,7 @@ function ContractorPanel({
                     </div>
                     <div>
                       <span className="text-text-muted">In Progress:</span>{" "}
-                      <span className="text-accent-cyan">{c.in_progress_projects}</span>
+                      <span className="text-accent-green">{c.in_progress_projects}</span>
                     </div>
                     {c.overdue_projects > 0 && (
                       <div className="col-span-2">
@@ -428,8 +560,8 @@ function ContractorPanel({
                     Wards: {c.wards.slice(0, 5).join(", ")}{c.wards.length > 5 ? ` +${c.wards.length - 5} more` : ""}
                   </div>
                   {c.linked_tenders_count > 0 && (
-                    <div className="pt-2 border-t border-border">
-                      <span className="text-xs text-accent-cyan">
+                    <div className="border-t border-border-muted pt-2">
+                      <span className="text-xs font-semibold text-civic">
                         {c.linked_tenders_count} linked tender{c.linked_tenders_count !== 1 ? "s" : ""}
                       </span>
                       {c.total_tender_value > 0 && (
@@ -440,7 +572,7 @@ function ContractorPanel({
                     </div>
                   )}
                   {accountabilityFragments.length > 0 && (
-                    <div className="pt-2 border-t border-border">
+                    <div className="border-t border-border-muted pt-2">
                       <div className="text-xs font-semibold text-text-secondary">Accountability</div>
                       <div className="text-xs text-text-muted mt-1">
                         {accountabilityFragments.join(" \u00b7 ")}
@@ -455,7 +587,7 @@ function ContractorPanel({
         {sortedContractors.length > 10 && (
           <button
             onClick={() => onShowAllContractorsChange(!showAllContractors)}
-            className="w-full py-2 text-xs text-text-muted hover:text-accent-cyan border border-border rounded-lg hover:border-accent-cyan/50 transition-colors"
+            className="pressable min-h-11 w-full border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-text-muted shadow-ledger transition-colors hover:border-civic hover:text-civic"
           >
             {showAllContractors ? "Show Less" : `Show All ${sortedContractors.length} Contractors`}
           </button>
@@ -467,9 +599,9 @@ function ContractorPanel({
 
 function DashboardState({ label, detail }: { label: string; detail?: string }) {
   return (
-    <div className="flex-1 flex items-center justify-center bg-background">
-      <div className="bg-surface-elevated border border-border rounded-lg p-6 max-w-md text-center">
-        <div className="text-text-secondary font-medium">{label}</div>
+    <div className="flex flex-1 items-center justify-center bg-background px-4">
+      <div className="max-w-md border border-border bg-surface-elevated p-6 text-center shadow-ledger">
+        <div className="font-semibold text-text-secondary">{label}</div>
         {detail && <div className="text-text-muted text-sm mt-2">{detail}</div>}
       </div>
     </div>

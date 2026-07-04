@@ -10,29 +10,40 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Situation room dark theme
-        background: "#0a0a0a",
-        surface: "#111111",
-        "surface-elevated": "#1a1a1a",
-        border: "#262626",
-        // Accent colors for data visualization
+        background: "#f4f0e6",
+        surface: "#fffdf7",
+        "surface-elevated": "#ffffff",
+        paper: "#fbf7ee",
+        border: "#24211c",
+        "border-muted": "#d8d0c2",
+        civic: "#b74379",
         accent: {
-          green: "#22c55e",
-          yellow: "#eab308",
-          orange: "#f97316",
-          red: "#ef4444",
-          blue: "#3b82f6",
-          cyan: "#06b6d4",
+          green: "#157a3f",
+          yellow: "#8a6700",
+          orange: "#b6531c",
+          red: "#c9342b",
+          blue: "#2f5f9c",
+          cyan: "#007985",
+          civic: "#b74379",
         },
-        // Text colors
         text: {
-          primary: "#fafafa",
-          secondary: "#a1a1aa",
-          muted: "#71717a",
+          primary: "#17140f",
+          secondary: "#464139",
+          muted: "#766d60",
         },
       },
+      boxShadow: {
+        ledger: "2px 2px 0 #24211c",
+        "ledger-soft": "0 1px 0 rgba(36, 33, 28, 0.08)",
+      },
       fontFamily: {
-        mono: ["JetBrains Mono", "Fira Code", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      zIndex: {
+        map: "1000",
+        backdrop: "1190",
+        sheet: "1200",
       },
     },
   },

@@ -98,19 +98,19 @@ function RoadsLayer({
   };
 
   const getDisruptionColor = (project: Project | null) => {
-    if (!project) return "#4b5563";
+    if (!project) return "#6f675c";
 
     switch (deriveDisruption(project, currentTodayIST)) {
       case "overdue":
-        return "#ef4444";
+        return "#c9342b";
       case "neglected":
-        return "#f97316";
+        return "#b6531c";
       case "active":
-        return "#22c55e";
+        return "#157a3f";
       case "completed":
-        return "#06b6d4";
+        return "#007985";
       case "on_hold":
-        return "#eab308";
+        return "#8a6700";
     }
   };
 
@@ -119,8 +119,10 @@ function RoadsLayer({
 
     return {
       color: getDisruptionColor(project),
-      weight: project ? 4 : 2,
-      opacity: project ? 0.9 : 0.5,
+      weight: project ? 5 : 2,
+      opacity: project ? 0.95 : 0.42,
+      lineCap: "round" as const,
+      lineJoin: "round" as const,
     };
   };
 
@@ -139,45 +141,36 @@ function RoadsLayer({
     const lengthKm = project?.lengthM ? project.lengthM / 1000 : null;
 
     layer.bindTooltip(`
-      <div style="font-family: monospace; font-size: 12px; max-width: 280px;">
-        <strong>${safeName}</strong><br/>
-        <span style="color: #888;">Ward ${safeWard}</span>
-        ${lengthKm ? ` · ${lengthKm.toFixed(2)} km` : ""}<br/>
-        <div style="margin: 4px 0; padding: 4px 0; border-top: 1px solid #333;">
-          <span style="color: ${status.color}; font-weight: bold;">${status.text}</span>
+      <div class="road-tooltip-body">
+        <strong class="road-tooltip-title">${safeName}</strong>
+        <div class="road-tooltip-meta">Ward ${safeWard}${lengthKm ? `, ${lengthKm.toFixed(2)} km` : ""}</div>
+        <div class="road-tooltip-rule">
+          <span style="color: ${status.color}; font-weight: 700;">${status.text}</span>
         </div>
-        ${project?.endDate ? `<span style="color: #888;">Expected: ${endDateStr}</span><br/>` : ""}
-        <span style="color: #06b6d4; font-size: 11px;">${safeContractor}</span>
+        ${project?.endDate ? `<div class="road-tooltip-meta">Expected: ${endDateStr}</div>` : ""}
+        <div class="road-tooltip-contractor">${safeContractor}</div>
       </div>
-    `, { sticky: true });
+    `, { sticky: true, className: "road-tooltip" });
 
     layer.on("click", () => {
       onProjectSelect(project?.id ?? null);
     });
 
     layer.on("mouseover", (e) => {
-      (e.target as L.Path).setStyle({ weight: 5, opacity: 1 });
+      (e.target as L.Path).setStyle({ weight: 7, opacity: 1 });
     });
     layer.on("mouseout", (e) => {
       (e.target as L.Path).setStyle({
-        weight: project ? 4 : 2,
-        opacity: project ? 0.9 : 0.5,
+        weight: project ? 5 : 2,
+        opacity: project ? 0.95 : 0.42,
       });
     });
   };
 
   if (error) {
     return (
-      <div className="leaflet-top leaflet-left" style={{ marginTop: "80px", marginLeft: "10px" }}>
-        <div className="leaflet-control" style={{
-          background: "#1a1a1a",
-          border: "1px solid #ef4444",
-          borderRadius: "8px",
-          padding: "8px 12px",
-          color: "#ef4444",
-          fontSize: "12px",
-          fontFamily: "monospace",
-        }}>
+      <div className="leaflet-top leaflet-left mt-20 ml-3">
+        <div className="leaflet-control map-control-card px-3 py-2 text-xs font-semibold text-accent-red">
           {error}
         </div>
       </div>
@@ -196,16 +189,8 @@ function RoadsLayer({
         style={style}
         onEachFeature={onEachFeature}
       />
-      <div className="leaflet-bottom leaflet-left" style={{ marginBottom: "120px", marginLeft: "10px" }}>
-        <div className="leaflet-control" style={{
-          background: "#1a1a1a",
-          border: "1px solid #262626",
-          borderRadius: "8px",
-          padding: "8px 12px",
-          color: "#666",
-          fontSize: "12px",
-          fontFamily: "monospace",
-        }}>
+      <div className="leaflet-bottom leaflet-right mb-8 mr-3">
+        <div className="leaflet-control map-control-card px-3 py-2 font-mono text-xs text-text-muted">
           {filteredRoadsData.features.length.toLocaleString()} roads loaded
         </div>
       </div>
@@ -215,6 +200,7 @@ function RoadsLayer({
 
 function MumbaiMap(props: MumbaiMapProps) {
   const [mounted, setMounted] = useState(false);
+  const [legendOpen, setLegendOpen] = useState(false);
   const { filters } = props;
 
   useEffect(() => {
@@ -223,68 +209,69 @@ function MumbaiMap(props: MumbaiMapProps) {
 
   if (!mounted) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-background">
-        <div className="text-center">
-          <div className="w-8 h-8 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin mx-auto" />
-          <div className="text-text-muted text-sm mt-2">Loading map...</div>
+      <div className="flex h-full w-full items-center justify-center bg-paper">
+        <div className="border border-border bg-surface px-5 py-4 text-center shadow-ledger">
+          <div className="mx-auto h-2 w-24 animate-pulse bg-civic" />
+          <div className="mt-3 text-sm font-medium text-text-secondary">Loading map</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-full relative">
+    <div className="relative h-full w-full">
       <MapContainer
         center={MUMBAI_CENTER}
         zoom={11}
         maxBounds={MUMBAI_BOUNDS}
         preferCanvas
-        style={{ height: "100%", width: "100%", background: "#0a0a0a" }}
+        style={{ height: "100%", width: "100%", background: "#f1eadc" }}
       >
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
         />
         <RoadsLayer {...props} />
       </MapContainer>
 
       {(filters.ward || filters.contractor || filters.disruptions.length > 0 || filters.search) && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-accent-cyan/20 border border-accent-cyan/50 rounded-lg px-3 py-1.5 z-[1000]">
-          <span className="text-xs text-accent-cyan font-medium">Filtered view</span>
+        <div className="absolute left-1/2 top-3 z-map -translate-x-1/2 border border-border bg-surface px-3 py-1.5 shadow-ledger">
+          <span className="text-xs font-semibold text-civic">Filtered view</span>
         </div>
       )}
 
-      <div className="absolute bottom-4 left-4 bg-surface-elevated border border-border rounded-lg p-4 z-[1000]">
-        <div className="text-xs text-text-muted uppercase tracking-wider mb-2">
-          Disruption Status
-        </div>
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-1 bg-accent-red rounded" />
-            <span className="text-xs text-text-secondary">Overdue (Critical)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-1 bg-accent-orange rounded" />
-            <span className="text-xs text-text-secondary">Not Started (Neglected)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-1 bg-accent-green rounded" />
-            <span className="text-xs text-text-secondary">Active Work (On Schedule)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-1 bg-accent-cyan rounded" />
-            <span className="text-xs text-text-secondary">Recently Completed</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-1 bg-accent-yellow rounded" />
-            <span className="text-xs text-text-secondary">On Hold</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-1 rounded" style={{ backgroundColor: "#4b5563" }} />
-            <span className="text-xs text-text-secondary">No Active Project</span>
-          </div>
+      <div className="absolute bottom-3 left-3 z-map max-w-[calc(100%-1.5rem)]">
+        <div className="map-control-card bg-surface">
+          <button
+            type="button"
+            aria-expanded={legendOpen}
+            onClick={() => setLegendOpen((open) => !open)}
+            className="flex min-h-11 w-full items-center justify-between gap-4 px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary"
+          >
+            <span>Disruption status</span>
+            <span className="text-civic">{legendOpen ? "Hide" : "Show"}</span>
+          </button>
+          {legendOpen && (
+            <div className="space-y-2 border-t border-border-muted px-3 py-3">
+              <LegendRow colorClass="bg-accent-red" label="Overdue (Critical)" />
+              <LegendRow colorClass="bg-accent-orange" label="Not Started (Neglected)" />
+              <LegendRow colorClass="bg-accent-green" label="Active Work (On Schedule)" />
+              <LegendRow colorClass="bg-accent-cyan" label="Recently Completed" />
+              <LegendRow colorClass="bg-accent-yellow" label="On Hold" />
+              <LegendRow colorClass="bg-[#6f675c]" label="No Active Project" />
+            </div>
+          )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function LegendRow({ colorClass, label }: { colorClass: string; label: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <div className={`h-1.5 w-5 ${colorClass}`} />
+      <span className="text-xs text-text-secondary">{label}</span>
     </div>
   );
 }
@@ -292,17 +279,17 @@ function MumbaiMap(props: MumbaiMapProps) {
 function getStatusDisplay(disruption: DisruptionStatus | null, overdueDays: number) {
   switch (disruption) {
     case "overdue":
-      return { text: `OVERDUE by ${overdueDays} days`, color: "#ef4444" };
+      return { text: `OVERDUE by ${overdueDays} days`, color: "#c9342b" };
     case "neglected":
-      return { text: "NOT STARTED (Approved)", color: "#f97316" };
+      return { text: "NOT STARTED (Approved)", color: "#b6531c" };
     case "active":
-      return { text: "Active work", color: "#22c55e" };
+      return { text: "Active work", color: "#157a3f" };
     case "completed":
-      return { text: "Recently completed", color: "#06b6d4" };
+      return { text: "Recently completed", color: "#007985" };
     case "on_hold":
-      return { text: "On Hold", color: "#eab308" };
+      return { text: "On Hold", color: "#8a6700" };
     default:
-      return { text: "No active project", color: "#666" };
+      return { text: "No active project", color: "#6f675c" };
   }
 }
 

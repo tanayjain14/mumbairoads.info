@@ -3,19 +3,55 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0a;
-  --surface: #111111;
-  --surface-elevated: #1a1a1a;
-  --border: #262626;
+  --background: #f4f0e6;
+  --surface: #fffdf7;
+  --surface-elevated: #ffffff;
+  --paper: #fbf7ee;
+  --border: #24211c;
+  --border-muted: #d8d0c2;
+  --text-primary: #17140f;
+  --text-secondary: #464139;
+  --text-muted: #766d60;
+  --accent-civic: #b74379;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100dvh;
   background-color: var(--background);
-  color: #fafafa;
+  background-image:
+    linear-gradient(to right, rgba(36, 33, 28, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 33, 28, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+select,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-civic);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(183, 67, 121, 0.22);
 }
 
 /* Custom scrollbar */
@@ -25,37 +61,139 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--paper);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: #b9ad9b;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #404040;
+  background: #8f8372;
 }
 
-/* Utility classes for situation room aesthetic */
-.glow-green {
-  box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+.ledger-shadow {
+  box-shadow: 2px 2px 0 var(--border);
 }
 
-.glow-red {
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+.ledger-inset {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-.glow-cyan {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+.ledger-rule {
+  background-image:
+    linear-gradient(to right, rgba(36, 33, 28, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 33, 28, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* Stats card hover effect */
 .stat-card {
-  transition: all 0.2s ease;
+  min-height: 72px;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+.stat-card:active,
+.pressable:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.leaflet-container {
+  background: #f1eadc;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.leaflet-control-attribution {
+  border-top: 1px solid var(--border-muted);
+  background: rgba(255, 253, 247, 0.92) !important;
+  color: var(--text-muted) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--border) !important;
+  box-shadow: 2px 2px 0 var(--border) !important;
+}
+
+.leaflet-control-zoom a {
+  width: 36px !important;
+  height: 36px !important;
+  border-color: var(--border-muted) !important;
+  background: var(--surface) !important;
+  color: var(--text-primary) !important;
+  line-height: 34px !important;
+}
+
+.road-tooltip {
+  border: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  background: var(--surface) !important;
+  box-shadow: 2px 2px 0 var(--border) !important;
+  color: var(--text-primary) !important;
+  padding: 0 !important;
+}
+
+.road-tooltip::before {
+  border-top-color: var(--border) !important;
+}
+
+.road-tooltip-body {
+  max-width: 280px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.road-tooltip-title {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.road-tooltip-meta {
+  color: var(--text-muted);
+}
+
+.road-tooltip-rule {
+  margin: 7px 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-muted);
+}
+
+.road-tooltip-contractor {
+  margin-top: 4px;
+  color: var(--accent-civic);
+  font-weight: 600;
+}
+
+.map-control-card {
+  border: 1px solid var(--border);
+  background: rgba(255, 253, 247, 0.96);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -24,6 +24,15 @@ const MUMBAI_BOUNDS: [[number, number], [number, number]] = [
   [19.27, 72.99],
 ];
 
+const ROAD_VISUALS: Record<DisruptionStatus | "unmatched", { color: string; weight: number; opacity: number }> = {
+  overdue: { color: "#d2261f", weight: 6, opacity: 1 },
+  neglected: { color: "#c25716", weight: 5.5, opacity: 0.98 },
+  active: { color: "#157a3f", weight: 4, opacity: 0.72 },
+  completed: { color: "#8aa6a0", weight: 2.5, opacity: 0.46 },
+  on_hold: { color: "#8a6700", weight: 4, opacity: 0.72 },
+  unmatched: { color: "#9b9388", weight: 1.5, opacity: 0.32 },
+};
+
 interface MumbaiMapProps {
   onProjectSelect: (projectId: string | null) => void;
   filters: FilterState;
@@ -97,30 +106,19 @@ function RoadsLayer({
     return projectById.get(props.projectId) ?? null;
   };
 
-  const getDisruptionColor = (project: Project | null) => {
-    if (!project) return "#6f675c";
-
-    switch (deriveDisruption(project, currentTodayIST)) {
-      case "overdue":
-        return "#c9342b";
-      case "neglected":
-        return "#b6531c";
-      case "active":
-        return "#157a3f";
-      case "completed":
-        return "#007985";
-      case "on_hold":
-        return "#8a6700";
-    }
+  const getRoadVisual = (project: Project | null) => {
+    if (!project) return ROAD_VISUALS.unmatched;
+    return ROAD_VISUALS[deriveDisruption(project, currentTodayIST)];
   };
 
   const style = (feature: Feature<Geometry, RoadFeatureProps> | undefined) => {
     const project = feature?.properties ? getProject(feature.properties) : null;
+    const visual = getRoadVisual(project);
 
     return {
-      color: getDisruptionColor(project),
-      weight: project ? 5 : 2,
-      opacity: project ? 0.95 : 0.42,
+      color: visual.color,
+      weight: visual.weight,
+      opacity: visual.opacity,
       lineCap: "round" as const,
       lineJoin: "round" as const,
     };
@@ -129,6 +127,7 @@ function RoadsLayer({
   const onEachFeature = (feature: Feature<Geometry, RoadFeatureProps>, layer: L.Layer) => {
     const project = getProject(feature.properties);
     const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
+    const visual = getRoadVisual(project);
     const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
     const status = getStatusDisplay(disruption, overdueDays);
     const endDateStr = project?.endDate
@@ -157,12 +156,12 @@ function RoadsLayer({
     });
 
     layer.on("mouseover", (e) => {
-      (e.target as L.Path).setStyle({ weight: 7, opacity: 1 });
+      (e.target as L.Path).setStyle({ weight: Math.max(visual.weight + 1.5, 4), opacity: 1 });
     });
     layer.on("mouseout", (e) => {
       (e.target as L.Path).setStyle({
-        weight: project ? 5 : 2,
-        opacity: project ? 0.95 : 0.42,
+        weight: visual.weight,
+        opacity: visual.opacity,
       });
     });
   };
@@ -253,12 +252,12 @@ function MumbaiMap(props: MumbaiMapProps) {
           </button>
           {legendOpen && (
             <div className="space-y-2 border-t border-border-muted px-3 py-3">
-              <LegendRow colorClass="bg-accent-red" label="Overdue (Critical)" />
-              <LegendRow colorClass="bg-accent-orange" label="Not Started (Neglected)" />
-              <LegendRow colorClass="bg-accent-green" label="Active Work (On Schedule)" />
-              <LegendRow colorClass="bg-accent-cyan" label="Recently Completed" />
-              <LegendRow colorClass="bg-accent-yellow" label="On Hold" />
-              <LegendRow colorClass="bg-[#6f675c]" label="No Active Project" />
+              <LegendRow visual={ROAD_VISUALS.overdue} label="Overdue (Critical)" />
+              <LegendRow visual={ROAD_VISUALS.neglected} label="Not Started (Neglected)" />
+              <LegendRow visual={ROAD_VISUALS.active} label="Active Work (On Schedule)" />
+              <LegendRow visual={ROAD_VISUALS.completed} label="Recently Completed" />
+              <LegendRow visual={ROAD_VISUALS.on_hold} label="On Hold" />
+              <LegendRow visual={ROAD_VISUALS.unmatched} label="No Active Project" />
             </div>
           )}
         </div>
@@ -267,10 +266,17 @@ function MumbaiMap(props: MumbaiMapProps) {
   );
 }
 
-function LegendRow({ colorClass, label }: { colorClass: string; label: string }) {
+function LegendRow({ visual, label }: { visual: { color: string; weight: number; opacity: number }; label: string }) {
   return (
     <div className="flex items-center gap-2">
-      <div className={`h-1.5 w-5 ${colorClass}`} />
+      <div
+        className="w-5"
+        style={{
+          height: `${Math.max(visual.weight, 2)}px`,
+          backgroundColor: visual.color,
+          opacity: visual.opacity,
+        }}
+      />
       <span className="text-xs text-text-secondary">{label}</span>
     </div>
   );
@@ -279,17 +285,17 @@ function LegendRow({ colorClass, label }: { colorClass: string; label: string })
 function getStatusDisplay(disruption: DisruptionStatus | null, overdueDays: number) {
   switch (disruption) {
     case "overdue":
-      return { text: `OVERDUE by ${overdueDays} days`, color: "#c9342b" };
+      return { text: `OVERDUE by ${overdueDays} days`, color: ROAD_VISUALS.overdue.color };
     case "neglected":
-      return { text: "NOT STARTED (Approved)", color: "#b6531c" };
+      return { text: "NOT STARTED (Approved)", color: ROAD_VISUALS.neglected.color };
     case "active":
-      return { text: "Active work", color: "#157a3f" };
+      return { text: "Active work", color: ROAD_VISUALS.active.color };
     case "completed":
-      return { text: "Recently completed", color: "#007985" };
+      return { text: "Recently completed", color: ROAD_VISUALS.completed.color };
     case "on_hold":
-      return { text: "On Hold", color: "#8a6700" };
+      return { text: "On Hold", color: ROAD_VISUALS.on_hold.color };
     default:
-      return { text: "No active project", color: "#6f675c" };
+      return { text: "No active project", color: ROAD_VISUALS.unmatched.color };
   }
 }
 

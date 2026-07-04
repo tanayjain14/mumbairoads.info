@@ -191,27 +191,28 @@ export default function Dashboard() {
 
   return (
     <div className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-text-primary md:h-[100dvh] md:overflow-hidden">
-      <header className="border-b-2 border-border bg-surface px-4 py-3 md:px-6">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <header className="border-b-2 border-border bg-surface px-3 py-2 md:px-6 md:py-3">
+        <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-civic">
+            <div className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-civic sm:block">
               Contractor accountability
             </div>
-            <h1 className="mt-1 text-2xl font-extrabold leading-none tracking-tight md:text-3xl">
+            <h1 className="text-xl font-extrabold leading-none tracking-tight sm:mt-1 md:text-3xl">
               Mumbai Roads Monitor
             </h1>
           </div>
-          <div className="flex flex-col gap-2 text-sm text-text-muted sm:flex-row sm:items-center sm:justify-between lg:justify-end">
-            <span>
+          <div className="flex shrink-0 items-center gap-3 text-sm text-text-muted">
+            <span className="hidden md:inline">
               Last refreshed{" "}
               <span className="font-medium text-text-secondary">{formatTimestampIST(meta?.scrapedAt)}</span>
             </span>
             <button
               onClick={handleExport}
               disabled={loading || !!dataError}
-              className="pressable min-h-11 border border-border bg-surface-elevated px-4 py-2 text-sm font-semibold text-text-primary shadow-ledger transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50"
+              className="pressable min-h-11 border border-border bg-surface-elevated px-3 py-2 text-sm font-semibold text-text-primary shadow-ledger transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50 sm:px-4"
             >
-              Export CSV
+              <span className="sm:hidden">CSV</span>
+              <span className="hidden sm:inline">Export CSV</span>
             </button>
           </div>
         </div>
@@ -239,7 +240,7 @@ export default function Dashboard() {
           <DataProvenance meta={meta} className="border-b border-border-muted bg-surface" />
 
           <div className="relative flex min-h-0 flex-1 flex-col md:flex-row md:overflow-hidden">
-            <section className="relative min-h-[360px] flex-1 border-b-2 border-border md:min-h-0 md:border-b-0" aria-label="Mumbai road disruption map">
+            <section className="relative h-[360px] flex-none border-b-2 border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0" aria-label="Mumbai road disruption map">
               <MumbaiMap
                 onProjectSelect={handleProjectSelect}
                 filters={filters}

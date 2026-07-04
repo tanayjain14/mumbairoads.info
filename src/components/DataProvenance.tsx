@@ -136,6 +136,10 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
             BMC&apos;s own records contain occasional data-entry slips, such as a road tagged with a work code belonging to a
             different contract; the site passes BMC&apos;s data through faithfully rather than editing it.
           </p>
+          <p className="mt-2">
+            City-level program owners are named by designation only: Chief Engineer (Roads &amp; Traffic); Additional
+            Municipal Commissioner (Projects).
+          </p>
         </div>
       )}
     </section>

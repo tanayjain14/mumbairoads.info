@@ -5,93 +5,13 @@ Public dashboard of Mumbai road conditions, contractors, and public spending. No
 ## Tech Stack
 - **Frontend**: Next.js 14 (App Router), Tailwind CSS
 - **Map**: Leaflet + react-leaflet with CartoDB dark tiles (switched from Mapbox due to 503 errors)
-- **Database**: Supabase with PostGIS extension
-- **Data Source**: BMC roads.mcgm.gov.in API (real road project data)
+- **Data Contract**: `src/lib/data/types.ts`
 
-## Database Schema (Supabase)
-
-### Core Tables
-- `contractors` - Contractor records with performance stats
-- `roads` - 2,437 real Mumbai roads with PostGIS LINESTRING geometry
-- `potholes` - Pothole complaints (currently generated, future: real data)
-- `repairs` - Repair records with cost_rupees
-
-### NEW: road_projects Table
-Stores real BMC road construction/repair project data with disruption status.
-```sql
-CREATE TABLE road_projects (
-  id SERIAL PRIMARY KEY,
-  road_name TEXT NOT NULL,
-  contractor_name TEXT NOT NULL,
-  ward TEXT,
-  length_m NUMERIC,
-  width_m NUMERIC,
-  status TEXT NOT NULL,           -- 'In Progress', 'Completed', 'Not Started', 'On Hold'
-  disruption_status TEXT NOT NULL, -- 'overdue', 'neglected', 'active', 'completed', 'on_hold'
-  source TEXT,
-  start_date DATE,
-  end_date DATE,
-  days_overdue INTEGER DEFAULT 0,
-  image_path TEXT,
-  bmc_data JSONB,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE INDEX idx_road_projects_ward ON road_projects(ward);
-CREATE INDEX idx_road_projects_contractor ON road_projects(contractor_name);
-CREATE INDEX idx_road_projects_disruption ON road_projects(disruption_status);
-```
-
-### Tender Processing Tables (NEW - Jan 19, 2026)
-For PDF tender document analysis with LLM summarization.
-```sql
--- Run scripts/sql/tender-tables.sql in Supabase SQL Editor
-CREATE TABLE tender_documents (
-  id SERIAL PRIMARY KEY,
-  filename TEXT NOT NULL,
-  file_size_bytes BIGINT,
-  page_count INTEGER,
-  status TEXT DEFAULT 'pending',  -- pending/processing/completed/completed_with_errors/failed
-  tender_title TEXT,
-  contractor_name TEXT,
-  estimated_cost_rupees BIGINT,
-  raw_metadata JSONB,
-  file_hash TEXT,                  -- SHA-256 hash for idempotent reprocessing
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-CREATE UNIQUE INDEX idx_tender_documents_hash ON tender_documents(file_hash);
-
-CREATE TABLE tender_chunks (
-  id SERIAL PRIMARY KEY,
-  tender_id INTEGER REFERENCES tender_documents(id) ON DELETE CASCADE,
-  chunk_index INTEGER NOT NULL,
-  page_start INTEGER,
-  page_end INTEGER,
-  raw_text TEXT NOT NULL,
-  summary TEXT,
-  chunk_type TEXT,  -- cover/scope/specs/pricing/terms/other
-  token_count INTEGER,
-  extracted_data JSONB,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE TABLE tender_summaries (
-  id SERIAL PRIMARY KEY,
-  tender_id INTEGER REFERENCES tender_documents(id) ON DELETE CASCADE UNIQUE,
-  executive_summary TEXT,
-  key_facts JSONB,
-  scope_of_work TEXT,
-  model_used TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-```
-
-### Key Database Functions (RPC)
-- `get_roads_geojson()` - Returns roads as GeoJSON FeatureCollection
-- `get_potholes_geojson(p_status, p_road_id)` - Returns potholes as GeoJSON
-- `get_total_spent()` - Sum of repairs.cost_rupees
-- `get_avg_resolution_days()` - Average pothole resolution time
+## Architecture (v2 — static data)
+Supabase is REMOVED. `public/data/{projects.json,roads.geojson,meta.json,tenders.json}`
+are the only data sources, produced by `scripts/refresh-data.ts` (daily GitHub Action)
+and the tender CLI. `src/lib/data/types.ts` is the binding contract. Disruption status
+is derived at render time from raw BMC status plus `todayIST`; it is never stored.
 
 ## Project Structure
 ```
@@ -163,9 +83,6 @@ npx tsx scripts/process-tender-pdf.ts data/tenders/sample.pdf
 ## Environment Variables
 ```bash
 # .env.local
-NEXT_PUBLIC_SUPABASE_URL=https://xxx.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=eyJ...
-SUPABASE_SECRET_KEY=eyJ...
 ANTHROPIC_API_KEY=sk-ant-...  # NEW: Required for PDF processing
 ```
 
@@ -275,12 +192,6 @@ Rather than showing "this road has X potholes", we now show "this road is dug up
 
 ### 3. Leaflet over Mapbox
 Mapbox GL JS was returning 503 errors from browser despite valid token. Switched to Leaflet with CartoDB dark tiles.
-
-### 4. Supabase over Vercel Postgres
-Needed PostGIS for geospatial queries and GeoJSON functions.
-
-### 5. Supabase Row Limit
-Supabase has a **1000 row default limit** per request that cannot be overridden with `.limit()`. Must use `.range()` pagination to fetch all records. See `/api/projects/route.ts` for pagination pattern.
 
 ## BMC API Reference
 - **Road Projects**: `https://roads.mcgm.gov.in:3000/api/publicdashboard`

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DataProvenance from "@/components/DataProvenance";
+import { StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { daysOverdue, deriveDisruption, istDateOfInstant } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
@@ -35,13 +36,6 @@ interface WardReportContext {
   lateProjects: LateProject[];
   contractors: ContractorDossier[];
 }
-
-const dateFormatter = new Intl.DateTimeFormat("en-IN", {
-  timeZone: "UTC",
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
 
 const gradeTone: Record<WardLetterGrade, string> = {
   A: "border-accent-green/50 bg-accent-green/10 text-accent-green",
@@ -115,7 +109,38 @@ export default function WardReportPage({ params }: WardPageProps) {
       <div className="mx-auto max-w-6xl px-5 py-6 md:px-8 md:py-8">
         <section className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
           <GradePanel grade={context.grade} />
-          <StatsGrid stats={context.stats} />
+          <StatsGrid
+            cells={[
+              {
+                label: "Total projects",
+                value: context.stats.total_projects.toLocaleString("en-IN"),
+              },
+              {
+                label: "Overdue",
+                value: context.stats.overdue_count.toLocaleString("en-IN"),
+                tone: "text-accent-red",
+              },
+              {
+                label: "Neglected",
+                value: context.stats.neglected_count.toLocaleString("en-IN"),
+                tone: "text-accent-orange",
+              },
+              {
+                label: "Active",
+                value: context.stats.active_count.toLocaleString("en-IN"),
+                tone: "text-accent-green",
+              },
+              {
+                label: "Completed",
+                value: context.stats.completed_count.toLocaleString("en-IN"),
+                tone: "text-accent-cyan",
+              },
+              {
+                label: "Disrupted km",
+                value: context.stats.total_disrupted_km.toFixed(1),
+              },
+            ]}
+          />
         </section>
 
         <section className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.8fr)]">
@@ -161,28 +186,6 @@ function GradePanel({ grade }: { grade: WardGradeResult }) {
         )}
       </div>
     </section>
-  );
-}
-
-function StatsGrid({ stats }: { stats: DisruptionStats }) {
-  return (
-    <section className="grid grid-cols-2 border border-border bg-surface-elevated shadow-ledger sm:grid-cols-3">
-      <StatCell label="Total projects" value={stats.total_projects.toLocaleString("en-IN")} />
-      <StatCell label="Overdue" value={stats.overdue_count.toLocaleString("en-IN")} tone="text-accent-red" />
-      <StatCell label="Neglected" value={stats.neglected_count.toLocaleString("en-IN")} tone="text-accent-orange" />
-      <StatCell label="Active" value={stats.active_count.toLocaleString("en-IN")} tone="text-accent-green" />
-      <StatCell label="Completed" value={stats.completed_count.toLocaleString("en-IN")} tone="text-accent-cyan" />
-      <StatCell label="Disrupted km" value={stats.total_disrupted_km.toFixed(1)} />
-    </section>
-  );
-}
-
-function StatCell({ label, value, tone = "text-text-primary" }: { label: string; value: string; tone?: string }) {
-  return (
-    <div className="border-b border-r border-border p-4 last:border-r-0 sm:[&:nth-child(3n)]:border-r-0 sm:[&:nth-last-child(-n+3)]:border-b-0">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">{label}</div>
-      <div className={`mt-2 font-mono text-2xl font-semibold ${tone}`}>{value}</div>
-    </div>
   );
 }
 
@@ -313,13 +316,4 @@ function formatZoneLabel(projects: readonly Project[]): string {
   if (zones.length === 0) return "Zone unavailable";
   if (zones.length === 1) return `${zones[0]} zone`;
   return `${zones.join(", ")} zones`;
-}
-
-function formatDate(date: string | null): string {
-  if (!date) return "N/A";
-
-  const parsed = new Date(`${date}T00:00:00.000Z`);
-  if (Number.isNaN(parsed.getTime())) return date;
-
-  return dateFormatter.format(parsed);
 }

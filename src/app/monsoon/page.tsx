@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DataProvenance from "@/components/DataProvenance";
+import { StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
 import { daysOverdue, istDateOfInstant, missedMonsoonDeadline, monsoonDeadline } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
 import type { Meta, Project } from "@/lib/data/types";
@@ -34,13 +35,6 @@ interface MonsoonReportContext {
   totalKm: number;
   wardsAffected: number;
 }
-
-const dateFormatter = new Intl.DateTimeFormat("en-IN", {
-  timeZone: "UTC",
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
 
 export function generateMetadata(): Metadata {
   const context = getMonsoonReportContext();
@@ -99,13 +93,27 @@ export default function MonsoonReportPage() {
 
       <div className="mx-auto max-w-6xl px-5 py-6 md:px-8 md:py-8">
         <StatsGrid
-          count={context.roads.length}
-          totalKm={context.totalKm}
-          wardsAffected={context.wardsAffected}
-          hasMonsoonArrived={context.hasMonsoonArrived}
+          mobileColumns={1}
+          valueSize="lg"
+          cells={[
+            {
+              label: context.hasMonsoonArrived ? "Missed deadline" : "Due by deadline",
+              value: context.roads.length.toLocaleString("en-IN"),
+              tone: "text-civic",
+            },
+            {
+              label: "Total km",
+              value: context.totalKm.toFixed(1),
+            },
+            {
+              label: "Wards affected",
+              value: context.wardsAffected.toLocaleString("en-IN"),
+              tone: "text-accent-red",
+            },
+          ]}
         />
 
-        <section className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)]">
+        <section className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
           <ContractorTable contractors={context.contractors.slice(0, CONTRACTOR_LIMIT)} />
           <RoadsTable roads={visibleRoads} hiddenCount={hiddenRoads} />
         </section>
@@ -121,58 +129,33 @@ export default function MonsoonReportPage() {
   );
 }
 
-function StatsGrid({
-  count,
-  totalKm,
-  wardsAffected,
-  hasMonsoonArrived,
-}: {
-  count: number;
-  totalKm: number;
-  wardsAffected: number;
-  hasMonsoonArrived: boolean;
-}) {
-  const countLabel = hasMonsoonArrived ? "Missed deadline" : "Due by deadline";
-
-  return (
-    <section className="grid border border-border bg-surface-elevated shadow-ledger sm:grid-cols-3">
-      <StatCell label={countLabel} value={count.toLocaleString("en-IN")} tone="text-civic" />
-      <StatCell label="Total km" value={totalKm.toFixed(1)} />
-      <StatCell label="Wards affected" value={wardsAffected.toLocaleString("en-IN")} tone="text-accent-red" />
-    </section>
-  );
-}
-
-function StatCell({ label, value, tone = "text-text-primary" }: { label: string; value: string; tone?: string }) {
-  return (
-    <div className="border-b border-r border-border p-4 last:border-r-0 sm:border-b-0">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">{label}</div>
-      <div className={`mt-2 font-mono text-3xl font-semibold ${tone}`}>{value}</div>
-    </div>
-  );
-}
-
 function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[] }) {
   return (
-    <section className="border border-border bg-surface-elevated shadow-ledger">
+    <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
         <h2 className="text-sm font-extrabold tracking-tight">Worst contractors</h2>
       </div>
       {contractors.length > 0 ? (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
+          <table className="w-full min-w-[480px] table-fixed text-left text-sm">
+            <colgroup>
+              <col className="w-[50%]" />
+              <col className="w-[13%]" />
+              <col className="w-[13%]" />
+              <col className="w-[24%]" />
+            </colgroup>
             <thead className="border-b border-border bg-paper text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">Contractor</th>
                 <th className="px-4 py-3 text-right font-medium">Roads</th>
                 <th className="px-4 py-3 text-right font-medium">Km</th>
-                <th className="px-4 py-3 text-right font-medium">Avg days overdue</th>
+                <th className="px-4 py-3 text-right font-medium">Avg overdue</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
               {contractors.map((contractor) => (
                 <tr key={contractor.name} className="align-top">
-                  <td className="max-w-72 px-4 py-3 font-medium text-text-primary">{contractor.name}</td>
+                  <td className="break-words px-4 py-3 font-medium text-text-primary">{contractor.name}</td>
                   <td className="px-4 py-3 text-right font-mono font-semibold text-civic">{contractor.count}</td>
                   <td className="px-4 py-3 text-right font-mono text-text-secondary">{contractor.totalKm.toFixed(1)}</td>
                   <td className="px-4 py-3 text-right font-mono font-semibold text-accent-red">
@@ -192,13 +175,19 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
 
 function RoadsTable({ roads, hiddenCount }: { roads: MonsoonProject[]; hiddenCount: number }) {
   return (
-    <section className="border border-border bg-surface-elevated shadow-ledger">
+    <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
         <h2 className="text-sm font-extrabold tracking-tight">Roads still open</h2>
       </div>
       {roads.length > 0 ? (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-sm">
+          <table className="w-full min-w-[600px] table-fixed text-left text-sm">
+            <colgroup>
+              <col className="w-[34%]" />
+              <col className="w-[14%]" />
+              <col className="w-[32%]" />
+              <col className="w-[20%]" />
+            </colgroup>
             <thead className="border-b border-border bg-paper text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">Road</th>
@@ -210,9 +199,9 @@ function RoadsTable({ roads, hiddenCount }: { roads: MonsoonProject[]; hiddenCou
             <tbody className="divide-y divide-border">
               {roads.map((road) => (
                 <tr key={road.id} className="align-top">
-                  <td className="max-w-72 px-4 py-3 font-medium text-text-primary">{road.roadName}</td>
+                  <td className="break-words px-4 py-3 font-medium text-text-primary">{road.roadName}</td>
                   <td className="px-4 py-3 text-text-secondary">{formatWard(road.ward)}</td>
-                  <td className="max-w-72 px-4 py-3 text-text-secondary">{road.contractor}</td>
+                  <td className="break-words px-4 py-3 text-text-secondary">{road.contractor}</td>
                   <td className="px-4 py-3 text-right font-mono font-semibold text-accent-red">
                     {road.overdueDays}
                   </td>
@@ -314,11 +303,4 @@ function getWorstContractors(roads: readonly MonsoonProject[]): ContractorDeadli
 
 function sumKm(projects: readonly Project[]): number {
   return projects.reduce((sum, project) => sum + (project.lengthM ?? 0), 0) / 1000;
-}
-
-function formatDate(date: string): string {
-  const parsed = new Date(`${date}T00:00:00.000Z`);
-  if (Number.isNaN(parsed.getTime())) return date;
-
-  return dateFormatter.format(parsed);
 }

@@ -33,7 +33,7 @@ describe("SearchFilterBar", () => {
       />
     );
 
-    expect(screen.getByPlaceholderText("Search roads, contractors...")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("Search roads…")).toBeInTheDocument();
     expect(screen.getByText("Overdue")).toBeInTheDocument();
     expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
     expect(screen.getByText("Not Started")).toBeInTheDocument();
@@ -86,6 +86,7 @@ describe("SearchFilterBar", () => {
     fireEvent.focus(monsoonInfo);
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("BMC still lists as In Progress");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC completion date");
     expect(screen.getByRole("tooltip")).toHaveTextContent("completion photo");
     expect(screen.getByRole("tooltip")).toHaveTextContent("not counted");
   });
@@ -101,7 +102,7 @@ describe("SearchFilterBar", () => {
       />
     );
 
-    const input = screen.getByPlaceholderText("Search roads, contractors...");
+    const input = screen.getByPlaceholderText("Search roads…");
     fireEvent.change(input, { target: { value: "andheri" } });
 
     // Should not fire immediately
@@ -129,7 +130,7 @@ describe("SearchFilterBar", () => {
       />
     );
 
-    const input = screen.getByPlaceholderText("Search roads, contractors...");
+    const input = screen.getByPlaceholderText("Search roads…");
     fireEvent.change(input, { target: { value: "bandra" } });
 
     act(() => {
@@ -284,7 +285,7 @@ describe("SearchFilterBar", () => {
       />
     );
 
-    expect(screen.getByText("Clear filters")).toBeInTheDocument();
+    expect(screen.getByText("Clear")).toBeInTheDocument();
   });
 
   it("hides clear filters button when no filters are active", () => {
@@ -297,7 +298,7 @@ describe("SearchFilterBar", () => {
       />
     );
 
-    expect(screen.queryByText("Clear filters")).not.toBeInTheDocument();
+    expect(screen.queryByText("Clear")).not.toBeInTheDocument();
   });
 
   it("resets all filters when clear button is clicked", () => {
@@ -311,7 +312,7 @@ describe("SearchFilterBar", () => {
       />
     );
 
-    fireEvent.click(screen.getByText("Clear filters"));
+    fireEvent.click(screen.getByText("Clear"));
     expect(onChange).toHaveBeenCalledWith({
       search: "",
       disruptions: [],

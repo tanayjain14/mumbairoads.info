@@ -1,0 +1,113 @@
+import type { DataSnapshot } from "./pipeline";
+import { isBmcStatus } from "./normalization";
+
+export interface SnapshotValidationOptions {
+  minProjects?: number;
+  minFeatures?: number;
+  minJoinRate?: number;
+  bbox?: {
+    minLng: number;
+    maxLng: number;
+    minLat: number;
+    maxLat: number;
+  };
+}
+
+export const DEFAULT_VALIDATION_OPTIONS = {
+  minProjects: 2_000,
+  minFeatures: 2_200,
+  minJoinRate: 0.95,
+  bbox: {
+    minLng: 72.7,
+    maxLng: 73.2,
+    minLat: 18.8,
+    maxLat: 19.4,
+  },
+} satisfies Required<SnapshotValidationOptions>;
+
+export function validateSnapshot(
+  snapshot: DataSnapshot,
+  options: SnapshotValidationOptions = {},
+): string[] {
+  const config = {
+    ...DEFAULT_VALIDATION_OPTIONS,
+    ...options,
+    bbox: {
+      ...DEFAULT_VALIDATION_OPTIONS.bbox,
+      ...options.bbox,
+    },
+  };
+  const errors: string[] = [];
+
+  if (snapshot.projects.length < config.minProjects) {
+    errors.push(`Project count ${snapshot.projects.length} is below floor ${config.minProjects}`);
+  }
+
+  if (snapshot.roads.features.length < config.minFeatures) {
+    errors.push(`Road feature count ${snapshot.roads.features.length} is below floor ${config.minFeatures}`);
+  }
+
+  for (const project of snapshot.projects) {
+    if (!isBmcStatus(project.status)) {
+      errors.push(`Unknown status on project ${project.id}: ${String(project.status)}`);
+    }
+  }
+
+  for (const feature of snapshot.roads.features) {
+    const propertyKeys = Object.keys(feature.properties).sort();
+    if (propertyKeys.join(",") !== "id,projectId") {
+      errors.push(
+        `Road feature ${feature.properties.id ?? "(missing id)"} has non-contract properties: ${propertyKeys.join(",")}`,
+      );
+    }
+
+    if (feature.geometry.type !== "MultiLineString") {
+      errors.push(`Road feature ${feature.properties.id} has geometry type ${feature.geometry.type}`);
+      continue;
+    }
+
+    for (const line of feature.geometry.coordinates) {
+      for (const point of line) {
+        const [lng, lat] = point;
+        if (
+          lng < config.bbox.minLng ||
+          lng > config.bbox.maxLng ||
+          lat < config.bbox.minLat ||
+          lat > config.bbox.maxLat
+        ) {
+          errors.push(
+            `Road feature ${feature.properties.id} coordinate [${lng},${lat}] is outside greater Mumbai bbox`,
+          );
+        }
+      }
+    }
+  }
+
+  if (snapshot.meta.validation.joinMatchRate < config.minJoinRate) {
+    errors.push(
+      `Join match rate ${formatPercent(snapshot.meta.validation.joinMatchRate)} is below floor ${formatPercent(
+        config.minJoinRate,
+      )}`,
+    );
+  }
+
+  if (snapshot.meta.counts.matchedFeatures + snapshot.meta.counts.unmatchedFeatures !== snapshot.meta.counts.features) {
+    errors.push("Meta matchedFeatures + unmatchedFeatures does not equal total features");
+  }
+
+  return errors;
+}
+
+export function assertValidSnapshot(
+  snapshot: DataSnapshot,
+  options: SnapshotValidationOptions = {},
+): void {
+  const errors = validateSnapshot(snapshot, options);
+  if (errors.length > 0) {
+    throw new Error(`Data snapshot validation failed:\n- ${errors.join("\n- ")}`);
+  }
+}
+
+function formatPercent(value: number): string {
+  return `${(value * 100).toFixed(2)}%`;
+}

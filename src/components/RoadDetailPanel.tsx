@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { wardOffice } from "@/lib/data/ward-offices";
 import { wardToSlug } from "@/lib/data/ward-slug";
 import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline, Tender } from "@/lib/data/types";
 import { bmcImageUrl, formatCurrency } from "@/lib/format";
@@ -49,6 +50,7 @@ export default function RoadDetailPanel({
   onClose,
 }: RoadDetailPanelProps) {
   const badge = getDisruptionBadge(disruptionStatus);
+  const office = wardOffice(project.ward);
   const wardValue = project.ward ? (
     <Link
       href={`/ward/${wardToSlug(project.ward)}`}
@@ -117,13 +119,31 @@ export default function RoadDetailPanel({
 
         <div>
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-            Contractor
+            Responsibility
           </h3>
-          <div className="border border-border bg-surface-elevated p-4 shadow-ledger">
+          <div className="space-y-3 border border-border bg-surface-elevated p-4 shadow-ledger">
             <div className="font-medium">{project.contractorRaw || project.contractor}</div>
             {project.contractorRaw !== project.contractor && (
               <div className="text-xs text-text-muted mt-1">
                 Canonical: {project.contractor}
+              </div>
+            )}
+            {office && project.ward && (
+              <div className="border-t border-border-muted pt-3 text-sm leading-relaxed text-text-secondary">
+                <div>
+                  <span className="font-medium text-text-primary">Ward office of record:</span>{" "}
+                  {project.ward} — Assistant Commissioner{" "}
+                  <a
+                    href={`mailto:${office.acEmail}`}
+                    className="font-medium text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+                  >
+                    {office.acEmail}
+                  </a>
+                </div>
+                <p className="mt-2 text-xs text-text-muted">
+                  This is the ward office responsible for roads in that ward and the official escalation contact,
+                  not the specific engineer on this contract, which BMC does not publish.
+                </p>
               </div>
             )}
           </div>

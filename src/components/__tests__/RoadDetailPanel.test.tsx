@@ -1,0 +1,59 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import RoadDetailPanel from "../RoadDetailPanel";
+import type { Project } from "@/lib/data/types";
+
+const baseProject: Project = {
+  id: "test-road",
+  roadName: "Test Road",
+  workCode: "W-001",
+  contractor: "M/s Test Contractor",
+  contractorRaw: "M/s Test Contractor W-001",
+  ward: "M/E",
+  zone: "Eastern Suburbs",
+  roadType: "Concrete",
+  lengthM: 250,
+  widthM: 12,
+  status: "In Progress",
+  startDate: "2026-06-01",
+  endDate: "2026-08-01",
+  imagePath: null,
+  hasGeometry: true,
+  geometryIds: ["road-1"],
+};
+
+function renderPanel(project: Project) {
+  return render(
+    <RoadDetailPanel
+      project={project}
+      linkedTenders={[]}
+      disruptionStatus="active"
+      daysOverdue={0}
+      onClose={vi.fn()}
+    />,
+  );
+}
+
+describe("RoadDetailPanel", () => {
+  it("renders the verified ward office mailto link for a known ward", () => {
+    renderPanel(baseProject);
+
+    expect(screen.getByText("Responsibility")).toBeInTheDocument();
+    expect(screen.getByText("M/s Test Contractor W-001")).toBeInTheDocument();
+    expect(screen.getByText("Ward office of record:").closest("div")).toHaveTextContent(
+      "Ward office of record: M/E — Assistant Commissioner ac.meast@mcgm.gov.in",
+    );
+    expect(screen.getByRole("link", { name: "ac.meast@mcgm.gov.in" })).toHaveAttribute(
+      "href",
+      "mailto:ac.meast@mcgm.gov.in",
+    );
+    expect(screen.getByText(/not the specific engineer on this contract/)).toBeInTheDocument();
+  });
+
+  it("omits the ward office claim when the project has no ward", () => {
+    renderPanel({ ...baseProject, ward: null });
+
+    expect(screen.queryByText("Ward office of record:")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /@mcgm\.gov\.in/ })).not.toBeInTheDocument();
+  });
+});

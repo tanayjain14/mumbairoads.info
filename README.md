@@ -41,6 +41,12 @@ Deleted projects are kept in `projects.json` for provenance, but default views a
 
 Tender data is auxiliary. The dashboard renders without `public/data/tenders.json`.
 
+## Data Notes
+
+- `roadName` and `contractorRaw` are as sent by BMC, with surrounding whitespace trimmed.
+- `workCode` comes from two BMC sources: a trailing code in the `contractorName` text, or the joined road-layer record. A blank work code means BMC's records for that project carried none because the project had no name-suffix code and no mapped geometry with a code; it does not indicate a problem with contractor attribution.
+- Work codes are contract-level values, so blank codes must not be backfilled from other projects by the same contractor.
+
 ## Data Refresh
 
 Daily refresh runs on a local machine via `launchd`, not on GitHub-hosted runners. BMC currently blocks GitHub-hosted runner access to the source API.

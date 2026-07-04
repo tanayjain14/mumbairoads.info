@@ -118,6 +118,12 @@ Road geometry:
 - refresh code rounds coordinates and strips duplicate BMC geometry fields
 - the source currently requires `NODE_TLS_REJECT_UNAUTHORIZED=0` for this refresh process because of a self-signed certificate
 
+## BMC Field Normalization Notes
+
+- `roadName` and `contractorRaw` are as sent by BMC, with surrounding whitespace trimmed.
+- `workCode` comes from two BMC sources: a trailing code in the `contractorName` text, or the joined road-layer record. A blank work code means BMC's records for that project carried none because the project had no name-suffix code and no mapped geometry with a code; it does not indicate a problem with contractor attribution.
+- Contractor canonicalization strips W-code suffixes and normalizes names for grouping. Work codes are contract-level values, so blank codes must not be backfilled from other projects by the same contractor.
+
 ## Disruption Color Table
 
 | Color | Status | Meaning |

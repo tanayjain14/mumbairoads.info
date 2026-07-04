@@ -32,10 +32,11 @@ export interface Project {
   // Deterministic slug of roadName|ward|startDate; null fields use literal "x".
   // Slug rule: lowercase, non-alphanumerics -> single hyphen, trim hyphens.
   id: string;
-  roadName: string;
-  workCode: string | null; // package-level code like "W-414"; never identity
+  roadName: string; // as sent by BMC, with surrounding whitespace trimmed
+  // Contract-level code from contractorName suffix or road-layer record; null when BMC carries none.
+  workCode: string | null;
   contractor: string; // canonicalized (W-code stripped, normalized)
-  contractorRaw: string; // exactly as BMC sent it
+  contractorRaw: string; // as sent by BMC, with surrounding whitespace trimmed
   ward: string | null; // canonical ward code, e.g. "K/W"
   zone: string | null;
   roadType: string | null;

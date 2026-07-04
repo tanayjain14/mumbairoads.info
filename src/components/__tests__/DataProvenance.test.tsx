@@ -42,6 +42,10 @@ describe("DataProvenance", () => {
     fireEvent.click(aboutButton);
     expect(aboutButton).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText(/Road records are joined/)).toHaveTextContent("75.0% match rate");
+    expect(screen.getByText(/Work codes come from two BMC-supplied fields/)).toHaveTextContent(
+      "blank work code means BMC's records for that project carried no code"
+    );
+    expect(screen.getByText(/BMC's own records contain occasional data-entry slips/)).toBeInTheDocument();
   });
 
   it("collapses the full strip and persists the choice", () => {

@@ -180,7 +180,7 @@ export default function NearMeRoadsControl({
         <div className="leaflet-control">
           <button
             type="button"
-            aria-label="Find disrupted roads near me"
+            aria-label="Find road works near me"
             onClick={locate}
             disabled={isLocating}
             className="map-control-card pressable flex min-h-11 min-w-11 items-center justify-center gap-2 bg-surface px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-text-secondary transition-colors hover:text-civic disabled:cursor-wait disabled:text-text-muted"
@@ -200,14 +200,14 @@ export default function NearMeRoadsControl({
         <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1100] md:inset-auto md:bottom-16 md:right-3 md:w-80">
           <section
             ref={panelRef}
-            aria-label="Nearest disrupted roads"
+            aria-label="Nearest road works"
             className="map-control-card pointer-events-auto max-h-[44dvh] overflow-hidden overscroll-contain bg-surface"
           >
             <div className="flex items-start justify-between gap-3 border-b border-border px-3 py-2.5">
               <div className="min-w-0">
                 <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-civic">Near me</div>
                 <h2 className="truncate text-sm font-extrabold leading-tight text-text-primary">
-                  Nearest disrupted roads
+                  Nearest road works
                 </h2>
               </div>
               <button
@@ -235,7 +235,7 @@ export default function NearMeRoadsControl({
 
             {nearbyRoads.length === 0 ? (
               <div className="px-3 py-4 text-sm font-medium text-text-secondary">
-                No disrupted roads within 3 km
+                No road works within 3 km
               </div>
             ) : (
               <ol className="max-h-[32dvh] overflow-y-auto overscroll-contain [touch-action:pan-y]">

@@ -128,8 +128,8 @@ export default function RoadDetailPanel({
             />
             {disruptionStatus === "awaiting_closeout" && (
               <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
-                BMC&apos;s records show this road finished ({formatEvidenceList(completionEvidence)}) while its status
-                remains In Progress - counted as awaiting closeout, not delay.
+                BMC&apos;s records report this road finished ({formatEvidenceList(completionEvidence)}) while its status
+                remains In Progress past the end date. It is counted separately from overdue roads.
               </div>
             )}
           </div>
@@ -147,7 +147,7 @@ export default function RoadDetailPanel({
             <div className="font-medium">{project.contractorRaw || project.contractor}</div>
             {project.contractorRaw !== project.contractor && (
               <div className="text-xs text-text-muted mt-1">
-                Canonical: {project.contractor}
+                Standardised name: {project.contractor}
               </div>
             )}
             {office && project.ward && (

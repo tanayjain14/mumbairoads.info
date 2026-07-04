@@ -84,9 +84,9 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
     <section className={`text-xs text-text-muted ${className}`} aria-label="Data provenance">
       <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-2 md:gap-3 md:px-6">
         <span className="min-w-0">
-          <span className="md:hidden">Data: BMC · updated daily</span>
+          <span className="md:hidden">Data: BMC · refreshed daily</span>
           <span className="hidden md:inline">
-            Data: <BmcDashboardLink /> · updated daily · last refreshed{" "}
+            Data: <BmcDashboardLink /> · refreshed daily · last refreshed{" "}
             <span className="font-medium text-text-secondary">{refreshedAt}</span>
           </span>
         </span>
@@ -130,7 +130,8 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
           </p>
           <p className="mt-2">
             BMC&apos;s own records contain occasional data-entry slips, such as a road tagged with a work code belonging to a
-            different contract; the site passes BMC&apos;s data through faithfully rather than editing it.
+            different contract; the site surfaces these inconsistencies rather than silently correcting them; obviously
+            malformed dates are excluded from calculations and flagged, never rewritten into guesses.
           </p>
           <p className="mt-2">
             City-level program owners are named by designation only: Chief Engineer (Roads &amp; Traffic); Additional

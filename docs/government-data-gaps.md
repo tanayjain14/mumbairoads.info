@@ -147,24 +147,36 @@ alongside the road.)
 
 ---
 
-## 6. Tender documents are browsable but not machine-readable; downloads are CAPTCHA-gated
+## 6. Active tenders are accessible; awarded-contract data is CAPTCHA-gated
 
 **Severity: Partial**
 
 - **What exists:** BMC road tenders are published on the Maharashtra Government
-  e-procurement portal, mahatenders.gov.in (NIC eProcurement).
-- **The gaps (from our own scraping attempt — see `docs/tender-scraping-findings.md`):**
-  tender *listings* are browsable, but the actual tender **PDF downloads are behind a
-  CAPTCHA**, so there is no reliable automated path to the detailed scope/value of each
-  tender. Award-of-contract data (who won, at what value) is not published in an easily
-  machine-readable form linked to the road projects.
+  e-procurement portal, mahatenders.gov.in (NIC eProcurement). Corrected finding
+  (verified 2026-07-04): the **active-tender listing and each tender's estimated value are
+  obtainable with NO CAPTCHA** via a stateful browsing session (start from the
+  organisation list, follow the per-session link to the MCGM tender table, then the
+  per-tender detail page). Example retrieved live: tender AC-216 (mastic-asphalt pothole
+  work, Zone-I City), estimated value **₹1,85,00,000**, closing 11-Jul-2026. So "what work
+  is coming, at what estimated cost, closing when" is publicly recoverable. The earlier
+  belief that this was CAPTCHA-blocked was an artifact of stateless fetching.
+- **The remaining gap:** two things stay CAPTCHA-gated — (a) the tender **document PDFs**
+  (NIT/BOQ), and (b) the **awarded / Award-of-Contract (AOC) search**, which has no
+  organisation drill-down to bypass the CAPTCHA. So *who won a contract and at what final
+  value* is **not** reliably machine-readable. No awarded rows could be retrieved.
+- **Namespace mismatch:** the active road tenders use maintenance references (`AC-216`,
+  `AMC(P)/684`), a different namespace from the concretisation package codes in the roads
+  dataset (`W-421`, `C-322`). So the estimated value of an active *maintenance* tender does
+  not join to a concretisation road project, and cannot supply a rupees-per-km figure for
+  the concretisation program.
 
-**Why it matters:** The open-tender pipeline (what work is coming, at what estimated cost)
-and the award pipeline (who won each contract) are the two things a citizen most needs to
-follow the money — and both are gated behind a portal designed for one-off human browsing,
-not transparency at scale.
+**Why it matters:** The open-tender pipeline (upcoming work + estimated cost) *is* now
+recoverable and worth surfacing. But the award pipeline — the final rupee value of who won
+each concretisation package — remains behind a CAPTCHA, which is exactly the number needed
+to compute cost-per-kilometre. Citizens can see what's being tendered, but not what the
+city ultimately paid.
 
-*(Under active investigation — this section will be updated with verified fetch results.)*
+Verified 2026-07-04; full detail in `docs/tender-scraping-findings.md`.
 
 ---
 

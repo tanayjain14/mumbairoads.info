@@ -5,11 +5,11 @@
     "roadLayer": "https://roads.mcgm.gov.in:3000/api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer"
   },
   "counts": {
-    "projects": 10,
+    "projects": 12,
     "features": 6,
     "matchedFeatures": 5,
     "unmatchedFeatures": 1,
-    "projectsWithGeometry": 4,
+    "projectsWithGeometry": 5,
     "deletedProjects": 1
   },
   "validation": {

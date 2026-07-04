@@ -34,6 +34,8 @@ describe("projectsToCsv", () => {
       ...projectsFixture[0],
       status: "In Progress",
       endDate: "2026-07-01",
+      imagePath: null,
+      timeline: undefined,
     };
 
     const csv = projectsToCsv([project], today);
@@ -46,6 +48,7 @@ describe("projectsToCsv", () => {
       ...projectsFixture[0],
       status: "In Progress",
       endDate: "2026-07-01",
+      imagePath: null,
       timeline: {
         excavation: { plannedStart: null, plannedEnd: null },
         ducting: { plannedStart: null, plannedEnd: null },

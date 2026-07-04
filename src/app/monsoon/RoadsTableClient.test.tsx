@@ -59,7 +59,7 @@ describe("RoadsTableClient", () => {
   it("preserves the empty state", () => {
     render(<RoadsTableClient roads={[]} />);
 
-    const section = screen.getByRole("heading", { name: "Roads still open" }).closest("section");
+    const section = screen.getByRole("heading", { name: "Roads BMC lists In Progress" }).closest("section");
     expect(section).not.toBeNull();
     expect(within(section!).getByText("No roads match this monsoon deadline view.")).toBeInTheDocument();
   });

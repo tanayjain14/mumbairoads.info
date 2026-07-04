@@ -37,7 +37,7 @@ export default function ContractorPanel({
             value={contractorSort}
             onChange={(e) => onContractorSortChange(e.target.value as ContractorSort)}
             aria-label="Sort contractors"
-            className="min-h-11 border border-border bg-surface-elevated px-2 text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
+            className="select-control min-h-11 border border-border bg-surface-elevated text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
           >
             <option value="overdue">Sort: Overdue</option>
             <option value="efficiency">Sort: Efficiency</option>

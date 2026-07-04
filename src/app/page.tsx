@@ -8,7 +8,7 @@ import RoadDetailPanel from "@/components/RoadDetailPanel";
 import TenderPanel from "@/components/TenderPanel";
 import DataProvenance from "@/components/DataProvenance";
 import ContractorPanel from "@/components/ContractorPanel";
-import SidePanelShell, { SIDE_PANEL_HANDLE_WIDTH } from "@/components/SidePanelShell";
+import SidePanelShell from "@/components/SidePanelShell";
 import ThemeToggle from "@/components/ThemeToggle";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
@@ -58,12 +58,7 @@ const sidePanelInitScript = `
 const sidePanelHydrationStyle = `
 @media (min-width: 768px) {
   html.side-panel-collapsed .side-panel-collapsible-shell {
-    transform: translateX(calc(100% - ${SIDE_PANEL_HANDLE_WIDTH}));
-  }
-
-  html.side-panel-collapsed .side-panel-collapsible-content {
-    pointer-events: none;
-    visibility: hidden;
+    transform: translateX(100%);
   }
 }
 `;
@@ -332,6 +327,7 @@ export default function Dashboard() {
                 <SidePanelShell
                   panelId="desktop-road-detail-panel"
                   label="road details panel"
+                  reopenLabel="Road details"
                   collapsed={sidePanelCollapsed}
                   onCollapsedChange={setSidePanelCollapsed}
                 >
@@ -348,6 +344,7 @@ export default function Dashboard() {
               <SidePanelShell
                 panelId="desktop-dossier-panel"
                 label="contractors and tenders panel"
+                reopenLabel="Contractors & tenders"
                 collapsed={sidePanelCollapsed}
                 onCollapsedChange={setSidePanelCollapsed}
               >

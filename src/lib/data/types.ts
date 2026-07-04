@@ -131,6 +131,29 @@ export interface TendersFile {
   tenders: Tender[];
 }
 
+/** Mahatenders refresh writes currently open BMC Roads tenders; the Tenders tab consumes it. */
+export interface ActiveTender {
+  refNo: string;
+  tenderId: string;
+  title: string;
+  workDescription: string;
+  category: string | null;
+  estValueRupees: number | null;
+  emdRupees: number | null;
+  ePublishedDate: string;
+  closingDate: string;
+  openingDate: string;
+  orgChain: string;
+  wardHint: string | null;
+}
+
+/** Active tender scraper writes the live open-tender data file served from public/data. */
+export interface ActiveTendersFile {
+  scrapedAt: string;
+  source: "https://mahatenders.gov.in";
+  tenders: ActiveTender[];
+}
+
 /** UI owns this state; static-data filters and map/list components consume it. */
 export interface FilterState {
   search: string;

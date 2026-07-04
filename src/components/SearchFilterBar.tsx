@@ -75,7 +75,7 @@ export default function SearchFilterBar({
 
   return (
     <section className="border-b border-border bg-paper px-3 py-2 md:px-6 md:py-3" aria-label="Road project filters">
-      <div className="grid gap-2 md:gap-3 lg:grid-cols-[minmax(260px,1.2fr)_auto_minmax(160px,0.5fr)_minmax(190px,0.7fr)_auto] lg:items-center">
+      <div className="grid gap-2 md:gap-3 lg:gap-2 lg:grid-cols-[minmax(180px,0.6fr)_auto_minmax(130px,0.45fr)_minmax(160px,0.6fr)_auto] lg:items-center">
         <div className="relative min-w-0">
           <svg
             aria-hidden="true"
@@ -88,7 +88,7 @@ export default function SearchFilterBar({
           </svg>
           <input
             type="text"
-            placeholder="Search roads, contractors..."
+            placeholder="Search roads…"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             className="h-11 w-full border border-border bg-surface-elevated pl-9 pr-3 text-sm text-text-primary shadow-ledger placeholder:text-text-muted transition-colors focus:border-civic focus:outline-none"
@@ -96,7 +96,7 @@ export default function SearchFilterBar({
         </div>
 
         <div className="-mx-3 overflow-x-auto px-3 lg:mx-0 lg:px-0">
-          <div className="flex min-w-max items-center gap-2">
+          <div className="flex min-w-max items-center gap-1.5">
             {DISRUPTION_CHIPS.map((chip) => {
               const isActive = filters.disruptions.includes(chip.key);
               return (
@@ -104,7 +104,7 @@ export default function SearchFilterBar({
                   key={chip.key}
                   onClick={() => toggleDisruption(chip.key)}
                   aria-pressed={isActive}
-                  className={`min-h-11 border px-3 py-2 text-xs font-semibold transition-colors ${
+                  className={`min-h-11 whitespace-nowrap border px-2 py-2 text-xs font-semibold transition-colors ${
                     isActive
                       ? chip.color
                       : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
@@ -118,7 +118,7 @@ export default function SearchFilterBar({
               <button
                 onClick={toggleMonsoonMissed}
                 aria-pressed={filters.monsoonMissed}
-                className={`min-h-11 border px-3 py-2 text-xs font-semibold transition-colors ${
+                className={`min-h-11 whitespace-nowrap border px-2 py-2 text-xs font-semibold transition-colors ${
                   filters.monsoonMissed
                     ? "border-civic/50 bg-civic/10 text-civic"
                     : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
@@ -128,13 +128,13 @@ export default function SearchFilterBar({
               </button>
               <InfoTip term="Past monsoon deadline">
                 Roads BMC still lists as In Progress whose end date fell on or before 31 May - the pre-monsoon
-                deadline. Roads whose BMC records already show completion (PQC done or a completion photo) are not
-                counted.
+                deadline. Roads whose BMC records already show final concrete (PQC) reported 100%, a recorded PQC
+                completion date, or a completion photo are not counted.
               </InfoTip>
             </div>
             <Link
               href="/monsoon"
-              className="inline-flex min-h-11 items-center border border-border bg-paper px-3 py-2 text-xs font-semibold text-civic shadow-ledger transition-colors hover:border-civic hover:bg-surface"
+              className="inline-flex min-h-11 items-center whitespace-nowrap border border-border bg-paper px-2 py-2 text-xs font-semibold text-civic shadow-ledger transition-colors hover:border-civic hover:bg-surface"
             >
               Monsoon report
             </Link>
@@ -177,9 +177,9 @@ export default function SearchFilterBar({
         {hasActiveFilters && (
           <button
             onClick={clearFilters}
-            className="min-h-11 border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-text-muted shadow-ledger transition-colors hover:border-accent-red/50 hover:text-accent-red"
+            className="min-h-11 whitespace-nowrap border border-border bg-surface-elevated px-2 py-2 text-xs font-semibold text-text-muted shadow-ledger transition-colors hover:border-accent-red/50 hover:text-accent-red"
           >
-            Clear filters
+            Clear
           </button>
         )}
       </div>

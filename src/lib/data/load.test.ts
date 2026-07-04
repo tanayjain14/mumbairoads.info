@@ -58,6 +58,8 @@ describe("loadDashboardData", () => {
           return Promise.resolve(jsonResponse({ scrapedAt: "2026-07-04T00:00:00.000Z" }));
         case "/data/tenders.json":
           return Promise.resolve({ ok: false, status: 404 } as Response);
+        case "/data/tenders-active.json":
+          return Promise.resolve({ ok: false, status: 404 } as Response);
         default:
           throw new Error(`Unexpected fetch path: ${String(path)}`);
       }
@@ -67,9 +69,14 @@ describe("loadDashboardData", () => {
       projects: [{ id: "project-1" }],
       meta: { scrapedAt: "2026-07-04T00:00:00.000Z" },
       tenders: [],
+      activeTenders: [],
     });
     expect(warn).toHaveBeenCalledWith(
       "Tender data could not be loaded; continuing without tenders.",
+      expect.objectContaining({ name: "DataLoadError", status: 404 }),
+    );
+    expect(warn).toHaveBeenCalledWith(
+      "Active tender data could not be loaded; continuing without open tenders.",
       expect.objectContaining({ name: "DataLoadError", status: 404 }),
     );
   });
@@ -82,6 +89,8 @@ describe("loadDashboardData", () => {
         case "/data/meta.json":
           return Promise.resolve(jsonResponse({ scrapedAt: "2026-07-04T00:00:00.000Z" }));
         case "/data/tenders.json":
+          return Promise.resolve(jsonResponse({ tenders: [] }));
+        case "/data/tenders-active.json":
           return Promise.resolve(jsonResponse({ tenders: [] }));
         default:
           throw new Error(`Unexpected fetch path: ${String(path)}`);

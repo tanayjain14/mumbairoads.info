@@ -8,6 +8,7 @@ const defaultFilters: FilterState = {
   disruptions: [],
   ward: null,
   contractor: null,
+  monsoonMissed: false,
 };
 
 const wards = ["A", "B", "K/W", "H/E"];
@@ -37,6 +38,8 @@ describe("SearchFilterBar", () => {
     expect(screen.getByText("Neglected")).toBeInTheDocument();
     expect(screen.getByText("Active")).toBeInTheDocument();
     expect(screen.getByText("Completed")).toBeInTheDocument();
+    expect(screen.getByText("Missed monsoon deadline")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Monsoon report" })).toHaveAttribute("href", "/monsoon");
 
     // Ward dropdown
     expect(screen.getByText("All Wards")).toBeInTheDocument();
@@ -140,6 +143,25 @@ describe("SearchFilterBar", () => {
     });
   });
 
+  it("toggles missed monsoon chip and shows active data count", () => {
+    const onChange = vi.fn();
+    render(
+      <SearchFilterBar
+        wards={wards}
+        contractors={contractors}
+        filters={defaultFilters}
+        onFilterChange={onChange}
+        monsoonMissedCount={87}
+      />
+    );
+
+    fireEvent.click(screen.getByText("Missed monsoon (87)"));
+    expect(onChange).toHaveBeenCalledWith({
+      ...defaultFilters,
+      monsoonMissed: true,
+    });
+  });
+
   it("changes ward dropdown and calls onFilterChange", () => {
     const onChange = vi.fn();
     render(
@@ -230,7 +252,7 @@ describe("SearchFilterBar", () => {
       <SearchFilterBar
         wards={wards}
         contractors={contractors}
-        filters={{ search: "test", disruptions: ["overdue"], ward: "A", contractor: "M/s NCC Ltd" }}
+        filters={{ search: "test", disruptions: ["overdue"], ward: "A", contractor: "M/s NCC Ltd", monsoonMissed: true }}
         onFilterChange={onChange}
       />
     );
@@ -241,15 +263,16 @@ describe("SearchFilterBar", () => {
       disruptions: [],
       ward: null,
       contractor: null,
+      monsoonMissed: false,
     });
   });
 
-  it("marks selected disruption chips as pressed", () => {
+  it("marks selected disruption and monsoon chips as pressed", () => {
     render(
       <SearchFilterBar
         wards={wards}
         contractors={contractors}
-        filters={{ ...defaultFilters, disruptions: ["overdue"] }}
+        filters={{ ...defaultFilters, disruptions: ["overdue"], monsoonMissed: true }}
         onFilterChange={vi.fn()}
       />
     );
@@ -259,5 +282,8 @@ describe("SearchFilterBar", () => {
 
     const neglectedBtn = screen.getByText("Neglected");
     expect(neglectedBtn).toHaveAttribute("aria-pressed", "false");
+
+    const monsoonBtn = screen.getByText("Missed monsoon deadline");
+    expect(monsoonBtn).toHaveAttribute("aria-pressed", "true");
   });
 });

@@ -125,9 +125,14 @@ export default function WardReportPage({ params }: WardPageProps) {
 
         <footer className="mt-8 space-y-4 border-t-2 border-border pt-5">
           <DataProvenance meta={context.meta} className="border border-border bg-surface shadow-ledger" />
-          <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary">
-            Back to Mumbai Roads Monitor
-          </Link>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary">
+              Back to Mumbai Roads Monitor
+            </Link>
+            <Link href="/monsoon" className="inline-flex min-h-11 items-center text-sm font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary">
+              Monsoon deadline report
+            </Link>
+          </div>
         </footer>
       </div>
     </main>

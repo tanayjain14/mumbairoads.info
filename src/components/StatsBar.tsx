@@ -1,4 +1,5 @@
-import { memo } from "react";
+import { memo, type ReactNode } from "react";
+import InfoTip from "@/components/InfoTip";
 import type { DisruptionStatus } from "@/lib/data/types";
 
 interface DisruptionStats {
@@ -22,55 +23,94 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
     label: string;
     value: number | string;
     color: string;
+    description: ReactNode;
     filterKey?: DisruptionStatus;
     highlight?: boolean;
   }[] = [
-    { label: "Road Projects", value: stats.totalProjects, color: "text-text-primary" },
-    { label: "Overdue", value: stats.overdueCount, color: "text-accent-red", filterKey: "overdue", highlight: stats.overdueCount > 0 },
-    { label: "Neglected", value: stats.neglectedCount, color: "text-accent-orange", filterKey: "neglected" },
-    { label: "Active Work", value: stats.activeCount, color: "text-accent-green", filterKey: "active" },
-    { label: "Disrupted", value: stats.disruptedKm, color: "text-accent-yellow" },
-    { label: "Contractors", value: stats.contractors, color: "text-civic" },
+    {
+      label: "Road Projects",
+      value: stats.totalProjects,
+      color: "text-text-primary",
+      description:
+        "Every BMC road construction or repair project in the public dashboard dataset: one contractor-assigned road stretch with a status, ward, and start/end dates. Projects BMC has marked Deleted are excluded from this view.",
+    },
+    {
+      label: "Overdue",
+      value: stats.overdueCount,
+      color: "text-accent-red",
+      description: "A road that is In Progress and already past its expected end date.",
+      filterKey: "overdue",
+      highlight: stats.overdueCount > 0,
+    },
+    {
+      label: "Neglected",
+      value: stats.neglectedCount,
+      color: "text-accent-orange",
+      description: "A road BMC lists in the programme but has marked Not Started.",
+      filterKey: "neglected",
+    },
+    {
+      label: "Active Work",
+      value: stats.activeCount,
+      color: "text-accent-green",
+      description: "A road that is In Progress and not yet past its expected end date.",
+      filterKey: "active",
+    },
+    {
+      label: "Disrupted",
+      value: stats.disruptedKm,
+      color: "text-accent-yellow",
+      description:
+        "Total kilometres of road currently disrupted: the combined length of active, overdue, and neglected roads in view.",
+    },
+    {
+      label: "Contractors",
+      value: stats.contractors,
+      color: "text-civic",
+      description:
+        "The distinct companies BMC assigned to the roads currently in view, after merging work-code suffixes and punctuation variants of the same firm. This dataset is BMC's road-concretisation programme, awarded as a few large zone-wise packages, so a small number of large infrastructure firms account for nearly all of it.",
+    },
   ];
 
   return (
     <section className="border-b-2 border-border bg-surface px-3 py-1.5 md:px-6 md:py-2" aria-label="Road disruption summary">
       <div className="-mx-3 overflow-x-auto px-3 md:mx-0 md:overflow-visible md:px-0">
         <div className="grid min-w-[820px] grid-cols-6 divide-x divide-border border border-border bg-surface-elevated shadow-ledger md:min-w-0">
-        {statItems.map((item) => {
-          const isFilterActive = item.filterKey && activeDisruptions.includes(item.filterKey);
-          const isClickable = !!item.filterKey && !!onDisruptionToggle;
+          {statItems.map((item) => {
+            const isFilterActive = item.filterKey && activeDisruptions.includes(item.filterKey);
+            const isClickable = !!item.filterKey && !!onDisruptionToggle;
 
-          return (
-            <div
-              key={item.label}
-              role={isClickable ? "button" : undefined}
-              tabIndex={isClickable ? 0 : undefined}
-              aria-pressed={isClickable ? !!isFilterActive : undefined}
-              onClick={isClickable ? () => onDisruptionToggle(item.filterKey!) : undefined}
-              onKeyDown={isClickable ? (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onDisruptionToggle(item.filterKey!);
-                }
-              } : undefined}
-              className={`stat-card min-h-14 border-0 bg-surface-elevated px-2.5 py-2 text-left md:min-h-[72px] md:px-3 md:py-3 ${
-                isFilterActive
-                  ? 'stat-filter-active'
-                  : item.highlight
-                    ? 'border-accent-red/50 bg-accent-red/10'
-                    : 'border-border'
-              } ${isClickable ? 'cursor-pointer pressable hover:bg-paper' : ''}`}
-            >
-              <div className={`font-mono text-xl font-semibold leading-none md:text-[1.7rem] ${item.color}`}>
-                {item.value}
+            return (
+              <div
+                key={item.label}
+                role={isClickable ? "button" : undefined}
+                tabIndex={isClickable ? 0 : undefined}
+                aria-pressed={isClickable ? !!isFilterActive : undefined}
+                onClick={isClickable ? () => onDisruptionToggle(item.filterKey!) : undefined}
+                onKeyDown={isClickable ? (e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onDisruptionToggle(item.filterKey!);
+                  }
+                } : undefined}
+                className={`stat-card min-h-14 border-0 bg-surface-elevated px-2.5 py-2 text-left md:min-h-[72px] md:px-3 md:py-3 ${
+                  isFilterActive
+                    ? 'stat-filter-active'
+                    : item.highlight
+                      ? 'border-accent-red/50 bg-accent-red/10'
+                      : 'border-border'
+                } ${isClickable ? 'cursor-pointer pressable hover:bg-paper' : ''}`}
+              >
+                <div className={`font-mono text-xl font-semibold leading-none md:text-[1.7rem] ${item.color}`}>
+                  {item.value}
+                </div>
+                <div className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-text-muted md:mt-2 md:text-[11px]">
+                  <span>{item.label}</span>
+                  <InfoTip term={item.label}>{item.description}</InfoTip>
+                </div>
               </div>
-              <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-text-muted md:mt-2 md:text-[11px]">
-                {item.label}
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
         </div>
       </div>
     </section>

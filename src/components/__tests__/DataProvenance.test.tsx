@@ -35,6 +35,10 @@ describe("DataProvenance", () => {
     expect(screen.getByLabelText("Data provenance")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Hide data provenance" })).toHaveAttribute("aria-expanded", "true");
     expect(screen.queryByText(/Road records are joined/)).not.toBeInTheDocument();
+    const sourceLink = screen.getByRole("link", { name: "BMC roads.mcgm.gov.in public dashboard" });
+    expect(sourceLink).toHaveAttribute("href", "https://roads.mcgm.gov.in/publicdashboard/");
+    expect(sourceLink).toHaveAttribute("target", "_blank");
+    expect(sourceLink).toHaveAttribute("rel", "noopener noreferrer");
 
     const aboutButton = screen.getByRole("button", { name: "About this data" });
     expect(aboutButton).toHaveAttribute("aria-expanded", "false");

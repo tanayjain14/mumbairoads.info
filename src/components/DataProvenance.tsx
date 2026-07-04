@@ -11,10 +11,24 @@ interface DataProvenanceProps {
 
 const STORAGE_KEY = "provenanceCollapsed";
 const ABOUT_PANEL_ID = "data-provenance-about";
+const BMC_PUBLIC_DASHBOARD_URL = "https://roads.mcgm.gov.in/publicdashboard/";
 
 function formatMatchRate(meta: Meta | null | undefined): string {
   if (!meta) return "Unavailable";
   return `${(meta.validation.joinMatchRate * 100).toFixed(1)}%`;
+}
+
+function BmcDashboardLink() {
+  return (
+    <a
+      href={BMC_PUBLIC_DASHBOARD_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+    >
+      BMC roads.mcgm.gov.in public dashboard
+    </a>
+  );
 }
 
 export default function DataProvenance({ meta, className = "" }: DataProvenanceProps) {
@@ -72,7 +86,7 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
         <span className="min-w-0">
           <span className="md:hidden">Data: BMC · updated daily</span>
           <span className="hidden md:inline">
-            Data: BMC roads.mcgm.gov.in public dashboard · updated daily · last refreshed{" "}
+            Data: <BmcDashboardLink /> · updated daily · last refreshed{" "}
             <span className="font-medium text-text-secondary">{refreshedAt}</span>
           </span>
         </span>
@@ -105,7 +119,7 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
       {isAboutOpen && (
         <div id={ABOUT_PANEL_ID} className="border-t border-border-muted bg-paper px-3 py-3 leading-6 text-text-secondary md:px-6">
           <p className="mb-2">
-            Data: BMC roads.mcgm.gov.in public dashboard · updated daily · last refreshed{" "}
+            Data: <BmcDashboardLink /> · updated daily · last refreshed{" "}
             <span className="font-medium text-text-secondary">{refreshedAt}</span>
           </p>
           <p>

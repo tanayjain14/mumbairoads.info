@@ -221,7 +221,7 @@ summary,
 
 .stat-card:active,
 .pressable:active {
-  transform: translate(1px, 1px);
+  translate: 1px 1px;
   box-shadow: none;
 }
 

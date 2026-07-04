@@ -8,7 +8,7 @@ import RoadDetailPanel from "@/components/RoadDetailPanel";
 import TenderPanel from "@/components/TenderPanel";
 import DataProvenance from "@/components/DataProvenance";
 import ContractorPanel from "@/components/ContractorPanel";
-import SidePanelShell from "@/components/SidePanelShell";
+import SidePanelShell, { SIDE_PANEL_HANDLE_WIDTH } from "@/components/SidePanelShell";
 import ThemeToggle from "@/components/ThemeToggle";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
@@ -58,7 +58,7 @@ const sidePanelInitScript = `
 const sidePanelHydrationStyle = `
 @media (min-width: 768px) {
   html.side-panel-collapsed .side-panel-collapsible-shell {
-    transform: translateX(100%);
+    transform: translateX(calc(100% - ${SIDE_PANEL_HANDLE_WIDTH}));
   }
 
   html.side-panel-collapsed .side-panel-collapsible-content {

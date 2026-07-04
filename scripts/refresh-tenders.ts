@@ -11,6 +11,7 @@ const ORG_TENDERS_URL = `${MAHATENDERS_SOURCE}/nicgep/app?page=FrontEndTendersBy
 const OUTPUT_FILE = "tenders-active.json";
 const FETCH_ATTEMPTS = 3;
 const FETCH_TIMEOUT_MS = 90_000;
+const MAX_RESPONSE_BYTES = 64 * 1024 * 1024;
 const DETAIL_DELAY_MS = 500;
 const MCGM_ORGANISATION = "Municipal Corporation of Greater Mumbai";
 const ROADS_DEPARTMENT = "Roads and Traffic Department";
@@ -119,7 +120,7 @@ class FetchSession {
           throw new Error(`HTTP ${response.status} ${response.statusText}`);
         }
 
-        return await response.text();
+        return await readBoundedResponseText(response, label);
       } catch (error) {
         lastError = error;
         if (attempt === FETCH_ATTEMPTS) break;
@@ -157,6 +158,55 @@ class FetchSession {
       if (name) this.cookies.set(name, value);
     }
   }
+}
+
+async function readBoundedResponseText(response: Response, label: string): Promise<string> {
+  const contentLengthHeader = response.headers.get("content-length");
+  if (contentLengthHeader) {
+    const contentLength = Number(contentLengthHeader);
+    if (Number.isFinite(contentLength) && contentLength > MAX_RESPONSE_BYTES) {
+      throw new Error(
+        `${label} response content-length ${formatBytes(contentLength)} exceeds ${formatBytes(
+          MAX_RESPONSE_BYTES,
+        )} limit`,
+      );
+    }
+  }
+
+  if (!response.body) {
+    return "";
+  }
+
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_RESPONSE_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        throw new Error(`${label} response exceeded ${formatBytes(MAX_RESPONSE_BYTES)} limit`);
+      }
+
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  return new TextDecoder().decode(body);
 }
 
 export function parseOrganisationTenderLink(html: string): string {
@@ -535,6 +585,17 @@ function sleep(ms: number): Promise<void> {
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) {
+    return `${bytes} B`;
+  }
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

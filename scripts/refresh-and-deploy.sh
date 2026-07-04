@@ -5,19 +5,46 @@ set -euo pipefail
 
 export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
 
+notify_failure() {
+  osascript -e 'display notification "Mumbai Roads refresh failed — check launchd logs" with title "MRM refresh"' >/dev/null 2>&1 || true
+}
+
+trap 'notify_failure' ERR
+
 REPO="${MRM_REPO:-$HOME/.local/share/mrm-autorefresh}"
 cd "$REPO"
 
-if [[ -n "$(git status --porcelain -- public/data)" ]]; then
-  echo "public/data has uncommitted changes; aborting" >&2
+DATA_OUTPUTS=(
+  public/data/roads.geojson
+  public/data/projects.json
+  public/data/meta.json
+  public/data/tenders-active.json
+)
+
+if [[ -n "$(git status --porcelain -- "${DATA_OUTPUTS[@]}")" ]]; then
+  echo "generated data outputs have uncommitted changes; aborting" >&2
+  notify_failure
   exit 1
 fi
 
 git pull --ff-only origin main
+
+if [[ -n "$(git status --porcelain -- "${DATA_OUTPUTS[@]}")" ]]; then
+  echo "generated data outputs have uncommitted changes after pull; aborting" >&2
+  notify_failure
+  exit 1
+fi
+
 npx tsx scripts/refresh-data.ts
-git add public/data
+
+if ! npx tsx scripts/refresh-tenders.ts; then
+  echo "active tenders refresh failed; continuing with BMC road-data deploy" >&2
+  notify_failure
+fi
+
+git add -- "${DATA_OUTPUTS[@]}"
 git commit -m "chore(data): refresh $(date +%F) [local cron]"
 git push origin main
-npx vercel --prod --yes
+npx --no-install vercel --prod --yes
 
 echo "refresh + deploy complete: $(date)"

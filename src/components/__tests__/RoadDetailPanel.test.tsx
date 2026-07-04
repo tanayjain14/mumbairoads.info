@@ -62,6 +62,36 @@ describe("RoadDetailPanel", () => {
     expect(screen.queryByRole("link", { name: /@mcgm\.gov\.in/ })).not.toBeInTheDocument();
   });
 
+  it("renders the estimated contractor guarantee window for a completed road with an end date", () => {
+    renderPanel({ ...baseProject, status: "Completed", endDate: "2025-03-31" }, "completed");
+
+    expect(screen.getByText("Likely under contractor guarantee until ~2035.")).toBeInTheDocument();
+    expect(
+      screen.getByText(/BMC's concretisation contracts carry a roughly 10-year defect-liability period/)
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "How road work happens in Mumbai →" })).toHaveAttribute(
+      "href",
+      "/how-road-work-happens",
+    );
+  });
+
+  it("omits the contractor guarantee window for non-completed roads", () => {
+    renderPanel({ ...baseProject, status: "In Progress", endDate: "2025-03-31" });
+
+    expect(screen.queryByText(/Likely under contractor guarantee/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "How road work happens in Mumbai →" })).not.toBeInTheDocument();
+  });
+
+  it("omits the contractor guarantee window for completed roads without a usable end date", () => {
+    renderPanel({ ...baseProject, status: "Completed", endDate: null }, "completed");
+
+    expect(screen.queryByText(/Likely under contractor guarantee/)).not.toBeInTheDocument();
+
+    renderPanel({ ...baseProject, status: "Completed", endDate: "0206-03-28" }, "completed");
+
+    expect(screen.queryByText(/Likely under contractor guarantee/)).not.toBeInTheDocument();
+  });
+
   it("explains PQC progress from the timeline block", () => {
     renderPanel({
       ...baseProject,

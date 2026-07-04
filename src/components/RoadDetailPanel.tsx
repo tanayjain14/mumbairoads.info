@@ -315,7 +315,13 @@ function formatPlannedWindow(phaseWindow: PhaseWindow): ReactNode | null {
   if (phaseWindow.plannedStart && phaseWindow.plannedEnd) {
     return (
       <>
-        <BmcDateText date={phaseWindow.plannedStart} /> to <BmcDateText date={phaseWindow.plannedEnd} />
+        <span className="whitespace-nowrap">
+          <BmcDateText date={phaseWindow.plannedStart} />
+        </span>{" "}
+        to{" "}
+        <span className="whitespace-nowrap">
+          <BmcDateText date={phaseWindow.plannedEnd} />
+        </span>
       </>
     );
   }
@@ -323,7 +329,10 @@ function formatPlannedWindow(phaseWindow: PhaseWindow): ReactNode | null {
   if (phaseWindow.plannedStart) {
     return (
       <>
-        from <BmcDateText date={phaseWindow.plannedStart} />
+        from{" "}
+        <span className="whitespace-nowrap">
+          <BmcDateText date={phaseWindow.plannedStart} />
+        </span>
       </>
     );
   }
@@ -331,7 +340,10 @@ function formatPlannedWindow(phaseWindow: PhaseWindow): ReactNode | null {
   if (phaseWindow.plannedEnd) {
     return (
       <>
-        until <BmcDateText date={phaseWindow.plannedEnd} />
+        until{" "}
+        <span className="whitespace-nowrap">
+          <BmcDateText date={phaseWindow.plannedEnd} />
+        </span>
       </>
     );
   }

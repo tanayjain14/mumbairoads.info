@@ -125,7 +125,7 @@ export default function AboutPanel() {
         aria-expanded={isOpen}
         aria-controls={isOpen ? dialogId : undefined}
         onClick={() => setIsOpen(true)}
-        className="pressable inline-flex min-h-9 shrink-0 items-center border border-border bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary transition-colors hover:border-civic hover:text-civic"
+        className="pressable inline-flex min-h-11 shrink-0 items-center border border-border bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary transition-colors hover:border-civic hover:text-civic"
       >
         About
       </button>

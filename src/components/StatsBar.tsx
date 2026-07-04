@@ -117,7 +117,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
                 </div>
                 <div className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-text-muted md:mt-2 md:text-[11px]">
                   <span>{item.label}</span>
-                  <InfoTip term={item.label}>{item.description}</InfoTip>
+                  <InfoTip term={item.label} hitArea="compact">{item.description}</InfoTip>
                 </div>
               </div>
             );

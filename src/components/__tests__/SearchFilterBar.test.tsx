@@ -244,7 +244,7 @@ describe("SearchFilterBar", () => {
     });
   });
 
-  it("applies active styling to selected disruption chips", () => {
+  it("marks selected disruption chips as pressed", () => {
     render(
       <SearchFilterBar
         wards={wards}
@@ -255,11 +255,9 @@ describe("SearchFilterBar", () => {
     );
 
     const overdueBtn = screen.getByText("Overdue");
-    // Active chip should have color classes from DISRUPTION_CHIPS
-    expect(overdueBtn.className).toContain("bg-accent-red/20");
+    expect(overdueBtn).toHaveAttribute("aria-pressed", "true");
 
     const neglectedBtn = screen.getByText("Neglected");
-    // Inactive chip should have muted styling
-    expect(neglectedBtn.className).toContain("text-text-muted");
+    expect(neglectedBtn).toHaveAttribute("aria-pressed", "false");
   });
 });

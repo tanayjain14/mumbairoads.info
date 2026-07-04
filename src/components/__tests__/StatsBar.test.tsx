@@ -101,7 +101,7 @@ describe("StatsBar", () => {
     });
   });
 
-  it("applies active ring style when disruption is in activeDisruptions", () => {
+  it("marks a disruption card as pressed when active", () => {
     const toggle = vi.fn();
     render(
       <StatsBar
@@ -112,11 +112,10 @@ describe("StatsBar", () => {
     );
 
     const overdueCard = screen.getByText("Overdue").closest('[role="button"]')!;
-    expect(overdueCard.className).toContain("border-accent-cyan/70");
-    expect(overdueCard.className).toContain("ring-1");
+    expect(overdueCard).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("does not apply active style when disruption is not in activeDisruptions", () => {
+  it("marks inactive disruption cards as not pressed", () => {
     const toggle = vi.fn();
     render(
       <StatsBar
@@ -127,7 +126,7 @@ describe("StatsBar", () => {
     );
 
     const neglectedCard = screen.getByText("Neglected").closest('[role="button"]')!;
-    expect(neglectedCard.className).not.toContain("border-accent-cyan/70");
+    expect(neglectedCard).toHaveAttribute("aria-pressed", "false");
   });
 
   it("applies highlight border when overdueCount > 0 and not active", () => {

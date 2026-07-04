@@ -4,7 +4,14 @@ import DataProvenance from "@/components/DataProvenance";
 import ThemeToggle from "@/components/ThemeToggle";
 import { StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
 import RoadsTableClient from "./RoadsTableClient";
-import { daysOverdue, istDateOfInstant, missedMonsoonDeadline, monsoonDeadline } from "@/lib/data/derive";
+import {
+  DAYS_OVERDUE_CAVEAT,
+  daysOverdue,
+  deriveDisruption,
+  istDateOfInstant,
+  missedMonsoonDeadline,
+  monsoonDeadline,
+} from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
 import type { Meta, Project } from "@/lib/data/types";
 import { formatTimestampIST } from "@/lib/format";
@@ -81,6 +88,9 @@ export default function MonsoonReportPage() {
             <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
               {context.headline}
             </h1>
+            <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
+              Roads whose final concrete is laid but which await BMC closeout are not counted.
+            </p>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-text-secondary">{context.summary}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -113,6 +123,7 @@ export default function MonsoonReportPage() {
             },
           ]}
         />
+        <p className="mt-3 text-xs leading-5 text-text-muted">{DAYS_OVERDUE_CAVEAT}</p>
 
         <section className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
           <ContractorTable contractors={context.contractors.slice(0, CONTRACTOR_LIMIT)} />
@@ -183,7 +194,9 @@ function getMonsoonReportContext(): MonsoonReportContext {
   const roads = projects
     .filter((project) => project.status !== "Deleted")
     .filter((project) =>
-      hasMonsoonArrived ? missedMonsoonDeadline(project, currentTodayIST) : isDueBeforeMonsoon(project, deadline)
+      hasMonsoonArrived
+        ? missedMonsoonDeadline(project, currentTodayIST)
+        : isDueBeforeMonsoon(project, deadline, currentTodayIST)
     )
     .map((project) => ({
       ...project,
@@ -210,8 +223,17 @@ function getMonsoonReportContext(): MonsoonReportContext {
   };
 }
 
-function isDueBeforeMonsoon(project: Pick<Project, "status" | "endDate">, deadline: string): boolean {
-  return project.status === "In Progress" && project.endDate !== null && project.endDate <= deadline;
+function isDueBeforeMonsoon(
+  project: Pick<Project, "status" | "endDate" | "timeline">,
+  deadline: string,
+  currentTodayIST: string
+): boolean {
+  return (
+    project.status === "In Progress" &&
+    deriveDisruption(project, currentTodayIST) !== "awaiting_closeout" &&
+    project.endDate !== null &&
+    project.endDate <= deadline
+  );
 }
 
 function getContractorPerformance(roads: readonly MonsoonProject[]): ContractorDeadlineRow[] {

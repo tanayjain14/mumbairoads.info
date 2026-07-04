@@ -34,8 +34,8 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
   ];
 
   return (
-    <section className="border-b-2 border-border bg-surface px-4 py-2 md:px-6" aria-label="Road disruption summary">
-      <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:overflow-visible md:px-0">
+    <section className="border-b-2 border-border bg-surface px-3 py-1.5 md:px-6 md:py-2" aria-label="Road disruption summary">
+      <div className="-mx-3 overflow-x-auto px-3 md:mx-0 md:overflow-visible md:px-0">
         <div className="grid min-w-[820px] grid-cols-6 divide-x divide-border border border-border bg-surface-elevated shadow-ledger md:min-w-0">
         {statItems.map((item) => {
           const isFilterActive = item.filterKey && activeDisruptions.includes(item.filterKey);
@@ -54,7 +54,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
                   onDisruptionToggle(item.filterKey!);
                 }
               } : undefined}
-              className={`stat-card border-0 bg-surface-elevated px-3 py-3 text-left ${
+              className={`stat-card min-h-14 border-0 bg-surface-elevated px-2.5 py-2 text-left md:min-h-[72px] md:px-3 md:py-3 ${
                 isFilterActive
                   ? 'border-civic bg-[#f7e3ec] ring-1 ring-inset ring-civic/25'
                   : item.highlight
@@ -62,10 +62,10 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
                     : 'border-border'
               } ${isClickable ? 'cursor-pointer pressable hover:bg-paper' : ''}`}
             >
-              <div className={`font-mono text-2xl font-semibold leading-none md:text-[1.7rem] ${item.color}`}>
+              <div className={`font-mono text-xl font-semibold leading-none md:text-[1.7rem] ${item.color}`}>
                 {item.value}
               </div>
-              <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
+              <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-text-muted md:mt-2 md:text-[11px]">
                 {item.label}
               </div>
             </div>

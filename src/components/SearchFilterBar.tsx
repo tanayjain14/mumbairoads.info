@@ -54,8 +54,8 @@ export default function SearchFilterBar({ wards, contractors, filters, onFilterC
   }, [onFilterChange]);
 
   return (
-    <section className="border-b border-border bg-paper px-4 py-3 md:px-6" aria-label="Road project filters">
-      <div className="grid gap-3 lg:grid-cols-[minmax(260px,1.2fr)_auto_minmax(160px,0.5fr)_minmax(190px,0.7fr)_auto] lg:items-center">
+    <section className="border-b border-border bg-paper px-3 py-2 md:px-6 md:py-3" aria-label="Road project filters">
+      <div className="grid gap-2 md:gap-3 lg:grid-cols-[minmax(260px,1.2fr)_auto_minmax(160px,0.5fr)_minmax(190px,0.7fr)_auto] lg:items-center">
         <div className="relative min-w-0">
           <svg
             aria-hidden="true"
@@ -75,7 +75,7 @@ export default function SearchFilterBar({ wards, contractors, filters, onFilterC
           />
         </div>
 
-        <div className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
+        <div className="-mx-3 overflow-x-auto px-3 lg:mx-0 lg:overflow-visible lg:px-0">
           <div className="flex min-w-max items-center gap-2">
           {DISRUPTION_CHIPS.map((chip) => {
             const isActive = filters.disruptions.includes(chip.key);
@@ -97,7 +97,7 @@ export default function SearchFilterBar({ wards, contractors, filters, onFilterC
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 lg:contents">
+        <div className="grid grid-cols-2 gap-2 md:gap-3 lg:contents">
           <select
             aria-label="Filter by ward"
             value={filters.ward ?? ""}

@@ -39,12 +39,12 @@ const ROAD_VISUAL_TOKENS: Record<
   DisruptionStatus | "unmatched",
   { cssVar: string; fallback: Record<Theme, string>; weight: number; opacity: number }
 > = {
-  overdue: { cssVar: "--status-overdue", fallback: { dark: "#ff7568", light: "#c9342b" }, weight: 6, opacity: 1 },
-  neglected: { cssVar: "--status-neglected", fallback: { dark: "#e5974f", light: "#b6531c" }, weight: 5.5, opacity: 0.98 },
-  active: { cssVar: "--status-active", fallback: { dark: "#75bf88", light: "#157a3f" }, weight: 4, opacity: 0.78 },
-  completed: { cssVar: "--status-completed", fallback: { dark: "#8baaa4", light: "#007985" }, weight: 2.5, opacity: 0.5 },
-  on_hold: { cssVar: "--status-on-hold", fallback: { dark: "#d7b65c", light: "#8a6700" }, weight: 4, opacity: 0.74 },
-  unmatched: { cssVar: "--status-unmatched", fallback: { dark: "#74685c", light: "#9b9388" }, weight: 1.5, opacity: 0.36 },
+  overdue: { cssVar: "--status-overdue", fallback: { dark: "#ff5347", light: "#c92f2a" }, weight: 6, opacity: 1 },
+  neglected: { cssVar: "--status-neglected", fallback: { dark: "#ff9a2f", light: "#b95500" }, weight: 5, opacity: 1 },
+  active: { cssVar: "--status-active", fallback: { dark: "#3ddc84", light: "#117a41" }, weight: 3.5, opacity: 0.95 },
+  completed: { cssVar: "--status-completed", fallback: { dark: "#5f8a86", light: "#2f7672" }, weight: 2, opacity: 0.6 },
+  on_hold: { cssVar: "--status-on-hold", fallback: { dark: "#f0d64a", light: "#867600" }, weight: 3.5, opacity: 0.95 },
+  unmatched: { cssVar: "--status-unmatched", fallback: { dark: "#6b6157", light: "#6f665c" }, weight: 1.25, opacity: 0.28 },
 };
 
 interface MumbaiMapProps {

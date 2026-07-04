@@ -1,7 +1,8 @@
 import type { DisruptionStatus, Project } from "./types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-type DisruptionProject = Pick<Project, "status" | "endDate" | "timeline">;
+type CompletionEvidenceProject = Pick<Project, "imagePath" | "timeline">;
+type DisruptionProject = Pick<Project, "status" | "endDate" | "imagePath" | "timeline">;
 
 export const DAYS_OVERDUE_CAVEAT =
   "Overdue is measured against BMC's own end date for the road, which is often a shared programme deadline (e.g. the pre-monsoon target) rather than an individual contract date.";
@@ -40,11 +41,38 @@ export function deriveDisruption(
       return "neglected";
     case "In Progress":
       if (!project.endDate || project.endDate >= currentTodayIST) return "active";
-      return project.timeline?.pqcPercentProgress === 100 ? "awaiting_closeout" : "overdue";
+      return hasBmcCompletionEvidence(project) ? "awaiting_closeout" : "overdue";
     case "Deleted":
       // Callers must exclude Deleted projects; this is only a defensive exhaustive fallback.
       return "on_hold";
   }
+}
+
+/**
+ * Treats three BMC-owned signals as completion evidence for an otherwise overdue road:
+ * PQC progress at 100% means the final concrete surface is fully laid; pqcCompletedOn
+ * is BMC's explicit final-concrete completion date; imagePath points to BMC's
+ * LocationCompletedRoads completion photo. Any one of these means the remaining lag
+ * is classified as administrative closeout rather than active contractor delay.
+ */
+export function hasBmcCompletionEvidence(project: CompletionEvidenceProject): boolean {
+  return bmcCompletionEvidenceLabels(project).length > 0;
+}
+
+export function bmcCompletionEvidenceLabels(project: CompletionEvidenceProject): string[] {
+  const labels: string[] = [];
+
+  if (project.timeline?.pqcPercentProgress === 100) {
+    labels.push("PQC 100%");
+  }
+  if (project.timeline?.pqcCompletedOn != null) {
+    labels.push("PQC completion date");
+  }
+  if (project.imagePath != null) {
+    labels.push("completion photo");
+  }
+
+  return labels;
 }
 
 export function monsoonDeadline(year: number): string {

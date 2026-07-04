@@ -55,12 +55,8 @@ export default function ContractorPanel({
           const summaryFragments: string[] = [];
 
           if (contractor.total_tender_value > 0) {
-            const costPerKm =
-              contractor.cost_per_km_rupees !== null
-                ? ` (\u20b9/km: ${formatCurrency(contractor.cost_per_km_rupees)})`
-                : "";
             summaryFragments.push(
-              `${formatCurrency(contractor.total_tender_value)} in linked tenders${costPerKm}`
+              `${formatCurrency(contractor.total_tender_value)} in linked tenders`
             );
           }
           if (contractor.delivered_km > 0) {

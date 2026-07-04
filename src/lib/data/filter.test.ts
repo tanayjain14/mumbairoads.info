@@ -97,6 +97,8 @@ describe("applyFilters", () => {
       ward: "A",
       status: "In Progress",
       endDate: "2026-05-31",
+      imagePath: null,
+      timeline: undefined,
     } satisfies Project;
     const lateButNotMonsoon = {
       ...projectsFixture[0],
@@ -106,6 +108,8 @@ describe("applyFilters", () => {
       ward: "A",
       status: "In Progress",
       endDate: "2026-06-01",
+      imagePath: null,
+      timeline: undefined,
     } satisfies Project;
     const differentWardMissed = {
       ...projectsFixture[0],
@@ -115,6 +119,8 @@ describe("applyFilters", () => {
       ward: "B",
       status: "In Progress",
       endDate: "2026-05-31",
+      imagePath: null,
+      timeline: undefined,
     } satisfies Project;
 
     const filtered = applyFilters(
@@ -134,6 +140,7 @@ describe("applyFilters", () => {
       contractor: "M/s Monsoon Contractor",
       status: "In Progress",
       endDate: "2026-05-31",
+      imagePath: null,
       timeline: {
         excavation: { plannedStart: null, plannedEnd: null },
         ducting: { plannedStart: null, plannedEnd: null },
@@ -154,6 +161,39 @@ describe("applyFilters", () => {
 
     const filtered = applyFilters(
       [awaitingCloseout, missed],
+      { ...defaultFilters, monsoonMissed: true },
+      "2026-06-01"
+    );
+
+    expect(filtered.map((project) => project.id)).toEqual(["missed-monsoon"]);
+  });
+
+  it("does not include photo-only finished roads in the missed monsoon filter", () => {
+    const photoOnlyCloseout = {
+      ...projectsFixture[0],
+      id: "photo-only-closeout-monsoon",
+      roadName: "Photo-only Closeout Monsoon Road",
+      contractor: "M/s Monsoon Contractor",
+      status: "In Progress",
+      endDate: "2026-05-31",
+      imagePath: "LocationCompletedRoads/photo-only-closeout.jpg",
+      timeline: {
+        excavation: { plannedStart: null, plannedEnd: null },
+        ducting: { plannedStart: null, plannedEnd: null },
+        concreting: { plannedStart: null, plannedEnd: null },
+        pqcPercentProgress: 75,
+        pqcCompletedOn: null,
+      },
+    } satisfies Project;
+    const missed = {
+      ...photoOnlyCloseout,
+      id: "missed-monsoon",
+      roadName: "Missed Monsoon Road",
+      imagePath: null,
+    } satisfies Project;
+
+    const filtered = applyFilters(
+      [photoOnlyCloseout, missed],
       { ...defaultFilters, monsoonMissed: true },
       "2026-06-01"
     );

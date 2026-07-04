@@ -15,6 +15,8 @@ function projectWith(id: string, overrides: Partial<Project>): Project {
     roadName: id,
     geometryIds: [],
     hasGeometry: false,
+    imagePath: null,
+    timeline: undefined,
     ...overrides,
   };
 }
@@ -44,12 +46,12 @@ describe("computeStats", () => {
 
     const stats = computeStats(projectsFixture, today);
 
-    expect(stats.total_projects).toBe(10);
+    expect(stats.total_projects).toBe(12);
     expect(stats.completed_count).toBe(6);
     expect(stats.neglected_count).toBe(1);
     expect(stats.active_count).toBe(1);
     expect(stats.overdue_count).toBe(0);
-    expect(stats.awaiting_closeout_count).toBe(0);
+    expect(stats.awaiting_closeout_count).toBe(2);
   });
 
   it("keeps geometry-less projects in stats and tables", () => {
@@ -59,7 +61,7 @@ describe("computeStats", () => {
     );
 
     expect(nonDeletedWithGeometry).toHaveLength(5);
-    expect(stats.total_projects).toBe(10);
+    expect(stats.total_projects).toBe(12);
     expect(stats.total_disrupted_km).toBe(0.38);
   });
 
@@ -121,7 +123,6 @@ describe("computeDossiers", () => {
       linked_tenders_count: 1,
       total_tender_value: 18500000,
     });
-    expect(ncc?.cost_per_km_rupees).toBeCloseTo(18500000 / 0.69, 5);
   });
 
   it("does not collapse duplicate road names with different contractors and work codes", () => {
@@ -302,60 +303,6 @@ describe("computeDossiers", () => {
       delivered_km: 1.23,
       in_progress_km: 0.43,
       total_tender_value: 2460000,
-      cost_per_km_rupees: 2000000,
-    });
-  });
-
-  it("sets cost per kilometer to null when delivered kilometers are zero", () => {
-    const contractor = "M/s Undelivered Builder";
-    const projects = [
-      projectWith("active-only-road", {
-        contractor,
-        status: "In Progress",
-        lengthM: 1000,
-      }),
-    ];
-    const tenders = [
-      tenderWith("undelivered-tender", {
-        contractor,
-        estimatedCostRupees: 1000000,
-      }),
-    ];
-
-    const [dossier] = computeDossiers(projects, tenders, today);
-
-    expect(dossier).toMatchObject({
-      delivered_km: 0,
-      in_progress_km: 1,
-      total_tender_value: 1000000,
-      cost_per_km_rupees: null,
-    });
-  });
-
-  it("sets cost per kilometer to null when linked tender value is zero", () => {
-    const contractor = "M/s Zero Value Builder";
-    const projects = [
-      projectWith("delivered-zero-value-road", {
-        contractor,
-        status: "Completed",
-        lengthM: 1000,
-      }),
-    ];
-    const tenders = [
-      tenderWith("zero-value-tender", {
-        contractor,
-        estimatedCostRupees: 0,
-      }),
-    ];
-
-    const [dossier] = computeDossiers(projects, tenders, today);
-
-    expect(dossier).toMatchObject({
-      delivered_km: 1,
-      in_progress_km: 0,
-      linked_tenders_count: 1,
-      total_tender_value: 0,
-      cost_per_km_rupees: null,
     });
   });
 });

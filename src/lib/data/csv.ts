@@ -16,6 +16,8 @@ const CSV_COLUMNS = [
   "width_m",
 ] as const;
 
+const FORMULA_PREFIX_CHARS = /^[=+\-@\t\r]/;
+
 export function projectsToCsv(projects: readonly Project[], currentTodayIST: string): string {
   const header = CSV_COLUMNS.join(",");
   const rows = projects
@@ -60,7 +62,8 @@ function disruptionLabel(status: DisruptionStatus): string {
 function escapeCsv(value: string | number | null | undefined): string {
   if (value === null || value === undefined) return "";
 
-  const str = String(value);
+  const raw = String(value);
+  const str = FORMULA_PREFIX_CHARS.test(raw) ? `'${raw}` : raw;
   if (/[",\r\n]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }

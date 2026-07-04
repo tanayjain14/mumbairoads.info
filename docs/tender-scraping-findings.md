@@ -213,3 +213,6 @@ npx tsx scripts/process-tender-pdf.ts data/tenders/road/2026_MCGM_1314001_1-Tend
 
 Many active tender notices will not contain awarded-contractor data; that is expected. Contractor extraction should be evaluated on awarded/completed tender PDFs when available.
 
+## Future ideas
+
+- Awarded-contract values (who won, final ₹) are CAPTCHA-gated; revisit if a machine-readable AOC source appears or via manual document analysis.

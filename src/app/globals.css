@@ -251,6 +251,10 @@ summary,
   line-height: 34px !important;
 }
 
+.leaflet-tooltip.road-tooltip {
+  opacity: 1 !important;
+}
+
 .road-tooltip {
   border: 1px solid var(--border) !important;
   border-radius: 0 !important;

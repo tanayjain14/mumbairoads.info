@@ -170,7 +170,7 @@ function RoadsLayer({
         ${project?.endDate ? `<div class="road-tooltip-meta">Expected: ${endDateStr}</div>` : ""}
         <div class="road-tooltip-contractor">${safeContractor}</div>
       </div>
-    `, { sticky: true, className: "road-tooltip" });
+    `, { sticky: true, opacity: 1, className: "road-tooltip" });
 
     layer.on("click", () => {
       onProjectSelect(project?.id ?? null);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DataProvenance from "@/components/DataProvenance";
+import ThemeToggle from "@/components/ThemeToggle";
 import { StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { daysOverdue, deriveDisruption, istDateOfInstant } from "@/lib/data/derive";
@@ -100,8 +101,11 @@ export default function WardReportPage({ params }: WardPageProps) {
               <span className="text-sm font-semibold uppercase tracking-[0.12em] text-text-muted">{context.zoneLabel}</span>
             </div>
           </div>
-          <div className="border border-border bg-paper px-3 py-2 text-sm text-text-muted shadow-ledger">
-            as of <span className="text-text-secondary">{formatTimestampIST(context.meta.scrapedAt)}</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="border border-border bg-paper px-3 py-2 text-sm text-text-muted shadow-ledger">
+              as of <span className="text-text-secondary">{formatTimestampIST(context.meta.scrapedAt)}</span>
+            </div>
+            <ThemeToggle />
           </div>
         </div>
       </header>

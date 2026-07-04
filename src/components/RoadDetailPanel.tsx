@@ -63,7 +63,7 @@ export default function RoadDetailPanel({
   return (
     <aside
       aria-label="Selected road details"
-      className="fixed inset-x-0 bottom-0 z-sheet flex h-[82dvh] flex-col overflow-hidden border-t-2 border-border bg-surface shadow-[0_-2px_0_#24211c] md:static md:z-auto md:h-full md:w-96 md:border-l-2 md:border-t-0 md:shadow-none"
+      className="mobile-sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet flex h-[82dvh] flex-col overflow-hidden border-t-2 border-border bg-surface md:static md:z-auto md:h-full md:w-96 md:border-l-2 md:border-t-0"
     >
       <div className="flex items-start justify-between gap-4 border-b-2 border-border bg-surface px-4 py-3">
         <div>

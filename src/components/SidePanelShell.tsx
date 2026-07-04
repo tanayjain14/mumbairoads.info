@@ -35,17 +35,17 @@ export default function SidePanelShell({
           {...inertProps}
           className="side-panel-collapsible-content pointer-events-auto flex h-full w-full flex-col"
         >
-          <div className="flex min-h-11 shrink-0 items-center justify-end border-l-2 border-b border-border bg-surface px-3 py-1.5">
+          <div className="flex shrink-0 items-center justify-end border-l-2 border-b border-border bg-surface px-3 py-1">
             <button
               type="button"
               aria-controls={panelId}
               aria-expanded={expanded}
               aria-label={`Hide ${label}`}
               onClick={() => onCollapsedChange(true)}
-              className="pressable inline-flex min-h-11 items-center gap-2 border border-border bg-surface-elevated px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+              className="pressable inline-flex items-center gap-1.5 border border-border bg-surface-elevated px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
             >
               <span>Hide</span>
-              <svg className="h-4 w-4 text-civic" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="h-3.5 w-3.5 text-civic" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>

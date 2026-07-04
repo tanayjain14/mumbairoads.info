@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyFilters } from "./filter";
+import { applyFilters, getFilterKeyParts, isFilterActive } from "./filter";
 import projectsFixtureJson from "./fixtures/projects.fixture.json";
 import type { FilterState, Project } from "./types";
 
@@ -13,6 +13,26 @@ const defaultFilters: FilterState = {
 };
 
 describe("applyFilters", () => {
+  it("serializes every FilterState field for map layer remount keys", () => {
+    const filters = {
+      search: "post office",
+      disruptions: ["overdue"],
+      ward: "A",
+      contractor: "M/s NCC Ltd",
+      monsoonMissed: true,
+    } satisfies FilterState;
+
+    const keyParts = getFilterKeyParts(filters);
+
+    expect(Object.keys(keyParts).sort()).toEqual(Object.keys(filters).sort());
+    expect(keyParts.monsoonMissed).toBe("monsoon");
+  });
+
+  it("treats missed monsoon as an active filter", () => {
+    expect(isFilterActive(defaultFilters)).toBe(false);
+    expect(isFilterActive({ ...defaultFilters, monsoonMissed: true })).toBe(true);
+  });
+
   it("excludes Deleted projects by default while preserving them in source data", () => {
     expect(projectsFixture.some((project) => project.status === "Deleted")).toBe(true);
 

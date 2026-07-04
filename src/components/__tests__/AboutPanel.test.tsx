@@ -30,11 +30,14 @@ describe("AboutPanel", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "About" }));
 
-    const educationLink = screen.getByRole("link", {
-      name: /Want the deeper story\? How road work happens in Mumbai/,
-    });
+    const furtherReadingHeading = screen.getByRole("heading", { name: "Further reading" });
+    const sourcesHeading = screen.getByRole("heading", { name: "Sources & documents" });
+    expect(furtherReadingHeading.compareDocumentPosition(sourcesHeading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+
+    const educationLink = screen.getByRole("link", { name: "How road work happens in Mumbai" });
     expect(educationLink).toHaveAttribute("href", "/how-road-work-happens");
-    expect(educationLink).toHaveTextContent("the tendering chain, the monsoon rhythm, and the contractor guarantee");
+    expect(screen.queryByText(/Want the deeper story/)).not.toBeInTheDocument();
+    expect(screen.getByText(/the tendering chain, the monsoon rhythm, the unmapped-utilities problem/)).toBeInTheDocument();
   });
 
   it("closes with Escape and the close button", () => {

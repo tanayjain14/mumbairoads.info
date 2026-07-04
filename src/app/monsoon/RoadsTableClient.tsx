@@ -33,7 +33,7 @@ export default function RoadsTableClient({ roads }: RoadsTableClientProps) {
       </div>
       {roads.length > 0 ? (
         <>
-          <div className="overflow-x-auto">
+          <div className="wide-table-scroll overflow-x-auto">
             <table className="w-full min-w-[600px] table-fixed text-left text-sm">
               <colgroup>
                 <col className="w-[34%]" />

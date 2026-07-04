@@ -107,7 +107,7 @@ export default function TenderPanel({ tenders }: TenderPanelProps) {
 
 function TenderMeta({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
-    <div className="grid grid-cols-[5rem_1fr] gap-2">
+    <div className="grid grid-cols-[6rem_1fr] gap-2">
       <span className="font-semibold uppercase tracking-[0.12em]">{label}</span>
       <span className={strong ? "font-semibold text-text-secondary" : "text-text-secondary"}>{value}</span>
     </div>

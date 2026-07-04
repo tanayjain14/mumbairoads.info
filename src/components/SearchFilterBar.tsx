@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
+import InfoTip from "@/components/InfoTip";
 import type { DisruptionStatus, FilterState } from "@/lib/data/types";
 
 interface SearchFilterBarProps {
@@ -133,17 +134,24 @@ export default function SearchFilterBar({
         </div>
 
         <div className="grid grid-cols-2 gap-2 md:gap-3 lg:contents">
-          <select
-            aria-label="Filter by ward"
-            value={filters.ward ?? ""}
-            onChange={(e) => onFilterChange({ ...filters, ward: e.target.value || null })}
-            className="select-control h-11 min-w-0 border border-border bg-surface-elevated text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-none"
-          >
-            <option value="">All Wards</option>
-            {wards.map((w) => (
-              <option key={w} value={w}>{w}</option>
-            ))}
-          </select>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <select
+              aria-label="Filter by ward"
+              value={filters.ward ?? ""}
+              onChange={(e) => onFilterChange({ ...filters, ward: e.target.value || null })}
+              className="select-control h-11 min-w-0 flex-1 border border-border bg-surface-elevated text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-none"
+            >
+              <option value="">All Wards</option>
+              {wards.map((w) => (
+                <option key={w} value={w}>{w}</option>
+              ))}
+            </select>
+            <InfoTip term="Ward">
+              Mumbai&apos;s municipal administration is divided into lettered wards (e.g. A, K/W, M/E), each with its own
+              ward office. BMC organises road work by ward; filtering here narrows the map and lists to one ward&apos;s
+              roads.
+            </InfoTip>
+          </div>
 
           <select
             aria-label="Filter by contractor"

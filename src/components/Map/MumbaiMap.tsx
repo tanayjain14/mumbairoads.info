@@ -6,7 +6,7 @@ import type { Feature, Geometry, GeoJsonObject } from "geojson";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
-import { applyFilters } from "@/lib/data/filter";
+import { applyFilters, getFilterKeyParts, isFilterActive } from "@/lib/data/filter";
 import { loadRoadsGeoJson } from "@/lib/data/load";
 import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
 import NearMeRoadsControl from "./NearMeRoadsControl";
@@ -96,7 +96,7 @@ function RoadsLayer({
     return new Set(applyFilters(projects, filters, currentTodayIST).map((project) => project.id));
   }, [projects, filters, currentTodayIST]);
 
-  const hasActiveFilters = filters.search !== "" || filters.disruptions.length > 0 || filters.ward !== null || filters.contractor !== null;
+  const hasActiveFilters = isFilterActive(filters);
 
   const filteredRoadsData = useMemo(() => {
     if (!roadsData) return null;
@@ -116,10 +116,7 @@ function RoadsLayer({
       [
         dataVersion,
         currentTodayIST,
-        filters.search,
-        filters.ward ?? "",
-        filters.contractor ?? "",
-        filters.disruptions.join("|"),
+        ...Object.values(getFilterKeyParts(filters)),
         theme,
       ].join(":"),
     [dataVersion, currentTodayIST, filters, theme]
@@ -267,7 +264,7 @@ function MumbaiMap(props: MumbaiMapProps) {
         <RoadsLayer {...props} roadVisuals={roadVisuals} theme={theme} />
       </MapContainer>
 
-      {(filters.ward || filters.contractor || filters.disruptions.length > 0 || filters.search) && (
+      {isFilterActive(filters) && (
         <div className="absolute left-1/2 top-3 z-map -translate-x-1/2 border border-border bg-surface px-3 py-1.5 shadow-ledger">
           <span className="text-xs font-semibold text-civic">Filtered view</span>
         </div>

@@ -5,8 +5,13 @@ Public dashboard of Mumbai road conditions, contractors, and public spending. No
 ## Tech Stack
 - **Frontend**: Next.js 14 (App Router), Tailwind CSS
 - **Map**: Leaflet + react-leaflet with CartoDB dark tiles (switched from Mapbox due to 503 errors)
-- **Database**: Supabase with PostGIS extension
-- **Data Source**: BMC roads.mcgm.gov.in API (real road project data)
+- **Data Contract**: `src/lib/data/types.ts`
+
+## Architecture (v2 — static data)
+Supabase is REMOVED. `public/data/{projects.json,roads.geojson,meta.json,tenders.json}`
+are the only data sources, produced by `scripts/refresh-data.ts` (daily GitHub Action)
+and the tender CLI. `src/lib/data/types.ts` is the binding contract. Disruption status
+is derived at render time from raw BMC status plus `todayIST`; it is never stored.
 
 ## Database Schema (Supabase)
 

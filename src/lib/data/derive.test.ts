@@ -1,5 +1,12 @@
 import { describe, expect, it, afterEach, vi } from "vitest";
-import { daysOverdue, deriveDisruption, istDateOfInstant, todayIST } from "./derive";
+import {
+  daysOverdue,
+  deriveDisruption,
+  istDateOfInstant,
+  missedMonsoonDeadline,
+  monsoonDeadline,
+  todayIST,
+} from "./derive";
 import projectsFixtureJson from "./fixtures/projects.fixture.json";
 import type { Project } from "./types";
 
@@ -36,6 +43,42 @@ describe("deriveDisruption", () => {
 
     expect(deriveDisruption(project, "2026-07-04")).toBe("overdue");
     expect(daysOverdue(project, "2026-07-04")).toBe(3);
+  });
+});
+
+describe("monsoonDeadline", () => {
+  it("returns the BMC monsoon deadline date for a year", () => {
+    expect(monsoonDeadline(2026)).toBe("2026-05-31");
+  });
+});
+
+describe("missedMonsoonDeadline", () => {
+  it("treats an In Progress road ending exactly May 31 as missed after the deadline", () => {
+    const project = projectWith({ status: "In Progress", endDate: "2026-05-31" });
+
+    expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(true);
+  });
+
+  it("does not mark a road before or on the May 31 deadline", () => {
+    const project = projectWith({ status: "In Progress", endDate: "2026-05-31" });
+
+    expect(missedMonsoonDeadline(project, "2026-05-30")).toBe(false);
+    expect(missedMonsoonDeadline(project, "2026-05-31")).toBe(false);
+  });
+
+  it("does not mark In Progress roads with a null end date", () => {
+    const project = projectWith({ status: "In Progress", endDate: null });
+
+    expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(false);
+  });
+
+  it("does not mark roads planned after the monsoon deadline or not In Progress", () => {
+    expect(
+      missedMonsoonDeadline(projectWith({ status: "In Progress", endDate: "2026-06-01" }), "2026-06-02")
+    ).toBe(false);
+    expect(
+      missedMonsoonDeadline(projectWith({ status: "Completed", endDate: "2026-05-31" }), "2026-06-01")
+    ).toBe(false);
   });
 });
 

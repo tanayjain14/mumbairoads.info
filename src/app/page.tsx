@@ -10,6 +10,7 @@ import DataProvenance from "@/components/DataProvenance";
 import ContractorPanel from "@/components/ContractorPanel";
 import SidePanelShell from "@/components/SidePanelShell";
 import ThemeToggle from "@/components/ThemeToggle";
+import AboutPanel from "@/components/AboutPanel";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
@@ -255,9 +256,12 @@ export default function Dashboard() {
             <div className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-civic sm:block">
               Contractor information
             </div>
-            <h1 className="text-xl font-extrabold leading-none tracking-tight sm:mt-1 md:text-3xl">
-              Mumbai Roads Monitor
-            </h1>
+            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:mt-1">
+              <h1 className="min-w-0 text-xl font-extrabold leading-none tracking-tight md:text-3xl">
+                Mumbai Roads Monitor
+              </h1>
+              <AboutPanel />
+            </div>
           </div>
           <div className="flex shrink-0 items-center gap-2 text-sm text-text-muted sm:gap-3">
             <span className="hidden md:inline">

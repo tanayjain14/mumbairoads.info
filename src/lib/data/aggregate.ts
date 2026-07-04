@@ -67,6 +67,8 @@ export function computeDossiers(
       notStartedProjects: number;
       overdueProjects: number;
       totalLengthKm: number;
+      deliveredKm: number;
+      inProgressKm: number;
       totalDaysOverdue: number;
       wards: Set<string>;
     }
@@ -82,16 +84,25 @@ export function computeDossiers(
       notStartedProjects: 0,
       overdueProjects: 0,
       totalLengthKm: 0,
+      deliveredKm: 0,
+      inProgressKm: 0,
       totalDaysOverdue: 0,
       wards: new Set<string>(),
     };
 
     current.totalProjects++;
-    current.totalLengthKm += (project.lengthM ?? 0) / 1000;
+    const lengthKm = (project.lengthM ?? 0) / 1000;
+    current.totalLengthKm += lengthKm;
     if (project.ward) current.wards.add(project.ward);
 
-    if (project.status === "Completed") current.completedProjects++;
-    if (project.status === "In Progress") current.inProgressProjects++;
+    if (project.status === "Completed") {
+      current.completedProjects++;
+      current.deliveredKm += lengthKm;
+    }
+    if (project.status === "In Progress") {
+      current.inProgressProjects++;
+      current.inProgressKm += lengthKm;
+    }
     if (project.status === "Not Started") current.notStartedProjects++;
 
     const overdueDays = daysOverdue(project, currentTodayIST);
@@ -105,6 +116,11 @@ export function computeDossiers(
 
   return Array.from(dossierMap.entries()).map(([name, dossier]) => {
     const tenderStats = tenderStatsByContractor.get(name);
+    const deliveredKm = roundTo(dossier.deliveredKm, 2);
+    const inProgressKm = roundTo(dossier.inProgressKm, 2);
+    const totalTenderValue = tenderStats?.totalValue ?? 0;
+    const costPerKmRupees =
+      totalTenderValue > 0 && deliveredKm > 0 ? totalTenderValue / deliveredKm : null;
 
     return {
       name,
@@ -114,13 +130,16 @@ export function computeDossiers(
       not_started_projects: dossier.notStartedProjects,
       overdue_projects: dossier.overdueProjects,
       total_length_km: roundTo(dossier.totalLengthKm, 2),
+      delivered_km: deliveredKm,
+      in_progress_km: inProgressKm,
       efficiency_score:
         dossier.totalProjects > 0 ? Math.round((dossier.completedProjects / dossier.totalProjects) * 100) : 0,
       wards: Array.from(dossier.wards).sort(),
       avg_days_overdue:
         dossier.overdueProjects > 0 ? Math.round(dossier.totalDaysOverdue / dossier.overdueProjects) : 0,
       linked_tenders_count: tenderStats?.count ?? 0,
-      total_tender_value: tenderStats?.totalValue ?? 0,
+      total_tender_value: totalTenderValue,
+      cost_per_km_rupees: costPerKmRupees,
     };
   });
 }

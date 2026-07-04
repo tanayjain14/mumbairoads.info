@@ -191,7 +191,7 @@ export default function NearMeRoadsControl({
                 type="button"
                 aria-label="Close nearest roads"
                 onClick={() => setPanelOpen(false)}
-                className="flex min-h-11 min-w-11 items-center justify-center border border-border bg-surface-elevated text-text-muted shadow-ledger transition-colors hover:text-text-primary"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-muted shadow-ledger transition-colors hover:text-text-primary"
               >
                 <CloseIcon />
               </button>

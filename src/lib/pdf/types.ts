@@ -1,5 +1,5 @@
 // PDF Processing Internal Types
-// These types are used internally by the PDF processing pipeline
+// These types are used internally by the PDF processing pipeline.
 
 export interface ExtractedPage {
   pageNumber: number;
@@ -41,31 +41,60 @@ export interface ChunkingOptions {
   overlapTokens?: number; // Default: 100
 }
 
+export interface ChunkExtractedAmount {
+  value: number | null;
+  currency: string | null;
+  context: string;
+}
+
+export interface ChunkExtractedDate {
+  date: string | null;
+  context: string;
+}
+
+export interface ChunkExtractedData {
+  contractor_names: string[];
+  amounts: ChunkExtractedAmount[];
+  dates: ChunkExtractedDate[];
+  specifications: string[];
+}
+
+export interface ChunkSummaryOutput {
+  summary: string;
+  contractor_names: string[];
+  amounts: ChunkExtractedAmount[];
+  dates: ChunkExtractedDate[];
+  specifications: string[];
+}
+
 export interface ChunkSummaryResult {
   summary: string;
-  extractedData: {
-    contractor_names?: string[];
-    amounts?: { value: number; currency: string; context: string }[];
-    dates?: { date: string; context: string }[];
-    specifications?: string[];
-  };
+  extractedData: ChunkExtractedData;
   chunkType: ChunkType;
+}
+
+export interface FinalSummaryKeyFacts {
+  tender_number: string | null;
+  tender_title: string | null;
+  issuing_authority: string | null;
+  contractor_name: string | null;
+  estimated_cost: number | null;
+  earnest_money_deposit: number | null;
+  completion_period_days: number | null;
+  bid_submission_deadline: string | null;
+  work_location: string | null;
+  key_specifications: string[];
+}
+
+export interface FinalSummaryOutput {
+  executive_summary: string;
+  key_facts: FinalSummaryKeyFacts;
+  scope_of_work: string;
 }
 
 export interface FinalSummaryResult {
   executiveSummary: string;
-  keyFacts: {
-    tender_number?: string;
-    tender_title?: string;
-    issuing_authority?: string;
-    contractor_name?: string;
-    estimated_cost?: number;
-    earnest_money_deposit?: number;
-    completion_period_days?: number;
-    bid_submission_deadline?: string;
-    work_location?: string;
-    key_specifications?: string[];
-  };
+  keyFacts: FinalSummaryKeyFacts;
   scopeOfWork: string;
 }
 

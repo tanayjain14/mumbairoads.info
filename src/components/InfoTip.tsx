@@ -193,7 +193,7 @@ export default function InfoTip({ term, children, content }: InfoTipProps) {
       >
         <span
           aria-hidden="true"
-          className="flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface-elevated font-mono text-[10px] font-bold leading-none shadow-ledger"
+          className="flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface-elevated font-mono text-[10px] font-bold leading-none"
         >
           i
         </span>

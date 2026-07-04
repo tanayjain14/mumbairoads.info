@@ -66,11 +66,13 @@ describe("MonsoonReportPage", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "1 roads BMC still lists as In Progress past the pre-monsoon deadline",
+        name: "1 roads past the pre-monsoon deadline with no completion evidence in BMC's records",
       })
     ).toBeInTheDocument();
     expect(screen.getByText(/BMC's records do not yet show completion evidence/)).toBeInTheDocument();
-    expect(screen.getByText(/Roads whose BMC records show completion/)).toBeInTheDocument();
+    expect(screen.getByText(/final concrete \(PQC\) reported 100%/)).toBeInTheDocument();
+    expect(screen.getByText(/recorded PQC completion date/)).toBeInTheDocument();
+    expect(screen.getByText(/completion photo on file/)).toBeInTheDocument();
     expect(screen.getByText("Past deadline").parentElement).toHaveTextContent("1");
     expect(screen.getByRole("heading", { name: "Roads BMC lists In Progress" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Missed Road" })).toBeInTheDocument();
@@ -81,7 +83,44 @@ describe("MonsoonReportPage", () => {
     const metadata = generateMetadata();
 
     expect(metadata.description).toContain(
-      "1 roads BMC still lists as In Progress past the pre-monsoon deadline"
+      "1 roads past the 31 May 2026 pre-monsoon deadline with no completion evidence in BMC's records"
     );
+  });
+
+  it("excludes pre-monsoon roads with completion evidence even before their end date", () => {
+    vi.mocked(loadStaticRoadData).mockReturnValue({
+      meta: {
+        ...metaFixture,
+        scrapedAt: "2026-05-01T00:30:00+05:30",
+      },
+      projects: [
+        projectWith("pqc-evidence-road", {
+          roadName: "PQC Evidence Road",
+          endDate: "2026-05-15",
+          timeline: {
+            excavation: { plannedStart: null, plannedEnd: null },
+            ducting: { plannedStart: null, plannedEnd: null },
+            concreting: { plannedStart: null, plannedEnd: null },
+            pqcPercentProgress: 100,
+            pqcCompletedOn: null,
+          },
+        }),
+        projectWith("no-evidence-road", {
+          roadName: "No Evidence Road",
+          endDate: "2026-05-15",
+        }),
+      ],
+    });
+
+    render(<MonsoonReportPage />);
+
+    expect(
+      screen.getByRole("heading", {
+        name: "1 roads BMC lists as due before the monsoon with no completion evidence on file",
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Due before monsoon").parentElement).toHaveTextContent("1");
+    expect(screen.getByRole("link", { name: "No Evidence Road" })).toBeInTheDocument();
+    expect(screen.queryByText("PQC Evidence Road")).not.toBeInTheDocument();
   });
 });

@@ -1,3 +1,6 @@
+import { memo } from "react";
+import type { DisruptionStatus } from "@/lib/data/types";
+
 interface DisruptionStats {
   totalProjects: number;
   overdueCount: number;
@@ -10,14 +13,18 @@ interface DisruptionStats {
 
 interface StatsBarProps {
   stats: DisruptionStats;
-  activeDisruptions?: string[];
-  onDisruptionToggle?: (disruption: string) => void;
+  activeDisruptions?: DisruptionStatus[];
+  onDisruptionToggle?: (disruption: DisruptionStatus) => void;
 }
 
-import { memo } from "react";
-
 function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBarProps) {
-  const statItems = [
+  const statItems: {
+    label: string;
+    value: number | string;
+    color: string;
+    filterKey?: DisruptionStatus;
+    highlight?: boolean;
+  }[] = [
     { label: "Road Projects", value: stats.totalProjects, color: "text-accent-cyan" },
     { label: "Overdue", value: stats.overdueCount, color: "text-accent-red", filterKey: "overdue", highlight: stats.overdueCount > 0 },
     { label: "Neglected", value: stats.neglectedCount, color: "text-accent-orange", filterKey: "neglected" },

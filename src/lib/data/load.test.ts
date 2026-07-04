@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DataLoadError, fetchJson } from "./load";
+import { DataLoadError, fetchJson, loadDashboardData } from "./load";
 
 const originalFetch = globalThis.fetch;
 
@@ -41,3 +41,65 @@ describe("fetchJson", () => {
     } satisfies Partial<DataLoadError>);
   });
 });
+
+describe("loadDashboardData", () => {
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    vi.restoreAllMocks();
+  });
+
+  it("resolves with empty tenders and warns when tenders.json is missing", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    globalThis.fetch = vi.fn((path) => {
+      switch (path) {
+        case "/data/projects.json":
+          return Promise.resolve(jsonResponse([{ id: "project-1" }]));
+        case "/data/meta.json":
+          return Promise.resolve(jsonResponse({ scrapedAt: "2026-07-04T00:00:00.000Z" }));
+        case "/data/tenders.json":
+          return Promise.resolve({ ok: false, status: 404 } as Response);
+        default:
+          throw new Error(`Unexpected fetch path: ${String(path)}`);
+      }
+    }) as typeof fetch;
+
+    await expect(loadDashboardData()).resolves.toMatchObject({
+      projects: [{ id: "project-1" }],
+      meta: { scrapedAt: "2026-07-04T00:00:00.000Z" },
+      tenders: [],
+    });
+    expect(warn).toHaveBeenCalledWith(
+      "Tender data could not be loaded; continuing without tenders.",
+      expect.objectContaining({ name: "DataLoadError", status: 404 }),
+    );
+  });
+
+  it("rejects when projects.json is missing", async () => {
+    globalThis.fetch = vi.fn((path) => {
+      switch (path) {
+        case "/data/projects.json":
+          return Promise.resolve({ ok: false, status: 404 } as Response);
+        case "/data/meta.json":
+          return Promise.resolve(jsonResponse({ scrapedAt: "2026-07-04T00:00:00.000Z" }));
+        case "/data/tenders.json":
+          return Promise.resolve(jsonResponse({ tenders: [] }));
+        default:
+          throw new Error(`Unexpected fetch path: ${String(path)}`);
+      }
+    }) as typeof fetch;
+
+    await expect(loadDashboardData()).rejects.toMatchObject({
+      name: "DataLoadError",
+      path: "/data/projects.json",
+      status: 404,
+    } satisfies Partial<DataLoadError>);
+  });
+});
+
+function jsonResponse(value: unknown): Response {
+  return {
+    ok: true,
+    status: 200,
+    json: () => Promise.resolve(value),
+  } as Response;
+}

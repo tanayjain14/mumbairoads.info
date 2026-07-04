@@ -93,41 +93,18 @@ function serializeSnapshot(snapshot: DataSnapshot): SerializedSnapshot {
   const baseNotes = snapshot.meta.validation.notes.filter(
     (note) => !note.startsWith("Output byte sizes:"),
   );
-  let meta = snapshot.meta;
-  let previousSizeNote: string | null = null;
-
-  for (let attempt = 0; attempt < 5; attempt += 1) {
-    const metaJson = `${JSON.stringify(meta, null, 2)}\n`;
-    const sizes = {
-      roads: Buffer.byteLength(roadsJson),
-      projects: Buffer.byteLength(projectsJson),
-      meta: Buffer.byteLength(metaJson),
-    };
-    const sizeNote = `Output byte sizes: roads.geojson=${sizes.roads}, projects.json=${sizes.projects}, meta.json=${sizes.meta}.`;
-
-    if (sizeNote === previousSizeNote) {
-      return {
-        files: {
-          [OUTPUT_FILES.roads]: roadsJson,
-          [OUTPUT_FILES.projects]: projectsJson,
-          [OUTPUT_FILES.meta]: metaJson,
-        },
-        sizes,
-        meta,
-      };
-    }
-
-    previousSizeNote = sizeNote;
-    meta = {
-      ...snapshot.meta,
-      validation: {
-        ...snapshot.meta.validation,
-        notes: [...baseNotes, sizeNote],
-      },
-    };
-  }
-
+  const sizeNote = `Output byte sizes: roads.geojson=${Buffer.byteLength(
+    roadsJson,
+  )}, projects.json=${Buffer.byteLength(projectsJson)}.`;
+  const meta = {
+    ...snapshot.meta,
+    validation: {
+      ...snapshot.meta.validation,
+      notes: [...baseNotes, sizeNote],
+    },
+  };
   const metaJson = `${JSON.stringify(meta, null, 2)}\n`;
+
   return {
     files: {
       [OUTPUT_FILES.roads]: roadsJson,

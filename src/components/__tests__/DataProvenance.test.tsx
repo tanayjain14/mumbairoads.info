@@ -56,10 +56,12 @@ describe("DataProvenance", () => {
     expect(window.localStorage.getItem("provenanceCollapsed")).toBe("true");
     expect(screen.queryByLabelText("Data provenance")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "About this data" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Show data provenance details" })).toHaveAttribute(
-      "aria-expanded",
-      "false"
-    );
+    const chip = screen.getByRole("button", { name: "Show data provenance details" });
+    expect(chip).toHaveAttribute("aria-expanded", "false");
+    expect(chip).toHaveTextContent("Data");
+    expect(chip).toHaveClass("h-6");
+    expect(chip).not.toHaveClass("min-h-11");
+    expect(chip.parentElement).toHaveClass("py-0");
   });
 
   it("restores from stored collapsed state and reopens the About panel from the chip", () => {

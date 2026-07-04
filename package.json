@@ -10,12 +10,14 @@
     "test": "vitest",
     "test:run": "vitest run",
     "screenshot": "npx tsx scripts/screenshot.ts",
-    "refresh-data": "npx tsx scripts/refresh-data.ts"
+    "refresh-data": "npx tsx scripts/refresh-data.ts",
+    "refresh-tenders": "npx tsx scripts/refresh-tenders.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.2",
     "@types/leaflet": "^1.9.21",
     "canvas": "^3.2.1",
+    "cheerio": "1.0.0",
     "leaflet": "^1.9.4",
     "next": "14.2.21",
     "pdfjs-dist": "^5.4.530",

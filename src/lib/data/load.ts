@@ -38,16 +38,16 @@ export async function loadDashboardData(init?: RequestInit): Promise<{
   meta: Meta;
   tenders: Tender[];
 }> {
-  const [projects, meta, tendersFile] = await Promise.all([
+  const [projects, meta, tenders] = await Promise.all([
     fetchJson<Project[]>("/data/projects.json", init),
     fetchJson<Meta>("/data/meta.json", init),
-    fetchJson<TendersFile>("/data/tenders.json", init),
+    loadOptionalTenders(init),
   ]);
 
   return {
     projects,
     meta,
-    tenders: tendersFile.tenders,
+    tenders,
   };
 }
 
@@ -57,4 +57,16 @@ export function loadRoadsGeoJson(init?: RequestInit): Promise<RoadsGeoJson> {
 
 function isAbortError(cause: unknown): cause is DOMException {
   return cause instanceof Error && cause.name === "AbortError";
+}
+
+async function loadOptionalTenders(init?: RequestInit): Promise<Tender[]> {
+  try {
+    const tendersFile = await fetchJson<TendersFile>("/data/tenders.json", init);
+    return tendersFile.tenders;
+  } catch (cause) {
+    if (isAbortError(cause)) throw cause;
+
+    console.warn("Tender data could not be loaded; continuing without tenders.", cause);
+    return [];
+  }
 }

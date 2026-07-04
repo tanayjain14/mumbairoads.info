@@ -27,6 +27,7 @@ export function deriveDisruption(
     case "In Progress":
       return project.endDate && project.endDate < currentTodayIST ? "overdue" : "active";
     case "Deleted":
+      // Callers must exclude Deleted projects; this is only a defensive exhaustive fallback.
       return "on_hold";
   }
 }

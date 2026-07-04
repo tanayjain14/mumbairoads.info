@@ -18,7 +18,7 @@
     "notes": [
       "Join tiers: tier1=2112, tier2=291, ambiguous=0, unmatched=2.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
-      "Output byte sizes: roads.geojson=671132, projects.json=1351005, meta.json=819."
+      "Output byte sizes: roads.geojson=671132, projects.json=1351005."
     ]
   }
 }

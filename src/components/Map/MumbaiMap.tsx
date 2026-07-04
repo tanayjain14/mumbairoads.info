@@ -276,6 +276,10 @@ function MumbaiMap(props: MumbaiMapProps) {
             <span className="text-xs text-text-secondary">Recently Completed</span>
           </div>
           <div className="flex items-center gap-2">
+            <div className="w-4 h-1 bg-accent-yellow rounded" />
+            <span className="text-xs text-text-secondary">On Hold</span>
+          </div>
+          <div className="flex items-center gap-2">
             <div className="w-4 h-1 rounded" style={{ backgroundColor: "#4b5563" }} />
             <span className="text-xs text-text-secondary">No Active Project</span>
           </div>

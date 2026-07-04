@@ -33,6 +33,7 @@ interface WardReportContext {
   zoneLabel: string;
   meta: Meta;
   stats: DisruptionStats;
+  onHoldCount: number;
   grade: WardGradeResult;
   lateProjects: LateProject[];
   contractors: ContractorDossier[];
@@ -133,6 +134,11 @@ export default function WardReportPage({ params }: WardPageProps) {
                 label: "Active",
                 value: context.stats.active_count.toLocaleString("en-IN"),
                 tone: "text-accent-green",
+              },
+              {
+                label: "On Hold",
+                value: context.onHoldCount.toLocaleString("en-IN"),
+                tone: "text-accent-yellow",
               },
               {
                 label: "Completed",
@@ -283,6 +289,9 @@ function getWardReportContext(slug: string): WardReportContext {
   const currentTodayIST = istDateOfInstant(meta.scrapedAt);
   const wardProjects = projects.filter((project) => project.ward === ward && project.status !== "Deleted");
   const stats = computeStats(wardProjects, currentTodayIST);
+  const onHoldCount = wardProjects.filter(
+    (project) => deriveDisruption(project, currentTodayIST) === "on_hold"
+  ).length;
   const lateProjects = wardProjects
     .filter((project) => deriveDisruption(project, currentTodayIST) === "overdue")
     .map((project) => ({
@@ -303,6 +312,7 @@ function getWardReportContext(slug: string): WardReportContext {
     zoneLabel: formatZoneLabel(wardProjects),
     meta,
     stats,
+    onHoldCount,
     grade: wardGrade(stats),
     lateProjects,
     contractors,

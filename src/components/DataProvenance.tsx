@@ -113,6 +113,15 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
             derived from BMC status plus start and end dates at view time. Deleted projects are excluded from views but
             kept in the data files.
           </p>
+          <p className="mt-2">
+            Work codes come from two BMC-supplied fields: contractor-name text and the matched road-layer record. A
+            blank work code means BMC&apos;s records for that project carried no code; it does not indicate a problem with
+            the contractor attribution.
+          </p>
+          <p className="mt-2">
+            BMC&apos;s own records contain occasional data-entry slips, such as a road tagged with a work code belonging to a
+            different contract; the site passes BMC&apos;s data through faithfully rather than editing it.
+          </p>
         </div>
       )}
     </section>

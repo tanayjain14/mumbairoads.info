@@ -1,0 +1,73 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import DataProvenance from "../DataProvenance";
+import type { Meta } from "@/lib/data/types";
+
+const meta: Meta = {
+  scrapedAt: "2026-07-04T01:30:00.000Z",
+  sources: {
+    projects: "https://roads.mcgm.gov.in",
+    roadLayer: "https://roads.mcgm.gov.in",
+  },
+  counts: {
+    projects: 10,
+    features: 12,
+    matchedFeatures: 9,
+    unmatchedFeatures: 3,
+    projectsWithGeometry: 8,
+    deletedProjects: 1,
+  },
+  validation: {
+    joinMatchRate: 0.75,
+    ambiguousJoins: 0,
+    notes: [],
+  },
+};
+
+describe("DataProvenance", () => {
+  afterEach(() => {
+    window.localStorage.clear();
+  });
+
+  it("renders expanded by default and toggles the About panel", () => {
+    render(<DataProvenance meta={meta} />);
+
+    expect(screen.getByLabelText("Data provenance")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hide data provenance" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.queryByText(/Road records are joined/)).not.toBeInTheDocument();
+
+    const aboutButton = screen.getByRole("button", { name: "About this data" });
+    expect(aboutButton).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(aboutButton);
+    expect(aboutButton).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(/Road records are joined/)).toHaveTextContent("75.0% match rate");
+  });
+
+  it("collapses the full strip and persists the choice", () => {
+    render(<DataProvenance meta={meta} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Hide data provenance" }));
+
+    expect(window.localStorage.getItem("provenanceCollapsed")).toBe("true");
+    expect(screen.queryByLabelText("Data provenance")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "About this data" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Show data provenance details" })).toHaveAttribute(
+      "aria-expanded",
+      "false"
+    );
+  });
+
+  it("restores from stored collapsed state and reopens the About panel from the chip", () => {
+    window.localStorage.setItem("provenanceCollapsed", "true");
+
+    render(<DataProvenance meta={meta} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Show data provenance details" }));
+
+    expect(window.localStorage.getItem("provenanceCollapsed")).toBe("false");
+    expect(screen.getByLabelText("Data provenance")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "About this data" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(/Road records are joined/)).toBeInTheDocument();
+  });
+});

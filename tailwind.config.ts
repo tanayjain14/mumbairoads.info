@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const token = (name: string) => `rgb(var(${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,31 +12,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#f4f0e6",
-        surface: "#fffdf7",
-        "surface-elevated": "#ffffff",
-        paper: "#fbf7ee",
-        border: "#24211c",
-        "border-muted": "#d8d0c2",
-        civic: "#b74379",
+        background: token("--color-background"),
+        surface: token("--color-surface"),
+        "surface-elevated": token("--color-surface-elevated"),
+        paper: token("--color-paper"),
+        border: token("--color-border"),
+        "border-muted": token("--color-border-muted"),
+        civic: token("--color-civic"),
         accent: {
-          green: "#157a3f",
-          yellow: "#8a6700",
-          orange: "#b6531c",
-          red: "#c9342b",
-          blue: "#2f5f9c",
-          cyan: "#007985",
-          civic: "#b74379",
+          green: token("--color-status-active"),
+          yellow: token("--color-status-on-hold"),
+          orange: token("--color-status-neglected"),
+          red: token("--color-status-overdue"),
+          blue: token("--color-accent-blue"),
+          cyan: token("--color-status-completed"),
+          civic: token("--color-civic"),
         },
         text: {
-          primary: "#17140f",
-          secondary: "#464139",
-          muted: "#766d60",
+          primary: token("--color-text-primary"),
+          secondary: token("--color-text-secondary"),
+          muted: token("--color-text-muted"),
         },
       },
       boxShadow: {
-        ledger: "2px 2px 0 #24211c",
-        "ledger-soft": "0 1px 0 rgba(36, 33, 28, 0.08)",
+        ledger: "var(--shadow-ledger)",
+        "ledger-soft": "var(--shadow-ledger-soft)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

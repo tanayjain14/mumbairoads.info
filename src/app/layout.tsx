@@ -2,6 +2,28 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 
+const themeInitScript = `
+(function () {
+  try {
+    var storedTheme = window.localStorage.getItem("theme");
+    var root = document.documentElement;
+    if (storedTheme === "light") {
+      root.classList.add("light");
+      root.style.colorScheme = "light";
+      return;
+    }
+    root.classList.remove("light");
+    root.style.colorScheme = "dark";
+    if (storedTheme && storedTheme !== "dark") {
+      window.localStorage.removeItem("theme");
+    }
+  } catch (_) {
+    document.documentElement.classList.remove("light");
+    document.documentElement.style.colorScheme = "dark";
+  }
+})();
+`;
+
 const outfit = Outfit({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
@@ -27,7 +49,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className={`${outfit.variable} ${plexMono.variable} bg-background font-sans text-text-primary antialiased`}>
         {children}
       </body>

@@ -8,6 +8,7 @@ import RoadDetailPanel from "@/components/RoadDetailPanel";
 import TenderPanel from "@/components/TenderPanel";
 import DataProvenance from "@/components/DataProvenance";
 import ContractorPanel from "@/components/ContractorPanel";
+import ThemeToggle from "@/components/ThemeToggle";
 import { computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
@@ -209,11 +210,12 @@ export default function Dashboard() {
               Mumbai Roads Monitor
             </h1>
           </div>
-          <div className="flex shrink-0 items-center gap-3 text-sm text-text-muted">
+          <div className="flex shrink-0 items-center gap-2 text-sm text-text-muted sm:gap-3">
             <span className="hidden md:inline">
               Last refreshed{" "}
               <span className="font-medium text-text-secondary">{formatTimestampIST(meta?.scrapedAt)}</span>
             </span>
+            <ThemeToggle />
             <button
               onClick={handleExport}
               disabled={loading || !!dataError}
@@ -313,7 +315,7 @@ export default function Dashboard() {
                   role="dialog"
                   aria-modal="true"
                   aria-label="Contractor and tender dossiers"
-                  className="fixed inset-x-0 bottom-0 z-sheet h-[78dvh] border-t-2 border-border bg-surface shadow-[0_-2px_0_#24211c] md:hidden"
+                  className="sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet h-[78dvh] border-t-2 border-border bg-surface md:hidden"
                 >
                   <div className="flex h-full flex-col">
                     <div className="flex min-h-12 items-center justify-between border-b border-border px-4">
@@ -396,7 +398,7 @@ function DossierPanel({
           aria-controls={contractorPanelId}
           className={`min-h-12 border-r border-border px-4 py-3 text-sm font-semibold transition-colors ${
             activeTab === "contractors"
-              ? "bg-surface-elevated text-civic shadow-[inset_0_-3px_0_#b74379]"
+              ? "tab-active-shadow bg-surface-elevated text-civic"
               : "text-text-muted hover:bg-surface hover:text-text-secondary"
           }`}
           onClick={() => onActiveTabChange("contractors")}
@@ -410,7 +412,7 @@ function DossierPanel({
           aria-controls={tenderPanelId}
           className={`min-h-12 px-4 py-3 text-sm font-semibold transition-colors ${
             activeTab === "tenders"
-              ? "bg-surface-elevated text-civic shadow-[inset_0_-3px_0_#b74379]"
+              ? "tab-active-shadow bg-surface-elevated text-civic"
               : "text-text-muted hover:bg-surface hover:text-text-secondary"
           }`}
           onClick={() => onActiveTabChange("tenders")}

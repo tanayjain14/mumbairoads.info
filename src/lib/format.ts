@@ -19,3 +19,9 @@ export function formatCurrency(amount: number): string {
   if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} L`;
   return `₹${amount.toLocaleString("en-IN")}`;
 }
+
+export function bmcImageUrl(imagePath: string): string {
+  const normalizedPath = imagePath.replace(/^\/+/, "");
+  const encodedPath = normalizedPath.split("/").map(encodeURIComponent).join("/");
+  return `https://roads.mcgm.gov.in:3000/${encodedPath}`;
+}

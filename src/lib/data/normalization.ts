@@ -151,6 +151,11 @@ export function toFiniteNumber(value: unknown): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+export function toPercentProgress(value: unknown): number | null {
+  const parsed = toFiniteNumber(value);
+  return parsed !== null && parsed >= 0 && parsed <= 100 ? parsed : null;
+}
+
 export function normalizeNameForJoin(value: unknown): string {
   return String(value ?? "")
     .toLowerCase()

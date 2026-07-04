@@ -28,7 +28,7 @@ const STATUS_META: Record<
   { label: string; colorClass: string; dotClass: string }
 > = {
   overdue: { label: "Overdue", colorClass: "text-accent-red", dotClass: "bg-accent-red" },
-  neglected: { label: "Not started", colorClass: "text-accent-orange", dotClass: "bg-accent-orange" },
+  neglected: { label: "Not Started", colorClass: "text-accent-orange", dotClass: "bg-accent-orange" },
   active: { label: "Active", colorClass: "text-accent-green", dotClass: "bg-accent-green" },
 };
 

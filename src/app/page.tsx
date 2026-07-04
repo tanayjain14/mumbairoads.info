@@ -195,6 +195,7 @@ export default function Dashboard() {
     return {
       totalProjects: stats.total_projects,
       overdueCount: stats.overdue_count,
+      awaitingCloseoutCount: stats.awaiting_closeout_count,
       neglectedCount: stats.neglected_count,
       activeCount: stats.active_count,
       completedCount: stats.completed_count,

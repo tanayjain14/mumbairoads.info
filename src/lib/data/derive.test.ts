@@ -17,6 +17,16 @@ function projectWith(overrides: Partial<Project>): Project {
   return { ...baseProject, ...overrides };
 }
 
+function inProgressTimeline(pqcPercentProgress: number | null): Project["timeline"] {
+  return {
+    excavation: { plannedStart: null, plannedEnd: null },
+    ducting: { plannedStart: null, plannedEnd: null },
+    concreting: { plannedStart: null, plannedEnd: null },
+    pqcPercentProgress,
+    pqcCompletedOn: null,
+  };
+}
+
 describe("deriveDisruption", () => {
   it("maps non-date statuses directly", () => {
     expect(deriveDisruption(projectWith({ status: "Completed" }), "2026-07-04")).toBe("completed");
@@ -43,6 +53,46 @@ describe("deriveDisruption", () => {
 
     expect(deriveDisruption(project, "2026-07-04")).toBe("overdue");
     expect(daysOverdue(project, "2026-07-04")).toBe(3);
+  });
+
+  it("marks past-end In Progress roads with PQC 100 as awaiting closeout", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      timeline: inProgressTimeline(100),
+    });
+
+    expect(deriveDisruption(project, "2026-07-04")).toBe("awaiting_closeout");
+    expect(daysOverdue(project, "2026-07-04")).toBe(0);
+  });
+
+  it("keeps past-end In Progress roads with PQC below 100 or missing as overdue", () => {
+    const partialPqc = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      timeline: inProgressTimeline(99.9),
+    });
+    const missingPqc = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      timeline: inProgressTimeline(null),
+    });
+
+    expect(deriveDisruption(partialPqc, "2026-07-04")).toBe("overdue");
+    expect(daysOverdue(partialPqc, "2026-07-04")).toBe(3);
+    expect(deriveDisruption(missingPqc, "2026-07-04")).toBe("overdue");
+    expect(daysOverdue(missingPqc, "2026-07-04")).toBe(3);
+  });
+
+  it("keeps future-end In Progress roads active even when PQC is 100", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-05",
+      timeline: inProgressTimeline(100),
+    });
+
+    expect(deriveDisruption(project, "2026-07-04")).toBe("active");
+    expect(daysOverdue(project, "2026-07-04")).toBe(0);
   });
 });
 
@@ -79,6 +129,16 @@ describe("missedMonsoonDeadline", () => {
     expect(
       missedMonsoonDeadline(projectWith({ status: "Completed", endDate: "2026-05-31" }), "2026-06-01")
     ).toBe(false);
+  });
+
+  it("does not mark awaiting-closeout roads as missed monsoon delay", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-05-31",
+      timeline: inProgressTimeline(100),
+    });
+
+    expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(false);
   });
 });
 

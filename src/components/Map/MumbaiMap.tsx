@@ -9,6 +9,7 @@ import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
 import { applyFilters } from "@/lib/data/filter";
 import { loadRoadsGeoJson } from "@/lib/data/load";
 import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
+import NearMeRoadsControl from "./NearMeRoadsControl";
 
 const escapeHtml = (str: string): string =>
   str
@@ -20,8 +21,8 @@ const escapeHtml = (str: string): string =>
 
 const MUMBAI_CENTER: [number, number] = [19.076, 72.8777]; // Leaflet uses [lat, lng]
 const MUMBAI_BOUNDS: [[number, number], [number, number]] = [
-  [18.89, 72.75],
-  [19.27, 72.99],
+  [18.8, 72.7],
+  [19.4, 73.2],
 ];
 
 const ROAD_VISUALS: Record<DisruptionStatus | "unmatched", { color: string; weight: number; opacity: number }> = {
@@ -176,7 +177,7 @@ function RoadsLayer({
     );
   }
 
-  if (!filteredRoadsData) {
+  if (!roadsData || !filteredRoadsData) {
     return null;
   }
 
@@ -187,6 +188,12 @@ function RoadsLayer({
         data={filteredRoadsData as GeoJsonObject}
         style={style}
         onEachFeature={onEachFeature}
+      />
+      <NearMeRoadsControl
+        roadsData={roadsData}
+        projectById={projectById}
+        currentTodayIST={currentTodayIST}
+        onProjectSelect={onProjectSelect}
       />
       <div className="leaflet-bottom leaflet-right mb-8 mr-3">
         <div className="leaflet-control map-control-card px-3 py-2 font-mono text-xs text-text-muted">

@@ -12,6 +12,12 @@ const baseStats = {
   contractors: 87,
 };
 
+const metricLabels = ["Road Projects", "Overdue", "Neglected", "Active Work", "Disrupted", "Contractors"];
+
+function getStatCardButtons(container: HTMLElement) {
+  return Array.from(container.querySelectorAll('.stat-card[role="button"]'));
+}
+
 describe("StatsBar", () => {
   it("renders all 6 stat cards with correct values", () => {
     render(<StatsBar stats={baseStats} />);
@@ -37,18 +43,26 @@ describe("StatsBar", () => {
 
   it("marks clickable items with role=button when onDisruptionToggle provided", () => {
     const toggle = vi.fn();
-    render(
+    const { container } = render(
       <StatsBar stats={baseStats} onDisruptionToggle={toggle} />
     );
 
-    const buttons = screen.getAllByRole("button");
+    const buttons = getStatCardButtons(container);
     // Overdue, Neglected, Active Work have filterKeys
     expect(buttons).toHaveLength(3);
   });
 
-  it("does not render role=button when onDisruptionToggle is absent", () => {
+  it("does not mark stat cards as role=button when onDisruptionToggle is absent", () => {
+    const { container } = render(<StatsBar stats={baseStats} />);
+    expect(getStatCardButtons(container)).toHaveLength(0);
+  });
+
+  it("renders an InfoTip for each metric", () => {
     render(<StatsBar stats={baseStats} />);
-    expect(screen.queryAllByRole("button")).toHaveLength(0);
+
+    metricLabels.forEach((label) => {
+      expect(screen.getByRole("button", { name: `About ${label}` })).toBeInTheDocument();
+    });
   });
 
   it("calls onDisruptionToggle with correct key on click", () => {
@@ -91,14 +105,26 @@ describe("StatsBar", () => {
 
   it("sets tabIndex=0 on clickable cards", () => {
     const toggle = vi.fn();
+    const { container } = render(
+      <StatsBar stats={baseStats} onDisruptionToggle={toggle} />
+    );
+
+    const buttons = getStatCardButtons(container);
+    buttons.forEach((btn) => {
+      expect(btn).toHaveAttribute("tabindex", "0");
+    });
+  });
+
+  it("does not toggle disruption filters when a metric InfoTip is activated", () => {
+    const toggle = vi.fn();
     render(
       <StatsBar stats={baseStats} onDisruptionToggle={toggle} />
     );
 
-    const buttons = screen.getAllByRole("button");
-    buttons.forEach((btn) => {
-      expect(btn).toHaveAttribute("tabindex", "0");
-    });
+    fireEvent.click(screen.getByRole("button", { name: "About Overdue" }));
+
+    expect(screen.getByRole("tooltip")).toHaveTextContent("past its expected end date");
+    expect(toggle).not.toHaveBeenCalled();
   });
 
   it("marks a disruption card as pressed when active", () => {

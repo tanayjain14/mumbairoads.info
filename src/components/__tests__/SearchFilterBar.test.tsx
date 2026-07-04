@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import SearchFilterBar from "../SearchFilterBar";
 import type { FilterState } from "@/lib/data/types";
@@ -52,6 +52,23 @@ describe("SearchFilterBar", () => {
     contractors.forEach((c) => {
       expect(screen.getByRole("option", { name: c })).toBeInTheDocument();
     });
+  });
+
+  it("renders a ward InfoTip", () => {
+    render(
+      <SearchFilterBar
+        wards={wards}
+        contractors={contractors}
+        filters={defaultFilters}
+        onFilterChange={vi.fn()}
+      />
+    );
+
+    const wardInfo = screen.getByRole("button", { name: "About Ward" });
+    expect(wardInfo).toBeInTheDocument();
+
+    fireEvent.focus(wardInfo);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Mumbai's municipal administration");
   });
 
   it("debounces search input and calls onFilterChange after 300ms", async () => {

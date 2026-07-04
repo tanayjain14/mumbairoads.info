@@ -44,6 +44,7 @@
   --selection: rgb(var(--color-civic) / 0.28);
   --scrollbar-thumb: rgb(95 81 67);
   --scrollbar-thumb-hover: rgb(130 113 95);
+  --select-chevron-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23968774' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --shadow-ledger: 2px 2px 0 rgb(var(--color-ledger-shadow));
   --shadow-ledger-soft: 0 1px 0 rgb(var(--color-ledger-shadow) / 0.35);
   --shadow-sheet: 0 -2px 0 var(--border);
@@ -80,6 +81,7 @@ html.light {
   --selection: rgb(var(--color-civic) / 0.22);
   --scrollbar-thumb: rgb(185 173 155);
   --scrollbar-thumb-hover: rgb(143 131 114);
+  --select-chevron-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23766d60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --shadow-ledger-soft: 0 1px 0 rgb(var(--color-ledger-shadow) / 0.08);
   --ledger-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
   --map-background: rgb(241 234 220);
@@ -129,6 +131,21 @@ summary,
 
 ::selection {
   background: var(--selection);
+}
+
+.select-control {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: var(--select-chevron-image);
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1rem 1rem;
+  padding-left: 0.75rem;
+  padding-right: 2.5rem;
+}
+
+.select-control::-ms-expand {
+  display: none;
 }
 
 /* Custom scrollbar */

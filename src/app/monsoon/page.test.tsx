@@ -71,7 +71,7 @@ describe("MonsoonReportPage", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/BMC's records do not yet show completion evidence/)).toBeInTheDocument();
     expect(screen.getByText(/Roads whose BMC records show completion/)).toBeInTheDocument();
-    expect(screen.getByText("BMC-listed roads").parentElement).toHaveTextContent("1");
+    expect(screen.getByText("Past deadline").parentElement).toHaveTextContent("1");
     expect(screen.getByRole("heading", { name: "Roads BMC lists In Progress" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Missed Road" })).toBeInTheDocument();
     expect(screen.queryByText("Photo-only Closeout Road")).not.toBeInTheDocument();

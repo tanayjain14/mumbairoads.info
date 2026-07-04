@@ -1,7 +1,6 @@
 "use client";
 
 import type { ContractorDossier } from "@/lib/data/types";
-import { formatCurrency } from "@/lib/format";
 import InfoTip from "@/components/InfoTip";
 
 export type ContractorSort = "overdue" | "onTimeRate" | "projects" | "volume";
@@ -54,11 +53,6 @@ export default function ContractorPanel({
         {(showAllContractors ? sortedContractors : sortedContractors.slice(0, 10)).map((contractor) => {
           const summaryFragments: string[] = [];
 
-          if (contractor.total_tender_value > 0) {
-            summaryFragments.push(
-              `${formatCurrency(contractor.total_tender_value)} in linked tenders`
-            );
-          }
           if (contractor.delivered_km > 0) {
             summaryFragments.push(`${contractor.delivered_km} km delivered`);
           }
@@ -66,7 +60,7 @@ export default function ContractorPanel({
             summaryFragments.push(
               `${contractor.overdue_projects} project${
                 contractor.overdue_projects !== 1 ? "s" : ""
-              } late by avg ${contractor.avg_days_overdue} days`
+              } overdue by avg ${contractor.avg_days_overdue} days`
             );
           }
 
@@ -140,7 +134,7 @@ export default function ContractorPanel({
                         </span>
                         {contractor.avg_days_overdue > 0 && (
                           <span className="ml-1 text-text-muted">
-                            (avg {contractor.avg_days_overdue} days late)
+                            (avg {contractor.avg_days_overdue} days overdue)
                           </span>
                         )}
                       </div>
@@ -163,11 +157,6 @@ export default function ContractorPanel({
                         {contractor.linked_tenders_count} linked tender
                         {contractor.linked_tenders_count !== 1 ? "s" : ""}
                       </span>
-                      {contractor.total_tender_value > 0 && (
-                        <span className="ml-1 text-xs text-text-muted">
-                          (total value: {formatCurrency(contractor.total_tender_value)})
-                        </span>
-                      )}
                     </div>
                   )}
                   {summaryFragments.length > 0 && (

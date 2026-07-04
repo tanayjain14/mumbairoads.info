@@ -37,7 +37,7 @@ export default function SearchFilterBar({
     filters.ward !== null ||
     filters.contractor !== null ||
     filters.monsoonMissed;
-  const monsoonLabel = monsoonMissedCount > 0 ? `Missed monsoon (${monsoonMissedCount.toLocaleString("en-IN")})` : "Missed monsoon deadline";
+  const monsoonLabel = monsoonMissedCount > 0 ? `Past monsoon deadline (${monsoonMissedCount.toLocaleString("en-IN")})` : "Past monsoon deadline";
 
   // Debounce search input
   useEffect(() => {
@@ -126,7 +126,7 @@ export default function SearchFilterBar({
               >
                 {monsoonLabel}
               </button>
-              <InfoTip term="Missed monsoon">
+              <InfoTip term="Past monsoon deadline">
                 Roads BMC still lists as In Progress whose end date fell on or before 31 May - the pre-monsoon
                 deadline. Roads whose BMC records already show completion (PQC done or a completion photo) are not
                 counted.

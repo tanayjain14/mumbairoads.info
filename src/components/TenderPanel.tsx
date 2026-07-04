@@ -52,9 +52,8 @@ export default function TenderPanel({ tenders }: TenderPanelProps) {
       <div className="flex-1 overflow-y-auto bg-paper p-3">
         {tenders.length === 0 ? (
           <div className="border border-dashed border-border bg-surface px-4 py-8 text-center shadow-ledger">
-            <div className="font-semibold text-text-secondary">No open road tenders right now</div>
-            <div className="mx-auto mt-2 max-w-[28ch] text-xs leading-5 text-text-muted">
-              The dashboard will show active mahatenders rows when the scraper finds open Roads department work.
+            <div className="mx-auto max-w-[32ch] text-sm font-semibold leading-6 text-text-secondary">
+              Open BMC Roads tenders from mahatenders.gov.in will appear here when any are published.
             </div>
           </div>
         ) : (
@@ -81,7 +80,7 @@ export default function TenderPanel({ tenders }: TenderPanelProps) {
                       {tender.estValueRupees === null ? "-" : formatCurrency(tender.estValueRupees)}
                     </div>
                     <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
-                      Est. value
+                      Listed value
                     </div>
                   </div>
                 </div>
@@ -122,7 +121,7 @@ function departmentLabel(orgChain: string): string {
     .filter(Boolean)
     .at(-1);
 
-  return leaf ?? "Roads and Traffic Department";
+  return leaf ?? "\u2014";
 }
 
 function formatClosingDate(value: string | null): string {

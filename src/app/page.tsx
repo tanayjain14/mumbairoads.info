@@ -274,7 +274,7 @@ export default function Dashboard() {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-civic sm:block">
-              Tracking BMC&apos;s ₹17,000 cr road programme
+              Tracking BMC road works, mainly the ₹17,000-crore concretisation programme
             </div>
             <div className="flex min-w-0 flex-wrap items-center gap-2 sm:mt-1">
               <h1 className="min-w-0 text-xl font-extrabold leading-none tracking-tight md:text-3xl">
@@ -426,7 +426,7 @@ export default function Dashboard() {
                   id="mobile-dossier-panel"
                   role="dialog"
                   aria-modal="true"
-                  aria-label="Contractor and tender dossiers"
+                  aria-label="Contractors and tenders"
                   className="sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet h-[78dvh] border-t-2 border-border bg-surface md:hidden"
                 >
                   <div className="flex h-full flex-col">

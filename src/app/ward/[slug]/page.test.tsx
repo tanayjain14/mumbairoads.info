@@ -92,7 +92,7 @@ describe("WardReportPage", () => {
     render(<WardReportPage params={{ slug: "a" }} />);
 
     expect(screen.getByRole("heading", { name: "Ward A" })).toBeInTheDocument();
-    expect(statCell("Total projects")).toHaveTextContent("6");
+    expect(statCell("Total road projects")).toHaveTextContent("6");
     expect(statCell("Overdue")).toHaveTextContent("1");
     expect(statCell("Awaiting closeout")).toHaveTextContent("1");
     expect(statCell("Not Started")).toHaveTextContent("1");

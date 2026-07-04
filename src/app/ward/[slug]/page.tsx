@@ -47,7 +47,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: WardPageProps): Metadata {
   const context = getWardReportContext(params.slug);
   const title = `Ward ${context.ward} road report - Mumbai Roads Monitor`;
-  const description = `Ward ${context.ward}: ${context.stats.overdue_count} overdue, ${context.stats.awaiting_closeout_count} awaiting closeout, ${context.stats.neglected_count} not started, ${context.stats.active_count} active, ${context.stats.completed_count} completed projects as of ${formatTimestampIST(context.meta.scrapedAt)}.`;
+  const description = `Ward ${context.ward}: ${context.stats.overdue_count} overdue, ${context.stats.awaiting_closeout_count} awaiting closeout, ${context.stats.neglected_count} Not Started, ${context.stats.active_count} active, ${context.stats.completed_count} completed road projects as of ${formatTimestampIST(context.meta.scrapedAt)}.`;
   const url = `${SITE_URL}/ward/${wardToSlug(context.ward)}`;
 
   return {
@@ -105,7 +105,7 @@ export default function WardReportPage({ params }: WardPageProps) {
           <StatsGrid
             cells={[
               {
-                label: "Total projects",
+                label: "Total road projects",
                 value: context.stats.total_projects.toLocaleString("en-IN"),
               },
               {
@@ -171,7 +171,7 @@ function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LatePr
   return (
     <section className="border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
-        <h2 className="text-sm font-extrabold tracking-tight">Late projects</h2>
+        <h2 className="text-sm font-extrabold tracking-tight">Overdue projects</h2>
         <p className="mt-2 text-xs leading-5 text-text-muted">{DAYS_OVERDUE_CAVEAT}</p>
       </div>
       {lateProjects.length > 0 ? (
@@ -181,7 +181,7 @@ function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LatePr
               <tr>
                 <th className="px-4 py-3 font-medium">Road</th>
                 <th className="px-4 py-3 font-medium">Contractor</th>
-                <th className="px-4 py-3 text-right font-medium">Days late</th>
+                <th className="px-4 py-3 text-right font-medium">Days overdue</th>
                 <th className="px-4 py-3 font-medium">Expected end</th>
               </tr>
             </thead>
@@ -199,7 +199,7 @@ function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LatePr
               {hiddenCount > 0 && (
                 <tr>
                   <td className="px-4 py-3 text-text-muted" colSpan={4}>
-                    +{hiddenCount.toLocaleString("en-IN")} more late projects
+                    +{hiddenCount.toLocaleString("en-IN")} more overdue projects
                   </td>
                 </tr>
               )}
@@ -207,7 +207,7 @@ function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LatePr
           </table>
         </div>
       ) : (
-        <div className="p-5 text-sm text-text-muted">No overdue projects in this ward.</div>
+        <div className="p-5 text-sm text-text-muted">No overdue road projects in this ward.</div>
       )}
     </section>
   );

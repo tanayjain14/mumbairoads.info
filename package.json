@@ -10,23 +10,18 @@
     "test": "vitest",
     "test:run": "vitest run",
     "screenshot": "npx tsx scripts/screenshot.ts",
-    "refresh": "npx tsx scripts/cron-refresh.ts"
+    "refresh-data": "npx tsx scripts/refresh-data.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.2",
-    "@supabase/supabase-js": "^2.90.1",
     "@types/leaflet": "^1.9.21",
-    "@types/mapbox-gl": "^3.4.1",
     "canvas": "^3.2.1",
     "leaflet": "^1.9.4",
-    "mapbox-gl": "^3.9.3",
     "next": "14.2.21",
-    "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^5.4.530",
     "react": "^18",
     "react-dom": "^18",
-    "react-leaflet": "^4.2.1",
-    "zustand": "^5.0.10"
+    "react-leaflet": "^4.2.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",

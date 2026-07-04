@@ -16,7 +16,9 @@ Live site: https://mumbairoadsmonitor.vercel.app
 
 M0 through M3 are shipped. The app uses committed static data under `public/data`, excludes `Deleted` projects from default views, and tolerates missing `tenders.json` because tender reprocessing is separate from the BMC refresh.
 
-Current gate baseline: 138 passing tests, TypeScript clean, lint clean, and `next build` generating the dashboard, `/monsoon`, and static ward report routes.
+Current gate baseline: 171 passing tests, TypeScript clean, lint clean, and `next build` generating 30 static routes (dashboard, `/monsoon`, `/how-road-work-happens`, and the ward report pages).
+
+Contractor dossier metrics use the "area filters scope, status filters don't" rule: search/ward/contractor filters narrow a dossier, but disruption-status and monsoon filters never change dossier numbers (a status-derived metric over a status-filtered subset would be circular).
 
 ## Architecture V2: Static Data
 
@@ -38,6 +40,7 @@ The app derives disruption status at render time from raw BMC status plus `today
 - `src/app/page.tsx`: client dashboard shell, filters, map/detail state, side-panel orchestration
 - `src/app/monsoon/page.tsx`: static monsoon deadline report
 - `src/app/ward/[slug]/page.tsx`: static ward report cards with factual counts
+- `src/app/how-road-work-happens/page.tsx`: static educational guide (tendering chain, monsoon rhythm, contractor guarantee), linked from the About panel's Further reading section
 - `src/components/StatsBar.tsx`: top dashboard KPI bar
 - `src/components/SearchFilterBar.tsx`: search, ward, contractor, disruption, and monsoon filters
 - `src/components/ContractorPanel.tsx`: contractor dossier tab

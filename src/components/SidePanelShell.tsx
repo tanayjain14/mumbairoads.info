@@ -41,7 +41,7 @@ export default function SidePanelShell({
         aria-expanded={expanded}
         aria-label={`${action} ${label}`}
         onClick={() => onCollapsedChange(expanded)}
-        className="pressable pointer-events-auto absolute left-0 top-1/2 z-[1] flex h-28 w-9 -translate-x-full -translate-y-1/2 items-center justify-center border-2 border-r-0 border-border bg-surface-elevated text-civic shadow-ledger transition-colors hover:bg-paper hover:text-text-primary"
+        className="pressable pointer-events-auto absolute left-0 top-1/2 z-[1000] flex h-28 w-9 -translate-x-full -translate-y-1/2 items-center justify-center border-2 border-r-0 border-border bg-surface-elevated text-civic shadow-ledger transition-colors hover:bg-paper hover:text-text-primary"
       >
         <span className="sr-only">{`${action} ${label}`}</span>
         <svg className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">

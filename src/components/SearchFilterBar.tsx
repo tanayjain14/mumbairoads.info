@@ -54,12 +54,12 @@ export default function SearchFilterBar({ wards, contractors, filters, onFilterC
   }, [onFilterChange]);
 
   return (
-    <div className="bg-surface border-b border-border px-6 py-3">
-      <div className="flex items-center gap-3 flex-wrap">
-        {/* Search input */}
-        <div className="relative flex-shrink-0" style={{ minWidth: "200px" }}>
+    <section className="border-b border-border bg-paper px-4 py-3 md:px-6" aria-label="Road project filters">
+      <div className="grid gap-3 lg:grid-cols-[minmax(260px,1.2fr)_auto_minmax(160px,0.5fr)_minmax(190px,0.7fr)_auto] lg:items-center">
+        <div className="relative min-w-0">
           <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted"
+            aria-hidden="true"
+            className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -71,64 +71,67 @@ export default function SearchFilterBar({ wards, contractors, filters, onFilterC
             placeholder="Search roads, contractors..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-surface-elevated border border-border rounded-lg text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent-cyan/50 transition-colors"
+            className="h-11 w-full border border-border bg-surface-elevated pl-9 pr-3 text-sm text-text-primary shadow-ledger placeholder:text-text-muted transition-colors focus:border-civic focus:outline-none"
           />
         </div>
 
-        {/* Disruption status chips */}
-        <div className="flex items-center gap-1.5">
+        <div className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0">
+          <div className="flex min-w-max items-center gap-2">
           {DISRUPTION_CHIPS.map((chip) => {
             const isActive = filters.disruptions.includes(chip.key);
             return (
               <button
                 key={chip.key}
                 onClick={() => toggleDisruption(chip.key)}
-                className={`px-2.5 py-1.5 text-xs font-medium rounded-md border transition-colors ${
+                aria-pressed={isActive}
+                className={`min-h-11 border px-3 py-2 text-xs font-semibold transition-colors ${
                   isActive
                     ? chip.color
-                    : "bg-surface-elevated border-border text-text-muted hover:text-text-secondary"
+                    : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
                 }`}
               >
                 {chip.label}
               </button>
             );
           })}
+          </div>
         </div>
 
-        {/* Ward dropdown */}
-        <select
-          value={filters.ward ?? ""}
-          onChange={(e) => onFilterChange({ ...filters, ward: e.target.value || null })}
-          className="px-3 py-2 bg-surface-elevated border border-border rounded-lg text-sm text-text-secondary focus:outline-none focus:border-accent-cyan/50 transition-colors"
-        >
-          <option value="">All Wards</option>
-          {wards.map((w) => (
-            <option key={w} value={w}>{w}</option>
-          ))}
-        </select>
+        <div className="grid grid-cols-2 gap-3 lg:contents">
+          <select
+            aria-label="Filter by ward"
+            value={filters.ward ?? ""}
+            onChange={(e) => onFilterChange({ ...filters, ward: e.target.value || null })}
+            className="h-11 min-w-0 border border-border bg-surface-elevated px-3 text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-none"
+          >
+            <option value="">All Wards</option>
+            {wards.map((w) => (
+              <option key={w} value={w}>{w}</option>
+            ))}
+          </select>
 
-        {/* Contractor dropdown */}
-        <select
-          value={filters.contractor ?? ""}
-          onChange={(e) => onFilterChange({ ...filters, contractor: e.target.value || null })}
-          className="px-3 py-2 bg-surface-elevated border border-border rounded-lg text-sm text-text-secondary focus:outline-none focus:border-accent-cyan/50 transition-colors max-w-[200px]"
-        >
-          <option value="">All Contractors</option>
-          {contractors.map((c) => (
-            <option key={c} value={c}>{c}</option>
-          ))}
-        </select>
+          <select
+            aria-label="Filter by contractor"
+            value={filters.contractor ?? ""}
+            onChange={(e) => onFilterChange({ ...filters, contractor: e.target.value || null })}
+            className="h-11 min-w-0 border border-border bg-surface-elevated px-3 text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-none"
+          >
+            <option value="">All Contractors</option>
+            {contractors.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </div>
 
-        {/* Clear filters */}
         {hasActiveFilters && (
           <button
             onClick={clearFilters}
-            className="px-3 py-2 text-xs text-text-muted hover:text-accent-red border border-border rounded-lg hover:border-accent-red/50 transition-colors"
+            className="min-h-11 border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-text-muted shadow-ledger transition-colors hover:border-accent-red/50 hover:text-accent-red"
           >
             Clear filters
           </button>
         )}
       </div>
-    </div>
+    </section>
   );
 }

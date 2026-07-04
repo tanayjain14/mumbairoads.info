@@ -42,36 +42,37 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
 
   return (
     <div className="flex flex-col h-full">
-      <div className="p-3 bg-surface-elevated border-b border-border">
-        <div className="grid grid-cols-3 gap-2 text-center">
-          <div>
-            <div className="text-lg font-bold text-accent-cyan">{stats.completed}</div>
-            <div className="text-xs text-text-muted">Analyzed</div>
+      <div className="border-b border-border bg-surface px-3 py-3">
+        <div className="grid grid-cols-3 divide-x divide-border border border-border bg-surface-elevated shadow-ledger text-center">
+          <div className="p-2">
+            <div className="font-mono text-lg font-semibold text-civic">{stats.completed}</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Analyzed</div>
           </div>
-          <div>
-            <div className="text-lg font-bold text-text-secondary">
+          <div className="p-2">
+            <div className="font-mono text-lg font-semibold text-text-secondary">
               {stats.total_pages_processed}
             </div>
-            <div className="text-xs text-text-muted">Pages</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Pages</div>
           </div>
-          <div>
-            <div className="text-lg font-bold text-accent-green">
+          <div className="p-2">
+            <div className="font-mono text-lg font-semibold text-accent-green">
               {stats.total_estimated_cost > 0
                 ? formatCurrency(stats.total_estimated_cost)
                 : "-"}
             </div>
-            <div className="text-xs text-text-muted">Total Value</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Total Value</div>
           </div>
         </div>
       </div>
 
       {tenders.length > 0 && (
-        <div className="px-3 py-2 border-b border-border flex items-center justify-between">
+        <div className="flex items-center justify-between border-b border-border px-3 py-2">
           <span className="text-xs text-text-muted">{tenders.length} tenders</span>
           <select
             value={tenderSort}
             onChange={(e) => setTenderSort(e.target.value as typeof tenderSort)}
-            className="px-2 py-1 bg-surface-elevated border border-border rounded text-xs text-text-secondary focus:outline-none focus:border-accent-cyan/50"
+            aria-label="Sort tenders"
+            className="min-h-11 border border-border bg-surface-elevated px-2 text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
           >
             <option value="newest">Newest</option>
             <option value="value">Highest Value</option>
@@ -81,10 +82,13 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto p-3 space-y-2">
+      <div className="flex-1 space-y-3 overflow-y-auto bg-paper p-3">
         {sortedTenders.length === 0 ? (
-          <div className="text-center text-text-muted py-8">
-            <div>No tenders processed yet</div>
+          <div className="border border-dashed border-border bg-surface px-4 py-8 text-center shadow-ledger">
+            <div className="font-semibold text-text-secondary">No tenders processed yet</div>
+            <div className="mx-auto mt-2 max-w-[28ch] text-xs leading-5 text-text-muted">
+              Tender summaries will appear here when the optional tender data file is present.
+            </div>
           </div>
         ) : (
           sortedTenders.map((tender) => {
@@ -97,7 +101,7 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
                 role="button"
                 tabIndex={0}
                 aria-expanded={expandedId === tender.id}
-                className="bg-surface-elevated border border-border rounded-lg overflow-hidden cursor-pointer hover:border-accent-cyan/50 transition-colors"
+                className="pressable cursor-pointer overflow-hidden border border-border bg-surface-elevated shadow-ledger transition-colors hover:border-civic"
                 onClick={() =>
                   setExpandedId(expandedId === tender.id ? null : tender.id)
                 }
@@ -122,7 +126,7 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
                     </div>
                     {tender.estimatedCostRupees !== null && (
                       <div className="text-right flex-shrink-0">
-                        <div className="text-sm font-bold text-accent-green">
+                        <div className="font-mono text-sm font-semibold text-accent-green">
                           {formatCurrency(tender.estimatedCostRupees)}
                         </div>
                       </div>
@@ -137,7 +141,7 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
                             e.stopPropagation();
                             onContractorClick(filterContractor);
                           }}
-                          className="text-xs text-accent-cyan hover:underline"
+                          className="min-h-11 text-left text-xs font-semibold text-civic underline-offset-4 hover:underline"
                         >
                           {displayContractor}
                         </button>
@@ -147,7 +151,7 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
                     </div>
                   )}
 
-                  <div className="flex gap-3 mt-2 text-xs text-text-muted">
+                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-text-muted">
                     {tender.pageCount !== null && <span>{tender.pageCount} pages</span>}
                     {tender.keyFacts.completion_period_days && (
                       <span>{tender.keyFacts.completion_period_days} days</span>
@@ -159,7 +163,7 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
                 </div>
 
                 {expandedId === tender.id && (
-                  <div className="border-t border-border p-3 space-y-3 bg-background/50">
+                  <div className="space-y-3 border-t border-border-muted bg-paper p-3">
                     {tender.executiveSummary && (
                       <div>
                         <div className="text-xs font-semibold text-text-muted uppercase mb-1">
@@ -198,7 +202,7 @@ export default function TenderPanel({ tenders, onContractorClick }: TenderPanelP
                         <ul className="text-xs text-text-secondary space-y-1">
                           {tender.keyFacts.key_specifications.slice(0, 4).map((spec) => (
                             <li key={spec} className="flex gap-1">
-                              <span className="text-accent-cyan">-</span>
+                              <span className="text-civic">-</span>
                               <span>{spec}</span>
                             </li>
                           ))}

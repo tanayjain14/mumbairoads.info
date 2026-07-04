@@ -1,0 +1,455 @@
+import type {
+  Meta,
+  Project,
+  RoadFeature,
+  RoadFeatureGeometry,
+  RoadsGeoJson,
+} from "./types";
+import {
+  canonicalizeContractor,
+  canonicalizeWard,
+  canonicalizeZone,
+  isBmcStatus,
+  isRecord,
+  nonEmptyString,
+  normalizeBmcStatus,
+  normalizeNameForJoin,
+  normalizeWorkCode,
+  projectSlugId,
+  roundCoordinate,
+  slugPart,
+  stableHash,
+  toFiniteNumber,
+  toIsoDate,
+} from "./normalization";
+
+export const PROJECTS_SOURCE_URL = "https://roads.mcgm.gov.in:3000/api/publicdashboard";
+export const ROAD_LAYER_SOURCE_URL =
+  "https://roads.mcgm.gov.in:3000/api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer";
+
+export interface SnapshotSources {
+  projects: string;
+  roadLayer: string;
+}
+
+export interface NormalizedLayerLocation {
+  roadName: string;
+  workCode: string | null;
+  contractor: string;
+  contractorRaw: string;
+  ward: string | null;
+  zone: string | null;
+  roadType: string | null;
+  lengthM: number | null;
+  widthM: number | null;
+  status: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  locationId: string | null;
+  sourceFeatureId: string | null;
+}
+
+export interface NormalizedLayerFeature {
+  id: string;
+  geometry: RoadFeatureGeometry;
+  location: NormalizedLayerLocation;
+}
+
+export interface JoinStats {
+  tier1: number;
+  tier2: number;
+  ambiguous: number;
+  unmatched: number;
+  matched: number;
+  total: number;
+}
+
+export interface DataSnapshot {
+  projects: Project[];
+  roads: RoadsGeoJson;
+  meta: Meta;
+  joinStats: JoinStats;
+}
+
+interface BuildSnapshotOptions {
+  scrapedAt?: string;
+  sources?: SnapshotSources;
+}
+
+export function buildDataSnapshot(
+  projectsPayload: unknown,
+  roadLayerPayload: unknown,
+  options: BuildSnapshotOptions = {},
+): DataSnapshot {
+  const layerFeatures = normalizeRoadLayerFeatures(extractRoadLayerFeatures(roadLayerPayload));
+  const wardZones = buildWardZoneMap(layerFeatures);
+  const projects = normalizeProjects(extractProjectRecords(projectsPayload), wardZones);
+  const joined = joinFeaturesToProjects(projects, layerFeatures);
+  const meta = buildMeta(joined.projects, joined.roads, joined.stats, {
+    scrapedAt: options.scrapedAt ?? new Date().toISOString(),
+    sources: options.sources ?? {
+      projects: PROJECTS_SOURCE_URL,
+      roadLayer: ROAD_LAYER_SOURCE_URL,
+    },
+  });
+
+  return {
+    projects: joined.projects,
+    roads: joined.roads,
+    meta,
+    joinStats: joined.stats,
+  };
+}
+
+export function extractProjectRecords(payload: unknown): Record<string, unknown>[] {
+  const records = Array.isArray(payload)
+    ? payload
+    : isRecord(payload) && Array.isArray(payload.data)
+      ? payload.data
+      : null;
+
+  if (!records) {
+    throw new Error("Projects payload did not contain an array at data");
+  }
+
+  return records.map((record, index) => {
+    if (!isRecord(record)) {
+      throw new Error(`Projects payload record ${index} is not an object`);
+    }
+
+    return record;
+  });
+}
+
+export function extractRoadLayerFeatures(payload: unknown): Record<string, unknown>[] {
+  if (!isRecord(payload) || !Array.isArray(payload.features)) {
+    throw new Error("Road layer payload did not contain a FeatureCollection features array");
+  }
+
+  return payload.features.map((feature, index) => {
+    if (!isRecord(feature)) {
+      throw new Error(`Road layer feature ${index} is not an object`);
+    }
+
+    return feature;
+  });
+}
+
+export function normalizeProjects(
+  records: Record<string, unknown>[],
+  wardZones = new Map<string, string>(),
+): Project[] {
+  const projects = records.map((record, index) => {
+    const contractor = canonicalizeContractor(record.contractorName);
+    const ward = canonicalizeWard(record.ward).ward;
+    const startDate = toIsoDate(record.startDate);
+    const endDate = toIsoDate(record.endDate ?? record.estimatedCompletionDate);
+    const roadName = nonEmptyString(record.roadName) ?? "";
+    const status = normalizeBmcStatus(record.status, `project ${index} (${roadName || "unnamed"})`);
+
+    return {
+      id: projectSlugId(roadName, ward, startDate),
+      roadName,
+      workCode: contractor.workCode,
+      contractor: contractor.contractor,
+      contractorRaw: contractor.contractorRaw,
+      ward,
+      zone: ward ? wardZones.get(ward) ?? null : null,
+      roadType: null,
+      lengthM: toFiniteNumber(record.length),
+      widthM: toFiniteNumber(record.width),
+      status,
+      startDate,
+      endDate,
+      imagePath: nonEmptyString(record.completedRaodImagePath),
+      hasGeometry: false,
+      geometryIds: [],
+    } satisfies Project;
+  });
+
+  const seenIds = new Map<string, number>();
+  for (const project of projects) {
+    seenIds.set(project.id, (seenIds.get(project.id) ?? 0) + 1);
+  }
+
+  const duplicateIds = Array.from(seenIds.entries()).filter(([, count]) => count > 1);
+  if (duplicateIds.length > 0) {
+    throw new Error(
+      `Project identity collision for deterministic IDs: ${duplicateIds
+        .slice(0, 10)
+        .map(([id, count]) => `${id} (${count})`)
+        .join(", ")}`,
+    );
+  }
+
+  return projects.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+export function normalizeRoadLayerFeatures(
+  features: Record<string, unknown>[],
+): NormalizedLayerFeature[] {
+  const withoutIds = features.map((feature, index) => {
+    const properties = isRecord(feature.properties) ? feature.properties : {};
+    const location = isRecord(properties.location) ? properties.location : {};
+    const sourceFeatureId = nonEmptyString(properties._id);
+    const locationId = nonEmptyString(location._id);
+    const ward = canonicalizeWard(location.wardName);
+    const explicitWorkCode = normalizeWorkCode(location.workCode);
+    const contractor = canonicalizeContractor(location.contractorName, explicitWorkCode);
+    const roadName = nonEmptyString(location.locationName) ?? "";
+    const locationStatus = nonEmptyString(location.status);
+
+    if (locationStatus && !isBmcStatus(locationStatus)) {
+      throw new Error(
+        `Unknown BMC status for road layer feature ${sourceFeatureId ?? index}: ${locationStatus}`,
+      );
+    }
+
+    return {
+      baseId: `road-${slugPart(locationId ?? sourceFeatureId ?? roadName ?? `feature-${index}`)}`,
+      sourceFeatureId,
+      geometry: normalizeMultiLineStringGeometry(feature.geometry, index),
+      location: {
+        roadName,
+        workCode: explicitWorkCode ?? contractor.workCode,
+        contractor: contractor.contractor,
+        contractorRaw: contractor.contractorRaw,
+        ward: ward.ward,
+        zone: ward.zone ?? canonicalizeZone(location.zoneName),
+        roadType: nonEmptyString(location.roadType),
+        lengthM: toFiniteNumber(location.length),
+        widthM: toFiniteNumber(location.width),
+        status: locationStatus,
+        startDate: toIsoDate(location.startDate),
+        endDate: toIsoDate(location.endDate),
+        locationId,
+        sourceFeatureId,
+      } satisfies NormalizedLayerLocation,
+    };
+  });
+
+  const baseCounts = new Map<string, number>();
+  for (const feature of withoutIds) {
+    baseCounts.set(feature.baseId, (baseCounts.get(feature.baseId) ?? 0) + 1);
+  }
+
+  const usedIds = new Map<string, number>();
+  return withoutIds
+    .map((feature, index) => {
+      const needsSuffix = (baseCounts.get(feature.baseId) ?? 0) > 1;
+      const geometryAnchor = JSON.stringify(feature.geometry.coordinates[0]?.[0] ?? []);
+      const suffix = stableHash(
+        `${feature.sourceFeatureId ?? index}|${geometryAnchor}|${JSON.stringify(feature.geometry.coordinates)}`,
+      );
+      const candidateId = needsSuffix ? `${feature.baseId}-${suffix}` : feature.baseId;
+      const seen = usedIds.get(candidateId) ?? 0;
+      usedIds.set(candidateId, seen + 1);
+      const id = seen === 0 ? candidateId : `${candidateId}-${seen + 1}`;
+
+      return {
+        id,
+        geometry: feature.geometry,
+        location: feature.location,
+      } satisfies NormalizedLayerFeature;
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+export function joinFeaturesToProjects(
+  inputProjects: Project[],
+  layerFeatures: NormalizedLayerFeature[],
+): {
+  projects: Project[];
+  roads: RoadsGeoJson;
+  stats: JoinStats;
+} {
+  const projects = inputProjects.map((project) => ({
+    ...project,
+    geometryIds: [...project.geometryIds],
+  }));
+  const projectById = new Map(projects.map((project) => [project.id, project]));
+  const tier1Index = buildProjectIndex(projects, true);
+  const tier2Index = buildProjectIndex(projects, false);
+  const stats: JoinStats = {
+    tier1: 0,
+    tier2: 0,
+    ambiguous: 0,
+    unmatched: 0,
+    matched: 0,
+    total: layerFeatures.length,
+  };
+
+  const roadFeatures = layerFeatures.map((layerFeature) => {
+    const tier1Key = layerJoinKey(layerFeature.location, true);
+    const tier1Matches = tier1Key ? tier1Index.get(tier1Key) ?? [] : [];
+    let project: Project | null = null;
+
+    if (tier1Matches.length === 1) {
+      project = tier1Matches[0] ?? null;
+      stats.tier1 += 1;
+    } else if (tier1Matches.length > 1) {
+      stats.ambiguous += 1;
+    } else {
+      const tier2Key = layerJoinKey(layerFeature.location, false);
+      const tier2Matches = tier2Key ? tier2Index.get(tier2Key) ?? [] : [];
+      if (tier2Matches.length === 1) {
+        project = tier2Matches[0] ?? null;
+        stats.tier2 += 1;
+      } else if (tier2Matches.length > 1) {
+        stats.ambiguous += 1;
+      } else {
+        stats.unmatched += 1;
+      }
+    }
+
+    if (project) {
+      stats.matched += 1;
+      const mutableProject = projectById.get(project.id);
+      if (mutableProject) {
+        mutableProject.hasGeometry = true;
+        mutableProject.geometryIds.push(layerFeature.id);
+        mutableProject.workCode = mutableProject.workCode ?? layerFeature.location.workCode;
+        mutableProject.zone = mutableProject.zone ?? layerFeature.location.zone;
+        mutableProject.roadType = mutableProject.roadType ?? layerFeature.location.roadType;
+        mutableProject.lengthM = mutableProject.lengthM ?? layerFeature.location.lengthM;
+        mutableProject.widthM = mutableProject.widthM ?? layerFeature.location.widthM;
+      }
+    }
+
+    return {
+      type: "Feature",
+      properties: {
+        id: layerFeature.id,
+        projectId: project?.id ?? null,
+      },
+      geometry: layerFeature.geometry,
+    } satisfies RoadFeature;
+  });
+
+  for (const project of projects) {
+    project.geometryIds = Array.from(new Set(project.geometryIds)).sort();
+  }
+
+  return {
+    projects: projects.sort((a, b) => a.id.localeCompare(b.id)),
+    roads: {
+      type: "FeatureCollection",
+      features: roadFeatures.sort((a, b) => a.properties.id.localeCompare(b.properties.id)),
+    },
+    stats,
+  };
+}
+
+function normalizeMultiLineStringGeometry(value: unknown, featureIndex: number): RoadFeatureGeometry {
+  if (!isRecord(value) || value.type !== "MultiLineString" || !Array.isArray(value.coordinates)) {
+    throw new Error(`Road layer feature ${featureIndex} is not a MultiLineString`);
+  }
+
+  return {
+    type: "MultiLineString",
+    coordinates: value.coordinates.map((line, lineIndex) => {
+      if (!Array.isArray(line)) {
+        throw new Error(`Road layer feature ${featureIndex} line ${lineIndex} is not an array`);
+      }
+
+      return line.map((point, pointIndex) => {
+        if (!Array.isArray(point) || point.length < 2) {
+          throw new Error(
+            `Road layer feature ${featureIndex} line ${lineIndex} point ${pointIndex} is invalid`,
+          );
+        }
+
+        const lng = Number(point[0]);
+        const lat = Number(point[1]);
+        if (!Number.isFinite(lng) || !Number.isFinite(lat)) {
+          throw new Error(
+            `Road layer feature ${featureIndex} line ${lineIndex} point ${pointIndex} is not numeric`,
+          );
+        }
+
+        return [roundCoordinate(lng), roundCoordinate(lat)];
+      });
+    }),
+  };
+}
+
+function buildWardZoneMap(layerFeatures: NormalizedLayerFeature[]): Map<string, string> {
+  const zones = new Map<string, string>();
+
+  for (const feature of layerFeatures) {
+    if (feature.location.ward && feature.location.zone && !zones.has(feature.location.ward)) {
+      zones.set(feature.location.ward, feature.location.zone);
+    }
+  }
+
+  return zones;
+}
+
+function buildProjectIndex(projects: Project[], includeDate: boolean): Map<string, Project[]> {
+  const index = new Map<string, Project[]>();
+
+  for (const project of projects) {
+    const key = projectJoinKey(project, includeDate);
+    if (!key) {
+      continue;
+    }
+
+    const matches = index.get(key) ?? [];
+    matches.push(project);
+    index.set(key, matches);
+  }
+
+  return index;
+}
+
+function projectJoinKey(project: Project, includeDate: boolean): string | null {
+  const roadName = normalizeNameForJoin(project.roadName);
+  if (!roadName || !project.ward) {
+    return null;
+  }
+
+  return includeDate
+    ? `${roadName}|${project.ward}|${project.startDate ?? "x"}`
+    : `${roadName}|${project.ward}`;
+}
+
+function layerJoinKey(location: NormalizedLayerLocation, includeDate: boolean): string | null {
+  const roadName = normalizeNameForJoin(location.roadName);
+  if (!roadName || !location.ward) {
+    return null;
+  }
+
+  return includeDate
+    ? `${roadName}|${location.ward}|${location.startDate ?? "x"}`
+    : `${roadName}|${location.ward}`;
+}
+
+function buildMeta(
+  projects: Project[],
+  roads: RoadsGeoJson,
+  joinStats: JoinStats,
+  options: Required<BuildSnapshotOptions>,
+): Meta {
+  const unmatchedFeatures = roads.features.filter((feature) => feature.properties.projectId === null).length;
+
+  return {
+    scrapedAt: options.scrapedAt,
+    sources: options.sources,
+    counts: {
+      projects: projects.length,
+      features: roads.features.length,
+      matchedFeatures: joinStats.matched,
+      unmatchedFeatures,
+      projectsWithGeometry: projects.filter((project) => project.hasGeometry).length,
+      deletedProjects: projects.filter((project) => project.status === "Deleted").length,
+    },
+    validation: {
+      joinMatchRate: roads.features.length === 0 ? 0 : joinStats.matched / roads.features.length,
+      ambiguousJoins: joinStats.ambiguous,
+      notes: [
+        `Join tiers: tier1=${joinStats.tier1}, tier2=${joinStats.tier2}, ambiguous=${joinStats.ambiguous}, unmatched=${joinStats.unmatched}.`,
+        "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
+      ],
+    },
+  };
+}

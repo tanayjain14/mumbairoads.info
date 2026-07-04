@@ -25,6 +25,18 @@ describe("AboutPanel", () => {
     expect(sourceLink).toHaveAttribute("rel", "noopener noreferrer");
   });
 
+  it("links to the road-work education page", () => {
+    render(<AboutPanel />);
+
+    fireEvent.click(screen.getByRole("button", { name: "About" }));
+
+    const educationLink = screen.getByRole("link", {
+      name: /Want the deeper story\? How road work happens in Mumbai/,
+    });
+    expect(educationLink).toHaveAttribute("href", "/how-road-work-happens");
+    expect(educationLink).toHaveTextContent("the tendering chain, the monsoon rhythm, and the contractor guarantee");
+  });
+
   it("closes with Escape and the close button", () => {
     render(<AboutPanel />);
 

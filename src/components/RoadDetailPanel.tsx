@@ -57,6 +57,7 @@ export default function RoadDetailPanel({
   const badge = getDisruptionBadge(disruptionStatus);
   const office = wardOffice(project.ward);
   const hasInconsistentDates = hasInconsistentBmcDateRange(project.startDate, project.endDate);
+  const contractorGuaranteeEndYear = getContractorGuaranteeEndYear(project);
   const completionEvidence = bmcCompletionEvidenceLabels(project);
   const wardValue = project.ward ? (
     <Link
@@ -150,6 +151,24 @@ export default function RoadDetailPanel({
                 Standardised name: {project.contractor}
               </div>
             )}
+            {contractorGuaranteeEndYear !== null && (
+              <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
+                <p>
+                  <strong className="font-semibold text-text-secondary">
+                    Likely under contractor guarantee until ~{contractorGuaranteeEndYear}.
+                  </strong>{" "}
+                  BMC&apos;s concretisation contracts carry a roughly 10-year defect-liability period — potholes
+                  appearing on this road in that window are the contractor&apos;s responsibility to repair at no public
+                  cost. Estimated from BMC&apos;s listed end date; individual contract terms are not published.
+                </p>
+                <Link
+                  href="/how-road-work-happens"
+                  className="mt-2 inline-flex font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+                >
+                  How road work happens in Mumbai →
+                </Link>
+              </div>
+            )}
             {office && project.ward && (
               <div className="border-t border-border-muted pt-3 text-sm leading-relaxed text-text-secondary">
                 <div>
@@ -221,6 +240,15 @@ export default function RoadDetailPanel({
       </div>
     </aside>
   );
+}
+
+function getContractorGuaranteeEndYear(project: Project): number | null {
+  if (project.status !== "Completed" || !project.endDate) return null;
+
+  const formattedEndDate = formatBmcDate(project.endDate);
+  if (formattedEndDate.isMalformed) return null;
+
+  return Number(project.endDate.slice(0, 4)) + 10;
 }
 
 function CompletionPhoto({ project }: { project: Project }) {

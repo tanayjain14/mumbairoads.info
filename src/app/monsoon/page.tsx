@@ -149,7 +149,7 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
         <h2 className="text-sm font-extrabold tracking-tight">Past-deadline roads by contractor</h2>
       </div>
       {contractors.length > 0 ? (
-        <div className="overflow-x-auto">
+        <div className="wide-table-scroll overflow-x-auto">
           <table className="w-full min-w-[480px] table-fixed text-left text-sm">
             <colgroup>
               <col className="w-[50%]" />

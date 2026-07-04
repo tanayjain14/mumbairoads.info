@@ -146,7 +146,7 @@ export default function WardReportPage({ params }: WardPageProps) {
           />
         </section>
 
-        <section className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.8fr)]">
+        <section className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.8fr)]">
           <LateProjectsTable lateProjects={visibleLateProjects} hiddenCount={hiddenLateProjects} />
           <ContractorList contractors={context.contractors.slice(0, 5)} />
         </section>
@@ -169,13 +169,13 @@ export default function WardReportPage({ params }: WardPageProps) {
 
 function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LateProject[]; hiddenCount: number }) {
   return (
-    <section className="border border-border bg-surface-elevated shadow-ledger">
+    <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
         <h2 className="text-sm font-extrabold tracking-tight">Overdue projects</h2>
         <p className="mt-2 text-xs leading-5 text-text-muted">{DAYS_OVERDUE_CAVEAT}</p>
       </div>
       {lateProjects.length > 0 ? (
-        <div className="overflow-x-auto">
+        <div className="wide-table-scroll overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead className="border-b border-border bg-paper text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
               <tr>
@@ -215,7 +215,7 @@ function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LatePr
 
 function ContractorList({ contractors }: { contractors: ContractorDossier[] }) {
   return (
-    <section className="border border-border bg-surface-elevated shadow-ledger">
+    <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
       <div className="border-b border-border bg-surface p-4">
         <h2 className="text-sm font-extrabold tracking-tight">Contractors in this ward</h2>
       </div>

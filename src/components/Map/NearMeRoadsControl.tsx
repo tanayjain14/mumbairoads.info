@@ -1,11 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import L from "leaflet";
 import { Marker, useMap } from "react-leaflet";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
 import type { DisruptionStatus, Project, RoadsGeoJson } from "@/lib/data/types";
-import { pointToMultiLineStringDistanceMeters, type LonLat } from "./distance";
+import { wardToSlug } from "@/lib/data/ward-slug";
+import {
+  inferWardFromNearestRoads,
+  pointToMultiLineStringDistanceMeters,
+  type LonLat,
+  type WardInferenceRoad,
+} from "./distance";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 
 const SEARCH_RADIUS_METERS = 3_000;
@@ -70,6 +77,7 @@ export default function NearMeRoadsControl({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [nearbyRoads, setNearbyRoads] = useState<NearbyRoad[]>([]);
+  const [inferredWard, setInferredWard] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const controlRef = useLeafletInteractionContainment<HTMLDivElement>();
   const panelRef = useLeafletInteractionContainment<HTMLElement>();
@@ -82,6 +90,7 @@ export default function NearMeRoadsControl({
       setPanelOpen(false);
       setUserLocation(null);
       setNearbyRoads([]);
+      setInferredWard(null);
       return;
     }
 
@@ -101,6 +110,7 @@ export default function NearMeRoadsControl({
             setPanelOpen(false);
             setUserLocation(null);
             setNearbyRoads([]);
+            setInferredWard(null);
             setIsLocating(false);
             return;
           }
@@ -111,9 +121,17 @@ export default function NearMeRoadsControl({
             projectById,
             currentTodayIST,
           });
+          const nextInferredWard = inferWardFromNearestRoads(
+            getWardInferenceRoads({
+              point: [nextLocation.lng, nextLocation.lat],
+              roadsData,
+              projectById,
+            })
+          );
 
           setUserLocation(nextLocation);
           setNearbyRoads(nextRoads);
+          setInferredWard(nextInferredWard);
           setPanelOpen(true);
           setIsLocating(false);
           map.flyTo([nextLocation.lat, nextLocation.lng], USER_ZOOM, { duration: 0.8 });
@@ -123,6 +141,7 @@ export default function NearMeRoadsControl({
           setPanelOpen(false);
           setUserLocation(null);
           setNearbyRoads([]);
+          setInferredWard(null);
           setIsLocating(false);
         },
         {
@@ -136,6 +155,7 @@ export default function NearMeRoadsControl({
       setPanelOpen(false);
       setUserLocation(null);
       setNearbyRoads([]);
+      setInferredWard(null);
       setIsLocating(false);
     }
   };
@@ -200,6 +220,19 @@ export default function NearMeRoadsControl({
               </button>
             </div>
 
+            {inferredWard && (
+              <div className="truncate border-b border-border-muted px-3 py-2 text-xs font-medium text-text-secondary">
+                You appear to be in{" "}
+                <Link
+                  href={`/ward/${wardToSlug(inferredWard)}`}
+                  className="font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+                >
+                  Ward {inferredWard}
+                </Link>{" "}
+                <span className="text-text-muted">based on the nearest mapped roads</span>
+              </div>
+            )}
+
             {nearbyRoads.length === 0 ? (
               <div className="px-3 py-4 text-sm font-medium text-text-secondary">
                 No disrupted roads within 3 km
@@ -240,6 +273,40 @@ export default function NearMeRoadsControl({
       )}
     </>
   );
+}
+
+function getWardInferenceRoads({
+  point,
+  roadsData,
+  projectById,
+}: {
+  point: LonLat;
+  roadsData: RoadsGeoJson;
+  projectById: Map<string, Project>;
+}): WardInferenceRoad[] {
+  const roads: WardInferenceRoad[] = [];
+
+  for (const feature of roadsData.features) {
+    const projectId = feature.properties.projectId;
+    if (!projectId) continue;
+
+    const project = projectById.get(projectId);
+    if (!project || project.status === "Deleted") continue;
+
+    const distanceMeters = pointToMultiLineStringDistanceMeters(
+      point,
+      feature.geometry.coordinates
+    );
+
+    if (!Number.isFinite(distanceMeters)) continue;
+
+    roads.push({
+      distanceMeters,
+      ward: project.ward,
+    });
+  }
+
+  return roads;
 }
 
 function findNearestDisruptedRoads({

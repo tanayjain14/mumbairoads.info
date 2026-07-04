@@ -2,6 +2,18 @@ export type LonLat = readonly [lng: number, lat: number];
 type CoordinateLike = readonly number[];
 
 const EARTH_RADIUS_M = 6_371_008.8;
+export const WARD_INFERENCE_MAX_DISTANCE_METERS = 2_000;
+export const WARD_INFERENCE_ROAD_LIMIT = 10;
+
+export interface WardInferenceRoad {
+  distanceMeters: number;
+  ward: string | null | undefined;
+}
+
+interface WardInferenceOptions {
+  maxDistanceMeters?: number;
+  roadLimit?: number;
+}
 
 function toRadians(degrees: number): number {
   return (degrees * Math.PI) / 180;
@@ -106,4 +118,60 @@ export function isWithinRadiusMeters(
   radiusMeters: number
 ): boolean {
   return pointToMultiLineStringDistanceMeters(point, coordinates) <= radiusMeters;
+}
+
+export function inferWardFromNearestRoads(
+  roads: readonly WardInferenceRoad[],
+  options: WardInferenceOptions = {}
+): string | null {
+  const maxDistanceMeters = options.maxDistanceMeters ?? WARD_INFERENCE_MAX_DISTANCE_METERS;
+  const roadLimit = options.roadLimit ?? WARD_INFERENCE_ROAD_LIMIT;
+  if (maxDistanceMeters < 0 || roadLimit <= 0) return null;
+
+  const nearestRoads = roads
+    .filter((road) => Number.isFinite(road.distanceMeters) && road.distanceMeters >= 0)
+    .sort((a, b) => a.distanceMeters - b.distanceMeters);
+
+  if (nearestRoads.length === 0 || nearestRoads[0].distanceMeters > maxDistanceMeters) {
+    return null;
+  }
+
+  const wardCandidates = nearestRoads
+    .filter((road) => road.distanceMeters <= maxDistanceMeters)
+    .slice(0, Math.floor(roadLimit))
+    .map((road) => ({
+      distanceMeters: road.distanceMeters,
+      ward: normalizeWardForInference(road.ward),
+    }))
+    .filter((road): road is { distanceMeters: number; ward: string } => road.ward !== null);
+
+  if (wardCandidates.length === 0) return null;
+
+  const countsByWard = new Map<string, number>();
+  for (const road of wardCandidates) {
+    countsByWard.set(road.ward, (countsByWard.get(road.ward) ?? 0) + 1);
+  }
+
+  let topCount = 0;
+  const topWards: string[] = [];
+  countsByWard.forEach((count, ward) => {
+    if (count > topCount) {
+      topCount = count;
+      topWards.length = 0;
+      topWards.push(ward);
+    } else if (count === topCount) {
+      topWards.push(ward);
+    }
+  });
+
+  if (topWards.length === 1) return topWards[0];
+
+  return wardCandidates[0].ward;
+}
+
+function normalizeWardForInference(ward: string | null | undefined): string | null {
+  if (!ward) return null;
+
+  const normalized = ward.trim();
+  return normalized.length > 0 ? normalized : null;
 }

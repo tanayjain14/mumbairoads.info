@@ -56,5 +56,8 @@ describe("ContractorPanel", () => {
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("completed + overdue");
     expect(screen.getByRole("tooltip")).toHaveTextContent("awaiting closeout are not counted");
+    expect(screen.getByRole("tooltip")).toHaveTextContent(
+      "Status filters on the dashboard don't change these figures; search, ward, and contractor filters do.",
+    );
   });
 });

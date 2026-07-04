@@ -6,6 +6,7 @@ import { Marker, useMap } from "react-leaflet";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
 import type { DisruptionStatus, Project, RoadsGeoJson } from "@/lib/data/types";
 import { pointToMultiLineStringDistanceMeters, type LonLat } from "./distance";
+import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 
 const SEARCH_RADIUS_METERS = 3_000;
 const RESULT_LIMIT = 6;
@@ -71,6 +72,8 @@ export default function NearMeRoadsControl({
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [nearbyRoads, setNearbyRoads] = useState<NearbyRoad[]>([]);
   const [panelOpen, setPanelOpen] = useState(false);
+  const controlRef = useLeafletInteractionContainment<HTMLDivElement>();
+  const panelRef = useLeafletInteractionContainment<HTMLElement>();
 
   const locate = () => {
     if (isLocating) return;
@@ -154,7 +157,7 @@ export default function NearMeRoadsControl({
         />
       )}
 
-      <div className="leaflet-top leaflet-right mr-3 mt-3">
+      <div ref={controlRef} className="leaflet-top leaflet-right mr-3 mt-3">
         <div className="leaflet-control">
           <button
             type="button"
@@ -177,8 +180,9 @@ export default function NearMeRoadsControl({
       {panelOpen && userLocation && (
         <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1100] md:inset-auto md:bottom-16 md:right-3 md:w-80">
           <section
+            ref={panelRef}
             aria-label="Nearest disrupted roads"
-            className="map-control-card pointer-events-auto max-h-[44dvh] overflow-hidden bg-surface"
+            className="map-control-card pointer-events-auto max-h-[44dvh] overflow-hidden overscroll-contain bg-surface"
           >
             <div className="flex items-start justify-between gap-3 border-b border-border px-3 py-2.5">
               <div className="min-w-0">
@@ -202,7 +206,7 @@ export default function NearMeRoadsControl({
                 No disrupted roads within 3 km
               </div>
             ) : (
-              <ol className="max-h-[32dvh] overflow-y-auto">
+              <ol className="max-h-[32dvh] overflow-y-auto overscroll-contain [touch-action:pan-y]">
                 {nearbyRoads.map((road) => {
                   const status = STATUS_META[road.disruption];
 

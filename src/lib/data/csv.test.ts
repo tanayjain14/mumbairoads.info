@@ -29,6 +29,55 @@ describe("projectsToCsv", () => {
     expect(csv).toContain("\"M/s Example, \"\"Infra\"\" Ltd\"");
   });
 
+  it("prefixes formula-like cells before CSV quote wrapping", () => {
+    const maliciousCells = [
+      {
+        roadName: '=HYPERLINK("https://example.test","open")',
+        expectedCell: "\"'=HYPERLINK(\"\"https://example.test\"\",\"\"open\"\")\"",
+      },
+      { roadName: "+1", expectedCell: "'+1" },
+      { roadName: "-foo", expectedCell: "'-foo" },
+      { roadName: "@x", expectedCell: "'@x" },
+      { roadName: "\tSUM(A1:A2)", expectedCell: "'\tSUM(A1:A2)" },
+    ];
+
+    for (const { roadName, expectedCell } of maliciousCells) {
+      const project: Project = {
+        ...projectsFixture[0],
+        roadName,
+      };
+
+      const row = projectsToCsv([project], today).split("\n")[1];
+
+      expect(row?.startsWith(`${expectedCell},`)).toBe(true);
+    }
+  });
+
+  it("leaves normal names unchanged", () => {
+    const project: Project = {
+      ...projectsFixture[0],
+      roadName: "Carter Road",
+      contractorRaw: "Acme Infrastructure",
+    };
+
+    const row = projectsToCsv([project], today).split("\n")[1];
+
+    expect(row?.startsWith("Carter Road,Acme Infrastructure,")).toBe(true);
+  });
+
+  it("applies the formula guard to other string fields", () => {
+    const project: Project = {
+      ...projectsFixture[0],
+      roadName: "Carter Road",
+      contractorRaw: "@contractor",
+      ward: "-ward",
+    };
+
+    const row = projectsToCsv([project], today).split("\n")[1];
+
+    expect(row?.startsWith("Carter Road,'@contractor,'-ward,")).toBe(true);
+  });
+
   it("adds derived disruption display labels and days overdue columns", () => {
     const project: Project = {
       ...projectsFixture[0],

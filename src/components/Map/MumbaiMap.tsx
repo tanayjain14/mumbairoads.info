@@ -9,6 +9,7 @@ import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
 import { applyFilters, getFilterKeyParts, isFilterActive } from "@/lib/data/filter";
 import { loadRoadsGeoJson } from "@/lib/data/load";
 import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
+import { formatBmcDate } from "@/lib/format";
 import NearMeRoadsControl from "./NearMeRoadsControl";
 import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "./statusLabels";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
@@ -179,9 +180,7 @@ function RoadsLayer({
     const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
     const statusText = getStatusDisplayText(disruption, overdueDays);
     const statusColor = getStatusColor(disruption);
-    const endDateStr = project?.endDate
-      ? new Date(project.endDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
-      : "";
+    const endDateStr = project?.endDate ? formatBmcDate(project.endDate).label : "";
 
     const safeName = escapeHtml(project?.roadName ?? "Unmatched road segment");
     const safeWard = escapeHtml(project?.ward ?? "N/A");
@@ -263,7 +262,7 @@ function RoadsLayer({
       />
       <div ref={roadsLoadedControlRef} className="leaflet-bottom leaflet-right mb-8 mr-3">
         <div className="leaflet-control map-control-card px-3 py-2 font-mono text-xs text-text-muted">
-          {filteredRoadsData.features.length.toLocaleString()} roads loaded
+          {filteredRoadsData.features.length.toLocaleString("en-IN")} road segments shown
         </div>
       </div>
     </>

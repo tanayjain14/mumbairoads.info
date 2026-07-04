@@ -65,9 +65,9 @@ describe("NearMeRoadsControl", () => {
       ]),
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Find disrupted roads near me" }));
+    fireEvent.click(screen.getByRole("button", { name: "Find road works near me" }));
 
-    expect(await screen.findByRole("heading", { name: "Nearest disrupted roads" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Nearest road works" })).toBeInTheDocument();
     expect(screen.getByText(/You appear to be in/)).toBeInTheDocument();
     expect(screen.getByText("based on the nearest mapped roads")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ward K/W" })).toHaveAttribute("href", "/ward/k-w");
@@ -81,9 +81,9 @@ describe("NearMeRoadsControl", () => {
       projectById: new Map([["project-no-ward", makeProject("project-no-ward", null)]]),
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Find disrupted roads near me" }));
+    fireEvent.click(screen.getByRole("button", { name: "Find road works near me" }));
 
-    expect(await screen.findByRole("heading", { name: "Nearest disrupted roads" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Nearest road works" })).toBeInTheDocument();
     expect(screen.queryByText(/You appear to be in/)).not.toBeInTheDocument();
     expect(screen.queryByText("based on the nearest mapped roads")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /^Ward / })).not.toBeInTheDocument();

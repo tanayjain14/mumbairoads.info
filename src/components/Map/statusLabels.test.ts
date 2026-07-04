@@ -10,7 +10,7 @@ describe("map status labels", () => {
       "Active work",
       "Completed",
       "On Hold",
-      "No active project",
+      "No matched project",
     ]);
   });
 
@@ -18,5 +18,6 @@ describe("map status labels", () => {
     expect(getStatusDisplayText("overdue", 7)).toBe("OVERDUE by 7 days");
     expect(getStatusDisplayText("neglected", 0)).toBe("Not started");
     expect(getStatusDisplayText("completed", 0)).toBe("Completed");
+    expect(getStatusDisplayText(null, 0)).toBe("No matched project in BMC data");
   });
 });

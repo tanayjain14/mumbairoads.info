@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import SidePanelShell, { SIDE_PANEL_HANDLE_WIDTH } from "../SidePanelShell";
+import SidePanelShell from "../SidePanelShell";
 
 describe("SidePanelShell", () => {
-  it("toggles collapse state and keeps the handle width wired through the component", () => {
+  it("toggles with an in-panel hide button and a collapsed floating reopen control", () => {
     const onCollapsedChange = vi.fn();
 
     function Harness() {
@@ -28,20 +28,25 @@ describe("SidePanelShell", () => {
     render(<Harness />);
 
     const shell = document.querySelector(".side-panel-collapsible-shell") as HTMLElement;
-    expect(shell.style.getPropertyValue("--side-panel-handle-width")).toBe(SIDE_PANEL_HANDLE_WIDTH);
+    const panel = screen.getByText("Panel content").closest("#test-panel") as HTMLElement;
 
     const hideButton = screen.getByRole("button", { name: "Hide test panel" });
     expect(hideButton).toHaveAttribute("aria-controls", "test-panel");
     expect(hideButton).toHaveAttribute("aria-expanded", "true");
+    expect(panel).toContainElement(hideButton);
     expect(shell).toHaveClass("translate-x-0");
 
     fireEvent.click(hideButton);
 
     expect(onCollapsedChange).toHaveBeenLastCalledWith(true);
-    expect(screen.getByRole("button", { name: "Show test panel" })).toHaveAttribute("aria-expanded", "false");
-    expect(shell.className).toContain("translate-x-[calc(100%-var(--side-panel-handle-width))]");
+    const showButton = screen.getByRole("button", { name: "Show test panel" });
+    expect(showButton).toHaveAttribute("aria-controls", "test-panel");
+    expect(showButton).toHaveAttribute("aria-expanded", "false");
+    expect(showButton).toHaveClass("map-control-card");
+    expect(panel).not.toContainElement(showButton);
+    expect(shell).toHaveClass("translate-x-full");
 
-    fireEvent.click(screen.getByRole("button", { name: "Show test panel" }));
+    fireEvent.click(showButton);
 
     expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
     expect(screen.getByRole("button", { name: "Hide test panel" })).toHaveAttribute("aria-expanded", "true");

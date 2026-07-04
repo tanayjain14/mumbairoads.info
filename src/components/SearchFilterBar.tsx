@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
 import type { DisruptionStatus, FilterState } from "@/lib/data/types";
 
 interface SearchFilterBarProps {
@@ -8,6 +9,7 @@ interface SearchFilterBarProps {
   contractors: string[];
   filters: FilterState;
   onFilterChange: (filters: FilterState) => void;
+  monsoonMissedCount?: number;
 }
 
 const DISRUPTION_CHIPS = [
@@ -17,11 +19,23 @@ const DISRUPTION_CHIPS = [
   { key: "completed", label: "Completed", color: "bg-accent-cyan/20 border-accent-cyan/50 text-accent-cyan" },
 ] as const;
 
-export default function SearchFilterBar({ wards, contractors, filters, onFilterChange }: SearchFilterBarProps) {
+export default function SearchFilterBar({
+  wards,
+  contractors,
+  filters,
+  onFilterChange,
+  monsoonMissedCount = 0,
+}: SearchFilterBarProps) {
   const [searchInput, setSearchInput] = useState(filters.search);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const hasActiveFilters = filters.search !== "" || filters.disruptions.length > 0 || filters.ward !== null || filters.contractor !== null;
+  const hasActiveFilters =
+    filters.search !== "" ||
+    filters.disruptions.length > 0 ||
+    filters.ward !== null ||
+    filters.contractor !== null ||
+    filters.monsoonMissed;
+  const monsoonLabel = monsoonMissedCount > 0 ? `Missed monsoon (${monsoonMissedCount.toLocaleString("en-IN")})` : "Missed monsoon deadline";
 
   // Debounce search input
   useEffect(() => {
@@ -48,9 +62,13 @@ export default function SearchFilterBar({ wards, contractors, filters, onFilterC
     onFilterChange({ ...filters, disruptions: next });
   }, [filters, onFilterChange]);
 
+  const toggleMonsoonMissed = useCallback(() => {
+    onFilterChange({ ...filters, monsoonMissed: !filters.monsoonMissed });
+  }, [filters, onFilterChange]);
+
   const clearFilters = useCallback(() => {
     setSearchInput("");
-    onFilterChange({ search: "", disruptions: [], ward: null, contractor: null });
+    onFilterChange({ search: "", disruptions: [], ward: null, contractor: null, monsoonMissed: false });
   }, [onFilterChange]);
 
   return (
@@ -75,25 +93,42 @@ export default function SearchFilterBar({ wards, contractors, filters, onFilterC
           />
         </div>
 
-        <div className="-mx-3 overflow-x-auto px-3 lg:mx-0 lg:overflow-visible lg:px-0">
+        <div className="-mx-3 overflow-x-auto px-3 lg:mx-0 lg:px-0">
           <div className="flex min-w-max items-center gap-2">
-          {DISRUPTION_CHIPS.map((chip) => {
-            const isActive = filters.disruptions.includes(chip.key);
-            return (
-              <button
-                key={chip.key}
-                onClick={() => toggleDisruption(chip.key)}
-                aria-pressed={isActive}
-                className={`min-h-11 border px-3 py-2 text-xs font-semibold transition-colors ${
-                  isActive
-                    ? chip.color
-                    : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
-                }`}
-              >
-                {chip.label}
-              </button>
-            );
-          })}
+            {DISRUPTION_CHIPS.map((chip) => {
+              const isActive = filters.disruptions.includes(chip.key);
+              return (
+                <button
+                  key={chip.key}
+                  onClick={() => toggleDisruption(chip.key)}
+                  aria-pressed={isActive}
+                  className={`min-h-11 border px-3 py-2 text-xs font-semibold transition-colors ${
+                    isActive
+                      ? chip.color
+                      : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
+            <button
+              onClick={toggleMonsoonMissed}
+              aria-pressed={filters.monsoonMissed}
+              className={`min-h-11 border px-3 py-2 text-xs font-semibold transition-colors ${
+                filters.monsoonMissed
+                  ? "border-civic/50 bg-civic/10 text-civic"
+                  : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
+              }`}
+            >
+              {monsoonLabel}
+            </button>
+            <Link
+              href="/monsoon"
+              className="inline-flex min-h-11 items-center border border-border bg-paper px-3 py-2 text-xs font-semibold text-civic shadow-ledger transition-colors hover:border-civic hover:bg-surface"
+            >
+              Monsoon report
+            </Link>
           </div>
         </div>
 

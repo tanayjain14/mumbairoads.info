@@ -176,7 +176,7 @@ export default function AboutPanel() {
                       </h3>
                       <p className="mt-2">
                         Most of this data comes from BMC&apos;s road-concretisation programme — a citywide effort to
-                        replace Mumbai&apos;s asphalt roads with M40-grade cement-concrete roads to make the city
+                        replace Mumbai&apos;s asphalt roads with M40 cement-concrete roads to make the city
                         &quot;pothole-free.&quot; It covers roughly <strong>700 km</strong> of roads. The cost was
                         initially budgeted at around <strong>₹12,000 crore</strong> and has since crossed{" "}
                         <strong>₹17,000 crore</strong>.

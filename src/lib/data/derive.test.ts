@@ -140,6 +140,16 @@ describe("missedMonsoonDeadline", () => {
 
     expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(false);
   });
+
+  it("marks equivalent PQC-below-100 roads as missed monsoon delay", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-05-31",
+      timeline: inProgressTimeline(99.9),
+    });
+
+    expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(true);
+  });
 });
 
 describe("todayIST", () => {

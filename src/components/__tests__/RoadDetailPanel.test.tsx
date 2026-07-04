@@ -22,13 +22,13 @@ const baseProject: Project = {
   geometryIds: ["road-1"],
 };
 
-function renderPanel(project: Project, disruptionStatus: DisruptionStatus = "active") {
+function renderPanel(project: Project, disruptionStatus: DisruptionStatus = "active", daysOverdue = 0) {
   return render(
     <RoadDetailPanel
       project={project}
       linkedTenders={[]}
       disruptionStatus={disruptionStatus}
-      daysOverdue={0}
+      daysOverdue={daysOverdue}
       onClose={vi.fn()}
     />,
   );
@@ -95,5 +95,23 @@ describe("RoadDetailPanel", () => {
     expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
     expect(screen.getByText(/Concrete laid \(PQC 100%\)/)).toBeInTheDocument();
     expect(screen.getByText(/not active delay/)).toBeInTheDocument();
+  });
+
+  it("renders malformed BMC dates as N/A with the raw value in the title", () => {
+    renderPanel({ ...baseProject, startDate: "0206-03-28" });
+
+    const malformedDate = screen.getByText("N/A (malformed source date)");
+
+    expect(malformedDate).toBeInTheDocument();
+    expect(malformedDate).toHaveAttribute("title", "0206-03-28");
+  });
+
+  it("explains the days-overdue caveat from the overdue badge", () => {
+    renderPanel({ ...baseProject, endDate: "2026-05-31" }, "overdue", 34);
+
+    fireEvent.focus(screen.getByRole("button", { name: "About Days overdue" }));
+
+    expect(screen.getByRole("tooltip")).toHaveTextContent("BMC's own end date");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("pre-monsoon target");
   });
 });

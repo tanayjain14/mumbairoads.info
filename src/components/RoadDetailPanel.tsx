@@ -4,10 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import InfoTip from "@/components/InfoTip";
+import { DAYS_OVERDUE_CAVEAT } from "@/lib/data/derive";
 import { wardOffice } from "@/lib/data/ward-offices";
 import { wardToSlug } from "@/lib/data/ward-slug";
 import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline, Tender } from "@/lib/data/types";
-import { bmcImageUrl, formatCurrency } from "@/lib/format";
+import { bmcImageUrl, formatBmcDate, formatCurrency } from "@/lib/format";
 
 interface RoadDetailPanelProps {
   project: Project;
@@ -15,11 +16,6 @@ interface RoadDetailPanelProps {
   disruptionStatus: DisruptionStatus;
   daysOverdue: number;
   onClose: () => void;
-}
-
-function formatDate(date: string | null): string {
-  if (!date) return "N/A";
-  return new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
 function getDisruptionBadge(status: DisruptionStatus) {
@@ -104,15 +100,16 @@ export default function RoadDetailPanel({
                 {badge.label}
               </span>
               {daysOverdue > 0 && (
-                <span className="text-xs text-accent-red font-semibold">
-                  {daysOverdue}d overdue
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-red">
+                  <span>{daysOverdue}d overdue</span>
+                  <InfoTip term="Days overdue">{DAYS_OVERDUE_CAVEAT}</InfoTip>
                 </span>
               )}
             </div>
             <DetailRow label="BMC Status" value={project.status} />
             <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />
-            <DetailRow label="Start Date" value={formatDate(project.startDate)} />
-            <DetailRow label="Expected End" value={formatDate(project.endDate)} />
+            <DetailRow label="Start Date" value={<BmcDateText date={project.startDate} />} />
+            <DetailRow label="Expected End" value={<BmcDateText date={project.endDate} />} />
             {disruptionStatus === "awaiting_closeout" && (
               <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
                 Concrete laid (PQC 100%); BMC still lists this In Progress — likely an administrative closeout lag,
@@ -295,20 +292,38 @@ function PlannedWindow({ phaseWindow }: { phaseWindow: PhaseWindow }) {
   );
 }
 
-function formatPlannedWindow(phaseWindow: PhaseWindow): string | null {
+function formatPlannedWindow(phaseWindow: PhaseWindow): ReactNode | null {
   if (phaseWindow.plannedStart && phaseWindow.plannedEnd) {
-    return `${formatDate(phaseWindow.plannedStart)} to ${formatDate(phaseWindow.plannedEnd)}`;
+    return (
+      <>
+        <BmcDateText date={phaseWindow.plannedStart} /> to <BmcDateText date={phaseWindow.plannedEnd} />
+      </>
+    );
   }
 
   if (phaseWindow.plannedStart) {
-    return `from ${formatDate(phaseWindow.plannedStart)}`;
+    return (
+      <>
+        from <BmcDateText date={phaseWindow.plannedStart} />
+      </>
+    );
   }
 
   if (phaseWindow.plannedEnd) {
-    return `until ${formatDate(phaseWindow.plannedEnd)}`;
+    return (
+      <>
+        until <BmcDateText date={phaseWindow.plannedEnd} />
+      </>
+    );
   }
 
   return null;
+}
+
+function BmcDateText({ date }: { date: string | null }) {
+  const formatted = formatBmcDate(date);
+
+  return <span title={formatted.title}>{formatted.label}</span>;
 }
 
 function formatPercent(value: number): string {

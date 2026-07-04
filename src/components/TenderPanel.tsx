@@ -9,14 +9,6 @@ interface TenderPanelProps {
 }
 
 export default function TenderPanel({ tenders }: TenderPanelProps) {
-  const sortedTenders = useMemo(() => {
-    return [...tenders].sort((a, b) => {
-      const aTime = parseMahatendersDate(a.closingDate);
-      const bTime = parseMahatendersDate(b.closingDate);
-      return aTime - bTime || a.tenderId.localeCompare(b.tenderId);
-    });
-  }, [tenders]);
-
   const totalEstimatedValue = useMemo(() => {
     return tenders.reduce((sum, tender) => sum + (tender.estValueRupees ?? 0), 0);
   }, [tenders]);
@@ -49,7 +41,7 @@ export default function TenderPanel({ tenders }: TenderPanelProps) {
             </div>
             <div className="p-2">
               <div className="font-mono text-sm font-semibold text-text-secondary">
-                {formatClosingDate(sortedTenders[0]?.closingDate ?? null)}
+                {formatClosingDate(tenders[0]?.closingDate ?? null)}
               </div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Next close</div>
             </div>
@@ -58,7 +50,7 @@ export default function TenderPanel({ tenders }: TenderPanelProps) {
       </div>
 
       <div className="flex-1 overflow-y-auto bg-paper p-3">
-        {sortedTenders.length === 0 ? (
+        {tenders.length === 0 ? (
           <div className="border border-dashed border-border bg-surface px-4 py-8 text-center shadow-ledger">
             <div className="font-semibold text-text-secondary">No open road tenders right now</div>
             <div className="mx-auto mt-2 max-w-[28ch] text-xs leading-5 text-text-muted">
@@ -67,7 +59,7 @@ export default function TenderPanel({ tenders }: TenderPanelProps) {
           </div>
         ) : (
           <div className="space-y-3" role="list">
-            {sortedTenders.map((tender) => (
+            {tenders.map((tender) => (
               <article
                 key={tender.tenderId}
                 role="listitem"
@@ -124,29 +116,16 @@ function TenderMeta({ label, value, strong = false }: { label: string; value: st
 }
 
 function departmentLabel(orgChain: string): string {
-  const parts = orgChain.split("||").map((part) => part.trim()).filter(Boolean);
-  const department = parts.find((part) => part.toLowerCase() === "roads and traffic department");
-  return department ?? parts.at(-1) ?? orgChain;
+  const leaf = orgChain
+    .split("||")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .at(-1);
+
+  return leaf ?? "Roads and Traffic Department";
 }
 
 function formatClosingDate(value: string | null): string {
   if (!value) return "-";
   return value;
-}
-
-function parseMahatendersDate(value: string): number {
-  const match = value.match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})\s+(\d{1,2}):(\d{2})\s+(AM|PM)$/);
-  if (!match) return Number.MAX_SAFE_INTEGER;
-
-  const [, day, monthName, year, hourText, minuteText, meridiem] = match;
-  const month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(
-    monthName.toLowerCase(),
-  );
-  if (month === -1) return Number.MAX_SAFE_INTEGER;
-
-  let hour = Number(hourText);
-  if (meridiem === "PM" && hour !== 12) hour += 12;
-  if (meridiem === "AM" && hour === 12) hour = 0;
-
-  return Date.UTC(Number(year), month, Number(day), hour, Number(minuteText));
 }

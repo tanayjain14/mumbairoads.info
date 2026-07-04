@@ -28,11 +28,16 @@ describe("refresh-tenders parser", () => {
     expect(href).toContain("sp=");
   });
 
-  it("extracts Roads and Traffic rows from the real MCGM listing page", () => {
-    const rows = parseRoadTenderListing(fixture("mahatenders-mcgm-listing.html"));
+  it("extracts Roads rows and excludes Traffic sub-department rows from the real MCGM listing page", () => {
+    const listingHtml = fixture("mahatenders-mcgm-listing.html");
+    expect(listingHtml).toContain("Deputy Chief Engineer (Traffic)");
 
-    expect(rows).toHaveLength(5);
+    const rows = parseRoadTenderListing(listingHtml);
+
+    expect(rows).toHaveLength(3);
     expect(rows.every((row) => row.orgChain.includes("Roads and Traffic Department"))).toBe(true);
+    expect(rows.every((row) => row.orgChain.includes("Deputy Chief Engineer (Roads)"))).toBe(true);
+    expect(rows.every((row) => !/\(Traffic\)/.test(row.orgChain))).toBe(true);
     expect(rows).toEqual(
       expect.arrayContaining([
         expect.objectContaining({

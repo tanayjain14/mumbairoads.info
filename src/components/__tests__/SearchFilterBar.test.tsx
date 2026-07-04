@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import SearchFilterBar from "../SearchFilterBar";
-import type { FilterState } from "@/lib/types";
+import type { FilterState } from "@/lib/data/types";
 
 const defaultFilters: FilterState = {
   search: "",

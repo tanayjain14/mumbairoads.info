@@ -1,6 +1,6 @@
-public/data/tenders.json
-data/
-.agents/
-.claude/
-docs/
-PLAN.md
+/public/data/tenders.json
+/data/
+/.agents/
+/.claude/
+/docs/
+/PLAN.md

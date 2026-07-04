@@ -142,6 +142,17 @@ describe("StatsBar", () => {
     expect(toggle).not.toHaveBeenCalled();
   });
 
+  it("toggles disruption filters when a metric label is tapped", () => {
+    const toggle = vi.fn();
+    render(
+      <StatsBar stats={baseStats} onDisruptionToggle={toggle} />
+    );
+
+    fireEvent.click(screen.getByText("Overdue"));
+
+    expect(toggle).toHaveBeenCalledWith("overdue");
+  });
+
   it("explains all three awaiting-closeout evidence signals", () => {
     render(<StatsBar stats={baseStats} />);
 

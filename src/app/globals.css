@@ -254,6 +254,27 @@ summary,
   line-height: 34px !important;
 }
 
+@media (max-width: 767px), (pointer: coarse) {
+  .leaflet-control-zoom a {
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 42px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .roads-loaded-control.leaflet-bottom {
+    top: 4rem;
+    bottom: auto;
+    margin-bottom: 0 !important;
+  }
+
+  .wide-table-scroll {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 1.75rem), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 1.75rem), transparent 100%);
+  }
+}
+
 .leaflet-tooltip.road-tooltip {
   opacity: 1 !important;
 }

@@ -1,11 +1,17 @@
 # Gaps in Mumbai's Public Road Infrastructure Data
 
-A running field report of what BMC (Brihanmumbai Municipal Corporation) publishes about its
-roads, what it does *not*, and where the public data is broken, stale, or misleading. Every
-claim here was verified against a live source on the date noted, so it can be checked again.
+A running field report of the **technical gaps** in BMC's (Brihanmumbai Municipal
+Corporation) public road-data architecture — what is broken, stale, undocumented, or
+missing at the data/plumbing level. Every claim was verified against a live source on the
+date noted, so it can be checked again.
 
-This document is maintained alongside the Mumbai Roads Monitor dashboard
-(<https://mumbairoadsmonitor.vercel.app>) and is updated whenever we find a new gap.
+Scope note: this document is about **technical** gaps in how BMC publishes road data —
+dead endpoints, undocumented APIs, missing fields, broken domains. Operational questions
+(who awards contracts, which official is accountable, how tenders are run) live in a
+separate operational reference, not here.
+
+Maintained alongside the Mumbai Roads Monitor dashboard
+(<https://mumbairoadsmonitor.vercel.app>) and updated whenever we find a new gap.
 
 **Last updated:** 2026-07-04
 
@@ -97,24 +103,21 @@ the root.
 
 **Severity: Partial**
 
-- **What exists:** The public dashboard is backed by a JSON API:
-  - Projects: `https://roads.mcgm.gov.in:3000/api/publicdashboard`
-  - Road geometry: `.../api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer`
+- **What exists:** The public dashboard is backed by a JSON API on a non-standard port.
 - **The gaps:**
-  - It is served on a non-standard port (`:3000`) with a **self-signed TLS certificate**,
-    so standard clients reject it without disabling certificate validation.
+  - It is served on port `:3000` with a **self-signed TLS certificate**, so standard
+    clients reject it without disabling certificate validation.
   - There is **no documentation, no version, no stated update cadence, and no terms of
-    use** — the endpoint shape (e.g. the literal
-    `getpublicdashboardwithstartedafter01oct2025roadlayer` route name) is the only
-    "spec" there is.
+    use** — the endpoint route name is the only "spec" there is.
   - There is no obvious change log; consumers must diff snapshots to detect updates.
 
-Verified 2026-07-04: both endpoints return data; the projects endpoint returns a
-`{status, message, count, data:[...]}` envelope.
+Verified 2026-07-04: the projects endpoint returns a `{status, message, count, data:[...]}`
+envelope with 2,237 records.
 
 **Why it matters:** An undocumented endpoint on a self-signed port can be changed or
 retired without notice, and its very fragility discourages the independent reuse that would
-create accountability.
+create accountability. (For that reason this dashboard deliberately does not advertise the
+raw endpoint — it links citizens to BMC's human dashboard page instead.)
 
 ---
 
@@ -126,11 +129,11 @@ create accountability.
   contract value, enabling basic metrics like rupees-per-kilometre.
 - **Actual:** Each project record contains **only** these fields:
   `roadName, contractorName, ward, length, width, status, startDate, endDate,
-  completedRaodImagePath, source`. There is **no cost, budget, tender value, or work-order
-  amount anywhere in the roads dataset.**
+  estimatedCompletionDate, completedRaodImagePath, source`. There is **no cost, budget,
+  tender value, or work-order amount anywhere in the roads dataset.**
 - The money exists in a *different* silo — tender and work-order documents on the
-  procurement portals (mahatenders.gov.in, BMC tenders) — which are not linked to the
-  dashboard's road records by any shared identifier that is exposed publicly.
+  procurement portals — which are not linked to the dashboard's road records by any shared
+  identifier that is exposed publicly.
 
 Verified 2026-07-04 against the live projects API (full field list above; zero cost-like
 fields).
@@ -138,9 +141,9 @@ fields).
 **Why it matters:** You can see *which* road a contractor is building and whether it's
 late, but not *how much public money* it costs. Cost-per-km comparison across contractors —
 the single most powerful accountability metric — is impossible from the published road data
-alone. (The `contractorName` field even carries a trailing contract/work code like
-`W-421`, hinting the money data exists internally keyed to these codes; it is just not
-published alongside the road.)
+alone. (The `contractorName` field even carries a trailing contract/work code like `W-421`,
+hinting the money data exists internally keyed to these codes; it is just not published
+alongside the road.)
 
 ---
 
@@ -165,28 +168,7 @@ not transparency at scale.
 
 ---
 
-## 7. No public link from a road to the official responsible for it
-
-**Severity: Blocking**
-
-- **Expected:** For each road (or at least each ward), a way to reach the specific BMC
-  official or ward office accountable for the work — the people a citizen would email or
-  petition.
-- **Actual:** The roads dataset names the *contractor* but never a *BMC official or office*.
-  There is no published mapping from a road/contract package to the Executive Engineer,
-  ward Assistant Commissioner, or nodal officer responsible for it.
-
-**Why it matters:** Contractors answer to BMC, and BMC officials answer to citizens. Naming
-only the contractor stops the accountability chain one link short of the public servants
-who award and supervise the work.
-
-*(Under active investigation — feasibility of ward-office-level attribution from public
-directories is being verified; this section will be updated with what is actually
-publicly available.)*
-
----
-
-## 8. Upstream data-entry errors flow straight through, unlabelled
+## 7. Upstream data-entry errors flow straight through, unlabelled
 
 **Severity: Partial**
 
@@ -222,12 +204,13 @@ Not everything is broken. Credit where due, verified 2026-07-04:
 - Contractor names, though messy (work-code suffixes, punctuation variants), are
   **internally consistent** enough to canonicalize reliably.
 
-The core road-progress data is trustworthy. The gaps are around **money, potholes,
-officials, and the fragile/undocumented plumbing** that makes the good data hard to reach.
+The core road-progress data is trustworthy. The gaps are around **money, potholes, and the
+fragile/undocumented plumbing** that makes the good data hard to reach.
 
 ---
 
 ## Change log
 
-- **2026-07-04** — Initial report. Gaps 1–8 documented and verified. Sections 6 and 7 flagged
-  as under active investigation.
+- **2026-07-04** — Initial report. Technical gaps 1–7 documented and verified. Section 6
+  (tenders) flagged as under active investigation. (Officials/procurement attribution is an
+  *operational* question and lives in a separate reference, not in this technical report.)

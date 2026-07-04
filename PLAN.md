@@ -49,7 +49,7 @@ Then three parallel worktrees:
 
 **F1 — Cost-verification view.** Per-contractor information panel: linked tender ₹ vs delivered km vs overdue record ("₹X in tenders, Y km delivered, Z projects late by avg N days"). Pure client-side synthesis of projects.json + tenders.json.
 
-**F2 — Ward report cards.** SSG pages `/ward/[slug]` via `generateStaticParams` from meta ward list; **slug = ward code lowercased, `/`→`-`** (`K/W` → `k-w`) with pure `wardToSlug/slugToWard` in data lib. Content: ward grade, worst contractors, overdue roads list, "as of <date> IST" (SSG freeze acceptable with guaranteed daily rebuild — no client re-derivation, avoids hydration mismatch). Shareable URLs + OG meta tags; `@vercel/og` images only if time remains.
+**F2 — Ward report cards.** SSG pages `/ward/[slug]` via `generateStaticParams` from meta ward list; **slug = ward code lowercased, `/`→`-`** (`K/W` → `k-w`) with pure `wardToSlug/slugToWard` in data lib. Content: factual project counts, worst contractors, overdue roads list, "as of <date> IST" (SSG freeze acceptable with guaranteed daily rebuild — no client re-derivation, avoids hydration mismatch). Shareable URLs + OG meta tags; `@vercel/og` images only if time remains.
 
 **F3 — mahatenders.gov.in scraper (timeboxed ~60 min).** Exploratory: discover + download BMC road-works tender PDFs into `data/tenders/`, feed existing pipeline. Government portal, CAPTCHA likely → go/no-go decision with user at timebox end; failure is acceptable, defer gracefully.
 

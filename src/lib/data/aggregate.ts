@@ -29,7 +29,6 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
         break;
       case "neglected":
         stats.neglected_count++;
-        stats.total_disrupted_km += lengthKm;
         break;
       case "active":
         stats.active_count++;
@@ -129,6 +128,7 @@ export function computeDossiers(
     const totalTenderValue = tenderStats?.totalValue ?? 0;
     const costPerKmRupees =
       totalTenderValue > 0 && deliveredKm > 0 ? totalTenderValue / deliveredKm : null;
+    const dueProjects = dossier.completedProjects + dossier.overdueProjects;
 
     return {
       name,
@@ -141,8 +141,7 @@ export function computeDossiers(
       total_length_km: roundTo(dossier.totalLengthKm, 2),
       delivered_km: deliveredKm,
       in_progress_km: inProgressKm,
-      efficiency_score:
-        dossier.totalProjects > 0 ? Math.round((dossier.completedProjects / dossier.totalProjects) * 100) : 0,
+      on_time_rate: dueProjects > 0 ? Math.round((dossier.completedProjects / dueProjects) * 100) : null,
       wards: Array.from(dossier.wards).sort(),
       avg_days_overdue:
         dossier.overdueProjects > 0 ? Math.round(dossier.totalDaysOverdue / dossier.overdueProjects) : 0,

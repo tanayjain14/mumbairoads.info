@@ -247,8 +247,13 @@ export default function Dashboard() {
       case "overdue":
         sorted.sort((a, b) => b.overdue_projects - a.overdue_projects || b.avg_days_overdue - a.avg_days_overdue);
         break;
-      case "efficiency":
-        sorted.sort((a, b) => a.efficiency_score - b.efficiency_score);
+      case "onTimeRate":
+        sorted.sort(
+          (a, b) =>
+            compareOnTimeRate(a.on_time_rate, b.on_time_rate) ||
+            b.overdue_projects - a.overdue_projects ||
+            a.name.localeCompare(b.name)
+        );
         break;
       case "projects":
         sorted.sort((a, b) => b.total_projects - a.total_projects);
@@ -545,6 +550,13 @@ function DossierPanel({
       )}
     </aside>
   );
+}
+
+function compareOnTimeRate(a: number | null, b: number | null): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return a - b;
 }
 
 function DashboardState({ label, detail }: { label: string; detail?: string }) {

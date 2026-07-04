@@ -3,6 +3,9 @@ import type { DisruptionStatus, Project } from "./types";
 const DAY_MS = 24 * 60 * 60 * 1000;
 type DisruptionProject = Pick<Project, "status" | "endDate" | "timeline">;
 
+export const DAYS_OVERDUE_CAVEAT =
+  "Overdue is measured against BMC's own end date for the road, which is often a shared programme deadline (e.g. the pre-monsoon target) rather than an individual contract date.";
+
 const istDateFormatter = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata",
   year: "numeric",

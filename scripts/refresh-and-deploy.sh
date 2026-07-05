@@ -29,6 +29,14 @@ fi
 
 git pull --ff-only origin main
 
+lockfile_blob="$(git rev-parse HEAD:package-lock.json)"
+stamp="node_modules/.mrm-lockfile-blob"
+if [[ ! -f "$stamp" || "$(cat "$stamp")" != "$lockfile_blob" ]]; then
+  echo "lockfile changed since last install; running npm ci"
+  npm ci --no-audit --no-fund
+  printf '%s\n' "$lockfile_blob" > "$stamp"
+fi
+
 if [[ -n "$(git status --porcelain -- "${DATA_OUTPUTS[@]}")" ]]; then
   echo "generated data outputs have uncommitted changes after pull; aborting" >&2
   notify_failure

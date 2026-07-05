@@ -16,9 +16,13 @@ Live site: https://mumbairoadsmonitor.vercel.app
 
 M0 through M3 are shipped. The app uses committed static data under `public/data`, excludes `Deleted` projects from default views, and tolerates missing `tenders.json` because tender reprocessing is separate from the BMC refresh.
 
-Current gate baseline: 171 passing tests, TypeScript clean, lint clean, and `next build` generating 30 static routes (dashboard, `/monsoon`, `/how-road-work-happens`, and the ward report pages).
+Current gate baseline: 191 passing tests, TypeScript clean, lint clean, and `next build` generating 30 static routes (dashboard, `/monsoon`, `/how-road-work-happens`, and the ward report pages).
 
-Contractor dossier metrics use the "area filters scope, status filters don't" rule: search/ward/contractor filters narrow a dossier, but disruption-status and monsoon filters never change dossier numbers (a status-derived metric over a status-filtered subset would be circular).
+Contractor dossier metrics use the "area filters scope, status filters don't" rule: ward and contractor filters narrow a dossier, but disruption-status and monsoon filters never change dossier numbers (a status-derived metric over a status-filtered subset would be circular).
+
+Search is a navigator, not a filter. The search box shows a grouped typeahead (roads, contractors, places); picking a result acts: select a road, open a contractor dossier with the contractor filter set, or pan the map to a geocoded place and list nearest disrupted roads. Free text never filters the map or lists, and `FilterState` has no `search` field. Places are geocoded with the public Photon instance (OSM data, Mumbai-bounded), allowed by the `connect-src` CSP entry in `next.config.mjs`. Google geocoding is deliberately not used: Google's terms prohibit displaying its results on a non-Google map.
+
+The desktop side panel overlays the map's right edge, so right-anchored map overlays (Near me, nearest-roads panel, segment count, Leaflet attribution) shift left via `html:not(.side-panel-collapsed)` rules in `globals.css` while the panel is expanded.
 
 ## Architecture V2: Static Data
 
@@ -42,13 +46,14 @@ The app derives disruption status at render time from raw BMC status plus `today
 - `src/app/ward/[slug]/page.tsx`: static ward report cards with factual counts
 - `src/app/how-road-work-happens/page.tsx`: static educational guide (tendering chain, monsoon rhythm, contractor guarantee), linked from the About panel's Further reading section
 - `src/components/StatsBar.tsx`: top dashboard KPI bar
-- `src/components/SearchFilterBar.tsx`: search, ward, contractor, disruption, and monsoon filters
+- `src/components/SearchFilterBar.tsx`: filter row (ward, contractor, disruption, monsoon) hosting the search navigator
+- `src/components/SearchNavigator.tsx`: grouped roads/contractors/places typeahead combobox
 - `src/components/ContractorPanel.tsx`: contractor dossier tab
 - `src/components/TenderPanel.tsx`: tender dossier tab
 - `src/components/RoadDetailPanel.tsx`: selected-road details, completion photos, phase timeline, tender links
 - `src/components/DataProvenance.tsx`: scrape metadata display
 - `src/components/Map/MumbaiMap.tsx`: Leaflet map and road layer
-- `src/components/Map/NearMeRoadsControl.tsx`: geolocation-based nearby disrupted roads
+- `src/components/Map/NearMeRoadsControl.tsx`: nearest disrupted roads for a point (geolocation or a searched place)
 - `src/components/Map/distance.ts`: point-to-road distance helpers
 - `src/components/report/ReportPrimitives.tsx`: shared report stats grid, stat cell, and date formatter
 - `src/lib/data/types.ts`: binding data contract
@@ -59,6 +64,8 @@ The app derives disruption status at render time from raw BMC status plus `today
 - `src/lib/data/filter.ts`: default view filtering, including `Deleted` exclusion
 - `src/lib/data/aggregate.ts`: stats and contractor dossiers
 - `src/lib/data/ward-slug.ts`: ward route slug conversion
+- `src/lib/search/match.ts`: punctuation-insensitive road/contractor typeahead matching
+- `src/lib/search/geocode.ts`: Photon geocoding client (Mumbai bbox, abort/timeout, small cache)
 
 ## Running The Project
 

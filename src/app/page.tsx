@@ -19,6 +19,7 @@ import { loadDashboardData } from "@/lib/data/load";
 import { formatTimestampIST } from "@/lib/format";
 import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project, Tender } from "@/lib/data/types";
 import type { ContractorSort } from "@/components/ContractorPanel";
+import type { PlaceResult, PlaceTarget } from "@/lib/search/geocode";
 
 // Dynamic import with SSR disabled - required for Leaflet
 const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
@@ -65,7 +66,6 @@ const sidePanelHydrationStyle = `
 `;
 
 const defaultFilters: FilterState = {
-  search: "",
   disruptions: [],
   ward: null,
   contractor: null,
@@ -88,6 +88,7 @@ export default function Dashboard() {
   const [contractorSort, setContractorSort] = useState<ContractorSort>("overdue");
   const [isMobileDossierOpen, setIsMobileDossierOpen] = useState(false);
   const [sidePanelCollapsed, setSidePanelCollapsedState] = useState(false);
+  const [placeTarget, setPlaceTarget] = useState<PlaceTarget | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -126,10 +127,9 @@ export default function Dashboard() {
     [projects, filters, currentTodayIST]
   );
 
-  const { search, ward, contractor } = filters;
+  const { ward, contractor } = filters;
   const dossierProjects = useMemo(() => {
     const dossierFilters: FilterState = {
-      search,
       disruptions: [],
       ward,
       contractor,
@@ -137,7 +137,7 @@ export default function Dashboard() {
     };
 
     return applyFilters(projects, dossierFilters, currentTodayIST);
-  }, [projects, search, ward, contractor, currentTodayIST]);
+  }, [projects, ward, contractor, currentTodayIST]);
 
   const stats = useMemo(
     () => computeStats(filteredProjects, currentTodayIST),
@@ -240,6 +240,34 @@ export default function Dashboard() {
     }
   }, [setSidePanelCollapsed]);
 
+  const handleSearchRoadSelect = useCallback((projectId: string) => {
+    setPlaceTarget(null);
+    handleProjectSelect(projectId);
+  }, [handleProjectSelect]);
+
+  const handleSearchContractorSelect = useCallback((name: string) => {
+    setPlaceTarget(null);
+    setSelectedProjectId(null);
+    setFilters((prev) => ({ ...prev, ward: null, contractor: name }));
+    setActiveTab("contractors");
+    setSelectedContractor(name);
+    setShowAllContractors(false);
+    setSidePanelCollapsed(false);
+
+    if (isMobileDossierViewport()) {
+      setIsMobileDossierOpen(true);
+    }
+  }, [setSidePanelCollapsed]);
+
+  const handleSearchPlaceSelect = useCallback((place: PlaceResult) => {
+    setPlaceTarget({
+      lat: place.lat,
+      lng: place.lng,
+      label: place.name,
+      ...(place.extent ? { extent: place.extent } : {}),
+    });
+  }, []);
+
   useEffect(() => {
     const roadId = new URLSearchParams(window.location.search).get("road");
     if (roadId) {
@@ -339,10 +367,15 @@ export default function Dashboard() {
           />
 
           <SearchFilterBar
+            projects={projects}
             wards={wardList}
             contractors={contractorNames}
             filters={filters}
             onFilterChange={handleFilterChange}
+            currentTodayIST={currentTodayIST}
+            onSelectRoad={handleSearchRoadSelect}
+            onSelectContractor={handleSearchContractorSelect}
+            onSelectPlace={handleSearchPlaceSelect}
             monsoonMissedCount={monsoonMissedCount}
           />
 
@@ -357,6 +390,8 @@ export default function Dashboard() {
                 projectById={projectById}
                 currentTodayIST={currentTodayIST}
                 selectedProjectId={selectedProjectId}
+                placeTarget={placeTarget}
+                onPlaceTargetDismiss={() => setPlaceTarget(null)}
               />
             </section>
 
@@ -570,6 +605,10 @@ function compareOnTimeRate(a: number | null, b: number | null): number {
   if (a === null) return 1;
   if (b === null) return -1;
   return a - b;
+}
+
+function isMobileDossierViewport(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 }
 
 function DashboardState({ label, detail }: { label: string; detail?: string }) {

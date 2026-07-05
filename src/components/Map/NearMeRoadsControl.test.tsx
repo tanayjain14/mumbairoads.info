@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import type { Project, RoadsGeoJson } from "@/lib/data/types";
 
 const leafletMocks = vi.hoisted(() => ({
@@ -11,9 +12,17 @@ const leafletMocks = vi.hoisted(() => ({
   stopPropagation: vi.fn(),
 }));
 
-const reactLeafletMocks = vi.hoisted(() => ({
-  flyTo: vi.fn(),
-}));
+const reactLeafletMocks = vi.hoisted(() => {
+  const map = {
+    fitBounds: vi.fn(),
+    flyTo: vi.fn(),
+  };
+
+  return {
+    ...map,
+    map,
+  };
+});
 
 vi.mock("leaflet", () => ({
   default: {
@@ -32,12 +41,10 @@ vi.mock("react-leaflet", () => ({
   Marker: ({ alt, title }: { alt?: string; title?: string }) => (
     <div aria-label={alt} data-testid="marker" title={title} />
   ),
-  useMap: () => ({
-    flyTo: reactLeafletMocks.flyTo,
-  }),
+  useMap: () => reactLeafletMocks.map,
 }));
 
-import NearMeRoadsControl from "./NearMeRoadsControl";
+import NearMeRoadsControl, { getNearestRoadResults } from "./NearMeRoadsControl";
 
 const CURRENT_TODAY_IST = "2026-07-04";
 const USER_LAT = 19;
@@ -49,6 +56,74 @@ afterEach(() => {
 });
 
 describe("NearMeRoadsControl", () => {
+  it("uses the shared point-results helper for a place-target point", () => {
+    const roadsData = makeRoadsGeoJson([
+      { id: "feature-k-west-1", projectId: "project-k-west-1" },
+      { id: "feature-h-east", projectId: "project-h-east" },
+    ]);
+    const projectById = new Map([
+      ["project-k-west-1", makeProject("project-k-west-1", "K/W")],
+      ["project-h-east", makeProject("project-h-east", "H/E")],
+    ]);
+
+    const geolocationResults = getNearestRoadResults({
+      point: [USER_LNG, USER_LAT],
+      roadsData,
+      projectById,
+      currentTodayIST: CURRENT_TODAY_IST,
+    });
+    const placeResults = getNearestRoadResults({
+      point: [USER_LNG, USER_LAT],
+      roadsData,
+      projectById,
+      currentTodayIST: CURRENT_TODAY_IST,
+    });
+
+    expect(placeResults).toEqual(geolocationResults);
+    expect(placeResults.nearbyRoads.map((road) => road.projectId)).toEqual([
+      "project-k-west-1",
+      "project-h-east",
+    ]);
+  });
+
+  it("opens nearest roads for placeTarget with the place label", async () => {
+    renderControl({
+      roadsData: makeRoadsGeoJson([{ id: "feature-k-west-1", projectId: "project-k-west-1" }]),
+      projectById: new Map([["project-k-west-1", makeProject("project-k-west-1", "K/W")]]),
+      placeTarget: {
+        lat: USER_LAT,
+        lng: USER_LNG,
+        label: "Bandra West",
+      },
+    });
+
+    expect(await screen.findByRole("heading", { name: "Nearest road works" })).toBeInTheDocument();
+    expect(screen.getByText("Bandra West")).toBeInTheDocument();
+    expect(screen.getByLabelText("Bandra West")).toBeInTheDocument();
+    expect(screen.getByText("project-k-west-1 Road")).toBeInTheDocument();
+  });
+
+  it("dismisses placeTarget results and clears the marker when the panel closes", async () => {
+    const onPlaceTargetDismiss = vi.fn();
+    renderControl({
+      roadsData: makeRoadsGeoJson([{ id: "feature-k-west-1", projectId: "project-k-west-1" }]),
+      projectById: new Map([["project-k-west-1", makeProject("project-k-west-1", "K/W")]]),
+      placeTarget: {
+        lat: USER_LAT,
+        lng: USER_LNG,
+        label: "Bandra West",
+      },
+      onPlaceTargetDismiss,
+    });
+
+    expect(await screen.findByLabelText("Bandra West")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Close nearest roads" }));
+
+    expect(onPlaceTargetDismiss).toHaveBeenCalledTimes(1);
+    expect(screen.queryByLabelText("Bandra West")).not.toBeInTheDocument();
+  });
+
   it("renders the inferred ward line and link after location resolves", async () => {
     mockGeolocation();
 
@@ -93,9 +168,13 @@ describe("NearMeRoadsControl", () => {
 function renderControl({
   roadsData,
   projectById,
+  placeTarget = null,
+  onPlaceTargetDismiss = vi.fn(),
 }: {
   roadsData: RoadsGeoJson;
   projectById: Map<string, Project>;
+  placeTarget?: ComponentProps<typeof NearMeRoadsControl>["placeTarget"];
+  onPlaceTargetDismiss?: () => void;
 }) {
   return render(
     <NearMeRoadsControl
@@ -103,6 +182,8 @@ function renderControl({
       projectById={projectById}
       currentTodayIST={CURRENT_TODAY_IST}
       onProjectSelect={vi.fn()}
+      placeTarget={placeTarget}
+      onPlaceTargetDismiss={onPlaceTargetDismiss}
     />
   );
 }

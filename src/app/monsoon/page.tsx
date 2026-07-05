@@ -95,7 +95,8 @@ export default function MonsoonReportPage() {
             </h1>
             <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
               Roads whose BMC records show completion evidence — final concrete (PQC) reported 100%, a recorded PQC
-              completion date, or a completion photo on file — are not counted.
+              completion date, or a completion photo on file — are not counted. This is a live count — roads leave it
+              as BMC records completion. It is not a historical tally of every road that missed the deadline.
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-text-secondary">{context.summary}</p>
           </div>

@@ -73,6 +73,9 @@ describe("MonsoonReportPage", () => {
     expect(screen.getByText(/final concrete \(PQC\) reported 100%/)).toBeInTheDocument();
     expect(screen.getByText(/recorded PQC completion date/)).toBeInTheDocument();
     expect(screen.getByText(/completion photo on file/)).toBeInTheDocument();
+    expect(screen.getByText(/This is a live count/)).toHaveTextContent(
+      "It is not a historical tally of every road that missed the deadline."
+    );
     expect(screen.getByText("Past deadline").parentElement).toHaveTextContent("1");
     expect(screen.getByRole("heading", { name: "Roads BMC lists In Progress" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Missed Road" })).toBeInTheDocument();

@@ -10,6 +10,7 @@ import { applyFilters, getFilterKeyParts, isFilterActive } from "@/lib/data/filt
 import { loadRoadsGeoJson } from "@/lib/data/load";
 import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
 import { formatBmcDate } from "@/lib/format";
+import type { PlaceTarget } from "@/lib/search/geocode";
 import NearMeRoadsControl from "./NearMeRoadsControl";
 import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "./statusLabels";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
@@ -62,6 +63,8 @@ interface MumbaiMapProps {
   projectById: Map<string, Project>;
   currentTodayIST: string;
   selectedProjectId?: string | null;
+  placeTarget?: PlaceTarget | null;
+  onPlaceTargetDismiss?: () => void;
 }
 
 interface RoadsLayerProps extends MumbaiMapProps {
@@ -76,6 +79,8 @@ function RoadsLayer({
   projectById,
   currentTodayIST,
   selectedProjectId,
+  placeTarget,
+  onPlaceTargetDismiss,
   roadVisuals,
   theme,
 }: RoadsLayerProps) {
@@ -259,6 +264,8 @@ function RoadsLayer({
         projectById={projectById}
         currentTodayIST={currentTodayIST}
         onProjectSelect={onProjectSelect}
+        placeTarget={placeTarget}
+        onPlaceTargetDismiss={onPlaceTargetDismiss}
       />
       <div ref={roadsLoadedControlRef} className="roads-loaded-control leaflet-bottom leaflet-right mb-8 mr-3">
         <div className="leaflet-control map-control-card px-3 py-2 font-mono text-xs text-text-muted">

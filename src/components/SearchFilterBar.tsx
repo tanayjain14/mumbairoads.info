@@ -1,15 +1,22 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useCallback } from "react";
 import Link from "next/link";
 import InfoTip from "@/components/InfoTip";
-import type { DisruptionStatus, FilterState } from "@/lib/data/types";
+import SearchNavigator from "@/components/SearchNavigator";
+import type { PlaceResult } from "@/lib/search/geocode";
+import type { DisruptionStatus, FilterState, Project } from "@/lib/data/types";
 
 interface SearchFilterBarProps {
+  projects: Project[];
   wards: string[];
   contractors: string[];
   filters: FilterState;
   onFilterChange: (filters: FilterState) => void;
+  currentTodayIST: string;
+  onSelectRoad: (projectId: string) => void;
+  onSelectContractor: (name: string) => void;
+  onSelectPlace: (place: PlaceResult) => void;
   monsoonMissedCount?: number;
 }
 
@@ -22,40 +29,23 @@ const DISRUPTION_CHIPS = [
 ] as const;
 
 export default function SearchFilterBar({
+  projects,
   wards,
   contractors,
   filters,
   onFilterChange,
+  currentTodayIST,
+  onSelectRoad,
+  onSelectContractor,
+  onSelectPlace,
   monsoonMissedCount = 0,
 }: SearchFilterBarProps) {
-  const [searchInput, setSearchInput] = useState(filters.search);
-  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const hasActiveFilters =
-    filters.search !== "" ||
     filters.disruptions.length > 0 ||
     filters.ward !== null ||
     filters.contractor !== null ||
     filters.monsoonMissed;
   const monsoonLabel = monsoonMissedCount > 0 ? `Past monsoon deadline (${monsoonMissedCount.toLocaleString("en-IN")})` : "Past monsoon deadline";
-
-  // Debounce search input
-  useEffect(() => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => {
-      if (searchInput !== filters.search) {
-        onFilterChange({ ...filters, search: searchInput });
-      }
-    }, 300);
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
-  }, [searchInput]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Sync external search changes
-  useEffect(() => {
-    setSearchInput(filters.search);
-  }, [filters.search]);
 
   const toggleDisruption = useCallback((key: DisruptionStatus) => {
     const next = filters.disruptions.includes(key)
@@ -69,31 +59,20 @@ export default function SearchFilterBar({
   }, [filters, onFilterChange]);
 
   const clearFilters = useCallback(() => {
-    setSearchInput("");
-    onFilterChange({ search: "", disruptions: [], ward: null, contractor: null, monsoonMissed: false });
+    onFilterChange({ disruptions: [], ward: null, contractor: null, monsoonMissed: false });
   }, [onFilterChange]);
 
   return (
     <section className="border-b border-border bg-paper px-3 py-2 md:px-6 md:py-3" aria-label="Road project filters">
       <div className="grid gap-2 md:gap-3 lg:gap-2 lg:grid-cols-[minmax(180px,0.6fr)_auto_minmax(130px,0.45fr)_minmax(160px,0.6fr)_auto] lg:items-center">
-        <div className="relative min-w-0">
-          <svg
-            aria-hidden="true"
-            className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input
-            type="text"
-            placeholder="Search roads…"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            className="h-11 w-full border border-border bg-surface-elevated pl-9 pr-3 text-sm text-text-primary shadow-ledger placeholder:text-text-muted transition-colors focus:border-civic focus:outline-none"
-          />
-        </div>
+        <SearchNavigator
+          projects={projects}
+          contractors={contractors}
+          currentTodayIST={currentTodayIST}
+          onSelectRoad={onSelectRoad}
+          onSelectContractor={onSelectContractor}
+          onSelectPlace={onSelectPlace}
+        />
 
         <div className="-mx-3 overflow-x-auto px-3 lg:mx-0 lg:px-0">
           <div className="flex min-w-max items-center gap-1.5">

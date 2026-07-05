@@ -51,6 +51,7 @@ export default function ContractorPanel({
       </div>
       <div className="flex-1 space-y-3 overflow-y-auto bg-paper p-4">
         {(showAllContractors ? sortedContractors : sortedContractors.slice(0, 10)).map((contractor) => {
+          const headlineMetric = getHeadlineMetric(contractor, contractorSort);
           const accountabilityFragments: string[] = [];
 
           if (contractor.delivered_km > 0) {
@@ -86,18 +87,18 @@ export default function ContractorPanel({
               <div className="flex items-start justify-between">
                 <div className="pr-2 text-sm font-semibold leading-tight">{contractor.name}</div>
                 <div className="flex-shrink-0 text-right">
-                  <div
-                    className={`font-mono text-lg font-semibold ${onTimeRateTone(contractor.on_time_rate)}`}
-                  >
-                    {formatOnTimeRate(contractor.on_time_rate)}
+                  <div className={`font-mono text-lg font-semibold ${headlineMetric.tone}`}>
+                    {headlineMetric.value}
                   </div>
                   <div className="flex items-center justify-end gap-1 text-xs text-text-muted">
-                    <span>on-time rate</span>
-                    <InfoTip term="On-time rate">
-                      Of this contractor&apos;s roads that were due (completed + overdue), the share delivered without
-                      going past BMC&apos;s end date. Roads not yet due, not started, or awaiting closeout are not counted.
-                      Status filters on the dashboard don&apos;t change these figures; search, ward, and contractor filters do.
-                    </InfoTip>
+                    <span>{headlineMetric.sublabel}</span>
+                    {headlineMetric.showInfoTip && (
+                      <InfoTip term="On-time rate">
+                        Of this contractor&apos;s roads that were due (completed + overdue), the share delivered without
+                        going past BMC&apos;s end date. Roads not yet due, not started, or awaiting closeout are not counted.
+                        Status filters on the dashboard don&apos;t change these figures; search, ward, and contractor filters do.
+                      </InfoTip>
+                    )}
                   </div>
                 </div>
               </div>
@@ -184,6 +185,46 @@ export default function ContractorPanel({
       </div>
     </div>
   );
+}
+
+interface HeadlineMetric {
+  value: string;
+  sublabel: string;
+  tone: string;
+  showInfoTip: boolean;
+}
+
+function getHeadlineMetric(contractor: ContractorDossier, contractorSort: ContractorSort): HeadlineMetric {
+  switch (contractorSort) {
+    case "overdue":
+      return {
+        value: contractor.overdue_projects.toLocaleString("en-IN"),
+        sublabel: "overdue roads",
+        tone: contractor.overdue_projects > 0 ? "text-accent-red" : "text-text-muted",
+        showInfoTip: false,
+      };
+    case "onTimeRate":
+      return {
+        value: formatOnTimeRate(contractor.on_time_rate),
+        sublabel: "on-time rate",
+        tone: onTimeRateTone(contractor.on_time_rate),
+        showInfoTip: true,
+      };
+    case "projects":
+      return {
+        value: contractor.total_projects.toLocaleString("en-IN"),
+        sublabel: "projects",
+        tone: "text-civic",
+        showInfoTip: false,
+      };
+    case "volume":
+      return {
+        value: contractor.total_length_km.toFixed(1),
+        sublabel: "km listed",
+        tone: "text-civic",
+        showInfoTip: false,
+      };
+  }
 }
 
 function formatOnTimeRate(rate: number | null): string {

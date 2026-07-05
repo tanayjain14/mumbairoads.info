@@ -3,7 +3,6 @@ import type { FilterState, Project } from "./types";
 
 export function isFilterActive(filters: FilterState): boolean {
   return (
-    filters.search !== "" ||
     filters.disruptions.length > 0 ||
     filters.ward !== null ||
     filters.contractor !== null ||
@@ -13,7 +12,6 @@ export function isFilterActive(filters: FilterState): boolean {
 
 export function getFilterKeyParts(filters: FilterState): Record<keyof FilterState, string> {
   return {
-    search: filters.search,
     disruptions: filters.disruptions.join("|"),
     ward: filters.ward ?? "",
     contractor: filters.contractor ?? "",
@@ -26,7 +24,6 @@ export function applyFilters(
   filters: FilterState,
   currentTodayIST = getTodayIST()
 ): Project[] {
-  const search = filters.search.trim().toLowerCase();
   const disruptionFilter = new Set(filters.disruptions);
 
   return projects.filter((project) => {
@@ -38,13 +35,6 @@ export function applyFilters(
 
     if (filters.contractor && project.contractor !== filters.contractor) {
       return false;
-    }
-
-    if (search) {
-      const haystack = `${project.roadName} ${project.contractor}`.toLowerCase();
-      if (!haystack.includes(search)) {
-        return false;
-      }
     }
 
     if (disruptionFilter.size > 0) {

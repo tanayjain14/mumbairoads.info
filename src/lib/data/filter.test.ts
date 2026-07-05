@@ -5,7 +5,6 @@ import type { FilterState, Project } from "./types";
 
 const projectsFixture = projectsFixtureJson as Project[];
 const defaultFilters: FilterState = {
-  search: "",
   disruptions: [],
   ward: null,
   contractor: null,
@@ -15,7 +14,6 @@ const defaultFilters: FilterState = {
 describe("applyFilters", () => {
   it("serializes every FilterState field for map layer remount keys", () => {
     const filters = {
-      search: "post office",
       disruptions: ["overdue"],
       ward: "A",
       contractor: "M/s NCC Ltd",
@@ -40,20 +38,6 @@ describe("applyFilters", () => {
 
     expect(filtered).toHaveLength(projectsFixture.length - 1);
     expect(filtered.every((project) => project.status !== "Deleted")).toBe(true);
-  });
-
-  it("searches road name and canonical contractor with case-insensitive substring semantics", () => {
-    const roadMatches = applyFilters(projectsFixture, { ...defaultFilters, search: "POST office" }, "2026-07-04");
-    const contractorMatches = applyFilters(projectsFixture, { ...defaultFilters, search: "ncc" }, "2026-07-04");
-
-    expect(roadMatches.map((project) => project.id).sort()).toEqual([
-      "post-office-road-m-e-2026-02-25",
-      "post-office-road-r-c-2025-02-01",
-    ]);
-    expect(contractorMatches.map((project) => project.id).sort()).toEqual([
-      "1st-pasta-lane-a-2024-12-01",
-      "khernagar-road-no-04-h-e-2025-01-01",
-    ]);
   });
 
   it("filters by exact ward", () => {

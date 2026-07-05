@@ -12,7 +12,7 @@ const contentSecurityPolicy = [
   scriptSrc,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://*.basemaps.cartocdn.com https://roads.mcgm.gov.in https://roads.mcgm.gov.in:3000",
-  "connect-src 'self'",
+  "connect-src 'self' https://photon.komoot.io",
   "font-src 'self' data:",
   "object-src 'none'",
   "base-uri 'self'",

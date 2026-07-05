@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import L from "leaflet";
 import { Marker, useMap } from "react-leaflet";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
 import type { DisruptionStatus, Project, RoadsGeoJson } from "@/lib/data/types";
 import { wardToSlug } from "@/lib/data/ward-slug";
+import { photonExtentToLeafletBounds, type PlaceTarget } from "@/lib/search/geocode";
 import {
   inferWardFromNearestRoads,
   pointToMultiLineStringDistanceMeters,
@@ -50,6 +51,8 @@ interface NearMeRoadsControlProps {
   projectById: Map<string, Project>;
   currentTodayIST: string;
   onProjectSelect: (projectId: string | null) => void;
+  placeTarget?: PlaceTarget | null;
+  onPlaceTargetDismiss?: () => void;
 }
 
 interface UserLocation {
@@ -57,7 +60,13 @@ interface UserLocation {
   lng: number;
 }
 
-interface NearbyRoad {
+interface ActivePoint extends UserLocation {
+  label: string;
+  markerLabel: string;
+  source: "geolocation" | "place";
+}
+
+export interface NearbyRoad {
   projectId: string;
   roadName: string;
   distanceMeters: number;
@@ -66,31 +75,112 @@ interface NearbyRoad {
   firstCoordinate: LonLat;
 }
 
+export interface NearbyPointResults {
+  nearbyRoads: NearbyRoad[];
+  inferredWard: string | null;
+}
+
 export default function NearMeRoadsControl({
   roadsData,
   projectById,
   currentTodayIST,
   onProjectSelect,
+  placeTarget = null,
+  onPlaceTargetDismiss,
 }: NearMeRoadsControlProps) {
   const map = useMap();
   const [isLocating, setIsLocating] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
+  const [activePoint, setActivePoint] = useState<ActivePoint | null>(null);
   const [nearbyRoads, setNearbyRoads] = useState<NearbyRoad[]>([]);
   const [inferredWard, setInferredWard] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const controlRef = useLeafletInteractionContainment<HTMLDivElement>();
   const panelRef = useLeafletInteractionContainment<HTMLElement>();
 
+  const clearResults = useCallback(() => {
+    setPanelOpen(false);
+    setActivePoint(null);
+    setNearbyRoads([]);
+    setInferredWard(null);
+  }, []);
+
+  const showResultsForPoint = useCallback(
+    ({
+      lat,
+      lng,
+      label,
+      markerLabel,
+      source,
+      extent,
+      zoom,
+    }: ActivePoint & { extent?: PlaceTarget["extent"]; zoom: number }) => {
+      const results = getNearestRoadResults({
+        point: [lng, lat],
+        roadsData,
+        projectById,
+        currentTodayIST,
+      });
+
+      setActivePoint({ lat, lng, label, markerLabel, source });
+      setNearbyRoads(results.nearbyRoads);
+      setInferredWard(results.inferredWard);
+      setPanelOpen(true);
+      setErrorMessage(null);
+
+      if (extent) {
+        map.fitBounds(photonExtentToLeafletBounds(extent), {
+          padding: [48, 48],
+          maxZoom: 16,
+        });
+      } else {
+        map.flyTo([lat, lng], zoom, { duration: 0.8 });
+      }
+    },
+    [currentTodayIST, map, projectById, roadsData]
+  );
+
+  useEffect(() => {
+    if (!placeTarget) {
+      setActivePoint((point) => {
+        if (point?.source !== "place") return point;
+        setPanelOpen(false);
+        setNearbyRoads([]);
+        setInferredWard(null);
+        return null;
+      });
+      return;
+    }
+
+    showResultsForPoint({
+      lat: placeTarget.lat,
+      lng: placeTarget.lng,
+      label: placeTarget.label,
+      markerLabel: placeTarget.label,
+      source: "place",
+      extent: placeTarget.extent,
+      zoom: 16,
+    });
+  }, [placeTarget, showResultsForPoint]);
+
+  const dismissResults = useCallback(() => {
+    const wasPlaceResult = activePoint?.source === "place";
+    clearResults();
+    if (wasPlaceResult) {
+      onPlaceTargetDismiss?.();
+    }
+  }, [activePoint?.source, clearResults, onPlaceTargetDismiss]);
+
   const locate = () => {
     if (isLocating) return;
 
+    if (placeTarget) {
+      onPlaceTargetDismiss?.();
+    }
+
     if (!("geolocation" in navigator)) {
       setErrorMessage("Couldn't get your location");
-      setPanelOpen(false);
-      setUserLocation(null);
-      setNearbyRoads([]);
-      setInferredWard(null);
+      clearResults();
       return;
     }
 
@@ -107,41 +197,23 @@ export default function NearMeRoadsControl({
 
           if (!isInsideGreaterMumbai(nextLocation)) {
             setErrorMessage("You appear to be outside Mumbai");
-            setPanelOpen(false);
-            setUserLocation(null);
-            setNearbyRoads([]);
-            setInferredWard(null);
+            clearResults();
             setIsLocating(false);
             return;
           }
 
-          const nextRoads = findNearestDisruptedRoads({
-            point: [nextLocation.lng, nextLocation.lat],
-            roadsData,
-            projectById,
-            currentTodayIST,
+          showResultsForPoint({
+            ...nextLocation,
+            label: "Near me",
+            markerLabel: "You are here",
+            source: "geolocation",
+            zoom: USER_ZOOM,
           });
-          const nextInferredWard = inferWardFromNearestRoads(
-            getWardInferenceRoads({
-              point: [nextLocation.lng, nextLocation.lat],
-              roadsData,
-              projectById,
-            })
-          );
-
-          setUserLocation(nextLocation);
-          setNearbyRoads(nextRoads);
-          setInferredWard(nextInferredWard);
-          setPanelOpen(true);
           setIsLocating(false);
-          map.flyTo([nextLocation.lat, nextLocation.lng], USER_ZOOM, { duration: 0.8 });
         },
         (error) => {
           setErrorMessage(getGeolocationErrorMessage(error));
-          setPanelOpen(false);
-          setUserLocation(null);
-          setNearbyRoads([]);
-          setInferredWard(null);
+          clearResults();
           setIsLocating(false);
         },
         {
@@ -152,10 +224,7 @@ export default function NearMeRoadsControl({
       );
     } catch {
       setErrorMessage("Couldn't get your location");
-      setPanelOpen(false);
-      setUserLocation(null);
-      setNearbyRoads([]);
-      setInferredWard(null);
+      clearResults();
       setIsLocating(false);
     }
   };
@@ -167,12 +236,12 @@ export default function NearMeRoadsControl({
 
   return (
     <>
-      {userLocation && (
+      {activePoint && (
         <Marker
-          position={[userLocation.lat, userLocation.lng]}
+          position={[activePoint.lat, activePoint.lng]}
           icon={youAreHereIcon}
-          title="You are here"
-          alt="You are here"
+          title={activePoint.markerLabel}
+          alt={activePoint.markerLabel}
         />
       )}
 
@@ -196,8 +265,8 @@ export default function NearMeRoadsControl({
         )}
       </div>
 
-      {panelOpen && userLocation && (
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1100] md:inset-auto md:bottom-16 md:right-3 md:w-80">
+      {panelOpen && activePoint && (
+        <div className="near-roads-overlay pointer-events-none absolute inset-x-3 bottom-3 z-[1100] md:inset-auto md:bottom-16 md:right-3 md:w-80">
           <section
             ref={panelRef}
             aria-label="Nearest road works"
@@ -205,7 +274,9 @@ export default function NearMeRoadsControl({
           >
             <div className="flex items-start justify-between gap-3 border-b border-border px-3 py-2.5">
               <div className="min-w-0">
-                <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-civic">Near me</div>
+                <div className="truncate text-[11px] font-bold uppercase tracking-[0.12em] text-civic">
+                  {activePoint.label}
+                </div>
                 <h2 className="truncate text-sm font-extrabold leading-tight text-text-primary">
                   Nearest road works
                 </h2>
@@ -213,7 +284,7 @@ export default function NearMeRoadsControl({
               <button
                 type="button"
                 aria-label="Close nearest roads"
-                onClick={() => setPanelOpen(false)}
+                onClick={dismissResults}
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-muted shadow-ledger transition-colors hover:text-text-primary"
               >
                 <CloseIcon />
@@ -273,6 +344,34 @@ export default function NearMeRoadsControl({
       )}
     </>
   );
+}
+
+export function getNearestRoadResults({
+  point,
+  roadsData,
+  projectById,
+  currentTodayIST,
+}: {
+  point: LonLat;
+  roadsData: RoadsGeoJson;
+  projectById: Map<string, Project>;
+  currentTodayIST: string;
+}): NearbyPointResults {
+  return {
+    nearbyRoads: findNearestDisruptedRoads({
+      point,
+      roadsData,
+      projectById,
+      currentTodayIST,
+    }),
+    inferredWard: inferWardFromNearestRoads(
+      getWardInferenceRoads({
+        point,
+        roadsData,
+        projectById,
+      })
+    ),
+  };
 }
 
 function getWardInferenceRoads({

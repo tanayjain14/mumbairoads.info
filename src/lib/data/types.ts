@@ -157,7 +157,6 @@ export interface ActiveTendersFile {
 
 /** UI owns this state; static-data filters and map/list components consume it. */
 export interface FilterState {
-  search: string;
   disruptions: DisruptionStatus[];
   ward: string | null;
   contractor: string | null;

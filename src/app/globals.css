@@ -262,6 +262,22 @@ summary,
   }
 }
 
+@media (min-width: 768px) {
+  .leaflet-container .leaflet-right,
+  .leaflet-container .near-roads-overlay {
+    transition: right 0.2s ease;
+  }
+
+  /* The expanded desktop side panel overlays the map's right edge. */
+  html:not(.side-panel-collapsed) .leaflet-container .leaflet-right {
+    right: calc(24rem + 2px);
+  }
+
+  html:not(.side-panel-collapsed) .leaflet-container .near-roads-overlay {
+    right: calc(24rem + 2px + 0.75rem);
+  }
+}
+
 @media (max-width: 640px) {
   .roads-loaded-control.leaflet-bottom {
     top: 4rem;

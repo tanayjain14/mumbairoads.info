@@ -52,7 +52,18 @@ fi
 
 git add -- "${DATA_OUTPUTS[@]}"
 git commit -m "chore(data): refresh $(date +%F) [local cron]"
-git push origin main
+for attempt in 1 2 3; do
+  if git push origin main; then
+    break
+  fi
+
+  if [[ "$attempt" -eq 3 ]]; then
+    false
+  fi
+
+  echo "push failed; retrying in 30s (attempt $attempt/3)"
+  sleep 30
+done
 npx --no-install vercel --prod --yes
 
 echo "refresh + deploy complete: $(date)"

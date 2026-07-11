@@ -4,7 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import InfoTip from "@/components/InfoTip";
-import { bmcCompletionEvidenceLabels, DAYS_OVERDUE_CAVEAT } from "@/lib/data/derive";
+import {
+  bmcCompletionEvidenceLabels,
+  bmcConflictingEvidenceLabels,
+  hasBmcDateConflict,
+  DAYS_OVERDUE_CAVEAT,
+} from "@/lib/data/derive";
 import { wardOffice } from "@/lib/data/ward-offices";
 import { wardToSlug } from "@/lib/data/ward-slug";
 import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline, Tender } from "@/lib/data/types";
@@ -21,7 +26,9 @@ interface RoadDetailPanelProps {
   linkedTenders: Tender[];
   disruptionStatus: DisruptionStatus;
   daysOverdue: number;
+  currentTodayIST: string;
   onClose: () => void;
+  notInFilterView?: boolean;
 }
 
 function getDisruptionBadge(status: DisruptionStatus) {
@@ -52,13 +59,17 @@ export default function RoadDetailPanel({
   linkedTenders,
   disruptionStatus,
   daysOverdue,
+  currentTodayIST,
   onClose,
+  notInFilterView = false,
 }: RoadDetailPanelProps) {
   const badge = getDisruptionBadge(disruptionStatus);
   const office = wardOffice(project.ward);
   const hasInconsistentDates = hasInconsistentBmcDateRange(project.startDate, project.endDate);
   const contractorGuaranteeEndYear = getContractorGuaranteeEndYear(project);
-  const completionEvidence = bmcCompletionEvidenceLabels(project);
+  const completionEvidence = bmcCompletionEvidenceLabels(project, currentTodayIST);
+  const conflictingEvidence = bmcConflictingEvidenceLabels(project, currentTodayIST);
+  const dateConflict = hasBmcDateConflict(project, currentTodayIST);
   const wardValue = project.ward ? (
     <Link
       href={`/ward/${wardToSlug(project.ward)}`}
@@ -85,6 +96,11 @@ export default function RoadDetailPanel({
           </div>
           {project.zone && (
             <div className="text-text-muted text-xs mt-1">{project.zone}</div>
+          )}
+          {notInFilterView && (
+            <div className="mt-2 inline-flex items-center gap-1.5 border border-border-muted bg-paper px-2 py-1 text-[11px] font-medium text-text-muted">
+              Not in current filter view
+            </div>
           )}
         </div>
         <button
@@ -117,7 +133,18 @@ export default function RoadDetailPanel({
             </div>
             <DetailRow label="BMC Status" value={project.status} />
             <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />
-            <DetailRow label="Start Date" value={<BmcDateText date={project.startDate} />} />
+            <DetailRow
+              label="Start Date"
+              value={
+                <span className="inline-flex items-center gap-1">
+                  <BmcDateText date={project.startDate} />
+                  <InfoTip term="Start date">
+                    BMC records the currently scheduled work window and reschedules it in place, so work may have
+                    begun before this date. It is not a record of when work actually started.
+                  </InfoTip>
+                </span>
+              }
+            />
             <DetailRow
               label="Expected End"
               value={
@@ -131,6 +158,22 @@ export default function RoadDetailPanel({
               <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
                 BMC&apos;s records report this road finished ({formatEvidenceList(completionEvidence)}) while its status
                 remains In Progress past the end date. It is counted separately from overdue roads.
+              </div>
+            )}
+            {disruptionStatus === "overdue" && conflictingEvidence.length > 0 && (
+              <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
+                BMC&apos;s records also carry {formatEvidenceList(conflictingEvidence)} for this road, but its own
+                progress data does not corroborate completion, so it stays counted as overdue. BMC photos are
+                bulk-uploaded and appear on unfinished roads too.
+              </div>
+            )}
+            {dateConflict && (
+              <div className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
+                BMC&apos;s dates for this road contradict its status: scheduled to start{" "}
+                <BmcDateText date={project.startDate} /> yet listed &quot;{project.status}&quot;.{" "}
+                {project.status === "Completed"
+                  ? "It is shown on the map but excluded from statistics and contractor totals."
+                  : "It still counts as active disruption."}
               </div>
             )}
           </div>

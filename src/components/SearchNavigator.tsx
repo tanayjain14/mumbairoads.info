@@ -223,6 +223,10 @@ export default function SearchNavigator({
   );
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    // Ignore keydowns that belong to an in-flight IME composition, so committing
+    // a candidate with Enter (or arrowing within it) does not move or pick options.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+
     if (event.key === "ArrowDown") {
       event.preventDefault();
       if (!hasQuery || optionGroups.all.length === 0) return;

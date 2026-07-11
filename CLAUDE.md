@@ -2,6 +2,8 @@
 
 Public dashboard of Mumbai road projects. The app shows which BMC road projects exist, where matched road geometry is available, which contractors are responsible, and whether active work is late.
 
+`decisions.md` at the repo root is the decision register. Read it before any review, audit, or refactor — entries there are deliberate choices, and a finding that contradicts one must engage its recorded rationale (with data) rather than report the behavior as an oversight. Record new deliberate decisions there when they are made.
+
 Live site: https://mumbairoadsmonitor.vercel.app
 
 ## Tech Stack
@@ -138,7 +140,7 @@ Road geometry:
 | Color | Status | Meaning |
 | --- | --- | --- |
 | Red | `overdue` | `In Progress` and past expected end date |
-| Blue | `awaiting_closeout` | `In Progress`, past expected end date, and BMC completion evidence: PQC 100%, a PQC completion date, or a completion photo; display: `Awaiting closeout` |
+| Blue | `awaiting_closeout` | `In Progress`, past expected end date, and PQC 100% or a past `pqcCompletedOn` corroborated by PQC ≥95/unreported (decisions.md D-11); display: `Awaiting closeout` |
 | Orange | `neglected` | Display: `Not Started`; internal key remains `neglected` |
 | Green | `active` | `In Progress` and not past expected end date |
 | Cyan | `completed` | `Completed` |

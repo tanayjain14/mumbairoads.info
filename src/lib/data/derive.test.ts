@@ -1,5 +1,9 @@
 import { describe, expect, it, afterEach, vi } from "vitest";
 import {
+  bmcCompletionEvidenceLabels,
+  bmcConflictingEvidenceLabels,
+  hasBmcDateConflict,
+  isQuarantinedFromStats,
   daysOverdue,
   deriveDisruption,
   istDateOfInstant,
@@ -69,18 +73,19 @@ describe("deriveDisruption", () => {
     expect(daysOverdue(project, "2026-07-04")).toBe(0);
   });
 
-  it("marks past-end In Progress roads with a PQC completion date as awaiting closeout", () => {
+  it("keeps past-end In Progress roads with only a PQC completion date as overdue", () => {
     const project = projectWith({
       status: "In Progress",
       endDate: "2026-07-01",
       timeline: inProgressTimeline(75, "2026-07-02"),
     });
 
-    expect(deriveDisruption(project, "2026-07-04")).toBe("awaiting_closeout");
-    expect(daysOverdue(project, "2026-07-04")).toBe(0);
+    expect(deriveDisruption(project, "2026-07-04")).toBe("overdue");
+    expect(daysOverdue(project, "2026-07-04")).toBe(3);
+    expect(bmcConflictingEvidenceLabels(project, "2026-07-04")).toEqual(["a PQC completion date"]);
   });
 
-  it("marks past-end In Progress roads with a BMC completion photo as awaiting closeout", () => {
+  it("keeps past-end In Progress roads with only a BMC completion photo as overdue", () => {
     const project = projectWith({
       status: "In Progress",
       endDate: "2026-07-01",
@@ -88,8 +93,50 @@ describe("deriveDisruption", () => {
       timeline: inProgressTimeline(75),
     });
 
-    expect(deriveDisruption(project, "2026-07-04")).toBe("awaiting_closeout");
-    expect(daysOverdue(project, "2026-07-04")).toBe(0);
+    expect(deriveDisruption(project, "2026-07-04")).toBe("overdue");
+    expect(daysOverdue(project, "2026-07-04")).toBe(3);
+    expect(bmcConflictingEvidenceLabels(project, "2026-07-04")).toEqual(["a completion photo"]);
+  });
+
+  it("accepts a past PQC completion date corroborated by near-complete or absent progress", () => {
+    const corroborated = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      timeline: inProgressTimeline(96, "2026-07-02"),
+    });
+    const noPqcData = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      timeline: inProgressTimeline(null, "2026-07-02"),
+    });
+
+    expect(deriveDisruption(corroborated, "2026-07-04")).toBe("awaiting_closeout");
+    expect(deriveDisruption(noPqcData, "2026-07-04")).toBe("awaiting_closeout");
+    expect(bmcCompletionEvidenceLabels(corroborated, "2026-07-04")).toEqual([
+      "recorded PQC completion date",
+    ]);
+  });
+
+  it("rejects a future PQC completion date as completion evidence", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      timeline: inProgressTimeline(null, "2026-08-15"),
+    });
+
+    expect(deriveDisruption(project, "2026-07-04")).toBe("overdue");
+    expect(bmcConflictingEvidenceLabels(project, "2026-07-04")).toEqual(["a PQC completion date"]);
+  });
+
+  it("reports no conflicting evidence once PQC is 100", () => {
+    const project = projectWith({
+      status: "In Progress",
+      endDate: "2026-07-01",
+      imagePath: "LocationCompletedRoads/finished.jpg",
+      timeline: inProgressTimeline(100),
+    });
+
+    expect(bmcConflictingEvidenceLabels(project, "2026-07-04")).toEqual([]);
   });
 
   it("keeps past-end In Progress roads with PQC below 100 or missing as overdue", () => {
@@ -182,7 +229,7 @@ describe("missedMonsoonDeadline", () => {
     expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(false);
   });
 
-  it("does not mark photo-only completed roads as missed monsoon delay", () => {
+  it("marks photo-only roads as missed monsoon delay since photos are not evidence", () => {
     const project = projectWith({
       status: "In Progress",
       endDate: "2026-05-31",
@@ -190,7 +237,7 @@ describe("missedMonsoonDeadline", () => {
       timeline: inProgressTimeline(75),
     });
 
-    expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(false);
+    expect(missedMonsoonDeadline(project, "2026-06-01")).toBe(true);
   });
 
   it("marks equivalent PQC-below-100 roads as missed monsoon delay", () => {
@@ -225,5 +272,33 @@ describe("istDateOfInstant", () => {
 
   it("throws for invalid instants", () => {
     expect(() => istDateOfInstant("not-a-date")).toThrow("Invalid ISO instant");
+  });
+});
+
+describe("hasBmcDateConflict", () => {
+  it("flags physical-work statuses with future start dates", () => {
+    const completed = projectWith({ status: "Completed", startDate: "2026-10-01", endDate: "2027-05-31" });
+    const inProgress = projectWith({ status: "In Progress", startDate: "2026-10-01", endDate: "2027-05-31" });
+    const notStarted = projectWith({ status: "Not Started", startDate: "2026-10-01", endDate: "2027-05-31" });
+
+    expect(hasBmcDateConflict(completed, "2026-07-11")).toBe(true);
+    expect(hasBmcDateConflict(inProgress, "2026-07-11")).toBe(true);
+    expect(hasBmcDateConflict(notStarted, "2026-07-11")).toBe(false);
+  });
+
+  it("flags start dates after end dates regardless of status", () => {
+    const project = projectWith({ status: "Completed", startDate: "2026-11-01", endDate: "2026-05-30" });
+
+    expect(hasBmcDateConflict(project, "2026-07-11")).toBe(true);
+  });
+
+  it("quarantines only Completed conflicted records from stats", () => {
+    const completed = projectWith({ status: "Completed", startDate: "2026-10-01", endDate: "2027-05-31" });
+    const inProgress = projectWith({ status: "In Progress", startDate: "2026-10-01", endDate: "2027-05-31" });
+    const consistent = projectWith({ status: "Completed", startDate: "2026-01-01", endDate: "2026-06-30" });
+
+    expect(isQuarantinedFromStats(completed, "2026-07-11")).toBe(true);
+    expect(isQuarantinedFromStats(inProgress, "2026-07-11")).toBe(false);
+    expect(isQuarantinedFromStats(consistent, "2026-07-11")).toBe(false);
   });
 });

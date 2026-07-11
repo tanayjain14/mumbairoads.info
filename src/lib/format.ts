@@ -14,6 +14,22 @@ export function formatTimestampIST(timestamp: string | undefined): string {
   }).format(date)} IST`;
 }
 
+const istDateFormatter = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+
+export function formatDateIST(timestamp: string | null | undefined): string | null {
+  if (!timestamp) return null;
+
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return null;
+
+  return istDateFormatter.format(date);
+}
+
 export function formatCurrency(amount: number): string {
   if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr`;
   if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} L`;

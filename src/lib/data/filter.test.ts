@@ -152,7 +152,7 @@ describe("applyFilters", () => {
     expect(filtered.map((project) => project.id)).toEqual(["missed-monsoon"]);
   });
 
-  it("does not include photo-only finished roads in the missed monsoon filter", () => {
+  it("includes photo-only roads in the missed monsoon filter", () => {
     const photoOnlyCloseout = {
       ...projectsFixture[0],
       id: "photo-only-closeout-monsoon",
@@ -182,6 +182,6 @@ describe("applyFilters", () => {
       "2026-06-01"
     );
 
-    expect(filtered.map((project) => project.id)).toEqual(["missed-monsoon"]);
+    expect(filtered.map((project) => project.id)).toEqual(["photo-only-closeout-monsoon", "missed-monsoon"]);
   });
 });

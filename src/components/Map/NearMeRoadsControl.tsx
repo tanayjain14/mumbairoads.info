@@ -22,12 +22,28 @@ const LOCATE_TIMEOUT_MS = 10_000;
 const USER_ZOOM = 15;
 const ROAD_ZOOM = 16;
 
+// Fast pre-rejection box; the polygon below carries the real jurisdiction edge.
 const GREATER_MUMBAI_BBOX = {
-  minLng: 72.7,
-  maxLng: 73.2,
-  minLat: 18.8,
-  maxLat: 19.4,
+  minLng: 72.76,
+  maxLng: 72.98,
+  minLat: 18.88,
+  maxLat: 19.28,
 };
+
+// Coarse Greater Mumbai (BMC) outline as [lng, lat] vertices: Mumbai island plus
+// Salsette west of Thane Creek, north edge at Dahisar/Mulund. The eastern edge
+// follows the creek so Mulund (72.95) is inside but Vashi/Thane across the water
+// are not; calibrated so every road coordinate in roads.geojson falls inside.
+const GREATER_MUMBAI_POLYGON: LonLat[] = [
+  [72.76, 18.88],
+  [72.76, 19.28],
+  [72.9, 19.28],
+  [72.9, 19.23],
+  [72.98, 19.2],
+  [72.98, 19.0],
+  [72.9, 18.95],
+  [72.9, 18.88],
+];
 
 const DISRUPTED_STATUSES = new Set<DisruptionStatus>(["overdue", "active"]);
 
@@ -478,13 +494,32 @@ function getFirstCoordinate(coordinates: number[][][]): LonLat | null {
   return null;
 }
 
-function isInsideGreaterMumbai(location: UserLocation): boolean {
-  return (
-    location.lng >= GREATER_MUMBAI_BBOX.minLng &&
-    location.lng <= GREATER_MUMBAI_BBOX.maxLng &&
-    location.lat >= GREATER_MUMBAI_BBOX.minLat &&
-    location.lat <= GREATER_MUMBAI_BBOX.maxLat
-  );
+export function isInsideGreaterMumbai(location: UserLocation): boolean {
+  if (
+    location.lng < GREATER_MUMBAI_BBOX.minLng ||
+    location.lng > GREATER_MUMBAI_BBOX.maxLng ||
+    location.lat < GREATER_MUMBAI_BBOX.minLat ||
+    location.lat > GREATER_MUMBAI_BBOX.maxLat
+  ) {
+    return false;
+  }
+
+  return pointInPolygon(location, GREATER_MUMBAI_POLYGON);
+}
+
+function pointInPolygon({ lng, lat }: UserLocation, polygon: LonLat[]): boolean {
+  let inside = false;
+
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [xi, yi] = polygon[i];
+    const [xj, yj] = polygon[j];
+    const straddlesLat = yi > lat !== yj > lat;
+    if (straddlesLat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+
+  return inside;
 }
 
 function getGeolocationErrorMessage(error: GeolocationPositionError): string {

@@ -94,8 +94,9 @@ export default function MonsoonReportPage() {
               {context.headline}
             </h1>
             <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
-              Roads whose BMC records show completion evidence — final concrete (PQC) reported 100%, a recorded PQC
-              completion date, or a completion photo on file — are not counted. This is a live count — roads leave it
+              Roads whose BMC records report the final concrete (PQC) at 100%, or a past recorded PQC completion date
+              consistent with near-complete progress, are not counted. A completion photo alone no longer exempts a
+              road — BMC bulk-uploads photos onto unfinished roads too. This is a live count — roads leave it
               as BMC records completion. It is not a historical tally of every road that missed the deadline.
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-text-secondary">{context.summary}</p>
@@ -203,7 +204,7 @@ function getMonsoonReportContext(): MonsoonReportContext {
     .filter((project) =>
       hasMonsoonArrived
         ? missedMonsoonDeadline(project, currentTodayIST)
-        : isDueBeforeMonsoon(project, deadline)
+        : isDueBeforeMonsoon(project, deadline, currentTodayIST)
     )
     .map((project) => ({
       ...project,
@@ -233,10 +234,11 @@ function getMonsoonReportContext(): MonsoonReportContext {
 function isDueBeforeMonsoon(
   project: Pick<Project, "status" | "endDate" | "imagePath" | "timeline">,
   deadline: string,
+  currentTodayIST: string,
 ): boolean {
   return (
     project.status === "In Progress" &&
-    !hasBmcCompletionEvidence(project) &&
+    !hasBmcCompletionEvidence(project, currentTodayIST) &&
     project.endDate !== null &&
     project.endDate <= deadline
   );

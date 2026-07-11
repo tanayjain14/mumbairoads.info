@@ -61,32 +61,31 @@ describe("MonsoonReportPage", () => {
     });
   });
 
-  it("frames the report as BMC-listed In Progress records and excludes photo-only closeout roads", () => {
+  it("frames the report as BMC-listed In Progress records and counts photo-only roads as missed", () => {
     render(<MonsoonReportPage />);
 
     expect(
       screen.getByRole("heading", {
-        name: "1 roads past the pre-monsoon deadline with no completion evidence in BMC's records",
+        name: "2 roads past the pre-monsoon deadline with no completion evidence in BMC's records",
       })
     ).toBeInTheDocument();
     expect(screen.getByText(/BMC's records do not yet show completion evidence/)).toBeInTheDocument();
-    expect(screen.getByText(/final concrete \(PQC\) reported 100%/)).toBeInTheDocument();
-    expect(screen.getByText(/recorded PQC completion date/)).toBeInTheDocument();
-    expect(screen.getByText(/completion photo on file/)).toBeInTheDocument();
+    expect(screen.getByText(/final concrete \(PQC\) at 100%/)).toBeInTheDocument();
+    expect(screen.getByText(/no longer exempts a road/)).toBeInTheDocument();
     expect(screen.getByText(/This is a live count/)).toHaveTextContent(
       "It is not a historical tally of every road that missed the deadline."
     );
-    expect(screen.getByText("Past deadline").parentElement).toHaveTextContent("1");
+    expect(screen.getByText("Past deadline").parentElement).toHaveTextContent("2");
     expect(screen.getByRole("heading", { name: "Roads BMC lists In Progress" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Missed Road" })).toBeInTheDocument();
-    expect(screen.queryByText("Photo-only Closeout Road")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Photo-only Closeout Road" })).toBeInTheDocument();
   });
 
   it("uses BMC-listed wording in metadata", () => {
     const metadata = generateMetadata();
 
     expect(metadata.description).toContain(
-      "1 roads past the 31 May 2026 pre-monsoon deadline with no completion evidence in BMC's records"
+      "2 roads past the 31 May 2026 pre-monsoon deadline with no completion evidence in BMC's records"
     );
   });
 

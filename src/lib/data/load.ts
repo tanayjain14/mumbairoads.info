@@ -38,8 +38,9 @@ export async function loadDashboardData(init?: RequestInit): Promise<{
   meta: Meta;
   tenders: Tender[];
   activeTenders: ActiveTender[];
+  activeTendersScrapedAt: string | null;
 }> {
-  const [projects, meta, tenders, activeTenders] = await Promise.all([
+  const [projects, meta, tenders, activeTendersResult] = await Promise.all([
     fetchJson<Project[]>("/data/projects.json", init),
     fetchJson<Meta>("/data/meta.json", init),
     loadOptionalTenders(init),
@@ -50,7 +51,8 @@ export async function loadDashboardData(init?: RequestInit): Promise<{
     projects,
     meta,
     tenders,
-    activeTenders,
+    activeTenders: activeTendersResult.tenders,
+    activeTendersScrapedAt: activeTendersResult.scrapedAt,
   };
 }
 
@@ -74,14 +76,16 @@ async function loadOptionalTenders(init?: RequestInit): Promise<Tender[]> {
   }
 }
 
-async function loadOptionalActiveTenders(init?: RequestInit): Promise<ActiveTender[]> {
+async function loadOptionalActiveTenders(
+  init?: RequestInit
+): Promise<{ tenders: ActiveTender[]; scrapedAt: string | null }> {
   try {
     const tendersFile = await fetchJson<ActiveTendersFile>("/data/tenders-active.json", init);
-    return tendersFile.tenders;
+    return { tenders: tendersFile.tenders, scrapedAt: tendersFile.scrapedAt };
   } catch (cause) {
     if (isAbortError(cause)) throw cause;
 
     console.warn("Active tender data could not be loaded; continuing without open tenders.", cause);
-    return [];
+    return { tenders: [], scrapedAt: null };
   }
 }

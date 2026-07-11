@@ -70,6 +70,7 @@ describe("loadDashboardData", () => {
       meta: { scrapedAt: "2026-07-04T00:00:00.000Z" },
       tenders: [],
       activeTenders: [],
+      activeTendersScrapedAt: null,
     });
     expect(warn).toHaveBeenCalledWith(
       "Tender data could not be loaded; continuing without tenders.",
@@ -79,6 +80,30 @@ describe("loadDashboardData", () => {
       "Active tender data could not be loaded; continuing without open tenders.",
       expect.objectContaining({ name: "DataLoadError", status: 404 }),
     );
+  });
+
+  it("preserves activeTendersScrapedAt from tenders-active.json", async () => {
+    globalThis.fetch = vi.fn((path) => {
+      switch (path) {
+        case "/data/projects.json":
+          return Promise.resolve(jsonResponse([{ id: "project-1" }]));
+        case "/data/meta.json":
+          return Promise.resolve(jsonResponse({ scrapedAt: "2026-07-04T00:00:00.000Z" }));
+        case "/data/tenders.json":
+          return Promise.resolve(jsonResponse({ tenders: [] }));
+        case "/data/tenders-active.json":
+          return Promise.resolve(
+            jsonResponse({ scrapedAt: "2026-07-06T07:41:54.298Z", tenders: [{ tenderId: "t-1" }] }),
+          );
+        default:
+          throw new Error(`Unexpected fetch path: ${String(path)}`);
+      }
+    }) as typeof fetch;
+
+    await expect(loadDashboardData()).resolves.toMatchObject({
+      activeTenders: [{ tenderId: "t-1" }],
+      activeTendersScrapedAt: "2026-07-06T07:41:54.298Z",
+    });
   });
 
   it("rejects when projects.json is missing", async () => {

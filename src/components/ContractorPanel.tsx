@@ -3,7 +3,7 @@
 import type { ContractorDossier } from "@/lib/data/types";
 import InfoTip from "@/components/InfoTip";
 
-export type ContractorSort = "overdue" | "onTimeRate" | "projects" | "volume";
+export type ContractorSort = "overdue" | "overdueShare" | "projects" | "volume";
 
 interface ContractorPanelProps {
   panelId: string;
@@ -40,7 +40,7 @@ export default function ContractorPanel({
             className="select-control min-h-11 border border-border bg-surface-elevated text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
           >
             <option value="overdue">Sort: Overdue</option>
-            <option value="onTimeRate">Sort: On-time rate</option>
+            <option value="overdueShare">Sort: Overdue share</option>
             <option value="projects">Sort: Projects</option>
             <option value="volume">Sort: Volume</option>
           </select>
@@ -93,9 +93,11 @@ export default function ContractorPanel({
                   <div className="flex items-center justify-end gap-1 text-xs text-text-muted">
                     <span>{headlineMetric.sublabel}</span>
                     {headlineMetric.showInfoTip && (
-                      <InfoTip term="On-time rate">
-                        Of this contractor&apos;s roads that were due (completed + overdue), the share delivered without
-                        going past BMC&apos;s end date. Roads not yet due, not started, or awaiting closeout are not counted.
+                      <InfoTip term="Overdue share">
+                        Of this contractor&apos;s roads that were due (completed + overdue), the share currently past
+                        BMC&apos;s end date without being reported complete. BMC publishes no completion dates, so this
+                        measures today&apos;s backlog, not whether finished roads were delivered on time. Roads not yet
+                        due, not started, or awaiting closeout are not counted.
                         Status filters on the dashboard don&apos;t change these figures; ward and contractor filters do.
                       </InfoTip>
                     )}
@@ -203,11 +205,11 @@ function getHeadlineMetric(contractor: ContractorDossier, contractorSort: Contra
         tone: contractor.overdue_projects > 0 ? "text-accent-red" : "text-text-muted",
         showInfoTip: false,
       };
-    case "onTimeRate":
+    case "overdueShare":
       return {
-        value: formatOnTimeRate(contractor.on_time_rate),
-        sublabel: "on-time rate",
-        tone: onTimeRateTone(contractor.on_time_rate),
+        value: formatOverdueShare(contractor.overdue_share),
+        sublabel: "currently overdue",
+        tone: overdueShareTone(contractor.overdue_share),
         showInfoTip: true,
       };
     case "projects":
@@ -227,13 +229,13 @@ function getHeadlineMetric(contractor: ContractorDossier, contractorSort: Contra
   }
 }
 
-function formatOnTimeRate(rate: number | null): string {
-  return rate === null ? "\u2014" : `${rate}%`;
+function formatOverdueShare(share: number | null): string {
+  return share === null ? "\u2014" : `${share}%`;
 }
 
-function onTimeRateTone(rate: number | null): string {
-  if (rate === null) return "text-text-muted";
-  if (rate < 60) return "text-accent-red";
-  if (rate < 85) return "text-accent-orange";
+function overdueShareTone(share: number | null): string {
+  if (share === null) return "text-text-muted";
+  if (share > 40) return "text-accent-red";
+  if (share > 15) return "text-accent-orange";
   return "text-accent-green";
 }

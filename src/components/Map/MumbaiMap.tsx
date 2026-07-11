@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, memo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, memo } from "react";
 import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
 import type { Feature, Geometry, GeoJsonObject, Position } from "geojson";
 import L from "leaflet";
@@ -12,6 +12,7 @@ import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeo
 import { formatBmcDate } from "@/lib/format";
 import type { PlaceTarget } from "@/lib/search/geocode";
 import NearMeRoadsControl from "./NearMeRoadsControl";
+import { isRoadFeatureVisible } from "./roadVisibility";
 import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "./statusLabels";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 
@@ -91,12 +92,17 @@ function RoadsLayer({
   const lastFittedProjectIdRef = useRef<string | null>(null);
   const errorControlRef = useLeafletInteractionContainment<HTMLDivElement>();
   const roadsLoadedControlRef = useLeafletInteractionContainment<HTMLDivElement>();
+  const loadControllerRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
+  const loadRoads = useCallback(() => {
+    loadControllerRef.current?.abort();
     const controller = new AbortController();
+    loadControllerRef.current = controller;
+    setError(null);
 
     loadRoadsGeoJson({ signal: controller.signal })
       .then((data) => {
+        if (controller.signal.aborted) return;
         setRoadsData(data);
         setError(null);
         setDataVersion((version) => version + 1);
@@ -105,9 +111,20 @@ function RoadsLayer({
         if (err.name === "AbortError") return;
         setError(err instanceof Error ? err.message : "Failed to load road geometry");
       });
-
-    return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    loadRoads();
+    return () => loadControllerRef.current?.abort();
+  }, [loadRoads]);
+
+  // One automatic re-attempt whenever the browser regains connectivity mid-error.
+  useEffect(() => {
+    if (!error) return;
+    const handleOnline = () => loadRoads();
+    window.addEventListener("online", handleOnline);
+    return () => window.removeEventListener("online", handleOnline);
+  }, [error, loadRoads]);
 
   const visibleProjectIds = useMemo(() => {
     return new Set(applyFilters(projects, filters, currentTodayIST).map((project) => project.id));
@@ -120,13 +137,16 @@ function RoadsLayer({
 
     return {
       ...roadsData,
-      features: roadsData.features.filter((feature) => {
-        const projectId = feature.properties.projectId;
-        if (projectId) return visibleProjectIds.has(projectId);
-        return !hasActiveFilters;
-      }),
+      features: roadsData.features.filter((feature) =>
+        isRoadFeatureVisible({
+          projectId: feature.properties.projectId,
+          selectedProjectId,
+          visibleProjectIds,
+          hasActiveFilters,
+        })
+      ),
     };
-  }, [roadsData, visibleProjectIds, hasActiveFilters]);
+  }, [roadsData, visibleProjectIds, hasActiveFilters, selectedProjectId]);
 
   const filterKey = useMemo(
     () =>
@@ -241,7 +261,14 @@ function RoadsLayer({
     return (
       <div ref={errorControlRef} className="leaflet-top leaflet-left mt-20 ml-3">
         <div className="leaflet-control map-control-card px-3 py-2 text-xs font-semibold text-accent-red">
-          {error}
+          <div>{error}</div>
+          <button
+            type="button"
+            onClick={loadRoads}
+            className="pressable mt-2 border border-border bg-surface px-2 py-1 text-xs font-semibold text-text-primary transition-colors hover:bg-paper"
+          >
+            Try again
+          </button>
         </div>
       </div>
     );

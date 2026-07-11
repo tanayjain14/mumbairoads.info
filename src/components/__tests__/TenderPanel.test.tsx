@@ -1,7 +1,11 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import TenderPanel from "../TenderPanel";
+import { render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import TenderPanel, { activeTenderClosingStatus, parseIstClosingTimestamp } from "../TenderPanel";
 import type { ActiveTender } from "@/lib/data/types";
+
+// Pinned to a moment before every mockTenders closing date so the shared fixtures
+// all read as open; individual tests override the fixtures to exercise closed rows.
+const NOW_MS = Date.parse("2026-07-01T00:00:00+05:30");
 
 const mockTenders: ActiveTender[] = [
   {
@@ -48,7 +52,33 @@ const mockTenders: ActiveTender[] = [
   },
 ];
 
+function makeTender(overrides: Partial<ActiveTender> = {}): ActiveTender {
+  return {
+    refNo: "AC-900",
+    tenderId: "2026_MCGM_9000000_1",
+    title: "Sample road works tender",
+    workDescription: "Sample road works tender",
+    category: "Civil Works - Roads",
+    estValueRupees: 10000000,
+    emdRupees: 100000,
+    ePublishedDate: "01-Jun-2026 11:00 AM",
+    closingDate: "20-Aug-2026 04:00 PM",
+    openingDate: "22-Aug-2026 04:00 PM",
+    orgChain: "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+    wardHint: null,
+    ...overrides,
+  };
+}
+
 describe("TenderPanel", () => {
+  beforeEach(() => {
+    vi.spyOn(Date, "now").mockReturnValue(NOW_MS);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("renders an empty state when no active tenders are passed", () => {
     render(<TenderPanel tenders={[]} />);
 
@@ -98,5 +128,91 @@ describe("TenderPanel", () => {
     const unavailableValueRow = screen.getByText("AC-215").closest("article");
     expect(unavailableValueRow).toHaveTextContent("-");
     expect(unavailableValueRow).toHaveTextContent("Listed value");
+  });
+
+  it("excludes a closed tender from the open count and labels it Closed", () => {
+    render(
+      <TenderPanel
+        tenders={[
+          makeTender({ tenderId: "open-1", title: "Open tender", closingDate: "20-Aug-2026 04:00 PM" }),
+          makeTender({ tenderId: "closed-1", title: "Closed tender", closingDate: "25-Jun-2026 04:00 PM" }),
+        ]}
+      />,
+    );
+
+    const openBox = screen.getByText("Open").parentElement;
+    expect(within(openBox as HTMLElement).getByText("1")).toBeInTheDocument();
+
+    const closedRow = screen.getByText("Closed tender").closest("article") as HTMLElement;
+    expect(within(closedRow).getByText("Closed")).toBeInTheDocument();
+    expect(closedRow.className).toContain("opacity-60");
+
+    const openRow = screen.getByText("Open tender").closest("article") as HTMLElement;
+    expect(within(openRow).queryByText("Closed")).not.toBeInTheDocument();
+    expect(openRow.className).not.toContain("opacity-60");
+  });
+
+  it("counts a tender whose closing date is still in the future as open", () => {
+    render(
+      <TenderPanel tenders={[makeTender({ tenderId: "future-1", closingDate: "20-Aug-2026 04:00 PM" })]} />,
+    );
+
+    const openBox = screen.getByText("Open").parentElement;
+    expect(within(openBox as HTMLElement).getByText("1")).toBeInTheDocument();
+    expect(screen.queryByText("Closed")).not.toBeInTheDocument();
+  });
+
+  it("tolerates an unparseable closing date, keeping the tender open and unlabeled", () => {
+    render(
+      <TenderPanel
+        tenders={[makeTender({ tenderId: "bad-date", title: "Unparseable tender", closingDate: "To be announced" })]}
+      />,
+    );
+
+    const openBox = screen.getByText("Open").parentElement;
+    expect(within(openBox as HTMLElement).getByText("1")).toBeInTheDocument();
+
+    const row = screen.getByText("Unparseable tender").closest("article") as HTMLElement;
+    expect(within(row).queryByText("Closed")).not.toBeInTheDocument();
+    expect(row.className).not.toContain("opacity-60");
+  });
+
+  it("renders a scrapedAt caption formatted as an IST date", () => {
+    render(<TenderPanel tenders={mockTenders} scrapedAt="2026-07-06T07:41:54.298Z" />);
+
+    expect(screen.getByText("Tender list as of 6 Jul 2026")).toBeInTheDocument();
+  });
+
+  it("omits the scrapedAt caption when no scrapedAt is provided", () => {
+    render(<TenderPanel tenders={mockTenders} />);
+
+    expect(screen.queryByText(/Tender list as of/)).not.toBeInTheDocument();
+  });
+});
+
+describe("parseIstClosingTimestamp", () => {
+  it("parses an IST civil closing date to the correct UTC instant", () => {
+    // 06-Jul-2026 04:00 PM IST == 10:30 UTC.
+    expect(parseIstClosingTimestamp("06-Jul-2026 04:00 PM")).toBe(Date.parse("2026-07-06T16:00:00+05:30"));
+  });
+
+  it("handles the 12 AM / 12 PM meridiem edge cases", () => {
+    expect(parseIstClosingTimestamp("06-Jul-2026 12:00 AM")).toBe(Date.parse("2026-07-06T00:00:00+05:30"));
+    expect(parseIstClosingTimestamp("06-Jul-2026 12:00 PM")).toBe(Date.parse("2026-07-06T12:00:00+05:30"));
+  });
+
+  it("returns null for unrecognized formats and month names", () => {
+    expect(parseIstClosingTimestamp("To be announced")).toBeNull();
+    expect(parseIstClosingTimestamp("06-Xyz-2026 04:00 PM")).toBeNull();
+    expect(parseIstClosingTimestamp("2026-07-06 16:00")).toBeNull();
+  });
+});
+
+describe("activeTenderClosingStatus", () => {
+  it("classifies open, closed, and unknown closing dates", () => {
+    const now = Date.parse("2026-07-11T12:00:00+05:30");
+    expect(activeTenderClosingStatus("20-Aug-2026 04:00 PM", now)).toBe("open");
+    expect(activeTenderClosingStatus("06-Jul-2026 04:00 PM", now)).toBe("closed");
+    expect(activeTenderClosingStatus("To be announced", now)).toBe("unknown");
   });
 });

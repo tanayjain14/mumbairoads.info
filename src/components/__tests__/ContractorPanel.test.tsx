@@ -15,7 +15,7 @@ function dossierWith(name: string, overrides: Partial<ContractorDossier> = {}): 
     total_length_km: 1,
     delivered_km: 0,
     in_progress_km: 1,
-    on_time_rate: null,
+    overdue_share: null,
     wards: ["A"],
     avg_days_overdue: 0,
     linked_tenders_count: 0,
@@ -38,10 +38,10 @@ describe("ContractorPanel", () => {
       sublabel: "overdue roads",
     },
     {
-      sort: "onTimeRate",
-      overrides: { completed_projects: 3, overdue_projects: 1, on_time_rate: 75 },
-      value: "75%",
-      sublabel: "on-time rate",
+      sort: "overdueShare",
+      overrides: { completed_projects: 3, overdue_projects: 1, overdue_share: 25 },
+      value: "25%",
+      sublabel: "currently overdue",
     },
     {
       sort: "projects",
@@ -77,15 +77,15 @@ describe("ContractorPanel", () => {
       expect(screen.getByText(value)).toBeInTheDocument();
       expect(screen.getByText(sublabel)).toBeInTheDocument();
 
-      if (sort === "onTimeRate") {
-        expect(screen.getByRole("button", { name: "About On-time rate" })).toBeInTheDocument();
+      if (sort === "overdueShare") {
+        expect(screen.getByRole("button", { name: "About Overdue share" })).toBeInTheDocument();
       } else {
-        expect(screen.queryByRole("button", { name: "About On-time rate" })).not.toBeInTheDocument();
+        expect(screen.queryByRole("button", { name: "About Overdue share" })).not.toBeInTheDocument();
       }
     },
   );
 
-  it("renders an em dash and explanation when no due work exists for on-time rate", () => {
+  it("renders an em dash and explanation when no due work exists for overdue share", () => {
     render(
       <ContractorPanel
         panelId="contractors"
@@ -93,19 +93,19 @@ describe("ContractorPanel", () => {
         sortedContractors={[dossierWith("M/s Not Yet Due Builder")]}
         selectedContractor={null}
         showAllContractors={false}
-        contractorSort="onTimeRate"
+        contractorSort="overdueShare"
         onContractorSortChange={vi.fn()}
         onContractorSelect={vi.fn()}
         onShowAllContractorsChange={vi.fn()}
       />,
     );
 
-    expect(screen.getByRole("option", { name: "Sort: On-time rate" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Sort: Overdue share" })).toBeInTheDocument();
     expect(screen.getByText("\u2014")).toBeInTheDocument();
     expect(screen.getByText("\u2014")).toHaveClass("text-text-muted");
-    expect(screen.getByText("on-time rate")).toBeInTheDocument();
+    expect(screen.getByText("currently overdue")).toBeInTheDocument();
 
-    fireEvent.focus(screen.getByRole("button", { name: "About On-time rate" }));
+    fireEvent.focus(screen.getByRole("button", { name: "About Overdue share" }));
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("completed + overdue");
     expect(screen.getByRole("tooltip")).toHaveTextContent("awaiting closeout are not counted");

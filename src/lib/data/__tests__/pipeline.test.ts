@@ -30,7 +30,7 @@ describe("data refresh pipeline", () => {
       },
     );
 
-    expect(validateSnapshot(snapshot, { minProjects: 1, minFeatures: 1, minJoinRate: 0 })).toEqual([]);
+    expect(validateSnapshot(snapshot, { minProjects: 1, minFeatures: 1, minJoinRate: 0, minProjectGeometryCoverage: 0 })).toEqual([]);
     expect(snapshot.joinStats.tier2).toBe(1);
 
     const postOfficeProjectIds = snapshot.roads.features

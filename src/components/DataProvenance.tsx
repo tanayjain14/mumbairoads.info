@@ -6,6 +6,8 @@ import { formatTimestampIST } from "@/lib/format";
 
 interface DataProvenanceProps {
   meta: Meta | null | undefined;
+  /** Share (0-1) of non-deleted projects that have map geometry; null while loading. */
+  projectGeometryCoverage?: number | null;
   className?: string;
 }
 
@@ -31,11 +33,17 @@ function BmcDashboardLink() {
   );
 }
 
-export default function DataProvenance({ meta, className = "" }: DataProvenanceProps) {
+export default function DataProvenance({
+  meta,
+  projectGeometryCoverage = null,
+  className = "",
+}: DataProvenanceProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const refreshedAt = formatTimestampIST(meta?.scrapedAt);
   const matchRate = formatMatchRate(meta);
+  const projectCoverage =
+    projectGeometryCoverage === null ? null : `${(projectGeometryCoverage * 100).toFixed(0)}%`;
 
   useLayoutEffect(() => {
     try {
@@ -119,9 +127,13 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
       {isAboutOpen && (
         <div id={ABOUT_PANEL_ID} className="border-t border-border-muted bg-paper px-3 py-3 leading-6 text-text-secondary md:px-6">
           <p>
-            Road records are joined to BMC road-layer geometry at a {matchRate} match rate. Disruption statuses are
-            derived from BMC status plus start and end dates at view time. Deleted projects are excluded from views but
-            kept in the data files.
+            Of the road shapes BMC publishes, {matchRate} are matched to a project record
+            {projectCoverage ? (
+              <>; {projectCoverage} of listed projects have map geometry — the rest appear in lists and statistics but
+              not on the map</>
+            ) : null}
+            . Disruption statuses are derived from BMC status plus start and end dates at view time. Deleted projects
+            are excluded from views but kept in the data files.
           </p>
           <p className="mt-2">
             Work codes come from two BMC-supplied fields: contractor-name text and the matched road-layer record. A
@@ -131,7 +143,9 @@ export default function DataProvenance({ meta, className = "" }: DataProvenanceP
           <p className="mt-2">
             BMC&apos;s own records contain occasional data-entry slips, such as a road tagged with a work code belonging to a
             different contract; the site surfaces these inconsistencies rather than silently correcting them; obviously
-            malformed dates are excluded from calculations and flagged, never rewritten into guesses.
+            malformed dates are excluded from calculations and flagged, never rewritten into guesses. BMC also
+            reschedules start dates in place, so a start date is the currently scheduled window, not when work began;
+            completed records whose dates contradict their status stay on the map but are excluded from statistics.
           </p>
           <p className="mt-2">
             City-level program owners are named by designation only: Chief Engineer (Roads &amp; Traffic); Additional

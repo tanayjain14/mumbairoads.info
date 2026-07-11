@@ -34,6 +34,7 @@ function renderPanel(
       linkedTenders={linkedTenders}
       disruptionStatus={disruptionStatus}
       daysOverdue={daysOverdue}
+      currentTodayIST="2026-07-11"
       onClose={vi.fn()}
     />,
   );
@@ -129,7 +130,7 @@ describe("RoadDetailPanel", () => {
     );
 
     expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
-    expect(screen.getByText(/BMC's records report this road finished \(PQC 100%; completion photo\)/)).toBeInTheDocument();
+    expect(screen.getByText(/BMC's records report this road finished \(PQC 100%\)/)).toBeInTheDocument();
     expect(screen.getByText(/counted separately from overdue roads/)).toBeInTheDocument();
   });
 
@@ -163,6 +164,36 @@ describe("RoadDetailPanel", () => {
     expect(screen.getByRole("tooltip")).toHaveTextContent("pre-monsoon target");
   });
 
+  it("shows the not-in-filter-view chip only when the selection is excluded", () => {
+    const { rerender } = render(
+      <RoadDetailPanel
+        project={baseProject}
+        linkedTenders={[]}
+        disruptionStatus="active"
+        daysOverdue={0}
+        currentTodayIST="2026-07-11"
+        onClose={vi.fn()}
+        notInFilterView={false}
+      />,
+    );
+
+    expect(screen.queryByText("Not in current filter view")).not.toBeInTheDocument();
+
+    rerender(
+      <RoadDetailPanel
+        project={baseProject}
+        linkedTenders={[]}
+        disruptionStatus="active"
+        daysOverdue={0}
+        currentTodayIST="2026-07-11"
+        onClose={vi.fn()}
+        notInFilterView
+      />,
+    );
+
+    expect(screen.getByText("Not in current filter view")).toBeInTheDocument();
+  });
+
   it("labels linked tender executive summaries as AI-generated", () => {
     const tender: Tender = {
       id: "tender-1",
@@ -182,5 +213,30 @@ describe("RoadDetailPanel", () => {
 
     expect(screen.getByText("AI-generated summary")).toBeInTheDocument();
     expect(screen.getByText("Tender summary text.")).toBeInTheDocument();
+  });
+
+  it("flags a BMC date/status conflict on completed roads with future start dates", () => {
+    renderPanel(
+      { ...baseProject, status: "Completed", startDate: "2026-10-01", endDate: "2027-05-31" },
+      "completed",
+    );
+
+    expect(screen.getByText(/dates for this road contradict its status/)).toBeInTheDocument();
+    expect(screen.getByText(/excluded from statistics and contractor totals/)).toBeInTheDocument();
+  });
+
+  it("flags in-progress date conflicts as still counting toward disruption", () => {
+    renderPanel(
+      { ...baseProject, status: "In Progress", startDate: "2026-10-01", endDate: "2027-05-31" },
+      "active",
+    );
+
+    expect(screen.getByText(/still counts as active disruption/)).toBeInTheDocument();
+  });
+
+  it("shows no date-conflict note for consistent records", () => {
+    renderPanel(baseProject);
+
+    expect(screen.queryByText(/contradict its status/)).not.toBeInTheDocument();
   });
 });

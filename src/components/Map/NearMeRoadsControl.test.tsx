@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
@@ -44,7 +46,7 @@ vi.mock("react-leaflet", () => ({
   useMap: () => reactLeafletMocks.map,
 }));
 
-import NearMeRoadsControl, { getNearestRoadResults } from "./NearMeRoadsControl";
+import NearMeRoadsControl, { getNearestRoadResults, isInsideGreaterMumbai } from "./NearMeRoadsControl";
 
 const CURRENT_TODAY_IST = "2026-07-04";
 const USER_LAT = 19;
@@ -162,6 +164,50 @@ describe("NearMeRoadsControl", () => {
     expect(screen.queryByText(/You appear to be in/)).not.toBeInTheDocument();
     expect(screen.queryByText("based on the nearest mapped roads")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /^Ward / })).not.toBeInTheDocument();
+  });
+});
+
+const roadsGeoJson = JSON.parse(
+  readFileSync(path.resolve(process.cwd(), "public/data/roads.geojson"), "utf8")
+) as RoadsGeoJson;
+
+describe("isInsideGreaterMumbai", () => {
+  const insidePoints = [
+    { name: "Colaba", lat: 18.906, lng: 72.815 },
+    { name: "Bandra", lat: 19.06, lng: 72.83 },
+    { name: "Andheri", lat: 19.119, lng: 72.847 },
+    { name: "Borivali", lat: 19.23, lng: 72.85 },
+    { name: "Mulund", lat: 19.17, lng: 72.95 },
+  ];
+
+  const outsidePoints = [
+    { name: "Vashi", lat: 19.077, lng: 72.999 },
+    { name: "Thane", lat: 19.218, lng: 72.978 },
+    { name: "Panvel", lat: 18.99, lng: 73.11 },
+  ];
+
+  it.each(insidePoints)("treats $name as inside Greater Mumbai", ({ lat, lng }) => {
+    expect(isInsideGreaterMumbai({ lat, lng })).toBe(true);
+  });
+
+  it.each(outsidePoints)("treats $name as outside Greater Mumbai", ({ lat, lng }) => {
+    expect(isInsideGreaterMumbai({ lat, lng })).toBe(false);
+  });
+
+  it("contains every road coordinate in roads.geojson", () => {
+    const outsideCoordinates: Array<[number, number]> = [];
+
+    for (const feature of roadsGeoJson.features) {
+      for (const line of feature.geometry.coordinates) {
+        for (const [lng, lat] of line) {
+          if (!isInsideGreaterMumbai({ lat, lng })) {
+            outsideCoordinates.push([lng, lat]);
+          }
+        }
+      }
+    }
+
+    expect(outsideCoordinates).toEqual([]);
   });
 });
 

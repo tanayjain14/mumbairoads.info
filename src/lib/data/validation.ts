@@ -5,6 +5,7 @@ export interface SnapshotValidationOptions {
   minProjects?: number;
   minFeatures?: number;
   minJoinRate?: number;
+  minProjectGeometryCoverage?: number;
   bbox?: {
     minLng: number;
     maxLng: number;
@@ -17,6 +18,7 @@ export const DEFAULT_VALIDATION_OPTIONS = {
   minProjects: 2_000,
   minFeatures: 2_200,
   minJoinRate: 0.95,
+  minProjectGeometryCoverage: 0.8,
   bbox: {
     minLng: 72.7,
     maxLng: 73.2,
@@ -93,6 +95,19 @@ export function validateSnapshot(
 
   if (snapshot.meta.counts.matchedFeatures + snapshot.meta.counts.unmatchedFeatures !== snapshot.meta.counts.features) {
     errors.push("Meta matchedFeatures + unmatchedFeatures does not equal total features");
+  }
+
+  const listedProjects = snapshot.projects.filter((project) => project.status !== "Deleted");
+  const projectsWithGeometry = listedProjects.filter((project) => project.hasGeometry).length;
+  if (listedProjects.length > 0) {
+    const coverage = projectsWithGeometry / listedProjects.length;
+    if (coverage < config.minProjectGeometryCoverage) {
+      errors.push(
+        `Project geometry coverage ${formatPercent(coverage)} is below floor ${formatPercent(
+          config.minProjectGeometryCoverage,
+        )} (${projectsWithGeometry}/${listedProjects.length} non-deleted projects)`,
+      );
+    }
   }
 
   return errors;

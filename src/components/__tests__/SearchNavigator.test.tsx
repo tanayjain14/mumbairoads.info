@@ -86,6 +86,29 @@ describe("SearchNavigator", () => {
     expect(onSelectRoad).toHaveBeenCalledWith("sv-road");
   });
 
+  it("ignores keydowns while an IME composition is active", () => {
+    const onSelectRoad = vi.fn();
+    renderNavigator({ onSelectRoad });
+    const input = screen.getByRole("combobox", { name: "Search roads, contractors, places" });
+
+    fireEvent.change(input, { target: { value: "sv" } });
+
+    // keyCode 229 is the IME "processing" sentinel: navigation must not move.
+    fireEvent.keyDown(input, { key: "ArrowDown", keyCode: 229 });
+    expect(input).not.toHaveAttribute("aria-activedescendant");
+
+    // isComposing on the native event guards the commit key too.
+    const composingEnter = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+    Object.defineProperty(composingEnter, "isComposing", { value: true });
+    fireEvent(input, composingEnter);
+    expect(onSelectRoad).not.toHaveBeenCalled();
+
+    // Once composition ends, the same keys navigate and select as normal.
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onSelectRoad).toHaveBeenCalledWith("sv-road");
+  });
+
   it("closes the dropdown on Escape", () => {
     renderNavigator();
     const input = screen.getByRole("combobox", { name: "Search roads, contractors, places" });

@@ -41,7 +41,7 @@ export function deriveDisruption(
       return "neglected";
     case "In Progress":
       if (!project.endDate || project.endDate >= currentTodayIST) return "active";
-      return hasBmcCompletionEvidence(project) ? "awaiting_closeout" : "overdue";
+      return hasBmcCompletionEvidence(project, currentTodayIST) ? "awaiting_closeout" : "overdue";
     case "Deleted":
       // Callers must exclude Deleted projects; this is only a defensive exhaustive fallback.
       return "on_hold";
@@ -49,30 +49,82 @@ export function deriveDisruption(
 }
 
 /**
- * Treats three BMC-owned signals as completion evidence for an otherwise overdue road:
- * PQC progress at 100% means the final concrete surface is fully laid; pqcCompletedOn
- * is BMC's explicit final-concrete completion date; imagePath points to BMC's
- * LocationCompletedRoads completion photo. Any one of these means the remaining lag
- * is classified as administrative closeout rather than active contractor delay.
+ * Completion evidence for an otherwise overdue road is PQC progress at 100% (final
+ * concrete surface fully laid), or a recorded PQC completion date that is not in the
+ * future and is corroborated by near-complete progress (PQC >= 95 or unreported).
+ * Photos are deliberately excluded: they are batch uploads that also appear on active
+ * and not-started roads, and uncorroborated pqcCompletedOn values contradict their own
+ * PQC percentage in 12 of 14 cases (decisions.md D-11; docs/government-data-gaps.md §9).
  */
-export function hasBmcCompletionEvidence(project: CompletionEvidenceProject): boolean {
-  return bmcCompletionEvidenceLabels(project).length > 0;
+export function hasBmcCompletionEvidence(
+  project: CompletionEvidenceProject,
+  currentTodayIST: string
+): boolean {
+  return bmcCompletionEvidenceLabels(project, currentTodayIST).length > 0;
 }
 
-export function bmcCompletionEvidenceLabels(project: CompletionEvidenceProject): string[] {
-  const labels: string[] = [];
+export function bmcCompletionEvidenceLabels(
+  project: CompletionEvidenceProject,
+  currentTodayIST: string
+): string[] {
+  const timeline = project.timeline;
+  if (timeline?.pqcPercentProgress === 100) return ["PQC 100%"];
 
-  if (project.timeline?.pqcPercentProgress === 100) {
-    labels.push("PQC 100%");
-  }
+  const corroboratedCompletionDate =
+    timeline?.pqcCompletedOn != null &&
+    timeline.pqcCompletedOn <= currentTodayIST &&
+    (timeline.pqcPercentProgress == null || timeline.pqcPercentProgress >= 95);
+
+  return corroboratedCompletionDate ? ["recorded PQC completion date"] : [];
+}
+
+/**
+ * BMC signals that suggest finished work without corroborating progress data. Shown as
+ * a caveat on overdue roads; they never reclassify a road out of overdue.
+ */
+export function bmcConflictingEvidenceLabels(
+  project: CompletionEvidenceProject,
+  currentTodayIST: string
+): string[] {
+  if (hasBmcCompletionEvidence(project, currentTodayIST)) return [];
+
+  const labels: string[] = [];
   if (project.timeline?.pqcCompletedOn != null) {
-    labels.push("PQC completion date");
+    labels.push("a PQC completion date");
   }
   if (project.imagePath != null) {
-    labels.push("completion photo");
+    labels.push("a completion photo");
   }
 
   return labels;
+}
+
+type DateConflictProject = Pick<Project, "status" | "startDate" | "endDate">;
+
+/**
+ * BMC reschedules start dates in place (decisions.md D-12), so a record whose status
+ * claims physical work while its start date sits in the future — or whose start date
+ * follows its end date — contradicts itself. Completed records with a date conflict are
+ * excluded from statistics and dossiers; In Progress ones stay counted as disruption.
+ */
+export function hasBmcDateConflict(
+  project: DateConflictProject,
+  currentTodayIST: string
+): boolean {
+  if (!project.startDate) return false;
+  if (project.endDate && project.startDate > project.endDate) return true;
+
+  return (
+    (project.status === "Completed" || project.status === "In Progress") &&
+    project.startDate > currentTodayIST
+  );
+}
+
+export function isQuarantinedFromStats(
+  project: DateConflictProject,
+  currentTodayIST: string
+): boolean {
+  return project.status === "Completed" && hasBmcDateConflict(project, currentTodayIST);
 }
 
 export function monsoonDeadline(year: number): string {

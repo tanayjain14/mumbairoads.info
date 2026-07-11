@@ -226,9 +226,9 @@ function ContractorList({ contractors }: { contractors: ContractorDossier[] }) {
               <div className="font-medium leading-5">{contractor.name}</div>
               <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
                 <Metric
-                  label="On-time rate"
-                  value={formatOnTimeRate(contractor.on_time_rate)}
-                  tone={onTimeRateTone(contractor.on_time_rate)}
+                  label="Currently overdue"
+                  value={formatOverdueShare(contractor.overdue_share)}
+                  tone={overdueShareTone(contractor.overdue_share)}
                 />
                 <Metric
                   label="Overdue"
@@ -277,7 +277,7 @@ function getWardReportContext(slug: string): WardReportContext {
   const contractors = computeDossiers(wardProjects, [], currentTodayIST).sort(
     (a, b) =>
       b.overdue_projects - a.overdue_projects ||
-      compareOnTimeRate(a.on_time_rate, b.on_time_rate) ||
+      compareOverdueShare(a.overdue_share, b.overdue_share) ||
       b.total_projects - a.total_projects ||
       a.name.localeCompare(b.name)
   );
@@ -293,22 +293,22 @@ function getWardReportContext(slug: string): WardReportContext {
   };
 }
 
-function formatOnTimeRate(rate: number | null): string {
-  return rate === null ? "\u2014" : `${rate}%`;
+function formatOverdueShare(share: number | null): string {
+  return share === null ? "\u2014" : `${share}%`;
 }
 
-function onTimeRateTone(rate: number | null): string {
-  if (rate === null) return "text-text-muted";
-  if (rate < 60) return "text-accent-red";
-  if (rate < 85) return "text-accent-orange";
+function overdueShareTone(share: number | null): string {
+  if (share === null) return "text-text-muted";
+  if (share > 40) return "text-accent-red";
+  if (share > 15) return "text-accent-orange";
   return "text-accent-green";
 }
 
-function compareOnTimeRate(a: number | null, b: number | null): number {
+function compareOverdueShare(a: number | null, b: number | null): number {
   if (a === null && b === null) return 0;
   if (a === null) return 1;
   if (b === null) return -1;
-  return a - b;
+  return b - a;
 }
 
 function getReportableWards(projects: readonly Project[]): string[] {

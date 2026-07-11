@@ -13,7 +13,7 @@ separate operational reference, not here.
 Maintained alongside the Mumbai Roads Monitor dashboard
 (<https://mumbairoadsmonitor.vercel.app>) and updated whenever we find a new gap.
 
-**Last updated:** 2026-07-04
+**Last updated:** 2026-07-11
 
 ---
 
@@ -218,6 +218,62 @@ pending BMC closeout) rather than lumping them with genuinely delayed work.
 
 ---
 
+## 9. Completion evidence is self-contradictory: photos are bulk uploads, progress fields disagree
+
+**Severity: Partial (poisons any completion heuristic)**
+
+BMC publishes three signals that look like completion evidence. Audited against the full
+2026-07-06 snapshot, only one of them survives:
+
+- **Completion photos are bulk uploads, not completion records.** The upload timestamp is
+  embedded in each photo filename (epoch milliseconds). Every photo in the dataset was
+  uploaded between **1 Jul and 29 Aug 2025** — 920 of the 1,298 photos on Completed roads in
+  July 2025 alone, and a median of **311 days before the road's own end date**. Photos also
+  appear on **38% of active (not-yet-due) roads, 45% of on-hold roads, and one Not Started
+  road**. A photo correlates with completion but does not mean *this* road is finished.
+- **`completionDateOfPQC` contradicts its own progress field.** Of 14 roads carrying the
+  date, **12 report PQC below 100%** (one as low as 8.33%), and **3 dates were in the future**
+  at scrape time. Conversely, only 2 of 34 PQC=100 roads carry the date at all — the fields
+  are maintained asynchronously.
+- **`pqcPercentProgress` = 100 is the one reliable signal** — no internal contradictions
+  found across the dataset.
+- **No actual completion date is published anywhere.** The schema has planned windows and an
+  *estimated* completion date, but no field records when a road actually finished (or when
+  its status flipped to Completed). On-time delivery is therefore **unmeasurable** from the
+  published data — any "on-time rate" computed from it is fiction.
+
+Verified 2026-07-11 (full-population audit of 2,237 projects; photo timestamps parsed from
+all 1,455 image filenames).
+
+**Why it matters:** any consumer that treats a photo or a completion date as proof of finished
+work will systematically under-count late roads. This dashboard now accepts only PQC=100 as
+completion evidence and flags the other signals as "conflicting BMC evidence."
+
+---
+
+## 10. Start dates are rescheduled planning windows, not work-start records
+
+**Severity: Partial (silently rewrites history)**
+
+- **Expected:** `startDate` records when work on a road began.
+- **Actual:** BMC reschedules the official window *in place*, overwriting prior dates. In the
+  2026-07-06 snapshot, **131 of 279 roads with phase timelines show planned or completed
+  phase activity predating their own `startDate`**. 26 roads carry Oct–Nov 2026 start dates
+  (the next construction season) while their status says `Completed` (16) or `In Progress`
+  with real recorded progress (8 of 10, up to 100% PQC) — the work happened, then the window
+  was moved under it. Two records even have `startDate` after `endDate`, and one timeline
+  carries the year `0025`.
+
+Verified 2026-07-11 against the served snapshot; per-workCode analysis confirmed dates are
+road-level values, not package-level blankets.
+
+**Why it matters:** a naive reader computes "completed before it started" or treats a
+future-start road as not yet underway. Dates must be read as *the currently scheduled
+window*; the actual history is silently destroyed on each reschedule, and only snapshot
+diffing can recover it.
+
+---
+
 ## What works well (for balance)
 
 Not everything is broken. Credit where due, verified 2026-07-04:
@@ -239,6 +295,9 @@ fragile/undocumented plumbing** that makes the good data hard to reach.
 
 ## Change log
 
+- **2026-07-11** — Added §9 (contradictory completion evidence: bulk-uploaded photos,
+  `completionDateOfPQC` vs PQC% conflicts, no published completion date) and §10 (start dates
+  are rescheduled planning windows), from the pre-publish adversarial audit.
 - **2026-07-04** — Initial report. Technical gaps 1–7 documented and verified. Section 6
   (tenders) flagged as under active investigation. (Officials/procurement attribution is an
   *operational* question and lives in a separate reference, not in this technical report.)

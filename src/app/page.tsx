@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useCallback, useEffect, useMemo } from "react";
+import { Suspense, useState, useCallback, useEffect, useMemo, useRef } from "react";
 import dynamic from "next/dynamic";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import StatsBar from "@/components/StatsBar";
 import SearchFilterBar from "@/components/SearchFilterBar";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
@@ -72,10 +73,14 @@ const defaultFilters: FilterState = {
   monsoonMissed: false,
 };
 
-export default function Dashboard() {
+function DashboardContent() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [projects, setProjects] = useState<Project[]>([]);
   const [tenders, setTenders] = useState<Tender[]>([]);
   const [activeTenders, setActiveTenders] = useState<ActiveTender[]>([]);
+  const [activeTendersScrapedAt, setActiveTendersScrapedAt] = useState<string | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [loading, setLoading] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -89,16 +94,24 @@ export default function Dashboard() {
   const [isMobileDossierOpen, setIsMobileDossierOpen] = useState(false);
   const [sidePanelCollapsed, setSidePanelCollapsedState] = useState(false);
   const [placeTarget, setPlaceTarget] = useState<PlaceTarget | null>(null);
+  const loadControllerRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
+  const runLoad = useCallback(() => {
+    loadControllerRef.current?.abort();
     const controller = new AbortController();
+    loadControllerRef.current = controller;
+
+    setLoading(true);
+    setDataError(null);
 
     loadDashboardData({ signal: controller.signal })
       .then((data) => {
+        if (controller.signal.aborted) return;
         setProjects(data.projects);
         setMeta(data.meta);
         setTenders(data.tenders);
         setActiveTenders(data.activeTenders);
+        setActiveTendersScrapedAt(data.activeTendersScrapedAt);
         setDataError(null);
       })
       .catch((err) => {
@@ -110,9 +123,20 @@ export default function Dashboard() {
           setLoading(false);
         }
       });
-
-    return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    runLoad();
+    return () => loadControllerRef.current?.abort();
+  }, [runLoad]);
+
+  // One automatic re-attempt whenever the browser regains connectivity mid-error.
+  useEffect(() => {
+    if (!dataError) return;
+    const handleOnline = () => runLoad();
+    window.addEventListener("online", handleOnline);
+    return () => window.removeEventListener("online", handleOnline);
+  }, [dataError, runLoad]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -149,11 +173,39 @@ export default function Dashboard() {
     [dossierProjects, tenders, currentTodayIST]
   );
 
+  // The KPI reports contractors "currently in view", so it counts distinct
+  // contractors across the fully filtered projects (status filters included),
+  // unlike the dossier list which stays on the area-only scope.
+  const filteredContractorCount = useMemo(
+    () => new Set(filteredProjects.map((project) => project.contractor)).size,
+    [filteredProjects]
+  );
+
+  const projectGeometryCoverage = useMemo(() => {
+    const listed = projects.filter((project) => project.status !== "Deleted");
+    if (listed.length === 0) return null;
+    return listed.filter((project) => project.hasGeometry).length / listed.length;
+  }, [projects]);
+
+  // Build from non-Deleted projects only: this is the single choke point every
+  // selection path resolves through, so a ?road= deep link to a Deleted project
+  // never opens a panel and the reconciliation effect below clears the id.
   const projectById = useMemo(() => {
-    return new Map(projects.map((project) => [project.id, project]));
+    return new Map(
+      projects
+        .filter((project) => project.status !== "Deleted")
+        .map((project) => [project.id, project])
+    );
   }, [projects]);
 
   const selectedProject = selectedProjectId ? projectById.get(selectedProjectId) ?? null : null;
+
+  // A road stays selectable and on the map even when filters exclude it; the
+  // detail panel notes the mismatch rather than the panel closing on filter change.
+  const selectedInFilterView = useMemo(() => {
+    if (!selectedProject) return true;
+    return applyFilters([selectedProject], filters, currentTodayIST).length > 0;
+  }, [selectedProject, filters, currentTodayIST]);
 
   const selectedProjectTenders = useMemo(() => {
     if (!selectedProject) return [];
@@ -213,9 +265,9 @@ export default function Dashboard() {
       activeCount: stats.active_count,
       completedCount: stats.completed_count,
       disruptedKm: `${stats.total_disrupted_km.toFixed(1)} km`,
-      contractors: contractors.length,
+      contractors: filteredContractorCount,
     };
-  }, [stats, contractors.length]);
+  }, [stats, filteredContractorCount]);
 
   useEffect(() => {
     setSidePanelCollapsedState(document.documentElement.classList.contains("side-panel-collapsed"));
@@ -232,13 +284,26 @@ export default function Dashboard() {
     }
   }, []);
 
+  // Selection is URL-backed: writing ?road= drives the sync effect below, which
+  // keeps browser back/forward in step with the selection. Replace, never push.
+  const syncRoadParam = useCallback((projectId: string | null) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (projectId) {
+      params.set("road", projectId);
+    } else {
+      params.delete("road");
+    }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }, [router, pathname, searchParams]);
+
   const handleProjectSelect = useCallback((projectId: string | null) => {
-    setSelectedProjectId(projectId);
+    syncRoadParam(projectId);
     if (projectId) {
       setIsMobileDossierOpen(false);
       setSidePanelCollapsed(false);
     }
-  }, [setSidePanelCollapsed]);
+  }, [syncRoadParam, setSidePanelCollapsed]);
 
   const handleSearchRoadSelect = useCallback((projectId: string) => {
     setPlaceTarget(null);
@@ -247,7 +312,7 @@ export default function Dashboard() {
 
   const handleSearchContractorSelect = useCallback((name: string) => {
     setPlaceTarget(null);
-    setSelectedProjectId(null);
+    syncRoadParam(null);
     setFilters((prev) => ({ ...prev, ward: null, contractor: name }));
     setActiveTab("contractors");
     setSelectedContractor(name);
@@ -257,7 +322,7 @@ export default function Dashboard() {
     if (isMobileDossierViewport()) {
       setIsMobileDossierOpen(true);
     }
-  }, [setSidePanelCollapsed]);
+  }, [setSidePanelCollapsed, syncRoadParam]);
 
   const handleSearchPlaceSelect = useCallback((place: PlaceResult) => {
     setPlaceTarget({
@@ -268,19 +333,15 @@ export default function Dashboard() {
     });
   }, []);
 
+  // Single source of truth for the selection: the ?road= param, validated
+  // against loaded non-Deleted projects. Handles deep links, back/forward, and
+  // clears a selection whose project is no longer present after a data change.
   useEffect(() => {
-    const roadId = new URLSearchParams(window.location.search).get("road");
-    if (roadId) {
-      handleProjectSelect(roadId);
-    }
-  }, [handleProjectSelect]);
-
-  useEffect(() => {
-    if (loading || !selectedProjectId) return;
-    if (!projectById.has(selectedProjectId)) {
-      setSelectedProjectId(null);
-    }
-  }, [loading, projectById, selectedProjectId]);
+    if (loading) return;
+    const roadParam = searchParams.get("road");
+    const nextId = roadParam && projectById.has(roadParam) ? roadParam : null;
+    setSelectedProjectId((current) => (current === nextId ? current : nextId));
+  }, [loading, searchParams, projectById]);
 
   const sortedContractors = useMemo(() => {
     const sorted = [...contractors];
@@ -288,10 +349,10 @@ export default function Dashboard() {
       case "overdue":
         sorted.sort((a, b) => b.overdue_projects - a.overdue_projects || b.avg_days_overdue - a.avg_days_overdue);
         break;
-      case "onTimeRate":
+      case "overdueShare":
         sorted.sort(
           (a, b) =>
-            compareOnTimeRate(a.on_time_rate, b.on_time_rate) ||
+            compareOverdueShare(a.overdue_share, b.overdue_share) ||
             b.overdue_projects - a.overdue_projects ||
             a.name.localeCompare(b.name)
         );
@@ -357,7 +418,7 @@ export default function Dashboard() {
       {loading ? (
         <DashboardState label="Loading dashboard data" />
       ) : dataError ? (
-        <DashboardState label="Data files could not be loaded" detail={dataError} />
+        <DashboardState label="Data files could not be loaded" detail={dataError} onRetry={runLoad} />
       ) : (
         <main className="flex min-h-0 flex-1 flex-col">
           <StatsBar
@@ -379,7 +440,11 @@ export default function Dashboard() {
             monsoonMissedCount={monsoonMissedCount}
           />
 
-          <DataProvenance meta={meta} className="border-b border-border-muted bg-surface" />
+          <DataProvenance
+            meta={meta}
+            projectGeometryCoverage={projectGeometryCoverage}
+            className="border-b border-border-muted bg-surface"
+          />
 
           <div className="relative flex min-h-0 flex-1 flex-col md:flex-row md:overflow-hidden">
             <section className="relative h-[360px] flex-none border-b-2 border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0" aria-label="Mumbai road disruption map">
@@ -403,7 +468,9 @@ export default function Dashboard() {
                     linkedTenders={selectedProjectTenders}
                     disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
                     daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
-                    onClose={() => setSelectedProjectId(null)}
+                    currentTodayIST={currentTodayIST}
+                    onClose={() => handleProjectSelect(null)}
+                    notInFilterView={!selectedInFilterView}
                   />
                 </div>
                 <SidePanelShell
@@ -418,7 +485,9 @@ export default function Dashboard() {
                     linkedTenders={selectedProjectTenders}
                     disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
                     daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
-                    onClose={() => setSelectedProjectId(null)}
+                    currentTodayIST={currentTodayIST}
+                    onClose={() => handleProjectSelect(null)}
+                    notInFilterView={!selectedInFilterView}
                   />
                 </SidePanelShell>
               </>
@@ -443,6 +512,7 @@ export default function Dashboard() {
                   onContractorSelect={setSelectedContractor}
                   onShowAllContractorsChange={setShowAllContractors}
                   activeTenders={activeTenders}
+                  activeTendersScrapedAt={activeTendersScrapedAt}
                 />
               </SidePanelShell>
             )}
@@ -501,6 +571,7 @@ export default function Dashboard() {
                       onContractorSelect={setSelectedContractor}
                       onShowAllContractorsChange={setShowAllContractors}
                       activeTenders={activeTenders}
+                      activeTendersScrapedAt={activeTendersScrapedAt}
                     />
                   </div>
                 </div>
@@ -511,6 +582,15 @@ export default function Dashboard() {
       )}
       </div>
     </>
+  );
+}
+
+export default function Dashboard() {
+  // useSearchParams must sit under Suspense so the route stays statically renderable.
+  return (
+    <Suspense fallback={null}>
+      <DashboardContent />
+    </Suspense>
   );
 }
 
@@ -527,6 +607,7 @@ function DossierPanel({
   onContractorSelect,
   onShowAllContractorsChange,
   activeTenders,
+  activeTendersScrapedAt,
 }: {
   idPrefix: string;
   className: string;
@@ -540,6 +621,7 @@ function DossierPanel({
   onContractorSelect: (name: string | null) => void;
   onShowAllContractorsChange: (show: boolean) => void;
   activeTenders: ActiveTender[];
+  activeTendersScrapedAt: string | null;
 }) {
   const contractorTabId = `${idPrefix}-tab-contractors`;
   const tenderTabId = `${idPrefix}-tab-tenders`;
@@ -593,30 +675,39 @@ function DossierPanel({
         />
       ) : (
         <div role="tabpanel" id={tenderPanelId} aria-labelledby={tenderTabId} className="flex min-h-0 flex-1 flex-col overflow-hidden">
-          <TenderPanel tenders={activeTenders} />
+          <TenderPanel tenders={activeTenders} scrapedAt={activeTendersScrapedAt} />
         </div>
       )}
     </aside>
   );
 }
 
-function compareOnTimeRate(a: number | null, b: number | null): number {
+function compareOverdueShare(a: number | null, b: number | null): number {
   if (a === null && b === null) return 0;
   if (a === null) return 1;
   if (b === null) return -1;
-  return a - b;
+  return b - a;
 }
 
 function isMobileDossierViewport(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 }
 
-function DashboardState({ label, detail }: { label: string; detail?: string }) {
+function DashboardState({ label, detail, onRetry }: { label: string; detail?: string; onRetry?: () => void }) {
   return (
     <div className="flex flex-1 items-center justify-center bg-background px-4">
       <div className="max-w-md border border-border bg-surface-elevated p-6 text-center shadow-ledger">
         <div className="font-semibold text-text-secondary">{label}</div>
         {detail && <div className="text-text-muted text-sm mt-2">{detail}</div>}
+        {onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="pressable mt-4 min-h-11 border border-border bg-surface px-4 py-2 text-sm font-semibold text-text-primary shadow-ledger transition-colors hover:bg-paper"
+          >
+            Try again
+          </button>
+        )}
       </div>
     </div>
   );

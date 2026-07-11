@@ -50,8 +50,37 @@ describe("computeStats", () => {
     expect(stats.completed_count).toBe(6);
     expect(stats.neglected_count).toBe(1);
     expect(stats.active_count).toBe(1);
-    expect(stats.overdue_count).toBe(0);
-    expect(stats.awaiting_closeout_count).toBe(2);
+    expect(stats.overdue_count).toBe(2);
+    expect(stats.awaiting_closeout_count).toBe(0);
+  });
+
+  it("excludes date-conflicted Completed records from stats but keeps conflicted In Progress ones", () => {
+    const projects = [
+      projectWith("future-start-completed", {
+        contractor: "M/s Conflict Builder",
+        status: "Completed",
+        startDate: "2026-10-01",
+        endDate: "2027-05-31",
+        lengthM: 500,
+      }),
+      projectWith("future-start-active", {
+        contractor: "M/s Conflict Builder",
+        status: "In Progress",
+        startDate: "2026-10-01",
+        endDate: "2027-05-31",
+        lengthM: 300,
+      }),
+    ];
+
+    const stats = computeStats(projects, today);
+    expect(stats.total_projects).toBe(1);
+    expect(stats.completed_count).toBe(0);
+    expect(stats.active_count).toBe(1);
+
+    const [dossier] = computeDossiers(projects, [], today);
+    expect(dossier.total_projects).toBe(1);
+    expect(dossier.delivered_km).toBe(0);
+    expect(dossier.in_progress_km).toBe(0.3);
   });
 
   it("keeps geometry-less projects in stats and tables", () => {
@@ -62,7 +91,7 @@ describe("computeStats", () => {
 
     expect(nonDeletedWithGeometry).toHaveLength(5);
     expect(stats.total_projects).toBe(12);
-    expect(stats.total_disrupted_km).toBe(0.38);
+    expect(stats.total_disrupted_km).toBe(0.63);
   });
 
   it("derives overdue counts and disrupted kilometers from live today", () => {
@@ -118,7 +147,7 @@ describe("computeDossiers", () => {
       total_length_km: 0.69,
       delivered_km: 0.69,
       in_progress_km: 0,
-      on_time_rate: 100,
+      overdue_share: 0,
       wards: ["A", "H/E"],
       linked_tenders_count: 1,
       total_tender_value: 18500000,
@@ -180,7 +209,7 @@ describe("computeDossiers", () => {
     });
   });
 
-  it("computes on-time rate from completed and derived-overdue projects only", () => {
+  it("computes overdue share from completed and derived-overdue projects only", () => {
     const contractor = "M/s Due Work Builder";
     const projects = [
       projectWith("completed-a", {
@@ -213,10 +242,10 @@ describe("computeDossiers", () => {
 
     const [dossier] = computeDossiers(projects, [], today);
 
-    expect(dossier.on_time_rate).toBe(75);
+    expect(dossier.overdue_share).toBe(25);
   });
 
-  it("sets on-time rate to null when a contractor has no completed or overdue work", () => {
+  it("sets overdue share to null when a contractor has no completed or overdue work", () => {
     const contractor = "M/s Not Yet Due Builder";
     const projects = [
       projectWith("active-road", {
@@ -232,10 +261,10 @@ describe("computeDossiers", () => {
 
     const [dossier] = computeDossiers(projects, [], today);
 
-    expect(dossier.on_time_rate).toBeNull();
+    expect(dossier.overdue_share).toBeNull();
   });
 
-  it("excludes awaiting-closeout projects from both sides of on-time rate", () => {
+  it("excludes awaiting-closeout projects from both sides of overdue share", () => {
     const contractor = "M/s Closeout Builder";
     const projects = [
       projectWith("completed-road", {
@@ -256,7 +285,7 @@ describe("computeDossiers", () => {
       completed_projects: 1,
       awaiting_closeout_projects: 1,
       overdue_projects: 0,
-      on_time_rate: 100,
+      overdue_share: 0,
     });
   });
 

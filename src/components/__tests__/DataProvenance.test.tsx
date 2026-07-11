@@ -34,7 +34,7 @@ describe("DataProvenance", () => {
 
     expect(screen.getByLabelText("Data provenance")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Hide data provenance" })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.queryByText(/Road records are joined/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/road shapes BMC publishes/)).not.toBeInTheDocument();
     const sourceLink = screen.getByRole("link", { name: "BMC roads.mcgm.gov.in public dashboard" });
     expect(sourceLink).toHaveAttribute("href", "https://roads.mcgm.gov.in/publicdashboard/");
     expect(sourceLink).toHaveAttribute("target", "_blank");
@@ -45,7 +45,7 @@ describe("DataProvenance", () => {
 
     fireEvent.click(aboutButton);
     expect(aboutButton).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText(/Road records are joined/)).toHaveTextContent("75.0% match rate");
+    expect(screen.getByText(/road shapes BMC publishes/)).toHaveTextContent("75.0% are matched to a project record");
     expect(screen.getByText(/Work codes come from two BMC-supplied fields/)).toHaveTextContent(
       "blank work code means BMC's records for that project carried no code"
     );
@@ -78,6 +78,6 @@ describe("DataProvenance", () => {
     expect(window.localStorage.getItem("provenanceCollapsed")).toBe("false");
     expect(screen.getByLabelText("Data provenance")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "About this data" })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText(/Road records are joined/)).toBeInTheDocument();
+    expect(screen.getByText(/road shapes BMC publishes/)).toBeInTheDocument();
   });
 });

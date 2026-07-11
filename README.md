@@ -10,7 +10,7 @@ It shows:
 - road geometry on a Leaflet map
 - a "near me" control that finds active or overdue road works within 3 km of the user's location
 - contractor-level accountability metrics
-- contractor dossiers with delivered kilometres and on-time rates
+- contractor dossiers with delivered kilometres and currently-overdue shares
 - ward road reports at /ward/[slug]
 - a monsoon deadline report at `/monsoon`
 - road detail panels with completion photos and phase timelines where BMC provides them

@@ -1,4 +1,4 @@
-import { daysOverdue, deriveDisruption } from "./derive";
+import { daysOverdue, deriveDisruption, isQuarantinedFromStats } from "./derive";
 import type { ContractorDossier, DisruptionStats, Project, Tender } from "./types";
 
 export function computeStats(projects: readonly Project[], currentTodayIST: string): DisruptionStats {
@@ -14,6 +14,7 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
 
   for (const project of projects) {
     if (project.status === "Deleted") continue;
+    if (isQuarantinedFromStats(project, currentTodayIST)) continue;
 
     stats.total_projects++;
     const disruption = deriveDisruption(project, currentTodayIST);
@@ -80,6 +81,7 @@ export function computeDossiers(
 
   for (const project of projects) {
     if (project.status === "Deleted") continue;
+    if (isQuarantinedFromStats(project, currentTodayIST)) continue;
 
     const current = dossierMap.get(project.contractor) ?? {
       totalProjects: 0,
@@ -139,7 +141,7 @@ export function computeDossiers(
       total_length_km: roundTo(dossier.totalLengthKm, 2),
       delivered_km: deliveredKm,
       in_progress_km: inProgressKm,
-      on_time_rate: dueProjects > 0 ? Math.round((dossier.completedProjects / dueProjects) * 100) : null,
+      overdue_share: dueProjects > 0 ? Math.round((dossier.overdueProjects / dueProjects) * 100) : null,
       wards: Array.from(dossier.wards).sort(),
       avg_days_overdue:
         dossier.overdueProjects > 0 ? Math.round(dossier.totalDaysOverdue / dossier.overdueProjects) : 0,

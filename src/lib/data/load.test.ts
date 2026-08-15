@@ -48,7 +48,7 @@ describe("loadDashboardData", () => {
     vi.restoreAllMocks();
   });
 
-  it("resolves with empty tenders and warns when tenders.json is missing", async () => {
+  it("silently accepts a missing optional tenders.json file", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     globalThis.fetch = vi.fn((path) => {
       switch (path) {
@@ -75,9 +75,9 @@ describe("loadDashboardData", () => {
       activeTenders: [],
       activeTendersScrapedAt: null,
     });
-    expect(warn).toHaveBeenCalledWith(
+    expect(warn).not.toHaveBeenCalledWith(
       "Tender data could not be loaded; continuing without tenders.",
-      expect.objectContaining({ name: "DataLoadError", status: 404 }),
+      expect.anything(),
     );
     expect(warn).toHaveBeenCalledWith(
       "Active tender data could not be loaded; continuing without open tenders.",

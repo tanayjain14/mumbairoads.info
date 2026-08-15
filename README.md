@@ -23,7 +23,7 @@ It shows:
 - `public/data/roads.geojson` contains slim road geometries with project ids.
 - `public/data/meta.json` contains scrape provenance, counts, and validation notes.
 - `public/data/tenders.json` is produced separately by the tender PDF CLI and may be absent.
-- The app is a Next.js static build. Client code loads JSON files directly from `/data/...`.
+- The app is a Next.js static build. Client code loads project and geometry JSON concurrently from `/data/...`.
 - The map uses Leaflet with CartoDB tiles.
 
 The binding data contract is [src/lib/data/types.ts](src/lib/data/types.ts).
@@ -49,20 +49,15 @@ Tender data is auxiliary. The dashboard renders without `public/data/tenders.jso
 
 ## Data Refresh
 
-Daily refresh runs on a local machine via `launchd`, not on GitHub-hosted runners. BMC currently blocks GitHub-hosted runner access to the source API.
+The daily refresh is cloud-only:
 
-The daily job runs [scripts/refresh-and-deploy.sh](scripts/refresh-and-deploy.sh). It:
+1. `.github/workflows/refresh-data.yml` runs at 08:07 IST and can also be dispatched manually.
+2. The workflow requests a validated snapshot from `/api/cloud-refresh/bmc`.
+3. That Vercel Function is pinned to the `bom1` Mumbai region, so BMC access does not depend on a maintainer IP or computer.
+4. GitHub Actions refreshes active tenders, commits the four generated data files, and pushes `main`.
+5. Vercel's Git integration deploys the committed snapshot; no deploy CLI or local checkout is involved.
 
-1. checks that `public/data` has no local uncommitted changes
-2. pulls `origin/main`
-3. runs `npx tsx scripts/refresh-data.ts`
-4. commits changed `public/data` files
-5. pushes to `main`
-6. deploys production with `npx vercel --prod --yes`
-
-Set `MRM_REPO` to point the script at a different checkout. If unset, it uses `$HOME/.local/share/mrm-autorefresh`.
-
-`.github/workflows/refresh-data.yml` remains manual-dispatch only. It is not the daily refresh mechanism.
+`.github/workflows/freshness-monitor.yml` checks both production timestamps every six hours and fails if either is older than 36 hours. The Vercel project and GitHub Actions repository must contain the same `CLOUD_REFRESH_TOKEN` secret.
 
 ## Commands
 
@@ -74,22 +69,15 @@ npm run refresh-data
 
 npx tsc --noEmit
 npx vitest run
-npx next build
 npm run lint
 ```
 
-Current expected test count: 138 passing tests.
+Current expected test count: 247 passing tests.
 
 Refresh BMC static data from the current checkout:
 
 ```bash
 npm run refresh-data
-```
-
-Run the same refresh/deploy command used by the daily `launchd` job:
-
-```bash
-scripts/refresh-and-deploy.sh
 ```
 
 Process a tender PDF:
@@ -103,19 +91,19 @@ The tender CLI appends to `public/data/tenders.json` by default. It is idempoten
 
 ## Environment Variables
 
-Only tender processing needs an environment variable:
+Tender PDF processing uses:
 
 ```bash
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-The dashboard and BMC data refresh do not require app runtime secrets.
+The production cloud refresh uses one shared secret named `CLOUD_REFRESH_TOKEN` in Vercel and GitHub Actions. Local direct BMC refreshes do not require it.
 
 ## Development Notes
 
 - Tests run with Vitest and `happy-dom`.
-- `scripts/refresh-data.ts` includes the BMC TLS workaround needed for the source API's self-signed certificate.
-- `scripts/refresh-and-deploy.sh` is the version-controlled copy of the daily local refresh/deploy command.
+- `src/lib/data/refresh-server.ts` owns bounded/retried BMC and cloud-proxy fetching.
+- `scripts/refresh-data.ts` writes either a direct local snapshot or the validated cloud-proxy snapshot.
 - `src/lib/data/derive.ts` owns disruption derivation.
 - `src/lib/data/normalization.ts` owns contractor and ward canonicalization.
 - `src/lib/data/validation.ts` rejects incomplete or low-quality refresh output before files are written.

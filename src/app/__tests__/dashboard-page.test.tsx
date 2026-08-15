@@ -4,7 +4,7 @@ import Dashboard from "../page";
 import { loadDashboardData } from "@/lib/data/load";
 import metaFixtureJson from "@/lib/data/fixtures/meta.fixture.json";
 import projectsFixtureJson from "@/lib/data/fixtures/projects.fixture.json";
-import type { ContractorDossier, Meta, Project } from "@/lib/data/types";
+import type { ContractorDossier, Meta, Project, RoadsGeoJson } from "@/lib/data/types";
 
 const navigationStore = vi.hoisted(() => {
   let search = "";
@@ -109,12 +109,14 @@ vi.mock("@/lib/data/derive", async (importOriginal) => {
 const knownFixtureId = "subhash-road-bhandup-west-s-x";
 const metaFixture = metaFixtureJson satisfies Meta;
 const projectsFixture = projectsFixtureJson as Project[] satisfies Project[];
+const roadsFixture: RoadsGeoJson = { type: "FeatureCollection", features: [] };
 const knownProject = projectsFixture.find((project) => project.id === knownFixtureId) as Project;
 const fixtureContractor = "M/s Fixture Builder";
 
 function mockDashboardData(projects: Project[] = [knownProject]) {
   vi.mocked(loadDashboardData).mockResolvedValue({
     projects,
+    roads: roadsFixture,
     meta: metaFixture,
     tenders: [],
     activeTenders: [],
@@ -430,7 +432,7 @@ describe("Dashboard data-load retry", () => {
   });
 
   function successData(projects: Project[] = [knownProject]) {
-    return { projects, meta: metaFixture, tenders: [], activeTenders: [], activeTendersScrapedAt: null };
+    return { projects, roads: roadsFixture, meta: metaFixture, tenders: [], activeTenders: [], activeTendersScrapedAt: null };
   }
 
   it("recovers when a failed load is retried", async () => {

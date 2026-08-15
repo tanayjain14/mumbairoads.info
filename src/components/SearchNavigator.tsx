@@ -75,43 +75,36 @@ export default function SearchNavigator({
   );
 
   const optionGroups = useMemo<OptionGroups>(() => {
-    let nextIndex = 0;
-    const nextId = () => `${listboxId}-option-${nextIndex}`;
-
-    const roadOptions: RoadOption[] = roadMatches.map((project) => {
-      const option = {
+    const roadOptions: RoadOption[] = roadMatches.map((project, index) => ({
         kind: "road" as const,
-        id: nextId(),
-        index: nextIndex,
+        id: `${listboxId}-option-${index}`,
+        index,
         label: project.roadName,
         project,
-      };
-      nextIndex += 1;
-      return option;
-    });
+    }));
 
-    const contractorOptions: ContractorOption[] = contractorMatches.map((name) => {
-      const option = {
+    const contractorOffset = roadOptions.length;
+    const contractorOptions: ContractorOption[] = contractorMatches.map((name, offset) => {
+      const index = contractorOffset + offset;
+      return {
         kind: "contractor" as const,
-        id: nextId(),
-        index: nextIndex,
+        id: `${listboxId}-option-${index}`,
+        index,
         label: name,
         name,
       };
-      nextIndex += 1;
-      return option;
     });
 
-    const placeOptions: PlaceOption[] = places.map((place) => {
-      const option = {
+    const placeOffset = contractorOffset + contractorOptions.length;
+    const placeOptions: PlaceOption[] = places.map((place, offset) => {
+      const index = placeOffset + offset;
+      return {
         kind: "place" as const,
-        id: nextId(),
-        index: nextIndex,
+        id: `${listboxId}-option-${index}`,
+        index,
         label: place.name,
         place,
       };
-      nextIndex += 1;
-      return option;
     });
 
     return {

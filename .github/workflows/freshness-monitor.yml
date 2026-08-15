@@ -1,0 +1,24 @@
+name: Monitor production freshness
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Check road-data freshness
+        run: node scripts/check-data-freshness.mjs https://mumbairoadsmonitor.vercel.app/data/meta.json scrapedAt 36
+
+      - name: Check active-tender freshness
+        run: node scripts/check-data-freshness.mjs https://mumbairoadsmonitor.vercel.app/data/tenders-active.json scrapedAt 36

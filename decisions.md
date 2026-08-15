@@ -54,12 +54,22 @@ never change dossier numbers. Rationale: a status-derived metric over a status-f
 would be circular. (The StatsBar contractor KPI aligning to the visible filtered set is a
 separate display concern, per 2026-07-11 finding A11.)
 
-## D-8 · Daily refresh from a local Mac via launchd — active (2026-06)
+## D-8 · Daily refresh from a local Mac via launchd — superseded (by D-15) (2026-06)
 
 BMC blocks GitHub-hosted runner access to the source API, so the daily refresh runs locally and
 pushes to main + deploys via Vercel CLI. `.github/workflows/refresh-data.yml` stays
 manual-dispatch. *Known risks (2026-07-11 review, findings C1/C2): single-machine freshness SLA,
 local-only failure alerts, and false failure notifications from Vercel CLI polling timeouts.*
+
+## D-15 · Cloud-only refresh through Mumbai compute — active (2026-08-15)
+
+BMC still rejects GitHub-hosted runner egress, so GitHub Actions does not contact BMC directly.
+Instead, the daily Action calls an authenticated Vercel Function pinned to `bom1` (Mumbai); the
+function fetches, normalizes, and validates the BMC snapshot, and the Action commits it to `main`.
+Vercel deploys from Git, eliminating the local checkout, launchd job, personal IP, and deploy CLI.
+A separate Action checks production road and tender timestamps every six hours with a 36-hour SLA.
+The shared `CLOUD_REFRESH_TOKEN` is fail-closed and exists only in Vercel production and GitHub
+Actions secrets. Local `npm run refresh-data` remains a development fallback, never the scheduler.
 
 ## D-9 · Overdue is measured against BMC's own endDate — active (2026-07)
 

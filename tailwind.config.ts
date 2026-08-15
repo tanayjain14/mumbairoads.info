@@ -39,8 +39,8 @@ const config: Config = {
         "ledger-soft": "var(--shadow-ledger-soft)",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)"],
+        mono: ["var(--font-mono)"],
       },
       zIndex: {
         map: "1000",

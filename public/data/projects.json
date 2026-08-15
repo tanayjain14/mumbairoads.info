@@ -2030,7 +2030,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 300,
     "widthM": 3,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-12-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 17.06.48_completed_1753789152768.jpg",
@@ -2038,23 +2038,7 @@
     "geometryIds": [
       "road-674088c93e48051fa810f924-puifpd",
       "road-674088c93e48051fa810f924-wm7clh"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2025-05-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-02-05",
-        "plannedEnd": "2025-05-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-04-01",
-        "plannedEnd": "2026-05-10"
-      },
-      "pqcPercentProgress": 86.67,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "6th-road-khar-west-h-w-2024-11-07",
@@ -16796,30 +16780,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 225,
     "widthM": 7.6,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2027-01-10",
     "imagePath": "LocationCompletedRoads/jantanagar road 6_completed_1753962021623.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe7d"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-11-10",
-        "plannedEnd": "2026-01-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-11-15",
-        "plannedEnd": "2026-03-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-12-15",
-        "plannedEnd": "2026-05-31"
-      },
-      "pqcPercentProgress": 84.44,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "janta-nagar-road-no-6-m-e-2025-10-01",
@@ -34452,7 +34420,7 @@
     ]
   },
   {
-    "id": "road-in-front-of-bhimashankar-ht-dahisar-w-link-road-to-dahisar-river-r-n-x",
+    "id": "road-in-front-of-bhimashankar-ht-dahisar-w-link-road-to-dahisar-river-r-n-2025-12-05",
     "roadName": "Road in front of Bhimashankar ht. Dahisar(W)- Link road to Dahisar River",
     "workCode": "W-415",
     "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
@@ -34462,8 +34430,8 @@
     "roadType": null,
     "lengthM": 160,
     "widthM": 9.1,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "Completed",
+    "startDate": "2025-12-05",
     "endDate": "2026-04-08",
     "imagePath": null,
     "hasGeometry": false,
@@ -34536,7 +34504,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 480,
     "widthM": 6,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2027-04-05",
     "imagePath": "LocationCompletedRoads/Road near borbadevi_completed_1753779917953.jpg",
@@ -34544,23 +34512,7 @@
     "geometryIds": [
       "road-674088c93e48051fa810f91e-1fesnsx",
       "road-674088c93e48051fa810f91e-1stf97y"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-04-01",
-        "plannedEnd": "2026-05-17"
-      },
-      "ducting": {
-        "plannedStart": "2025-04-01",
-        "plannedEnd": "2026-04-30"
-      },
-      "concreting": {
-        "plannedStart": "2025-04-07",
-        "plannedEnd": "2026-05-25"
-      },
-      "pqcPercentProgress": 94.79,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "road-near-chitrawani-blg-malad-east-p-n-x",
@@ -40031,30 +39983,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 600,
     "widthM": 8.2,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2027-04-30",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 17.10.21 (1)_completed_1753789350063.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-6740882f3e48051fa810f827"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-12-01",
-        "plannedEnd": "2025-12-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-01",
-        "plannedEnd": "2026-01-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-03-01",
-        "plannedEnd": "2026-02-28"
-      },
-      "pqcPercentProgress": 95.83,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "satya-nagar-cross-road-1-r-c-2024-10-01",
@@ -40128,7 +40064,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 250,
     "widthM": 8.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2027-02-20",
     "imagePath": "LocationCompletedRoads/savitri bai phule_completed_1753856549620.jpg",
@@ -40136,23 +40072,7 @@
     "geometryIds": [
       "road-674088c93e48051fa810f921-d6dvpq",
       "road-674088c93e48051fa810f921-vwvy39"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-02-17",
-        "plannedEnd": "2026-03-22"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-01",
-        "plannedEnd": "2026-02-28"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-24",
-        "plannedEnd": "2026-03-31"
-      },
-      "pqcPercentProgress": 98,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "savtamali-to-n-g-park-dahisar-e-thakkar-avenue-bldg-to-n-g-park-bldg-no-03-r-n-x",
@@ -48305,24 +48225,22 @@
     ]
   },
   {
-    "id": "vishnu-nagar-road-m-e-2024-11-12",
+    "id": "vishnu-nagar-road-m-w-2024-11-12",
     "roadName": "Vishnu Nagar road",
-    "workCode": "E-322",
+    "workCode": null,
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
-    "ward": "M/E",
+    "ward": "M/W",
     "zone": "ES",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 100,
     "widthM": 7,
     "status": "Completed",
     "startDate": "2024-11-12",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 17.03.55_completed_1753788966561.jpg",
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-674088c93e48051fa810f91c"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "vishnu-shivam-x-road-r-s-2025-12-02",

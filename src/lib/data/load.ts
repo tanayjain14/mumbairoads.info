@@ -73,6 +73,7 @@ async function loadOptionalTenders(init?: RequestInit): Promise<Tender[]> {
     return tendersFile.tenders;
   } catch (cause) {
     if (isAbortError(cause)) throw cause;
+    if (cause instanceof DataLoadError && cause.status === 404) return [];
 
     console.warn("Tender data could not be loaded; continuing without tenders.", cause);
     return [];

@@ -57,7 +57,6 @@ export default function AboutPanel() {
   const dialogId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [isMounted, setIsMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
   const close = useCallback(() => {
@@ -65,10 +64,6 @@ export default function AboutPanel() {
     window.requestAnimationFrame(() => {
       triggerRef.current?.focus();
     });
-  }, []);
-
-  useEffect(() => {
-    setIsMounted(true);
   }, []);
 
   useEffect(() => {
@@ -131,7 +126,7 @@ export default function AboutPanel() {
         About
       </button>
 
-      {isMounted && isOpen && document.body
+      {isOpen && typeof document !== "undefined" && document.body
         ? createPortal(
             <>
               <button

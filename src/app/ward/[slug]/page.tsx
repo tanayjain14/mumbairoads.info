@@ -17,9 +17,9 @@ const LATE_PROJECT_LIMIT = 20;
 export const dynamicParams = false;
 
 interface WardPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 interface LateProject extends Project {
@@ -44,8 +44,9 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: WardPageProps): Metadata {
-  const context = getWardReportContext(params.slug);
+export async function generateMetadata({ params }: WardPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const context = getWardReportContext(slug);
   const title = `Ward ${context.ward} road report - Mumbai Roads Monitor`;
   const description = `Ward ${context.ward}: ${context.stats.overdue_count} overdue, ${context.stats.awaiting_closeout_count} awaiting closeout, ${context.stats.neglected_count} Not Started, ${context.stats.active_count} active, ${context.stats.completed_count} completed road projects as of ${formatTimestampIST(context.meta.scrapedAt)}.`;
   const url = `${SITE_URL}/ward/${wardToSlug(context.ward)}`;
@@ -70,8 +71,9 @@ export function generateMetadata({ params }: WardPageProps): Metadata {
   };
 }
 
-export default function WardReportPage({ params }: WardPageProps) {
-  const context = getWardReportContext(params.slug);
+export default async function WardReportPage({ params }: WardPageProps) {
+  const { slug } = await params;
+  const context = getWardReportContext(slug);
   const visibleLateProjects = context.lateProjects.slice(0, LATE_PROJECT_LIMIT);
   const hiddenLateProjects = context.lateProjects.length - visibleLateProjects.length;
 

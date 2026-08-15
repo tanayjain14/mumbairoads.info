@@ -1,13 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, memo } from "react";
+import { useEffect, useMemo, useRef, useState, memo } from "react";
 import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
 import type { Feature, Geometry, GeoJsonObject, Position } from "geojson";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
 import { applyFilters, getFilterKeyParts, isFilterActive } from "@/lib/data/filter";
-import { loadRoadsGeoJson } from "@/lib/data/load";
 import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
 import { formatBmcDate } from "@/lib/format";
 import type { PlaceTarget } from "@/lib/search/geocode";
@@ -58,6 +57,7 @@ const SELECTED_ROAD_HIGHLIGHT: Record<Theme, string> = {
 };
 
 interface MumbaiMapProps {
+  roadsData: RoadsGeoJson;
   onProjectSelect: (projectId: string | null) => void;
   filters: FilterState;
   projects: Project[];
@@ -84,47 +84,11 @@ function RoadsLayer({
   onPlaceTargetDismiss,
   roadVisuals,
   theme,
+  roadsData,
 }: RoadsLayerProps) {
   const map = useMap();
-  const [roadsData, setRoadsData] = useState<RoadsGeoJson | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [dataVersion, setDataVersion] = useState(0);
   const lastFittedProjectIdRef = useRef<string | null>(null);
-  const errorControlRef = useLeafletInteractionContainment<HTMLDivElement>();
   const roadsLoadedControlRef = useLeafletInteractionContainment<HTMLDivElement>();
-  const loadControllerRef = useRef<AbortController | null>(null);
-
-  const loadRoads = useCallback(() => {
-    loadControllerRef.current?.abort();
-    const controller = new AbortController();
-    loadControllerRef.current = controller;
-    setError(null);
-
-    loadRoadsGeoJson({ signal: controller.signal })
-      .then((data) => {
-        if (controller.signal.aborted) return;
-        setRoadsData(data);
-        setError(null);
-        setDataVersion((version) => version + 1);
-      })
-      .catch((err) => {
-        if (err.name === "AbortError") return;
-        setError(err instanceof Error ? err.message : "Failed to load road geometry");
-      });
-  }, []);
-
-  useEffect(() => {
-    loadRoads();
-    return () => loadControllerRef.current?.abort();
-  }, [loadRoads]);
-
-  // One automatic re-attempt whenever the browser regains connectivity mid-error.
-  useEffect(() => {
-    if (!error) return;
-    const handleOnline = () => loadRoads();
-    window.addEventListener("online", handleOnline);
-    return () => window.removeEventListener("online", handleOnline);
-  }, [error, loadRoads]);
 
   const visibleProjectIds = useMemo(() => {
     return new Set(applyFilters(projects, filters, currentTodayIST).map((project) => project.id));
@@ -133,8 +97,6 @@ function RoadsLayer({
   const hasActiveFilters = isFilterActive(filters);
 
   const filteredRoadsData = useMemo(() => {
-    if (!roadsData) return null;
-
     return {
       ...roadsData,
       features: roadsData.features.filter((feature) =>
@@ -151,13 +113,12 @@ function RoadsLayer({
   const filterKey = useMemo(
     () =>
       [
-        dataVersion,
         currentTodayIST,
         selectedProjectId ?? "none",
         ...Object.values(getFilterKeyParts(filters)),
         theme,
       ].join(":"),
-    [dataVersion, currentTodayIST, filters, selectedProjectId, theme]
+    [currentTodayIST, filters, selectedProjectId, theme]
   );
 
   const getProject = (props: RoadFeatureProps): Project | null => {
@@ -200,29 +161,15 @@ function RoadsLayer({
 
   const onEachFeature = (feature: Feature<Geometry, RoadFeatureProps>, layer: L.Layer) => {
     const project = getProject(feature.properties);
-    const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
     const visual = getDisplayVisual(project);
-    const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
-    const statusText = getStatusDisplayText(disruption, overdueDays);
-    const statusColor = getStatusColor(disruption);
-    const endDateStr = project?.endDate ? formatBmcDate(project.endDate).label : "";
 
-    const safeName = escapeHtml(project?.roadName ?? "Unmatched road segment");
-    const safeWard = escapeHtml(project?.ward ?? "N/A");
-    const safeContractor = escapeHtml(project?.contractorRaw || project?.contractor || "No contractor assigned");
-    const lengthKm = project?.lengthM ? project.lengthM / 1000 : null;
-
-    layer.bindTooltip(`
-      <div class="road-tooltip-body">
-        <strong class="road-tooltip-title">${safeName}</strong>
-        <div class="road-tooltip-meta">Ward ${safeWard}${lengthKm ? `, ${lengthKm.toFixed(2)} km` : ""}</div>
-        <div class="road-tooltip-rule">
-          <span style="color: ${statusColor}; font-weight: 700;">${statusText}</span>
-        </div>
-        ${project?.endDate ? `<div class="road-tooltip-meta">Expected: ${endDateStr}</div>` : ""}
-        <div class="road-tooltip-contractor">${safeContractor}</div>
-      </div>
-    `, { sticky: true, opacity: 1, className: "road-tooltip" });
+    // Leaflet calls the content factory only when a segment is hovered. Deferring the date,
+    // status, escaping, and HTML work avoids doing it for ~2,400 segments during map startup.
+    layer.bindTooltip(() => roadTooltipHtml(project, currentTodayIST, getStatusColor), {
+      sticky: true,
+      opacity: 1,
+      className: "road-tooltip",
+    });
 
     layer.on("click", () => {
       onProjectSelect(project?.id ?? null);
@@ -245,7 +192,7 @@ function RoadsLayer({
       return;
     }
 
-    if (!roadsData || lastFittedProjectIdRef.current === selectedProjectId) return;
+    if (lastFittedProjectIdRef.current === selectedProjectId) return;
 
     lastFittedProjectIdRef.current = selectedProjectId;
     const bounds = getProjectFeatureBounds(roadsData.features, selectedProjectId);
@@ -256,27 +203,6 @@ function RoadsLayer({
       maxZoom: 16,
     });
   }, [map, roadsData, selectedProjectId]);
-
-  if (error) {
-    return (
-      <div ref={errorControlRef} className="leaflet-top leaflet-left mt-20 ml-3">
-        <div className="leaflet-control map-control-card px-3 py-2 text-xs font-semibold text-accent-red">
-          <div>{error}</div>
-          <button
-            type="button"
-            onClick={loadRoads}
-            className="pressable mt-2 border border-border bg-surface px-2 py-1 text-xs font-semibold text-text-primary transition-colors hover:bg-paper"
-          >
-            Try again
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  if (!roadsData || !filteredRoadsData) {
-    return null;
-  }
 
   return (
     <>
@@ -303,28 +229,40 @@ function RoadsLayer({
   );
 }
 
+function roadTooltipHtml(
+  project: Project | null,
+  currentTodayIST: string,
+  getStatusColor: (disruption: DisruptionStatus | null) => string,
+): string {
+  const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
+  const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
+  const statusText = getStatusDisplayText(disruption, overdueDays);
+  const statusColor = getStatusColor(disruption);
+  const endDateStr = project?.endDate ? formatBmcDate(project.endDate).label : "";
+  const safeName = escapeHtml(project?.roadName ?? "Unmatched road segment");
+  const safeWard = escapeHtml(project?.ward ?? "N/A");
+  const safeContractor = escapeHtml(project?.contractorRaw || project?.contractor || "No contractor assigned");
+  const lengthKm = project?.lengthM ? project.lengthM / 1000 : null;
+
+  return `
+    <div class="road-tooltip-body">
+      <strong class="road-tooltip-title">${safeName}</strong>
+      <div class="road-tooltip-meta">Ward ${safeWard}${lengthKm ? `, ${lengthKm.toFixed(2)} km` : ""}</div>
+      <div class="road-tooltip-rule">
+        <span style="color: ${statusColor}; font-weight: 700;">${statusText}</span>
+      </div>
+      ${project?.endDate ? `<div class="road-tooltip-meta">Expected: ${endDateStr}</div>` : ""}
+      <div class="road-tooltip-contractor">${safeContractor}</div>
+    </div>
+  `;
+}
+
 function MumbaiMap(props: MumbaiMapProps) {
-  const [mounted, setMounted] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const theme = useHtmlTheme();
   const roadVisuals = useMemo(() => getRoadVisuals(theme), [theme]);
   const { filters } = props;
   const legendRef = useLeafletInteractionContainment<HTMLDivElement>();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <div className="flex h-full w-full items-center justify-center bg-paper">
-        <div className="border border-border bg-surface px-5 py-4 text-center shadow-ledger">
-          <div className="mx-auto h-2 w-24 animate-pulse bg-civic" />
-          <div className="mt-3 text-sm font-medium text-text-secondary">Loading map</div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="relative h-full w-full">

@@ -18,7 +18,7 @@ import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "
 import { applyFilters } from "@/lib/data/filter";
 import { loadDashboardData } from "@/lib/data/load";
 import { formatTimestampIST } from "@/lib/format";
-import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project, Tender } from "@/lib/data/types";
+import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project, RoadsGeoJson, Tender } from "@/lib/data/types";
 import type { ContractorSort } from "@/components/ContractorPanel";
 import type { PlaceResult, PlaceTarget } from "@/lib/search/geocode";
 
@@ -78,6 +78,7 @@ function DashboardContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [projects, setProjects] = useState<Project[]>([]);
+  const [roads, setRoads] = useState<RoadsGeoJson | null>(null);
   const [tenders, setTenders] = useState<Tender[]>([]);
   const [activeTenders, setActiveTenders] = useState<ActiveTender[]>([]);
   const [activeTendersScrapedAt, setActiveTendersScrapedAt] = useState<string | null>(null);
@@ -85,7 +86,6 @@ function DashboardContent() {
   const [loading, setLoading] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
   const [currentTodayIST, setCurrentTodayIST] = useState(() => todayIST());
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedContractor, setSelectedContractor] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<SidePanelTab>("contractors");
   const [filters, setFilters] = useState<FilterState>(defaultFilters);
@@ -108,6 +108,7 @@ function DashboardContent() {
       .then((data) => {
         if (controller.signal.aborted) return;
         setProjects(data.projects);
+        setRoads(data.roads);
         setMeta(data.meta);
         setTenders(data.tenders);
         setActiveTenders(data.activeTenders);
@@ -198,6 +199,8 @@ function DashboardContent() {
     );
   }, [projects]);
 
+  const requestedProjectId = loading ? null : searchParams.get("road");
+  const selectedProjectId = requestedProjectId && projectById.has(requestedProjectId) ? requestedProjectId : null;
   const selectedProject = selectedProjectId ? projectById.get(selectedProjectId) ?? null : null;
 
   // A road stays selectable and on the map even when filters exclude it; the
@@ -333,16 +336,6 @@ function DashboardContent() {
     });
   }, []);
 
-  // Single source of truth for the selection: the ?road= param, validated
-  // against loaded non-Deleted projects. Handles deep links, back/forward, and
-  // clears a selection whose project is no longer present after a data change.
-  useEffect(() => {
-    if (loading) return;
-    const roadParam = searchParams.get("road");
-    const nextId = roadParam && projectById.has(roadParam) ? roadParam : null;
-    setSelectedProjectId((current) => (current === nextId ? current : nextId));
-  }, [loading, searchParams, projectById]);
-
   const sortedContractors = useMemo(() => {
     const sorted = [...contractors];
     switch (contractorSort) {
@@ -419,6 +412,8 @@ function DashboardContent() {
         <DashboardState label="Loading dashboard data" />
       ) : dataError ? (
         <DashboardState label="Data files could not be loaded" detail={dataError} onRetry={runLoad} />
+      ) : !roads ? (
+        <DashboardState label="Road geometry could not be loaded" onRetry={runLoad} />
       ) : (
         <main className="flex min-h-0 flex-1 flex-col">
           <StatsBar
@@ -449,6 +444,7 @@ function DashboardContent() {
           <div className="relative flex min-h-0 flex-1 flex-col md:flex-row md:overflow-hidden">
             <section className="relative h-[360px] flex-none border-b-2 border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0" aria-label="Mumbai road disruption map">
               <MumbaiMap
+                roadsData={roads}
                 onProjectSelect={handleProjectSelect}
                 filters={filters}
                 projects={projects}

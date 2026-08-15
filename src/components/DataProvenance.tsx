@@ -14,6 +14,7 @@ interface DataProvenanceProps {
 const STORAGE_KEY = "provenanceCollapsed";
 const ABOUT_PANEL_ID = "data-provenance-about";
 const BMC_PUBLIC_DASHBOARD_URL = "https://roads.mcgm.gov.in/publicdashboard/";
+const FRESHNESS_LIMIT_MS = 36 * 60 * 60 * 1000;
 
 function formatMatchRate(meta: Meta | null | undefined): string {
   if (!meta) return "Unavailable";
@@ -40,7 +41,9 @@ export default function DataProvenance({
 }: DataProvenanceProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [observedAt] = useState(Date.now);
   const refreshedAt = formatTimestampIST(meta?.scrapedAt);
+  const isStale = isTimestampStale(meta?.scrapedAt, observedAt);
   const matchRate = formatMatchRate(meta);
   const projectCoverage =
     projectGeometryCoverage === null ? null : `${(projectGeometryCoverage * 100).toFixed(0)}%`;
@@ -82,7 +85,7 @@ export default function DataProvenance({
           >
             i
           </span>
-          <span>Data</span>
+          <span className={isStale ? "text-accent-red" : undefined}>{isStale ? "Data stale" : "Data"}</span>
         </button>
       </div>
     );
@@ -92,9 +95,15 @@ export default function DataProvenance({
     <section className={`text-xs text-text-muted ${className}`} aria-label="Data provenance">
       <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-2 md:gap-3 md:px-6">
         <span className="min-w-0">
-          <span className="md:hidden">Data: BMC · refreshed daily</span>
+          <span className={`md:hidden ${isStale ? "font-semibold text-accent-red" : ""}`}>
+            {isStale ? `Data refresh delayed · last ${refreshedAt}` : "Data: BMC · refreshed daily"}
+          </span>
           <span className="hidden md:inline">
-            Data: <BmcDashboardLink /> · refreshed daily · last refreshed{" "}
+            Data: <BmcDashboardLink /> ·{" "}
+            <span className={isStale ? "font-semibold text-accent-red" : undefined}>
+              {isStale ? "refresh delayed" : "refreshed daily"}
+            </span>{" "}
+            · last refreshed{" "}
             <span className="font-medium text-text-secondary">{refreshedAt}</span>
           </span>
         </span>
@@ -155,4 +164,11 @@ export default function DataProvenance({
       )}
     </section>
   );
+}
+
+export function isTimestampStale(timestamp: string | null | undefined, observedAt: number): boolean {
+  if (!timestamp) return true;
+  const refreshedAt = Date.parse(timestamp);
+  if (!Number.isFinite(refreshedAt)) return true;
+  return observedAt - refreshedAt > FRESHNESS_LIMIT_MS;
 }

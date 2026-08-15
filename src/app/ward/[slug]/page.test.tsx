@@ -88,8 +88,8 @@ describe("WardReportPage", () => {
     });
   });
 
-  it("renders factual ward counts and no verdict panel", () => {
-    render(<WardReportPage params={{ slug: "a" }} />);
+  it("renders factual ward counts and no verdict panel", async () => {
+    render(await WardReportPage({ params: Promise.resolve({ slug: "a" }) }));
 
     expect(screen.getByRole("heading", { name: "Ward A" })).toBeInTheDocument();
     expect(statCell("Total road projects")).toHaveTextContent("6");

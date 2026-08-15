@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { ActiveTender } from "@/lib/data/types";
 import { formatCurrency, formatDateIST } from "@/lib/format";
 
@@ -14,7 +14,7 @@ export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelPr
     return tenders.reduce((sum, tender) => sum + (tender.estValueRupees ?? 0), 0);
   }, [tenders]);
 
-  const nowMs = Date.now();
+  const [nowMs] = useState(Date.now);
   const items = tenders.map((tender) => ({
     tender,
     status: activeTenderClosingStatus(tender.closingDate, nowMs),

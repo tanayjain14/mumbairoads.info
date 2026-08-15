@@ -35,13 +35,15 @@ export async function fetchJson<T>(path: string, init?: RequestInit): Promise<T>
 
 export async function loadDashboardData(init?: RequestInit): Promise<{
   projects: Project[];
+  roads: RoadsGeoJson;
   meta: Meta;
   tenders: Tender[];
   activeTenders: ActiveTender[];
   activeTendersScrapedAt: string | null;
 }> {
-  const [projects, meta, tenders, activeTendersResult] = await Promise.all([
+  const [projects, roads, meta, tenders, activeTendersResult] = await Promise.all([
     fetchJson<Project[]>("/data/projects.json", init),
+    loadRoadsGeoJson(init),
     fetchJson<Meta>("/data/meta.json", init),
     loadOptionalTenders(init),
     loadOptionalActiveTenders(init),
@@ -49,6 +51,7 @@ export async function loadDashboardData(init?: RequestInit): Promise<{
 
   return {
     projects,
+    roads,
     meta,
     tenders,
     activeTenders: activeTendersResult.tenders,

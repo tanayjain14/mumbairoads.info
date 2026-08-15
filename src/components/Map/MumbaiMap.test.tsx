@@ -1,8 +1,7 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import type { FilterState, RoadsGeoJson } from "@/lib/data/types";
-import { loadRoadsGeoJson } from "@/lib/data/load";
 
 const leafletMocks = vi.hoisted(() => ({
   disableClickPropagation: vi.fn(),
@@ -27,18 +26,15 @@ vi.mock("leaflet", () => ({
 vi.mock("react-leaflet", () => ({
   MapContainer: ({ children }: { children: ReactNode }) => <div data-testid="map-container">{children}</div>,
   TileLayer: () => null,
-  GeoJSON: () => <div data-testid="geojson-layer" />,
+  GeoJSON: ({ data }: { data: RoadsGeoJson }) => (
+    <div data-testid="geojson-layer" data-feature-count={data.features.length} />
+  ),
   useMap: () => ({ fitBounds: vi.fn(), flyTo: vi.fn() }),
 }));
 
 vi.mock("./NearMeRoadsControl", () => ({
   default: () => <div data-testid="near-me" />,
 }));
-
-vi.mock("@/lib/data/load", async () => {
-  const actual = await vi.importActual<typeof import("@/lib/data/load")>("@/lib/data/load");
-  return { ...actual, loadRoadsGeoJson: vi.fn() };
-});
 
 import MumbaiMap from "./MumbaiMap";
 
@@ -58,6 +54,7 @@ const filters: FilterState = { disruptions: [], ward: null, contractor: null, mo
 function renderMap() {
   return render(
     <MumbaiMap
+      roadsData={roadsData}
       onProjectSelect={vi.fn()}
       filters={filters}
       projects={[]}
@@ -75,32 +72,19 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("MumbaiMap geometry retry", () => {
-  it("shows a retry control on failure and renders after a successful retry", async () => {
-    vi.mocked(loadRoadsGeoJson).mockRejectedValueOnce(new Error("geometry boom")).mockResolvedValue(roadsData);
-
+describe("MumbaiMap", () => {
+  it("renders supplied geometry immediately without a second data loader", () => {
     renderMap();
 
-    expect(await screen.findByText("geometry boom")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-
-    expect(await screen.findByText(/road segments shown/)).toBeInTheDocument();
-    expect(screen.queryByText("geometry boom")).not.toBeInTheDocument();
+    expect(screen.getByTestId("geojson-layer")).toHaveAttribute("data-feature-count", "1");
+    expect(screen.getByText("1 road segments shown")).toBeInTheDocument();
   });
 
-  it("retries geometry once when the browser goes back online", async () => {
-    vi.mocked(loadRoadsGeoJson).mockRejectedValueOnce(new Error("geometry offline")).mockResolvedValue(roadsData);
-
+  it("opens the disruption legend", () => {
     renderMap();
 
-    expect(await screen.findByText("geometry offline")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /disruption status/i }));
 
-    act(() => {
-      window.dispatchEvent(new Event("online"));
-    });
-
-    expect(await screen.findByText(/road segments shown/)).toBeInTheDocument();
-    expect(loadRoadsGeoJson).toHaveBeenCalledTimes(2);
+    expect(screen.getByText("Overdue")).toBeInTheDocument();
   });
 });

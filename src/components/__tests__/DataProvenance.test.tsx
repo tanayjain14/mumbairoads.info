@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import DataProvenance from "../DataProvenance";
 import type { Meta } from "@/lib/data/types";
 
@@ -27,6 +27,17 @@ const meta: Meta = {
 describe("DataProvenance", () => {
   afterEach(() => {
     window.localStorage.clear();
+    vi.useRealTimers();
+  });
+
+  it("warns visibly when the production snapshot is older than 36 hours", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-07-06T14:00:00.000Z"));
+
+    render(<DataProvenance meta={meta} />);
+
+    expect(screen.getByText("refresh delayed")).toHaveClass("text-accent-red");
+    expect(screen.getByText(/Data refresh delayed/)).toHaveClass("text-accent-red");
   });
 
   it("renders expanded by default and toggles the About panel", () => {

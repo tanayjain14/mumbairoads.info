@@ -1,34 +1,20 @@
 {
-  "scrapedAt": "2026-07-11T02:33:14.641Z",
+  "scrapedAt": "2026-08-15T09:54:17.120Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
     {
-      "refNo": "AC-215",
-      "tenderId": "2026_MCGM_1313999_1",
-      "title": "AC-215- Attending Pothole-Bad Patches by usingMastic Asphalt Pre-Monsoon, during and post-monsoon on various roads having width more than 9mtrs. in A, B, C, D and E Wards in Zone-I in City Division.",
-      "workDescription": "AC-215- Attending Pothole-Bad Patches by usingMastic Asphalt Pre-Monsoon, during and post-monsoon on various roads having width more than 9mtrs. in A, B, C, D and E Wards in Zone-I in City Division.",
-      "category": "Civil Works - Roads / Attending Pothole-Bad Patches",
-      "estValueRupees": null,
-      "emdRupees": 204000,
-      "ePublishedDate": "04-Jul-2026 11:00 AM",
-      "closingDate": "11-Jul-2026 04:00 PM",
-      "openingDate": "13-Jul-2026 04:10 PM",
+      "refNo": "C-331",
+      "tenderId": "2026_MCGM_1319659_1",
+      "title": "C-331 Improvement (Illumination and Realignment) of Regal Cinema junction, Colaba causeway in A ward.",
+      "workDescription": "C-331 Improvement (Illumination and Realignment) of Regal Cinema junction, Colaba causeway in A ward.",
+      "category": "Civil Works - Roads / Improvement",
+      "estValueRupees": 312025053,
+      "emdRupees": 3120251,
+      "ePublishedDate": "22-Jul-2026 11:00 AM",
+      "closingDate": "31-Aug-2026 04:00 PM",
+      "openingDate": "01-Sep-2026 04:15 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
-      "wardHint": "A/B/C/D/E"
-    },
-    {
-      "refNo": "AC-216",
-      "tenderId": "2026_MCGM_1314001_1",
-      "title": "AC-216- Attending Pothole-Bad Patches by using Mastic Asphalt Pre-Monsoon, during and post-monsoon on various roads having width less than 9 mtrs.-including roads having width less than 6 mtrs. -in A, B, C, D and E Wards in Zone-I in City Division.",
-      "workDescription": "AC-216- Attending Pothole-Bad Patches by using Mastic Asphalt Pre-Monsoon, during and post-monsoon on various roads having width less than 9 mtrs.-including roads having width less than 6 mtrs. -in A, B, C, D and E Wards in Zone-I in City Division.",
-      "category": "Civil Works - Roads / Attending Pothole-Bad Patches",
-      "estValueRupees": 18500000,
-      "emdRupees": 185000,
-      "ePublishedDate": "04-Jul-2026 11:00 AM",
-      "closingDate": "11-Jul-2026 04:00 PM",
-      "openingDate": "13-Jul-2026 04:10 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
-      "wardHint": "A/B/C/D/E"
+      "wardHint": "A"
     }
   ]
 }

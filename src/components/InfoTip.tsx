@@ -42,7 +42,6 @@ export default function InfoTip({ term, children, content, hitArea = "default" }
   const focusActiveRef = useRef(false);
   const clickPinnedRef = useRef(false);
 
-  const [isMounted, setIsMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [position, setPosition] = useState<TooltipPosition>({ left: 0, top: 0 });
 
@@ -84,10 +83,6 @@ export default function InfoTip({ term, children, content, hitArea = "default" }
     const top = Math.min(Math.max(unclampedTop, VIEWPORT_MARGIN_PX), Math.max(VIEWPORT_MARGIN_PX, maxTop));
 
     setPosition({ left, top });
-  }, []);
-
-  useEffect(() => {
-    setIsMounted(true);
   }, []);
 
   useEffect(() => {
@@ -205,7 +200,7 @@ export default function InfoTip({ term, children, content, hitArea = "default" }
         </span>
       </button>
 
-      {isMounted && isOpen && document.body
+      {isOpen && typeof document !== "undefined" && document.body
         ? createPortal(
             <div
               ref={tooltipRef}

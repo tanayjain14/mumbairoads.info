@@ -1,11 +1,9 @@
-# BMC's API rejects connections from GitHub-hosted runners (foreign cloud IPs);
-# the daily refresh runs from a local machine via launchd
-# (~/.local/bin/mrm-refresh.sh on the maintainer's machine), which scrapes,
-# commits, pushes, and deploys via Vercel CLI. This workflow remains for manual
-# dispatch if that ever changes.
 name: Refresh static data
 
 on:
+  schedule:
+    # 08:07 IST. The non-round minute avoids GitHub's busiest scheduler boundary.
+    - cron: "37 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,10 +16,16 @@ concurrency:
 jobs:
   refresh-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BMC_REFRESH_PROXY_URL: https://mumbairoadsmonitor.vercel.app/api/cloud-refresh/bmc
+      BMC_REFRESH_PROXY_TOKEN: ${{ secrets.CLOUD_REFRESH_TOKEN }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: main
 
       - name: Setup Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -30,15 +34,44 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund
 
-      - name: Refresh data
-        run: npx tsx scripts/refresh-data.ts
+      - name: Refresh BMC road data through Mumbai cloud compute
+        run: npm run refresh-data
+
+      - name: Refresh active tenders
+        id: tenders
+        continue-on-error: true
+        run: npm run refresh-tenders
 
       - name: Commit refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data
-          git commit -m "chore(data): refresh $(date -u +%F)"
-          git push
+          git add -- public/data/roads.geojson public/data/projects.json public/data/meta.json public/data/tenders-active.json
+
+          if git diff --cached --quiet; then
+            echo "Data snapshot is unchanged"
+            exit 0
+          fi
+
+          git commit -m "chore(data): refresh $(TZ=Asia/Kolkata date +%F) [cloud]"
+
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 15))
+            fi
+          done
+
+          echo "Failed to push refreshed data after three attempts" >&2
+          exit 1
+
+      - name: Report active-tender failure
+        if: steps.tenders.outcome == 'failure'
+        run: |
+          echo "Road data was refreshed, but the active-tender scraper failed." >&2
+          exit 1

@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-08-26T03:34:22.925Z",
+  "scrapedAt": "2026-08-27T13:02:59.105Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
@@ -18,7 +18,7 @@
     "notes": [
       "Join tiers: tier1=2111, tier2=291, ambiguous=0, unmatched=3.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
-      "Output byte sizes: roads.geojson=671102, projects.json=1465770."
+      "Output byte sizes: roads.geojson=671102, projects.json=1465856."
     ]
   }
 }

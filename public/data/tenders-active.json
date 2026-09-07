@@ -1,21 +1,7 @@
 {
-  "scrapedAt": "2026-09-06T07:16:57.740Z",
+  "scrapedAt": "2026-09-07T07:31:17.974Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
-    {
-      "refNo": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "tenderId": "2026_MCGM_1330743_1",
-      "title": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "workDescription": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "category": "Civil Works - Roads / Precinct Development Phase-2",
-      "estValueRupees": 92303835,
-      "emdRupees": 923040,
-      "ePublishedDate": "25-Aug-2026 12:47 PM",
-      "closingDate": "06-Sep-2026 12:47 PM",
-      "openingDate": "29-Sep-2026 04:15 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
-      "wardHint": "A"
-    },
     {
       "refNo": "C-331",
       "tenderId": "2026_MCGM_1319659_1",
@@ -27,6 +13,20 @@
       "ePublishedDate": "22-Jul-2026 11:00 AM",
       "closingDate": "21-Sep-2026 04:00 PM",
       "openingDate": "22-Sep-2026 04:15 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+      "wardHint": "A"
+    },
+    {
+      "refNo": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
+      "tenderId": "2026_MCGM_1330743_1",
+      "title": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
+      "workDescription": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
+      "category": "Civil Works - Roads / Precinct Development Phase-2",
+      "estValueRupees": 92303835,
+      "emdRupees": 923040,
+      "ePublishedDate": "25-Aug-2026 11:00 AM",
+      "closingDate": "28-Sep-2026 04:00 PM",
+      "openingDate": "29-Sep-2026 04:15 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
       "wardHint": "A"
     }

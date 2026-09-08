@@ -1,7 +1,21 @@
 {
-  "scrapedAt": "2026-09-07T07:31:17.974Z",
+  "scrapedAt": "2026-09-08T07:24:28.924Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
+    {
+      "refNo": "AC-217 Attending Pothole,Bad Patches by using Mastic Asphalt during monsoon and post-monsoon",
+      "tenderId": "2026_MCGM_1336313_1",
+      "title": "AC-217 Attending Pothole,Bad Patches by using Mastic Asphalt during monsoon and post-monsoon on various roads and junctions in Dharavi, G-N ward in Zone-II in City Division.",
+      "workDescription": "AC-217 Attending Pothole,Bad Patches by using Mastic Asphalt during monsoon and post-monsoon on various roads and junctions in Dharavi, G-N ward in Zone-II in City Division.",
+      "category": "Civil Works - Roads / Attending Pothole,Bad Patches",
+      "estValueRupees": 33600000,
+      "emdRupees": 336000,
+      "ePublishedDate": "08-Sep-2026 11:00 AM",
+      "closingDate": "15-Sep-2026 04:00 PM",
+      "openingDate": "16-Sep-2026 04:00 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+      "wardHint": "N"
+    },
     {
       "refNo": "C-331",
       "tenderId": "2026_MCGM_1319659_1",

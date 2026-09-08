@@ -14428,30 +14428,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 720,
     "widthM": 13.4,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2023-11-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/Hemukalani Road_completed_1753270002830.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5e4ec9892f2d7c2c5ce0"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-03-01",
-        "plannedEnd": "2026-12-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-03-01",
-        "plannedEnd": "2026-12-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-03-15",
-        "plannedEnd": "2026-12-31"
-      },
-      "pqcPercentProgress": 70.83,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "henry-marg-a-x",

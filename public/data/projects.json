@@ -23139,7 +23139,7 @@
     "roadType": null,
     "lengthM": 400,
     "widthM": 33.7,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-02-10",
     "imagePath": null,
@@ -31792,7 +31792,7 @@
     ]
   },
   {
-    "id": "rajwadkar-stt-a-2025-10-15",
+    "id": "rajwadkar-stt-a-x",
     "roadName": "Rajwadkar Stt.",
     "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
@@ -31802,31 +31802,15 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 220,
     "widthM": 8.6,
-    "status": "In Progress",
-    "startDate": "2025-10-15",
+    "status": "Deleted",
+    "startDate": null,
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446f56a81d603548baed64-1ipr9yo",
       "road-67446f56a81d603548baed64-hoxj26"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-01",
-        "plannedEnd": "2026-05-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-01",
-        "plannedEnd": "2026-05-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-10-01",
-        "plannedEnd": "2026-05-31"
-      },
-      "pqcPercentProgress": 22.73,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "rajyogi-jaymalsingh-marg-f-n-2024-12-10",

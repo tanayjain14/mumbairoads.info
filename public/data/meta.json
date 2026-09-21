@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-09-20T07:54:19.334Z",
+  "scrapedAt": "2026-09-21T08:10:31.722Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
@@ -10,7 +10,7 @@
     "matchedFeatures": 2402,
     "unmatchedFeatures": 3,
     "projectsWithGeometry": 1917,
-    "deletedProjects": 60
+    "deletedProjects": 63
   },
   "validation": {
     "joinMatchRate": 0.9987525987525988,
@@ -18,7 +18,7 @@
     "notes": [
       "Join tiers: tier1=2109, tier2=293, ambiguous=0, unmatched=3.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
-      "Output byte sizes: roads.geojson=671084, projects.json=1465033."
+      "Output byte sizes: roads.geojson=671084, projects.json=1465029."
     ]
   }
 }

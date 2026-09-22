@@ -1,21 +1,7 @@
 {
-  "scrapedAt": "2026-09-21T08:10:34.930Z",
+  "scrapedAt": "2026-09-22T07:55:40.208Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
-    {
-      "refNo": "C-331",
-      "tenderId": "2026_MCGM_1319659_1",
-      "title": "C-331 Improvement (Illumination and Realignment) of Regal Cinema junction, Colaba causeway in A ward.",
-      "workDescription": "C-331 Improvement (Illumination and Realignment) of Regal Cinema junction, Colaba causeway in A ward.",
-      "category": "Civil Works - Roads / Improvement",
-      "estValueRupees": 312025053,
-      "emdRupees": 3120251,
-      "ePublishedDate": "22-Jul-2026 11:00 AM",
-      "closingDate": "21-Sep-2026 04:00 PM",
-      "openingDate": "22-Sep-2026 04:15 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
-      "wardHint": "A"
-    },
     {
       "refNo": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
       "tenderId": "2026_MCGM_1330743_1",

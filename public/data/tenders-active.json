@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-09-23T07:56:41.329Z",
+  "scrapedAt": "2026-09-24T07:47:00.353Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
     {
@@ -15,6 +15,20 @@
       "openingDate": "08-Oct-2026 04:15 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
       "wardHint": "A"
+    },
+    {
+      "refNo": "E-330 MGC/F/1272 Dt.17.07.2026",
+      "tenderId": "2026_MCGM_1337757_1",
+      "title": "E-330 Raising of existing CC Road alongwith SWD work between Usha Nagar Nalla and Gaondevi nalla on Veer Savarkar Road , Bhandup (E) in S ward.",
+      "workDescription": "E-330 Raising of existing CC Road alongwith SWD work between Usha Nagar Nalla and Gaondevi nalla on Veer Savarkar Road , Bhandup (E) in S ward.",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 64832700,
+      "emdRupees": 648500,
+      "ePublishedDate": "24-Sep-2026 11:00 AM",
+      "closingDate": "14-Oct-2026 04:00 PM",
+      "openingDate": "15-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
+      "wardHint": "S"
     }
   ]
 }

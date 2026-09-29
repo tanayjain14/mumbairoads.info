@@ -3645,7 +3645,7 @@
     ]
   },
   {
-    "id": "anandji-lane-n-x",
+    "id": "anandji-lane-n-2026-01-01",
     "roadName": "Anandji Lane",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
@@ -3655,15 +3655,31 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 200,
     "widthM": 7.6,
-    "status": "On Hold",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-01",
     "endDate": "2026-12-31",
     "imagePath": "LocationCompletedRoads/Anandji Lane_completed_1751453584366.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa2a-1xiw4v0",
       "road-674089633e48051fa810fa2a-51shwj"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-22",
+        "plannedEnd": "2025-04-19"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-29",
+        "plannedEnd": "2025-05-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "anandrao-surve-marg-b-x",
@@ -5954,6 +5970,24 @@
     }
   },
   {
+    "id": "bhanushali-wadi-l-x",
+    "roadName": "Bhanushali wadi",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 250,
+    "widthM": 6.5,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "bhanushankar-yadnik-marg-a-x",
     "roadName": "Bhanushankar Yadnik marg",
     "workCode": null,
@@ -7940,7 +7974,7 @@
     "roadType": "Mega CC Road",
     "lengthM": 65,
     "widthM": 9,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-01-01",
     "endDate": "2026-05-31",
     "imagePath": null,
@@ -7948,23 +7982,7 @@
     "geometryIds": [
       "road-65df311c8aa9071cf82aa56b-1s3xj33",
       "road-65df311c8aa9071cf82aa56b-79k18k"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2025-05-10"
-      },
-      "ducting": {
-        "plannedStart": "2025-02-10",
-        "plannedEnd": "2025-05-15"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-10",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "chembur-camp-road-from-mangaldeep-jwellers-to-bmc-toilet-smart-way-beauty-parlour-m-w-x",
@@ -18059,6 +18077,24 @@
     }
   },
   {
+    "id": "kajupada-road-from-kale-marg-to-saba-caters-l-x",
+    "roadName": "Kajupada road from kale marg to saba caters",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 50,
+    "widthM": 13.4,
+    "status": "Completed",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "kalavidyalay-road-malad-w-p-n-2023-10-18",
     "roadName": "Kalavidyalay Road Malad (W)",
     "workCode": "W-414",
@@ -18114,6 +18150,24 @@
       "pqcPercentProgress": 57.53,
       "pqcCompletedOn": null
     }
+  },
+  {
+    "id": "kale-marg-from-lbs-to-aklr-l-x",
+    "roadName": "Kale marg(From LBS to AKLR)",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 550,
+    "widthM": 13.5,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "kalina-village-road-h-e-2024-11-08",
@@ -20362,6 +20416,24 @@
     "geometryIds": [
       "road-67408c113e48051fa811018e"
     ]
+  },
+  {
+    "id": "laxmi-narayan-mandir-road-sai-baba-marg-to-anjali-medical-l-x",
+    "roadName": "Laxmi narayan mandir road(sai baba marg to anjali medical)",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 350,
+    "widthM": 6,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "laxmi-narayan-road-f-north-f-n-x",
@@ -25898,6 +25970,24 @@
     }
   },
   {
+    "id": "narayan-dharmaji-mistry-marg-nehru-nagar-l-x",
+    "roadName": "Narayan dharmaji mistry marg,nehru nagar",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 200,
+    "widthM": 9.3,
+    "status": "Completed",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "narayan-dhuru-street-b-2025-12-01",
     "roadName": "Narayan Dhuru Street",
     "workCode": "C-320",
@@ -30089,6 +30179,42 @@
     "geometryIds": [
       "road-674081c83e48051fa810ee54"
     ]
+  },
+  {
+    "id": "police-station-road-no-2-nehru-nagar-l-x",
+    "roadName": "Police station road no 2,nehru nagar",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 290,
+    "widthM": 9.5,
+    "status": "Completed",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
+    "id": "police-station-road-no1-nehru-nagar-l-x",
+    "roadName": "Police station road no1,nehru nagar",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 350,
+    "widthM": 9.3,
+    "status": "Completed",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "popatlal-oza-marg-f-s-2025-11-10",
@@ -34416,6 +34542,24 @@
     "roadType": null,
     "lengthM": 230,
     "widthM": 12.2,
+    "status": "Completed",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
+    "id": "road-infront-of-chanda-hospital-nehru-nagar-l-x",
+    "roadName": "Road infront of chanda hospital,nehru nagar",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 100,
+    "widthM": 9.5,
     "status": "Completed",
     "startDate": null,
     "endDate": null,
@@ -39114,6 +39258,24 @@
     ]
   },
   {
+    "id": "sambhar-gully-nehru-nagar-l-x",
+    "roadName": "Sambhar gully nehru nagar",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 150,
+    "widthM": 9,
+    "status": "Completed",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "samir-chandavarkar-road-kandivali-w-r-s-2023-11-22",
     "roadName": "Samir Chandavarkar Road, Kandivali (W)",
     "workCode": "W-415",
@@ -40956,6 +41118,24 @@
       "road-67446eada81d603548baec55-15x7hjd",
       "road-67446eada81d603548baec55-1asatke"
     ]
+  },
+  {
+    "id": "shetty-chemical-road-l-x",
+    "roadName": "Shetty chemical road",
+    "workCode": "E-289",
+    "contractor": "M/s Eagle Infra India Pvt Ltd",
+    "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
+    "ward": "L",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 790,
+    "widthM": 9.5,
+    "status": "In Progress",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "shimpoli-cross-marg-1-r-c-2024-10-01",
@@ -44783,30 +44963,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 270,
     "widthM": 7,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-12-27",
     "endDate": "2025-12-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-08-29 at 4.33.18 PM_completed_1756465473252.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6226c9892f2d7c2c60b3"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-15",
-        "plannedEnd": "2025-10-21"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-17",
-        "plannedEnd": "2025-10-23"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2025-10-31"
-      },
-      "pqcPercentProgress": 62.96,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "sundar-vihar-road-pratiksha-nagar-f-n-2026-10-13",
@@ -48760,30 +48924,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 540,
     "widthM": 6.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6227c9892f2d7c2c60b4"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2025-11-15"
-      },
-      "ducting": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2025-11-27"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-08",
-        "plannedEnd": "2025-11-30"
-      },
-      "pqcPercentProgress": 85.19,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "women-s-graduates-marg-roadside-strip-footpath-a-2025-11-01",

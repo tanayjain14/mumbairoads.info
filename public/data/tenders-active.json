@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-09-29T08:58:08.906Z",
+  "scrapedAt": "2026-09-30T08:56:34.850Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
     {
@@ -10,7 +10,7 @@
       "category": "Civil Works - Roads / Precinct Development Phase-2",
       "estValueRupees": 92303835,
       "emdRupees": 923040,
-      "ePublishedDate": "25-Aug-2026 11:00 AM",
+      "ePublishedDate": "25-Sep-2026 02:26 PM",
       "closingDate": "07-Oct-2026 04:00 PM",
       "openingDate": "08-Oct-2026 04:15 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
@@ -29,6 +29,104 @@
       "openingDate": "15-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
       "wardHint": "S"
+    },
+    {
+      "refNo": "Reinstment of Trenchs taken by various external and internal Utilities in BMC period of 2 years Z-I",
+      "tenderId": "2026_MCGM_1341161_1",
+      "title": "Reinstatement of trenches taken by various external and internal utilities in Greater Mumbai for period of Two years for Zone-I",
+      "workDescription": "Reinstatement of trenches taken by various external and internal utilities in Greater Mumbai for period of Two years for Zone-I",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 428600000,
+      "emdRupees": 4286000,
+      "ePublishedDate": "30-Sep-2026 12:00 PM",
+      "closingDate": "15-Oct-2026 04:00 PM",
+      "openingDate": "16-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
+    },
+    {
+      "refNo": "Reinstment of Trenchs taken by various external and internal Utilities in BMC period of 2 years Z-II",
+      "tenderId": "2026_MCGM_1341162_1",
+      "title": "Reinstment of Trenchs taken by various external and internal Utilities in BMC period of 2 years Z-II",
+      "workDescription": "Reinstment of Trenchs taken by various external and internal Utilities in BMC period of 2 years Z-II",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 428600000,
+      "emdRupees": 4286000,
+      "ePublishedDate": "30-Sep-2026 12:00 PM",
+      "closingDate": "15-Oct-2026 04:00 PM",
+      "openingDate": "16-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
+    },
+    {
+      "refNo": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-III",
+      "tenderId": "2026_MCGM_1341163_1",
+      "title": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-III",
+      "workDescription": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-III",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 428600000,
+      "emdRupees": 4286000,
+      "ePublishedDate": "30-Sep-2026 12:00 PM",
+      "closingDate": "15-Oct-2026 04:00 PM",
+      "openingDate": "16-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
+    },
+    {
+      "refNo": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-IV",
+      "tenderId": "2026_MCGM_1341164_1",
+      "title": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-IV",
+      "workDescription": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-IV",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 428600000,
+      "emdRupees": 4286000,
+      "ePublishedDate": "30-Sep-2026 12:00 PM",
+      "closingDate": "15-Oct-2026 04:00 PM",
+      "openingDate": "16-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
+    },
+    {
+      "refNo": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-V",
+      "tenderId": "2026_MCGM_1341165_1",
+      "title": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-V",
+      "workDescription": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-V",
+      "category": "Civil Works",
+      "estValueRupees": 428600000,
+      "emdRupees": 4286000,
+      "ePublishedDate": "30-Sep-2026 12:00 PM",
+      "closingDate": "15-Oct-2026 04:00 PM",
+      "openingDate": "16-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
+    },
+    {
+      "refNo": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-VI",
+      "tenderId": "2026_MCGM_1341166_1",
+      "title": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-VI",
+      "workDescription": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-VI",
+      "category": "Civil Works",
+      "estValueRupees": 428500000,
+      "emdRupees": 4285000,
+      "ePublishedDate": "30-Sep-2026 12:00 PM",
+      "closingDate": "15-Oct-2026 04:00 PM",
+      "openingDate": "16-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
+    },
+    {
+      "refNo": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-VII",
+      "tenderId": "2026_MCGM_1341167_1",
+      "title": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-VII",
+      "workDescription": "Reinstment of Trenchs taken by various external / internal Utilities in BMC period of 2 years Z-VII",
+      "category": "Civil Works",
+      "estValueRupees": 428500000,
+      "emdRupees": 4285000,
+      "ePublishedDate": "30-Sep-2026 12:00 PM",
+      "closingDate": "15-Oct-2026 04:00 PM",
+      "openingDate": "16-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
     }
   ]
 }

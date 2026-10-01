@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildDataSnapshot } from "../pipeline";
+import { buildDataSnapshot, latestRoadLayerEdit } from "../pipeline";
 import { validateSnapshot } from "../validation";
 import type { Project, RoadFeature, RoadsGeoJson } from "../types";
 
@@ -236,6 +236,33 @@ describe("data refresh pipeline", () => {
     );
     expect(completedProject?.status).toBe("Completed");
     expect(completedProject).not.toHaveProperty("timeline");
+  });
+});
+
+describe("latestRoadLayerEdit", () => {
+  const scrapedAt = "2026-10-01T10:00:00.000Z";
+  const feature = (properties: Record<string, unknown>) => ({ properties });
+
+  it("returns the newest record, location, or PQC edit timestamp", () => {
+    const features = [
+      feature({ modifiedOn: "2026-05-01T00:00:00.000Z", location: { modifiedOn: "2026-06-10T17:04:19.449Z" } }),
+      feature({ location: { pqcStatusmodifiedOn: "2026-05-30T10:26:16.847Z" } }),
+    ];
+
+    expect(latestRoadLayerEdit(features, scrapedAt)).toBe("2026-06-10T17:04:19.449Z");
+  });
+
+  it("ignores timestamps after the scrape and unparseable values", () => {
+    const features = [
+      feature({ modifiedOn: "2031-01-01T00:00:00.000Z", location: { modifiedOn: "not a date" } }),
+      feature({ location: { modifiedOn: "2026-06-01T00:00:00.000Z", pqcStatusmodifiedOn: 12 } }),
+    ];
+
+    expect(latestRoadLayerEdit(features, scrapedAt)).toBe("2026-06-01T00:00:00.000Z");
+  });
+
+  it("returns null when BMC records carry no edit timestamps", () => {
+    expect(latestRoadLayerEdit([feature({ location: {} }), {}], scrapedAt)).toBeNull();
   });
 });
 

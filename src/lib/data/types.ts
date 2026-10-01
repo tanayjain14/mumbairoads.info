@@ -80,6 +80,11 @@ export interface RoadsGeoJson {
 /** Data refresh writes dataset provenance and counts; diagnostics and headers consume it. */
 export interface Meta {
   scrapedAt: string; // ISO timestamp
+  /**
+   * Latest edit BMC itself recorded on its road layer (geometry, phase timelines, PQC progress),
+   * from the records' modifiedOn fields. Absent in snapshots written before 2026-10-01.
+   */
+  roadLayerLastEditedAt?: string | null;
   sources: { projects: string; roadLayer: string };
   counts: {
     projects: number;

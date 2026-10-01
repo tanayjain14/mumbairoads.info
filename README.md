@@ -11,20 +11,30 @@ It shows:
 - a "near me" control that finds active or overdue road works within 3 km of the user's location
 - contractor-level accountability metrics
 - contractor dossiers with delivered kilometres and currently-overdue shares
+- open BMC Roads tenders scraped from mahatenders.gov.in
 - ward road reports at /ward/[slug]
 - a monsoon deadline report at `/monsoon`
 - road detail panels with completion photos and phase timelines where BMC provides them
-- optional tender summaries when `public/data/tenders.json` exists
 
 ## Architecture
 
-- Static data files live in `public/data`.
-- `public/data/projects.json` contains normalized BMC project records.
-- `public/data/roads.geojson` contains slim road geometries with project ids.
-- `public/data/meta.json` contains scrape provenance, counts, and validation notes.
-- `public/data/tenders.json` is produced separately by the tender PDF CLI and may be absent.
-- The app is a Next.js static build. Client code loads project and geometry JSON concurrently from `/data/...`.
-- The map uses Leaflet with CartoDB tiles.
+- Static data files live in `public/data`:
+  - `projects.json`: normalized BMC project records
+  - `roads.geojson`: slim road geometries with project ids, one feature per distinct geometry
+  - `meta.json`: scrape provenance, counts, and validation notes
+  - `tenders-active.json`: open BMC Roads tenders; may be missing without breaking the build
+- Every page is prerendered at build time, and every daily data commit triggers a rebuild. The
+  dashboard's HTML already contains the stats, filters, and contractor dossiers. Projects and
+  meta ship inside the page, so the browser does not fetch them separately.
+- Road geometry is the one client-side fetch. Its URL carries a content hash
+  (`/data/roads.geojson?v=…`), it is preloaded from the document head, and a failed load retries
+  without affecting the lists or statistics.
+- After hydration the client re-derives statuses against the viewer's IST date, so views
+  between IST midnight and the next deploy stay correct.
+- The map uses Leaflet. Road polylines are built once and restyled in place when filters,
+  selection, theme, or date change.
+- Basemap: CARTO dark/light raster tiles when `NEXT_PUBLIC_CARTO_BASEMAP_KEY` is set; otherwise
+  OpenStreetMap tiles, desaturated to match the theme.
 
 The binding data contract is [src/lib/data/types.ts](src/lib/data/types.ts).
 
@@ -35,11 +45,18 @@ Project and road geometry data comes from BMC's public dashboard endpoints:
 - projects: `https://roads.mcgm.gov.in:3000/api/publicdashboard`
 - road layer: `https://roads.mcgm.gov.in:3000/api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer`
 
-The refresh pipeline joins projects to road geometry with a composite key based on normalized road name, ward, and start date. The match rate is recorded in meta.json on every refresh and displayed on the dashboard. Ambiguous joins are refused instead of guessed.
+The refresh pipeline joins projects to road geometry with a composite key based on normalized
+road name, ward, and start date. The match rate is recorded in meta.json on every refresh and
+displayed on the dashboard. Ambiguous joins are refused instead of guessed. BMC repeats
+identical geometry for the same project (about 450 features); the pipeline keeps one copy and
+records the dropped count in `meta.json`.
 
-Deleted projects are kept in `projects.json` for provenance, but default views and aggregations exclude them. Disruption status is not stored in data files; it is derived at render time from `status`, `endDate`, and the current IST date.
+Deleted projects are kept in `projects.json` for provenance, but every view and aggregation
+excludes them. Disruption status is not stored in data files; it is derived at render time from
+`status`, `endDate`, and the current IST date.
 
-Tender data is auxiliary. The dashboard renders without `public/data/tenders.json`.
+Open-tender data is auxiliary: a missing or malformed `tenders-active.json` renders an empty
+Tenders tab rather than failing the build.
 
 ## Data Notes
 
@@ -51,13 +68,16 @@ Tender data is auxiliary. The dashboard renders without `public/data/tenders.jso
 
 The daily refresh is cloud-only:
 
-1. `.github/workflows/refresh-data.yml` runs at 08:07 IST and can also be dispatched manually.
+1. `.github/workflows/refresh-data.yml` is scheduled for 08:07 IST and can be dispatched
+   manually. GitHub's scheduler usually starts it several hours late (early afternoon IST).
 2. The workflow requests a validated snapshot from `/api/cloud-refresh/bmc`.
 3. That Vercel Function is pinned to the `bom1` Mumbai region, so BMC access does not depend on a maintainer IP or computer.
 4. GitHub Actions refreshes active tenders, commits the four generated data files, and pushes `main`.
 5. Vercel's Git integration deploys the committed snapshot; no deploy CLI or local checkout is involved.
 
-`.github/workflows/freshness-monitor.yml` checks both production timestamps every six hours and fails if either is older than 36 hours. The Vercel project and GitHub Actions repository must contain the same `CLOUD_REFRESH_TOKEN` secret.
+`.github/workflows/freshness-monitor.yml` checks both production timestamps every six hours and
+fails if either is older than 36 hours. `.github/workflows/ci.yml` runs lint, typecheck, and tests
+on pushes to `main` and on pull requests.
 
 ## Commands
 
@@ -65,43 +85,30 @@ The daily refresh is cloud-only:
 npm run dev
 npm run test:run
 npm run build
-npm run refresh-data
-
-npx tsc --noEmit
-npx vitest run
 npm run lint
+npx tsc --noEmit
 ```
 
-Current expected test count: 247 passing tests.
+Current expected test count: 259 passing tests.
 
-Refresh BMC static data from the current checkout:
+Refresh BMC static data from the current checkout (development fallback; production refreshes in
+the cloud):
 
 ```bash
 npm run refresh-data
 ```
-
-Process a tender PDF:
-
-```bash
-npx tsx scripts/process-tender-pdf.ts data/tenders/example.pdf
-npx tsx scripts/process-tender-pdf.ts --dry-run data/tenders/example.pdf
-```
-
-The tender CLI appends to `public/data/tenders.json` by default. It is idempotent by PDF SHA-256 hash.
 
 ## Environment Variables
 
-Tender PDF processing uses:
-
-```bash
-ANTHROPIC_API_KEY=sk-ant-...
-```
-
-The production cloud refresh uses one shared secret named `CLOUD_REFRESH_TOKEN` in Vercel and GitHub Actions. Local direct BMC refreshes do not require it.
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_CARTO_BASEMAP_KEY` | Vercel (build time) | Free CARTO basemap key from carto.com/basemaps/apikey. Without it the map uses OpenStreetMap tiles. |
+| `CLOUD_REFRESH_TOKEN` | Vercel and GitHub Actions | Shared secret that authorizes the Mumbai-region refresh function. Local direct refreshes do not need it. |
 
 ## Development Notes
 
 - Tests run with Vitest and `happy-dom`.
+- `src/app/page.tsx` loads the snapshot at build time; `src/components/Dashboard.tsx` is the client dashboard.
 - `src/lib/data/refresh-server.ts` owns bounded/retried BMC and cloud-proxy fetching.
 - `scripts/refresh-data.ts` writes either a direct local snapshot or the validated cloud-proxy snapshot.
 - `src/lib/data/derive.ts` owns disruption derivation.
@@ -109,3 +116,4 @@ The production cloud refresh uses one shared secret named `CLOUD_REFRESH_TOKEN` 
 - `src/lib/data/validation.ts` rejects incomplete or low-quality refresh output before files are written.
 - `src/components/Map/NearMeRoadsControl.tsx` owns the geolocation control; `src/components/Map/distance.ts` owns distance calculations.
 - `src/components/report/ReportPrimitives.tsx` owns shared report-page stats and date formatting.
+- `archive/tender-pdf-pipeline/` holds the unshipped tender-PDF summarizer, excluded from the build; its README explains how to restore it.

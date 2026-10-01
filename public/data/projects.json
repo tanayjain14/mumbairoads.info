@@ -30872,30 +30872,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 425,
     "widthM": 3,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2023-11-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-08-29 at 5.00.58 PM_completed_1756467229123.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec622cc9892f2d7c2c60eb"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-27",
-        "plannedEnd": "2025-05-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-27",
-        "plannedEnd": "2025-05-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-01-27",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 80,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "principal-vamanrao-mahadik-road-f-s-x",

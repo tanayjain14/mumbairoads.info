@@ -276,7 +276,7 @@ function getWardReportContext(slug: string): WardReportContext {
       overdueDays: daysOverdue(project, currentTodayIST),
     }))
     .sort((a, b) => b.overdueDays - a.overdueDays || a.roadName.localeCompare(b.roadName));
-  const contractors = computeDossiers(wardProjects, [], currentTodayIST).sort(
+  const contractors = computeDossiers(wardProjects, currentTodayIST).sort(
     (a, b) =>
       b.overdue_projects - a.overdue_projects ||
       compareOverdueShare(a.overdue_share, b.overdue_share) ||

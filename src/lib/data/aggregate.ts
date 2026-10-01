@@ -1,5 +1,5 @@
 import { daysOverdue, deriveDisruption, isQuarantinedFromStats } from "./derive";
-import type { ContractorDossier, DisruptionStats, Project, Tender } from "./types";
+import type { ContractorDossier, DisruptionStats, Project } from "./types";
 
 export function computeStats(projects: readonly Project[], currentTodayIST: string): DisruptionStats {
   const stats: DisruptionStats = {
@@ -48,20 +48,8 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
 
 export function computeDossiers(
   projects: readonly Project[],
-  tenders: readonly Tender[],
   currentTodayIST: string
 ): ContractorDossier[] {
-  const tenderStatsByContractor = new Map<string, { count: number; totalValue: number }>();
-
-  for (const tender of tenders) {
-    if (!tender.contractor) continue;
-
-    const current = tenderStatsByContractor.get(tender.contractor) ?? { count: 0, totalValue: 0 };
-    current.count++;
-    current.totalValue += tender.estimatedCostRupees ?? 0;
-    tenderStatsByContractor.set(tender.contractor, current);
-  }
-
   const dossierMap = new Map<
     string,
     {
@@ -124,10 +112,8 @@ export function computeDossiers(
   }
 
   return Array.from(dossierMap.entries()).map(([name, dossier]) => {
-    const tenderStats = tenderStatsByContractor.get(name);
     const deliveredKm = roundTo(dossier.deliveredKm, 2);
     const inProgressKm = roundTo(dossier.inProgressKm, 2);
-    const totalTenderValue = tenderStats?.totalValue ?? 0;
     const dueProjects = dossier.completedProjects + dossier.overdueProjects;
 
     return {
@@ -145,8 +131,6 @@ export function computeDossiers(
       wards: Array.from(dossier.wards).sort(),
       avg_days_overdue:
         dossier.overdueProjects > 0 ? Math.round(dossier.totalDaysOverdue / dossier.overdueProjects) : 0,
-      linked_tenders_count: tenderStats?.count ?? 0,
-      total_tender_value: totalTenderValue,
     };
   });
 }

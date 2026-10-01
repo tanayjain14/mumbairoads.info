@@ -12,18 +12,16 @@ import {
 } from "@/lib/data/derive";
 import { wardOffice } from "@/lib/data/ward-offices";
 import { wardToSlug } from "@/lib/data/ward-slug";
-import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline, Tender } from "@/lib/data/types";
+import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline } from "@/lib/data/types";
 import {
   bmcImageUrl,
   formatBmcDate,
-  formatCurrency,
   hasInconsistentBmcDateRange,
   INCONSISTENT_BMC_DATE_RANGE_LABEL,
 } from "@/lib/format";
 
 interface RoadDetailPanelProps {
   project: Project;
-  linkedTenders: Tender[];
   disruptionStatus: DisruptionStatus;
   daysOverdue: number;
   currentTodayIST: string;
@@ -56,7 +54,6 @@ const PHASES: { key: keyof Pick<ProjectTimeline, "excavation" | "ducting" | "con
 
 export default function RoadDetailPanel({
   project,
-  linkedTenders,
   disruptionStatus,
   daysOverdue,
   currentTodayIST,
@@ -245,41 +242,6 @@ export default function RoadDetailPanel({
             <DetailRow label="Width" value={project.widthM ? `${project.widthM.toLocaleString("en-IN")} m` : "N/A"} />
           </div>
         </div>
-
-        {linkedTenders.length > 0 && (
-          <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-              Linked Tenders
-            </h3>
-            <div className="space-y-2">
-              {linkedTenders.map((tender) => (
-                <div key={tender.id} className="border border-border bg-surface-elevated p-3 shadow-ledger">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="text-sm font-medium leading-tight">
-                      {tender.title || tender.filename}
-                    </div>
-                    {tender.estimatedCostRupees !== null && (
-                      <span className="text-xs font-bold text-accent-green flex-shrink-0">
-                        {formatCurrency(tender.estimatedCostRupees)}
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-xs text-text-muted mt-1">
-                    {tender.filename}
-                  </div>
-                  {tender.executiveSummary && (
-                    <div className="text-xs text-text-secondary mt-2 leading-relaxed">
-                      <div className="mb-1 font-semibold uppercase tracking-[0.12em] text-text-muted">
-                        AI-generated summary
-                      </div>
-                      {tender.executiveSummary}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </aside>
   );

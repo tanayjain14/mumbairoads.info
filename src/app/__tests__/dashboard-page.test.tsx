@@ -118,7 +118,6 @@ function mockDashboardData(projects: Project[] = [knownProject]) {
     projects,
     roads: roadsFixture,
     meta: metaFixture,
-    tenders: [],
     activeTenders: [],
     activeTendersScrapedAt: null,
   });

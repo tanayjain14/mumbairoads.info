@@ -18,8 +18,6 @@ function dossierWith(name: string, overrides: Partial<ContractorDossier> = {}): 
     overdue_share: null,
     wards: ["A"],
     avg_days_overdue: 0,
-    linked_tenders_count: 0,
-    total_tender_value: 0,
     ...overrides,
   };
 }

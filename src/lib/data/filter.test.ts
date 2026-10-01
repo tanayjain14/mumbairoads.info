@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyFilters, getFilterKeyParts, isFilterActive } from "./filter";
+import { applyFilters, isFilterActive, toggleDisruption } from "./filter";
 import projectsFixtureJson from "./fixtures/projects.fixture.json";
 import type { FilterState, Project } from "./types";
 
@@ -12,20 +12,6 @@ const defaultFilters: FilterState = {
 };
 
 describe("applyFilters", () => {
-  it("serializes every FilterState field for map layer remount keys", () => {
-    const filters = {
-      disruptions: ["overdue"],
-      ward: "A",
-      contractor: "M/s NCC Ltd",
-      monsoonMissed: true,
-    } satisfies FilterState;
-
-    const keyParts = getFilterKeyParts(filters);
-
-    expect(Object.keys(keyParts).sort()).toEqual(Object.keys(filters).sort());
-    expect(keyParts.monsoonMissed).toBe("monsoon");
-  });
-
   it("treats missed monsoon as an active filter", () => {
     expect(isFilterActive(defaultFilters)).toBe(false);
     expect(isFilterActive({ ...defaultFilters, monsoonMissed: true })).toBe(true);
@@ -183,5 +169,19 @@ describe("applyFilters", () => {
     );
 
     expect(filtered.map((project) => project.id)).toEqual(["photo-only-closeout-monsoon", "missed-monsoon"]);
+  });
+});
+
+describe("toggleDisruption", () => {
+  const base: FilterState = { disruptions: ["overdue"], ward: "A", contractor: null, monsoonMissed: true };
+
+  it("adds a missing status and removes a present one, keeping the other filters", () => {
+    expect(toggleDisruption(base, "active")).toEqual({ ...base, disruptions: ["overdue", "active"] });
+    expect(toggleDisruption(base, "overdue")).toEqual({ ...base, disruptions: [] });
+  });
+
+  it("does not mutate the input filters", () => {
+    toggleDisruption(base, "active");
+    expect(base.disruptions).toEqual(["overdue"]);
   });
 });

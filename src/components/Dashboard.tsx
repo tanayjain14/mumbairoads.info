@@ -1,12 +1,13 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import AboutPanel from "@/components/AboutPanel";
 import DataProvenance from "@/components/DataProvenance";
-import DossierPanel, { type DossierTab } from "@/components/DossierPanel";
+import DossierPanel, { type DossierPanelProps, type DossierTab } from "@/components/DossierPanel";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import type { MumbaiMapProps } from "@/components/Map/MumbaiMap";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
 import SearchFilterBar from "@/components/SearchFilterBar";
 import SidePanelShell from "@/components/SidePanelShell";
@@ -15,8 +16,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { computeDossiers, computeStats, sortDossiers, type DossierSort } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
-import { applyFilters, isFilterActive } from "@/lib/data/filter";
-import type { ActiveTender, DisruptionStatus, FilterState, Meta, Project } from "@/lib/data/types";
+import { applyFilters, isFilterActive, toggleDisruption } from "@/lib/data/filter";
+import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project } from "@/lib/data/types";
 import { formatTimestampIST } from "@/lib/format";
 import type { PlaceResult, PlaceTarget } from "@/lib/search/geocode";
 import { SIDE_PANEL_COLLAPSED_CLASS, SIDE_PANEL_COLLAPSED_KEY } from "@/lib/side-panel";
@@ -46,120 +47,30 @@ const DEFAULT_FILTERS: FilterState = {
 
 const TODAY_RECHECK_MS = 60 * 1000;
 
-export default function Dashboard({
-  projects,
-  meta,
-  activeTenders,
-  activeTendersScrapedAt,
-  renderedTodayIST,
-  roadsUrl,
-}: DashboardProps) {
+export default function Dashboard(props: DashboardProps) {
+  const { projects, meta, activeTenders, activeTendersScrapedAt, renderedTodayIST, roadsUrl } = props;
   const currentTodayIST = useCurrentTodayIST(renderedTodayIST);
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
-  const [requestedRoadId, setRequestedRoadId] = useState<string | null>(null);
-  const [placeTarget, setPlaceTarget] = useState<PlaceTarget | null>(null);
-  const [activeTab, setActiveTab] = useState<DossierTab>("contractors");
-  const [selectedContractor, setSelectedContractor] = useState<string | null>(null);
-  const [showAllContractors, setShowAllContractors] = useState(false);
-  const [contractorSort, setContractorSort] = useState<DossierSort>("overdue");
-  const [isMobileDossierOpen, setIsMobileDossierOpen] = useState(false);
-  const [sidePanelCollapsed, setSidePanelCollapsed] = useSidePanelCollapsed();
-
+  const panels = usePanelVisibility();
   const model = useDashboardModel(projects, filters, currentTodayIST);
-  const selectedProject = requestedRoadId ? model.projectById.get(requestedRoadId) ?? null : null;
-  const selectedProjectId = selectedProject?.id ?? null;
+  const dossier = useDossierState(model.dossiers);
+  const { selectedProject, selectRoad, handleRoadParam } = useRoadSelection(model.projectById, panels.revealRoad);
+  const search = useSearchNavigation({
+    selectRoad,
+    setFilters,
+    showContractor: dossier.showContractor,
+    revealDossier: panels.revealDossier,
+  });
 
-  const selectRoad = useCallback(
-    (projectId: string | null) => {
-      setRequestedRoadId(projectId);
-      writeRoadParam(projectId);
-      if (projectId) {
-        setIsMobileDossierOpen(false);
-        setSidePanelCollapsed(false);
-      }
-    },
-    [setSidePanelCollapsed]
+  const handleDisruptionToggle = useCallback(
+    (disruption: DisruptionStatus) => setFilters((prev) => toggleDisruption(prev, disruption)),
+    []
   );
-
-  const handleRoadParam = useCallback(
-    (roadId: string | null) => {
-      // A ?road= that names no listed project (unknown or Deleted) is dropped from the URL.
-      if (roadId && !model.projectById.has(roadId)) {
-        writeRoadParam(null);
-        setRequestedRoadId(null);
-        return;
-      }
-      setRequestedRoadId(roadId);
-    },
-    [model.projectById]
-  );
-
-  const handleSearchRoadSelect = useCallback(
-    (projectId: string) => {
-      setPlaceTarget(null);
-      selectRoad(projectId);
-    },
-    [selectRoad]
-  );
-
-  const handleSearchContractorSelect = useCallback(
-    (name: string) => {
-      setPlaceTarget(null);
-      selectRoad(null);
-      setFilters((prev) => ({ ...prev, ward: null, contractor: name }));
-      setActiveTab("contractors");
-      setSelectedContractor(name);
-      setShowAllContractors(false);
-      setSidePanelCollapsed(false);
-      if (window.matchMedia("(max-width: 767px)").matches) {
-        setIsMobileDossierOpen(true);
-      }
-    },
-    [selectRoad, setSidePanelCollapsed]
-  );
-
-  const handleSearchPlaceSelect = useCallback((place: PlaceResult) => {
-    setPlaceTarget({ lat: place.lat, lng: place.lng, label: place.name, ...(place.extent ? { extent: place.extent } : {}) });
-  }, []);
-
-  const handleDisruptionToggle = useCallback((disruption: DisruptionStatus) => {
-    setFilters((prev) => ({
-      ...prev,
-      disruptions: prev.disruptions.includes(disruption)
-        ? prev.disruptions.filter((d) => d !== disruption)
-        : [...prev.disruptions, disruption],
-    }));
-  }, []);
 
   const handleExport = useCallback(() => {
-    downloadCsv(projectsToCsv(model.filteredProjects, currentTodayIST), `mumbai-road-projects-${currentTodayIST}.csv`);
+    const csv = projectsToCsv(model.filteredProjects, currentTodayIST);
+    downloadCsv(csv, `mumbai-road-projects-${currentTodayIST}.csv`);
   }, [model.filteredProjects, currentTodayIST]);
-
-  const sortedContractors = useMemo(() => sortDossiers(model.dossiers, contractorSort), [model.dossiers, contractorSort]);
-  const dossierPanelProps = {
-    activeTab,
-    onActiveTabChange: setActiveTab,
-    sortedContractors,
-    selectedContractor,
-    showAllContractors,
-    contractorSort,
-    onContractorSortChange: setContractorSort,
-    onContractorSelect: setSelectedContractor,
-    onShowAllContractorsChange: setShowAllContractors,
-    activeTenders,
-    activeTendersScrapedAt,
-  };
-
-  const roadDetail = selectedProject ? (
-    <RoadDetailPanel
-      project={selectedProject}
-      disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
-      daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
-      currentTodayIST={currentTodayIST}
-      onClose={() => selectRoad(null)}
-      notInFilterView={!model.visibleProjectIds.has(selectedProject.id)}
-    />
-  ) : null;
 
   return (
     <div className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-text-primary md:h-[100dvh] md:overflow-hidden">
@@ -170,7 +81,11 @@ export default function Dashboard({
       <DashboardHeader scrapedAt={meta.scrapedAt} onExport={handleExport} />
 
       <main className="flex min-h-0 flex-1 flex-col">
-        <StatsBar stats={model.statsBarPayload} activeDisruptions={filters.disruptions} onDisruptionToggle={handleDisruptionToggle} />
+        <StatsBar
+          stats={model.statsBarPayload}
+          activeDisruptions={filters.disruptions}
+          onDisruptionToggle={handleDisruptionToggle}
+        />
 
         <SearchFilterBar
           projects={projects}
@@ -179,9 +94,9 @@ export default function Dashboard({
           filters={filters}
           onFilterChange={setFilters}
           currentTodayIST={currentTodayIST}
-          onSelectRoad={handleSearchRoadSelect}
-          onSelectContractor={handleSearchContractorSelect}
-          onSelectPlace={handleSearchPlaceSelect}
+          onSelectRoad={search.onSelectRoad}
+          onSelectContractor={search.onSelectContractor}
+          onSelectPlace={search.onSelectPlace}
           monsoonMissedCount={model.monsoonMissedCount}
         />
 
@@ -192,64 +107,235 @@ export default function Dashboard({
         />
 
         <div className="relative flex min-h-0 flex-1 flex-col md:flex-row md:overflow-hidden">
-          <section
-            className="relative h-[360px] flex-none border-b-2 border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0"
-            aria-label="Mumbai road disruption map"
-          >
-            <noscript>
-              <MapPlaceholder label="The map needs JavaScript. Statistics, filters' counts, and reports work without it." />
-            </noscript>
-            <ErrorBoundary fallback={(retry) => <MapPlaceholder label="The map failed to load" onRetry={retry} />}>
-              <MumbaiMap
-                roadsUrl={roadsUrl}
-                projectById={model.projectById}
-                visibleProjectIds={model.visibleProjectIds}
-                hasActiveFilters={isFilterActive(filters)}
-                currentTodayIST={currentTodayIST}
-                selectedProjectId={selectedProjectId}
-                onProjectSelect={selectRoad}
-                placeTarget={placeTarget}
-                onPlaceTargetDismiss={() => setPlaceTarget(null)}
-              />
-            </ErrorBoundary>
-          </section>
+          <MapSection
+            roadsUrl={roadsUrl}
+            projectById={model.projectById}
+            visibleProjectIds={model.visibleProjectIds}
+            hasActiveFilters={isFilterActive(filters)}
+            currentTodayIST={currentTodayIST}
+            selectedProjectId={selectedProject?.id ?? null}
+            onProjectSelect={selectRoad}
+            placeTarget={search.placeTarget}
+            onPlaceTargetDismiss={search.clearPlaceTarget}
+          />
 
-          {roadDetail ? (
-            <>
-              <div className="md:hidden">{roadDetail}</div>
-              <SidePanelShell
-                panelId="desktop-road-detail-panel"
-                label="road details panel"
-                reopenLabel="Road details"
-                collapsed={sidePanelCollapsed}
-                onCollapsedChange={setSidePanelCollapsed}
-              >
-                {roadDetail}
-              </SidePanelShell>
-            </>
+          {selectedProject ? (
+            <RoadDetailPanels
+              project={selectedProject}
+              currentTodayIST={currentTodayIST}
+              notInFilterView={!model.visibleProjectIds.has(selectedProject.id)}
+              onClose={() => selectRoad(null)}
+              collapsed={panels.sidePanelCollapsed}
+              onCollapsedChange={panels.setSidePanelCollapsed}
+            />
           ) : (
-            <>
-              <SidePanelShell
-                panelId="desktop-dossier-panel"
-                label="contractors and tenders panel"
-                reopenLabel="Contractors & tenders"
-                collapsed={sidePanelCollapsed}
-                onCollapsedChange={setSidePanelCollapsed}
-              >
-                <DossierPanel idPrefix="desktop" className="flex h-full" {...dossierPanelProps} />
-              </SidePanelShell>
-              <MobileDossierSheet
-                open={isMobileDossierOpen}
-                onOpenChange={setIsMobileDossierOpen}
-                contractorCount={sortedContractors.length}
-              >
-                <DossierPanel idPrefix="mobile" className="flex min-h-0 flex-1" {...dossierPanelProps} />
-              </MobileDossierSheet>
-            </>
+            <DossierPanels
+              dossierProps={{ ...dossier.panelProps, activeTenders, activeTendersScrapedAt }}
+              collapsed={panels.sidePanelCollapsed}
+              onCollapsedChange={panels.setSidePanelCollapsed}
+              mobileOpen={panels.isMobileDossierOpen}
+              onMobileOpenChange={panels.setIsMobileDossierOpen}
+            />
           )}
         </div>
       </main>
     </div>
+  );
+}
+
+interface SearchNavigationOptions {
+  selectRoad: (projectId: string | null) => void;
+  setFilters: Dispatch<SetStateAction<FilterState>>;
+  showContractor: (name: string) => void;
+  revealDossier: (onPhone: boolean) => void;
+}
+
+/** Search acts rather than filters (decisions.md D-6): pick a road, a contractor, or a place. */
+function useSearchNavigation({ selectRoad, setFilters, showContractor, revealDossier }: SearchNavigationOptions) {
+  const [placeTarget, setPlaceTarget] = useState<PlaceTarget | null>(null);
+
+  const onSelectRoad = useCallback(
+    (projectId: string) => {
+      setPlaceTarget(null);
+      selectRoad(projectId);
+    },
+    [selectRoad]
+  );
+
+  const onSelectContractor = useCallback(
+    (name: string) => {
+      setPlaceTarget(null);
+      selectRoad(null);
+      setFilters((prev) => ({ ...prev, ward: null, contractor: name }));
+      showContractor(name);
+      revealDossier(window.matchMedia("(max-width: 767px)").matches);
+    },
+    [selectRoad, setFilters, showContractor, revealDossier]
+  );
+
+  const onSelectPlace = useCallback((place: PlaceResult) => {
+    const { lat, lng, name, extent } = place;
+    setPlaceTarget({ lat, lng, label: name, ...(extent ? { extent } : {}) });
+  }, []);
+
+  const clearPlaceTarget = useCallback(() => setPlaceTarget(null), []);
+
+  return { placeTarget, clearPlaceTarget, onSelectRoad, onSelectContractor, onSelectPlace };
+}
+
+function MapSection(props: MumbaiMapProps) {
+  return (
+    <section
+      className="relative h-[360px] flex-none border-b-2 border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0"
+      aria-label="Mumbai road disruption map"
+    >
+      <ErrorBoundary fallback={(retry) => <MapPlaceholder label="The map failed to load" onRetry={retry} />}>
+        <MumbaiMap {...props} />
+      </ErrorBoundary>
+      <noscript>
+        <div className="absolute inset-0 z-map flex items-center justify-center bg-paper p-4 text-center text-sm font-medium text-text-secondary">
+          The map needs JavaScript. The statistics and contractor dossiers on this page do not.
+        </div>
+      </noscript>
+    </section>
+  );
+}
+
+/** One road selection, backed by ?road= so it can be shared and survives reloads. */
+function useRoadSelection(projectById: Map<string, Project>, onRoadSelected: () => void) {
+  const [requestedRoadId, setRequestedRoadId] = useState<string | null>(null);
+  const selectedProject = requestedRoadId ? projectById.get(requestedRoadId) ?? null : null;
+
+  const selectRoad = useCallback(
+    (projectId: string | null) => {
+      setRequestedRoadId(projectId);
+      writeRoadParam(projectId);
+      if (projectId) onRoadSelected();
+    },
+    [onRoadSelected]
+  );
+
+  const handleRoadParam = useCallback(
+    (roadId: string | null) => {
+      // A ?road= that names no listed project (unknown or Deleted) is dropped from the URL.
+      if (roadId && !projectById.has(roadId)) {
+        writeRoadParam(null);
+        setRequestedRoadId(null);
+        return;
+      }
+      setRequestedRoadId(roadId);
+    },
+    [projectById]
+  );
+
+  return { selectedProject, selectRoad, handleRoadParam };
+}
+
+function useDossierState(dossiers: ContractorDossier[]) {
+  const [activeTab, setActiveTab] = useState<DossierTab>("contractors");
+  const [selectedContractor, setSelectedContractor] = useState<string | null>(null);
+  const [showAllContractors, setShowAllContractors] = useState(false);
+  const [contractorSort, setContractorSort] = useState<DossierSort>("overdue");
+  const sortedContractors = useMemo(() => sortDossiers(dossiers, contractorSort), [dossiers, contractorSort]);
+
+  const showContractor = useCallback((name: string) => {
+    setActiveTab("contractors");
+    setSelectedContractor(name);
+    setShowAllContractors(false);
+  }, []);
+
+  return {
+    showContractor,
+    panelProps: {
+      activeTab,
+      onActiveTabChange: setActiveTab,
+      sortedContractors,
+      selectedContractor,
+      showAllContractors,
+      contractorSort,
+      onContractorSortChange: setContractorSort,
+      onContractorSelect: setSelectedContractor,
+      onShowAllContractorsChange: setShowAllContractors,
+    },
+  };
+}
+
+/** Contractor and tender dossiers: a collapsible side panel on desktop, a bottom sheet on phones. */
+function DossierPanels({
+  dossierProps,
+  collapsed,
+  onCollapsedChange,
+  mobileOpen,
+  onMobileOpenChange,
+}: {
+  dossierProps: Omit<DossierPanelProps, "idPrefix" | "className">;
+  collapsed: boolean;
+  onCollapsedChange: (collapsed: boolean) => void;
+  mobileOpen: boolean;
+  onMobileOpenChange: (open: boolean) => void;
+}) {
+  return (
+    <>
+      <SidePanelShell
+        panelId="desktop-dossier-panel"
+        label="contractors and tenders panel"
+        reopenLabel="Contractors & tenders"
+        collapsed={collapsed}
+        onCollapsedChange={onCollapsedChange}
+      >
+        <DossierPanel idPrefix="desktop" className="flex h-full" {...dossierProps} />
+      </SidePanelShell>
+      <MobileDossierSheet
+        open={mobileOpen}
+        onOpenChange={onMobileOpenChange}
+        contractorCount={dossierProps.sortedContractors.length}
+      >
+        <DossierPanel idPrefix="mobile" className="flex min-h-0 flex-1" {...dossierProps} />
+      </MobileDossierSheet>
+    </>
+  );
+}
+
+/** The same details render as a bottom sheet on phones and in the collapsible side panel on desktop. */
+function RoadDetailPanels({
+  project,
+  currentTodayIST,
+  notInFilterView,
+  onClose,
+  collapsed,
+  onCollapsedChange,
+}: {
+  project: Project;
+  currentTodayIST: string;
+  notInFilterView: boolean;
+  onClose: () => void;
+  collapsed: boolean;
+  onCollapsedChange: (collapsed: boolean) => void;
+}) {
+  const detail = (
+    <RoadDetailPanel
+      project={project}
+      disruptionStatus={deriveDisruption(project, currentTodayIST)}
+      daysOverdue={daysOverdue(project, currentTodayIST)}
+      currentTodayIST={currentTodayIST}
+      onClose={onClose}
+      notInFilterView={notInFilterView}
+    />
+  );
+
+  return (
+    <>
+      <div className="md:hidden">{detail}</div>
+      <SidePanelShell
+        panelId="desktop-road-detail-panel"
+        label="road details panel"
+        reopenLabel="Road details"
+        collapsed={collapsed}
+        onCollapsedChange={onCollapsedChange}
+      >
+        {detail}
+      </SidePanelShell>
+    </>
   );
 }
 
@@ -472,14 +558,16 @@ function useCurrentTodayIST(renderedTodayIST: string): string {
   return currentTodayIST;
 }
 
-function useSidePanelCollapsed(): [boolean, (collapsed: boolean) => void] {
-  const [collapsed, setCollapsedState] = useState(false);
+/** Desktop side-panel collapse (persisted) and the phone dossier sheet. */
+function usePanelVisibility() {
+  const [sidePanelCollapsed, setCollapsedState] = useState(false);
+  const [isMobileDossierOpen, setIsMobileDossierOpen] = useState(false);
 
   useEffect(() => {
     setCollapsedState(document.documentElement.classList.contains(SIDE_PANEL_COLLAPSED_CLASS));
   }, []);
 
-  const setCollapsed = useCallback((next: boolean) => {
+  const setSidePanelCollapsed = useCallback((next: boolean) => {
     setCollapsedState(next);
     document.documentElement.classList.toggle(SIDE_PANEL_COLLAPSED_CLASS, next);
     try {
@@ -489,7 +577,27 @@ function useSidePanelCollapsed(): [boolean, (collapsed: boolean) => void] {
     }
   }, []);
 
-  return [collapsed, setCollapsed];
+  const revealRoad = useCallback(() => {
+    setIsMobileDossierOpen(false);
+    setSidePanelCollapsed(false);
+  }, [setSidePanelCollapsed]);
+
+  const revealDossier = useCallback(
+    (onPhone: boolean) => {
+      setSidePanelCollapsed(false);
+      setIsMobileDossierOpen(onPhone);
+    },
+    [setSidePanelCollapsed]
+  );
+
+  return {
+    sidePanelCollapsed,
+    setSidePanelCollapsed,
+    isMobileDossierOpen,
+    setIsMobileDossierOpen,
+    revealRoad,
+    revealDossier,
+  };
 }
 
 function uniqueSorted(values: readonly (string | null)[]): string[] {

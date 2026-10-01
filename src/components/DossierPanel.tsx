@@ -7,7 +7,7 @@ import type { ActiveTender, ContractorDossier } from "@/lib/data/types";
 
 export type DossierTab = "contractors" | "tenders";
 
-interface DossierPanelProps {
+export interface DossierPanelProps {
   idPrefix: string;
   className: string;
   activeTab: DossierTab;

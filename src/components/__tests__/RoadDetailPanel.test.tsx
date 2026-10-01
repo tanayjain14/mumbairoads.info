@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import RoadDetailPanel from "../RoadDetailPanel";
-import type { DisruptionStatus, Project, Tender } from "@/lib/data/types";
+import type { DisruptionStatus, Project } from "@/lib/data/types";
 
 const baseProject: Project = {
   id: "test-road",
@@ -26,12 +26,10 @@ function renderPanel(
   project: Project,
   disruptionStatus: DisruptionStatus = "active",
   daysOverdue = 0,
-  linkedTenders: Tender[] = []
 ) {
   return render(
     <RoadDetailPanel
       project={project}
-      linkedTenders={linkedTenders}
       disruptionStatus={disruptionStatus}
       daysOverdue={daysOverdue}
       currentTodayIST="2026-07-11"
@@ -168,7 +166,6 @@ describe("RoadDetailPanel", () => {
     const { rerender } = render(
       <RoadDetailPanel
         project={baseProject}
-        linkedTenders={[]}
         disruptionStatus="active"
         daysOverdue={0}
         currentTodayIST="2026-07-11"
@@ -182,7 +179,6 @@ describe("RoadDetailPanel", () => {
     rerender(
       <RoadDetailPanel
         project={baseProject}
-        linkedTenders={[]}
         disruptionStatus="active"
         daysOverdue={0}
         currentTodayIST="2026-07-11"
@@ -192,27 +188,6 @@ describe("RoadDetailPanel", () => {
     );
 
     expect(screen.getByText("Not in current filter view")).toBeInTheDocument();
-  });
-
-  it("labels linked tender executive summaries as AI-generated", () => {
-    const tender: Tender = {
-      id: "tender-1",
-      filename: "tender.pdf",
-      pageCount: 3,
-      title: "Road tender",
-      contractor: baseProject.contractor,
-      contractorRaw: baseProject.contractorRaw,
-      estimatedCostRupees: 1000000,
-      executiveSummary: "Tender summary text.",
-      scopeOfWork: "Road work",
-      keyFacts: {},
-      processedAt: "2026-07-04T00:00:00.000Z",
-    };
-
-    renderPanel(baseProject, "active", 0, [tender]);
-
-    expect(screen.getByText("AI-generated summary")).toBeInTheDocument();
-    expect(screen.getByText("Tender summary text.")).toBeInTheDocument();
   });
 
   it("flags a BMC date/status conflict on completed roads with future start dates", () => {

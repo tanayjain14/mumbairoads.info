@@ -1,4 +1,4 @@
-import type { ActiveTender, ActiveTendersFile, Meta, Project, RoadsGeoJson, Tender, TendersFile } from "./types";
+import type { ActiveTender, ActiveTendersFile, Meta, Project, RoadsGeoJson } from "./types";
 
 export class DataLoadError extends Error {
   constructor(
@@ -37,15 +37,13 @@ export async function loadDashboardData(init?: RequestInit): Promise<{
   projects: Project[];
   roads: RoadsGeoJson;
   meta: Meta;
-  tenders: Tender[];
   activeTenders: ActiveTender[];
   activeTendersScrapedAt: string | null;
 }> {
-  const [projects, roads, meta, tenders, activeTendersResult] = await Promise.all([
+  const [projects, roads, meta, activeTendersResult] = await Promise.all([
     fetchJson<Project[]>("/data/projects.json", init),
     loadRoadsGeoJson(init),
     fetchJson<Meta>("/data/meta.json", init),
-    loadOptionalTenders(init),
     loadOptionalActiveTenders(init),
   ]);
 
@@ -53,7 +51,6 @@ export async function loadDashboardData(init?: RequestInit): Promise<{
     projects,
     roads,
     meta,
-    tenders,
     activeTenders: activeTendersResult.tenders,
     activeTendersScrapedAt: activeTendersResult.scrapedAt,
   };
@@ -65,19 +62,6 @@ export function loadRoadsGeoJson(init?: RequestInit): Promise<RoadsGeoJson> {
 
 function isAbortError(cause: unknown): cause is DOMException {
   return cause instanceof Error && cause.name === "AbortError";
-}
-
-async function loadOptionalTenders(init?: RequestInit): Promise<Tender[]> {
-  try {
-    const tendersFile = await fetchJson<TendersFile>("/data/tenders.json", init);
-    return tendersFile.tenders;
-  } catch (cause) {
-    if (isAbortError(cause)) throw cause;
-    if (cause instanceof DataLoadError && cause.status === 404) return [];
-
-    console.warn("Tender data could not be loaded; continuing without tenders.", cause);
-    return [];
-  }
 }
 
 async function loadOptionalActiveTenders(

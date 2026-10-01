@@ -47,6 +47,6 @@ next-env.d.ts
 .claude/
 skills-lock.json
 
-# PDF-derived tender data remains manual/optional; active tender data is real and served.
+# Output of the archived PDF tender pipeline (archive/tender-pdf-pipeline); active tender data is served.
 public/data/tenders.json
 !public/data/tenders-active.json

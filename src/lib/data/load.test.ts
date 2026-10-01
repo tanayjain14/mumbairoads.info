@@ -48,7 +48,7 @@ describe("loadDashboardData", () => {
     vi.restoreAllMocks();
   });
 
-  it("silently accepts a missing optional tenders.json file", async () => {
+  it("continues without open tenders when tenders-active.json is missing", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     globalThis.fetch = vi.fn((path) => {
       switch (path) {
@@ -58,8 +58,6 @@ describe("loadDashboardData", () => {
           return Promise.resolve(jsonResponse({ type: "FeatureCollection", features: [] }));
         case "/data/meta.json":
           return Promise.resolve(jsonResponse({ scrapedAt: "2026-07-04T00:00:00.000Z" }));
-        case "/data/tenders.json":
-          return Promise.resolve({ ok: false, status: 404 } as Response);
         case "/data/tenders-active.json":
           return Promise.resolve({ ok: false, status: 404 } as Response);
         default:
@@ -71,14 +69,9 @@ describe("loadDashboardData", () => {
       projects: [{ id: "project-1" }],
       roads: { type: "FeatureCollection", features: [] },
       meta: { scrapedAt: "2026-07-04T00:00:00.000Z" },
-      tenders: [],
       activeTenders: [],
       activeTendersScrapedAt: null,
     });
-    expect(warn).not.toHaveBeenCalledWith(
-      "Tender data could not be loaded; continuing without tenders.",
-      expect.anything(),
-    );
     expect(warn).toHaveBeenCalledWith(
       "Active tender data could not be loaded; continuing without open tenders.",
       expect.objectContaining({ name: "DataLoadError", status: 404 }),
@@ -94,8 +87,6 @@ describe("loadDashboardData", () => {
           return Promise.resolve(jsonResponse({ type: "FeatureCollection", features: [] }));
         case "/data/meta.json":
           return Promise.resolve(jsonResponse({ scrapedAt: "2026-07-04T00:00:00.000Z" }));
-        case "/data/tenders.json":
-          return Promise.resolve(jsonResponse({ tenders: [] }));
         case "/data/tenders-active.json":
           return Promise.resolve(
             jsonResponse({ scrapedAt: "2026-07-06T07:41:54.298Z", tenders: [{ tenderId: "t-1" }] }),
@@ -120,8 +111,6 @@ describe("loadDashboardData", () => {
           return Promise.resolve(jsonResponse({ type: "FeatureCollection", features: [] }));
         case "/data/meta.json":
           return Promise.resolve(jsonResponse({ scrapedAt: "2026-07-04T00:00:00.000Z" }));
-        case "/data/tenders.json":
-          return Promise.resolve(jsonResponse({ tenders: [] }));
         case "/data/tenders-active.json":
           return Promise.resolve(jsonResponse({ tenders: [] }));
         default:
@@ -148,9 +137,7 @@ describe("loadDashboardData", () => {
               ? { type: "FeatureCollection", features: [] }
               : path === "/data/meta.json"
                 ? { scrapedAt: "2026-07-04T00:00:00.000Z" }
-                : path === "/data/tenders-active.json"
-                  ? { scrapedAt: "2026-07-04T00:00:00.000Z", tenders: [] }
-                  : { tenders: [] },
+                : { scrapedAt: "2026-07-04T00:00:00.000Z", tenders: [] },
         ),
       );
     }) as typeof fetch;
@@ -161,7 +148,6 @@ describe("loadDashboardData", () => {
       "/data/projects.json",
       "/data/roads.geojson",
       "/data/meta.json",
-      "/data/tenders.json",
       "/data/tenders-active.json",
     ]);
     await expect(load).resolves.toMatchObject({

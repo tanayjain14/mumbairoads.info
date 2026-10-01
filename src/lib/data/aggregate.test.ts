@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { computeDossiers, computeStats } from "./aggregate";
 import projectsFixtureJson from "./fixtures/projects.fixture.json";
-import tendersFixtureJson from "./fixtures/tenders.fixture.json";
-import type { Project, Tender, TendersFile } from "./types";
+import type { Project } from "./types";
 
 const today = "2026-07-04";
 const projectsFixture = projectsFixtureJson as Project[];
-const tendersFixture = tendersFixtureJson as TendersFile;
 
 function projectWith(id: string, overrides: Partial<Project>): Project {
   return {
@@ -28,15 +26,6 @@ function timelineWithPqc(pqcPercentProgress: number | null): Project["timeline"]
     concreting: { plannedStart: null, plannedEnd: null },
     pqcPercentProgress,
     pqcCompletedOn: null,
-  };
-}
-
-function tenderWith(id: string, overrides: Partial<Tender>): Tender {
-  return {
-    ...tendersFixture.tenders[0],
-    id,
-    filename: `${id}.pdf`,
-    ...overrides,
   };
 }
 
@@ -77,7 +66,7 @@ describe("computeStats", () => {
     expect(stats.completed_count).toBe(0);
     expect(stats.active_count).toBe(1);
 
-    const [dossier] = computeDossiers(projects, [], today);
+    const [dossier] = computeDossiers(projects, today);
     expect(dossier.total_projects).toBe(1);
     expect(dossier.delivered_km).toBe(0);
     expect(dossier.in_progress_km).toBe(0.3);
@@ -138,7 +127,7 @@ describe("computeStats", () => {
 
 describe("computeDossiers", () => {
   it("groups by canonical contractor and not raw work-code suffixes", () => {
-    const dossiers = computeDossiers(projectsFixture, tendersFixture.tenders, today);
+    const dossiers = computeDossiers(projectsFixture, today);
     const ncc = dossiers.find((dossier) => dossier.name === "M/s NCC Ltd");
 
     expect(ncc).toMatchObject({
@@ -149,8 +138,6 @@ describe("computeDossiers", () => {
       in_progress_km: 0,
       overdue_share: 0,
       wards: ["A", "H/E"],
-      linked_tenders_count: 1,
-      total_tender_value: 18500000,
     });
   });
 
@@ -158,7 +145,7 @@ describe("computeDossiers", () => {
     const postOfficeProjects = projectsFixture.filter((project) =>
       ["post-office-road-m-e-2026-02-25", "post-office-road-r-c-2025-02-01"].includes(project.id),
     );
-    const dossiers = computeDossiers(postOfficeProjects, tendersFixture.tenders, today);
+    const dossiers = computeDossiers(postOfficeProjects, today);
     const eagle = dossiers.find((dossier) => dossier.name === "M/s Eagle Infra India Pvt Ltd");
     const bscpl = dossiers.find((dossier) => dossier.name === "M/s BSCPL Infrastructure Ltd");
 
@@ -194,7 +181,7 @@ describe("computeDossiers", () => {
       }),
     ];
 
-    const [dossier] = computeDossiers(projects, [], today);
+    const [dossier] = computeDossiers(projects, today);
 
     expect(dossier).toMatchObject({
       name: "M/s Late Builder",
@@ -240,7 +227,7 @@ describe("computeDossiers", () => {
       }),
     ];
 
-    const [dossier] = computeDossiers(projects, [], today);
+    const [dossier] = computeDossiers(projects, today);
 
     expect(dossier.overdue_share).toBe(25);
   });
@@ -259,7 +246,7 @@ describe("computeDossiers", () => {
       }),
     ];
 
-    const [dossier] = computeDossiers(projects, [], today);
+    const [dossier] = computeDossiers(projects, today);
 
     expect(dossier.overdue_share).toBeNull();
   });
@@ -279,7 +266,7 @@ describe("computeDossiers", () => {
       }),
     ];
 
-    const [dossier] = computeDossiers(projects, [], today);
+    const [dossier] = computeDossiers(projects, today);
 
     expect(dossier).toMatchObject({
       completed_projects: 1,
@@ -313,14 +300,7 @@ describe("computeDossiers", () => {
         lengthM: 220,
       }),
     ];
-    const tenders = [
-      tenderWith("mixed-status-tender", {
-        contractor,
-        estimatedCostRupees: 2460000,
-      }),
-    ];
-
-    const [dossier] = computeDossiers(projects, tenders, today);
+    const [dossier] = computeDossiers(projects, today);
 
     expect(dossier).toMatchObject({
       name: contractor,
@@ -331,7 +311,6 @@ describe("computeDossiers", () => {
       total_length_km: 2.87,
       delivered_km: 1.23,
       in_progress_km: 0.43,
-      total_tender_value: 2460000,
     });
   });
 });

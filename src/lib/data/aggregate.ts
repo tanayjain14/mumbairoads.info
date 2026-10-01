@@ -139,3 +139,32 @@ function roundTo(value: number, decimals: number): number {
   const factor = 10 ** decimals;
   return Math.round(value * factor) / factor;
 }
+
+export type DossierSort = "overdue" | "overdueShare" | "projects" | "volume";
+
+/** Orders dossiers worst-first; a null overdue share (nothing due yet) always sorts last. */
+export function sortDossiers(dossiers: readonly ContractorDossier[], sort: DossierSort): ContractorDossier[] {
+  const sorted = [...dossiers];
+  switch (sort) {
+    case "overdue":
+      return sorted.sort((a, b) => b.overdue_projects - a.overdue_projects || b.avg_days_overdue - a.avg_days_overdue);
+    case "overdueShare":
+      return sorted.sort(
+        (a, b) =>
+          compareOverdueShare(a.overdue_share, b.overdue_share) ||
+          b.overdue_projects - a.overdue_projects ||
+          a.name.localeCompare(b.name)
+      );
+    case "projects":
+      return sorted.sort((a, b) => b.total_projects - a.total_projects);
+    case "volume":
+      return sorted.sort((a, b) => b.total_length_km - a.total_length_km);
+  }
+}
+
+export function compareOverdueShare(a: number | null, b: number | null): number {
+  if (a === null && b === null) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return b - a;
+}

@@ -1,9 +1,9 @@
 "use client";
 
-import type { ContractorDossier } from "@/lib/data/types";
 import InfoTip from "@/components/InfoTip";
-
-export type ContractorSort = "overdue" | "overdueShare" | "projects" | "volume";
+import type { DossierSort } from "@/lib/data/aggregate";
+import type { ContractorDossier } from "@/lib/data/types";
+import { formatOverdueShare, overdueShareTone } from "@/lib/overdue-share";
 
 interface ContractorPanelProps {
   panelId: string;
@@ -11,8 +11,8 @@ interface ContractorPanelProps {
   sortedContractors: ContractorDossier[];
   selectedContractor: string | null;
   showAllContractors: boolean;
-  contractorSort: ContractorSort;
-  onContractorSortChange: (sort: ContractorSort) => void;
+  contractorSort: DossierSort;
+  onContractorSortChange: (sort: DossierSort) => void;
   onContractorSelect: (name: string | null) => void;
   onShowAllContractorsChange: (show: boolean) => void;
 }
@@ -35,7 +35,7 @@ export default function ContractorPanel({
           <h2 className="text-base font-extrabold tracking-tight">Contractor dossiers</h2>
           <select
             value={contractorSort}
-            onChange={(e) => onContractorSortChange(e.target.value as ContractorSort)}
+            onChange={(e) => onContractorSortChange(e.target.value as DossierSort)}
             aria-label="Sort contractors"
             className="select-control min-h-11 border border-border bg-surface-elevated text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
           >
@@ -188,7 +188,7 @@ interface HeadlineMetric {
   showInfoTip: boolean;
 }
 
-function getHeadlineMetric(contractor: ContractorDossier, contractorSort: ContractorSort): HeadlineMetric {
+function getHeadlineMetric(contractor: ContractorDossier, contractorSort: DossierSort): HeadlineMetric {
   switch (contractorSort) {
     case "overdue":
       return {
@@ -219,15 +219,4 @@ function getHeadlineMetric(contractor: ContractorDossier, contractorSort: Contra
         showInfoTip: false,
       };
   }
-}
-
-function formatOverdueShare(share: number | null): string {
-  return share === null ? "\u2014" : `${share}%`;
-}
-
-function overdueShareTone(share: number | null): string {
-  if (share === null) return "text-text-muted";
-  if (share > 40) return "text-accent-red";
-  if (share > 15) return "text-accent-orange";
-  return "text-accent-green";
 }

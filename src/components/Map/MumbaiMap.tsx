@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, memo } from "react";
-import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
-import type { Feature, Geometry, GeoJsonObject, Position } from "geojson";
+import { memo, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
-import { applyFilters, getFilterKeyParts, isFilterActive } from "@/lib/data/filter";
-import type { DisruptionStatus, FilterState, Project, RoadFeatureProps, RoadsGeoJson } from "@/lib/data/types";
+import type { DisruptionStatus, Project, RoadFeature, RoadsGeoJson } from "@/lib/data/types";
 import { formatBmcDate } from "@/lib/format";
 import type { PlaceTarget } from "@/lib/search/geocode";
 import NearMeRoadsControl from "./NearMeRoadsControl";
 import { isRoadFeatureVisible } from "./roadVisibility";
 import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "./statusLabels";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
+import { useRoadsGeoJson } from "./useRoadsGeoJson";
 
 const escapeHtml = (str: string): string =>
   str
@@ -33,11 +32,6 @@ type Theme = "dark" | "light";
 type RoadVisual = { color: string; weight: number; opacity: number };
 type RoadVisuals = Record<DisruptionStatus | "unmatched", RoadVisual>;
 
-const TILE_URLS: Record<Theme, string> = {
-  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-};
-
 const ROAD_VISUAL_TOKENS: Record<
   DisruptionStatus | "unmatched",
   { cssVar: string; fallback: Record<Theme, string>; weight: number; opacity: number }
@@ -51,169 +45,124 @@ const ROAD_VISUAL_TOKENS: Record<
   unmatched: { cssVar: "--status-unmatched", fallback: { dark: "#6b6157", light: "#6f665c" }, weight: 1.25, opacity: 0.28 },
 };
 
+const TILE_URLS: Record<Theme, string> = {
+  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+};
+
 const SELECTED_ROAD_HIGHLIGHT: Record<Theme, string> = {
   dark: "#7dd3fc",
   light: "#1d4ed8",
 };
 
-interface MumbaiMapProps {
-  roadsData: RoadsGeoJson;
-  onProjectSelect: (projectId: string | null) => void;
-  filters: FilterState;
-  projects: Project[];
+export interface MumbaiMapProps {
+  roadsUrl: string;
   projectById: Map<string, Project>;
+  visibleProjectIds: ReadonlySet<string>;
+  hasActiveFilters: boolean;
   currentTodayIST: string;
-  selectedProjectId?: string | null;
+  selectedProjectId: string | null;
+  onProjectSelect: (projectId: string | null) => void;
   placeTarget?: PlaceTarget | null;
   onPlaceTargetDismiss?: () => void;
 }
 
-interface RoadsLayerProps extends MumbaiMapProps {
+interface RoadsLayerProps extends Omit<MumbaiMapProps, "roadsUrl"> {
+  roads: RoadsGeoJson;
   roadVisuals: RoadVisuals;
   theme: Theme;
 }
 
+interface RoadEntry {
+  layer: L.Polyline;
+  projectId: string | null;
+  /** Sets the resting style; hover emphasis is applied on top of it and reverts to it. */
+  applyVisual: (visual: RoadVisual) => void;
+}
+
+/** Latest render values read by Leaflet event handlers, which are bound once per layer. */
+interface RoadLookup {
+  projectById: Map<string, Project>;
+  currentTodayIST: string;
+  roadVisuals: RoadVisuals;
+  onProjectSelect: (projectId: string | null) => void;
+}
+
+/**
+ * Builds one polyline per road feature once per geometry snapshot, then restyles and toggles
+ * visibility in place, so filter, selection, and theme changes never rebuild the layer set.
+ */
 function RoadsLayer({
-  onProjectSelect,
-  filters,
-  projects,
+  roads,
   projectById,
+  visibleProjectIds,
+  hasActiveFilters,
   currentTodayIST,
   selectedProjectId,
+  onProjectSelect,
   placeTarget,
   onPlaceTargetDismiss,
   roadVisuals,
   theme,
-  roadsData,
 }: RoadsLayerProps) {
   const map = useMap();
-  const lastFittedProjectIdRef = useRef<string | null>(null);
+  const [group] = useState(() => L.layerGroup());
+  const entriesRef = useRef<RoadEntry[]>([]);
+  const [shownCount, setShownCount] = useState(0);
+  const lookupRef = useRef<RoadLookup>({ projectById, currentTodayIST, roadVisuals, onProjectSelect });
   const roadsLoadedControlRef = useLeafletInteractionContainment<HTMLDivElement>();
 
-  const visibleProjectIds = useMemo(() => {
-    return new Set(applyFilters(projects, filters, currentTodayIST).map((project) => project.id));
-  }, [projects, filters, currentTodayIST]);
+  useEffect(() => {
+    lookupRef.current = { projectById, currentTodayIST, roadVisuals, onProjectSelect };
+  });
 
-  const hasActiveFilters = isFilterActive(filters);
+  // Effects run in declaration order, so the restyle effect below always sees built entries.
+  useEffect(() => {
+    group.addTo(map);
+    entriesRef.current = roads.features.map((feature) => createRoadEntry(feature, lookupRef));
 
-  const filteredRoadsData = useMemo(() => {
-    return {
-      ...roadsData,
-      features: roadsData.features.filter((feature) =>
-        isRoadFeatureVisible({
-          projectId: feature.properties.projectId,
-          selectedProjectId,
-          visibleProjectIds,
-          hasActiveFilters,
-        })
-      ),
+    return () => {
+      group.clearLayers();
+      group.remove();
+      entriesRef.current = [];
     };
-  }, [roadsData, visibleProjectIds, hasActiveFilters, selectedProjectId]);
-
-  const filterKey = useMemo(
-    () =>
-      [
-        currentTodayIST,
-        selectedProjectId ?? "none",
-        ...Object.values(getFilterKeyParts(filters)),
-        theme,
-      ].join(":"),
-    [currentTodayIST, filters, selectedProjectId, theme]
-  );
-
-  const getProject = (props: RoadFeatureProps): Project | null => {
-    if (!props.projectId) return null;
-    return projectById.get(props.projectId) ?? null;
-  };
-
-  const getRoadVisual = (project: Project | null) => {
-    if (!project) return roadVisuals.unmatched;
-    return roadVisuals[deriveDisruption(project, currentTodayIST)];
-  };
-
-  const getStatusColor = (disruption: DisruptionStatus | null) => {
-    return disruption ? roadVisuals[disruption].color : roadVisuals.unmatched.color;
-  };
-
-  const getDisplayVisual = (project: Project | null) => {
-    const visual = getRoadVisual(project);
-    if (!project || project.id !== selectedProjectId) return visual;
-
-    return {
-      color: SELECTED_ROAD_HIGHLIGHT[theme],
-      weight: Math.max(visual.weight + 3, 7),
-      opacity: 1,
-    };
-  };
-
-  const style = (feature: Feature<Geometry, RoadFeatureProps> | undefined) => {
-    const project = feature?.properties ? getProject(feature.properties) : null;
-    const visual = getDisplayVisual(project);
-
-    return {
-      color: visual.color,
-      weight: visual.weight,
-      opacity: visual.opacity,
-      lineCap: "round" as const,
-      lineJoin: "round" as const,
-    };
-  };
-
-  const onEachFeature = (feature: Feature<Geometry, RoadFeatureProps>, layer: L.Layer) => {
-    const project = getProject(feature.properties);
-    const visual = getDisplayVisual(project);
-
-    // Leaflet calls the content factory only when a segment is hovered. Deferring the date,
-    // status, escaping, and HTML work avoids doing it for ~2,400 segments during map startup.
-    layer.bindTooltip(() => roadTooltipHtml(project, currentTodayIST, getStatusColor), {
-      sticky: true,
-      opacity: 1,
-      className: "road-tooltip",
-    });
-
-    layer.on("click", () => {
-      onProjectSelect(project?.id ?? null);
-    });
-
-    layer.on("mouseover", (e) => {
-      (e.target as L.Path).setStyle({ weight: Math.max(visual.weight + 1.5, 4), opacity: 1 });
-    });
-    layer.on("mouseout", (e) => {
-      (e.target as L.Path).setStyle({
-        weight: visual.weight,
-        opacity: visual.opacity,
-      });
-    });
-  };
+  }, [group, map, roads]);
 
   useEffect(() => {
-    if (!selectedProjectId) {
-      lastFittedProjectIdRef.current = null;
-      return;
+    let shown = 0;
+    const selectedLayers: L.Polyline[] = [];
+
+    for (const entry of entriesRef.current) {
+      const visible = isRoadFeatureVisible({
+        projectId: entry.projectId,
+        selectedProjectId,
+        visibleProjectIds,
+        hasActiveFilters,
+      });
+
+      if (!visible) {
+        if (group.hasLayer(entry.layer)) group.removeLayer(entry.layer);
+        continue;
+      }
+
+      const project = entry.projectId ? projectById.get(entry.projectId) ?? null : null;
+      const isSelected = project !== null && project.id === selectedProjectId;
+      entry.applyVisual(roadDisplayVisual(project, isSelected, currentTodayIST, roadVisuals, theme));
+      if (!group.hasLayer(entry.layer)) group.addLayer(entry.layer);
+      if (isSelected) selectedLayers.push(entry.layer);
+      shown += 1;
     }
 
-    if (lastFittedProjectIdRef.current === selectedProjectId) return;
+    for (const layer of selectedLayers) layer.bringToFront();
+    setShownCount(shown);
+  }, [roads, group, projectById, visibleProjectIds, hasActiveFilters, selectedProjectId, currentTodayIST, roadVisuals, theme]);
 
-    lastFittedProjectIdRef.current = selectedProjectId;
-    const bounds = getProjectFeatureBounds(roadsData.features, selectedProjectId);
-    if (!bounds) return;
-
-    map.fitBounds(bounds, {
-      padding: [48, 48],
-      maxZoom: 16,
-    });
-  }, [map, roadsData, selectedProjectId]);
+  useFitSelectedRoad(map, roads, selectedProjectId);
 
   return (
     <>
-      <GeoJSON
-        key={filterKey}
-        data={filteredRoadsData as GeoJsonObject}
-        style={style}
-        onEachFeature={onEachFeature}
-      />
       <NearMeRoadsControl
-        roadsData={roadsData}
+        roadsData={roads}
         projectById={projectById}
         currentTodayIST={currentTodayIST}
         onProjectSelect={onProjectSelect}
@@ -222,22 +171,81 @@ function RoadsLayer({
       />
       <div ref={roadsLoadedControlRef} className="roads-loaded-control leaflet-bottom leaflet-right mb-8 mr-3">
         <div className="leaflet-control map-control-card px-3 py-2 font-mono text-xs text-text-muted">
-          {filteredRoadsData.features.length.toLocaleString("en-IN")} road segments shown
+          {shownCount.toLocaleString("en-IN")} road segments shown
         </div>
       </div>
     </>
   );
 }
 
-function roadTooltipHtml(
+function createRoadEntry(feature: RoadFeature, lookupRef: RefObject<RoadLookup>): RoadEntry {
+  const projectId = feature.properties.projectId;
+  const latLngs = feature.geometry.coordinates.map((line) =>
+    line.map(([lng, lat]) => [lat, lng] as L.LatLngTuple)
+  );
+  const layer = L.polyline(latLngs, { lineCap: "round", lineJoin: "round" });
+  let restingVisual: RoadVisual = { color: "transparent", weight: 0, opacity: 0 };
+  const currentProject = () => (projectId ? lookupRef.current.projectById.get(projectId) ?? null : null);
+
+  // Leaflet calls the content factory only when a segment is hovered, so tooltip HTML is never
+  // built for the ~2,000 segments up front, and it always reflects the current date.
+  layer.bindTooltip(
+    () => {
+      const { currentTodayIST, roadVisuals } = lookupRef.current;
+      return roadTooltipHtml(currentProject(), currentTodayIST, roadVisuals);
+    },
+    { sticky: true, opacity: 1, className: "road-tooltip" }
+  );
+  layer.on("click", () => lookupRef.current.onProjectSelect(currentProject()?.id ?? null));
+  layer.on("mouseover", () => {
+    layer.setStyle({ weight: Math.max(restingVisual.weight + 1.5, 4), opacity: 1 });
+  });
+  layer.on("mouseout", () => layer.setStyle(restingVisual));
+
+  return {
+    layer,
+    projectId,
+    applyVisual: (visual) => {
+      restingVisual = visual;
+      layer.setStyle(visual);
+    },
+  };
+}
+
+function roadDisplayVisual(
   project: Project | null,
+  isSelected: boolean,
   currentTodayIST: string,
-  getStatusColor: (disruption: DisruptionStatus | null) => string,
-): string {
+  roadVisuals: RoadVisuals,
+  theme: Theme
+): RoadVisual {
+  const visual = project ? roadVisuals[deriveDisruption(project, currentTodayIST)] : roadVisuals.unmatched;
+  if (!isSelected) return visual;
+
+  return { color: SELECTED_ROAD_HIGHLIGHT[theme], weight: Math.max(visual.weight + 3, 7), opacity: 1 };
+}
+
+function useFitSelectedRoad(map: L.Map, roads: RoadsGeoJson, selectedProjectId: string | null) {
+  const lastFittedProjectIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!selectedProjectId) {
+      lastFittedProjectIdRef.current = null;
+      return;
+    }
+    if (lastFittedProjectIdRef.current === selectedProjectId) return;
+
+    lastFittedProjectIdRef.current = selectedProjectId;
+    const bounds = getProjectFeatureBounds(roads.features, selectedProjectId);
+    if (bounds) map.fitBounds(bounds, { padding: [48, 48], maxZoom: 16 });
+  }, [map, roads, selectedProjectId]);
+}
+
+function roadTooltipHtml(project: Project | null, currentTodayIST: string, roadVisuals: RoadVisuals): string {
   const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
   const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
   const statusText = getStatusDisplayText(disruption, overdueDays);
-  const statusColor = getStatusColor(disruption);
+  const statusColor = disruption ? roadVisuals[disruption].color : roadVisuals.unmatched.color;
   const endDateStr = project?.endDate ? formatBmcDate(project.endDate).label : "";
   const safeName = escapeHtml(project?.roadName ?? "Unmatched road segment");
   const safeWard = escapeHtml(project?.ward ?? "N/A");
@@ -257,11 +265,11 @@ function roadTooltipHtml(
   `;
 }
 
-function MumbaiMap(props: MumbaiMapProps) {
+function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
   const [legendOpen, setLegendOpen] = useState(false);
   const theme = useHtmlTheme();
   const roadVisuals = useMemo(() => getRoadVisuals(theme), [theme]);
-  const { filters } = props;
+  const [roadsState, retryRoads] = useRoadsGeoJson(roadsUrl);
   const legendRef = useLeafletInteractionContainment<HTMLDivElement>();
 
   return (
@@ -278,14 +286,35 @@ function MumbaiMap(props: MumbaiMapProps) {
           url={TILE_URLS[theme]}
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
         />
-        <RoadsLayer {...props} roadVisuals={roadVisuals} theme={theme} />
+        {roadsState.status === "ready" && (
+          <RoadsLayer {...layerProps} roads={roadsState.roads} roadVisuals={roadVisuals} theme={theme} />
+        )}
       </MapContainer>
 
-      {isFilterActive(filters) && (
-        <div className="absolute left-1/2 top-3 z-map -translate-x-1/2 border border-border bg-surface px-3 py-1.5 shadow-ledger">
-          <span className="text-xs font-semibold text-civic">Filtered view</span>
-        </div>
-      )}
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-map flex flex-col items-center gap-2">
+        {layerProps.hasActiveFilters && (
+          <div className="border border-border bg-surface px-3 py-1.5 shadow-ledger">
+            <span className="text-xs font-semibold text-civic">Filtered view</span>
+          </div>
+        )}
+        {roadsState.status === "loading" && (
+          <div role="status" className="border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary shadow-ledger">
+            Loading road geometry…
+          </div>
+        )}
+        {roadsState.status === "error" && (
+          <div role="alert" className="pointer-events-auto flex max-w-full items-center gap-3 border border-border bg-surface px-3 py-2 text-xs font-semibold text-text-secondary shadow-ledger">
+            <span>Road geometry could not be loaded. Lists and statistics are unaffected.</span>
+            <button
+              type="button"
+              onClick={retryRoads}
+              className="pressable min-h-11 shrink-0 border border-border bg-surface-elevated px-3 text-xs font-bold text-text-primary"
+            >
+              Try again
+            </button>
+          </div>
+        )}
+      </div>
 
       <div ref={legendRef} className="absolute bottom-3 left-3 z-map max-w-[calc(100%-1.5rem)]">
         <div className="map-control-card bg-surface">
@@ -327,61 +356,19 @@ function LegendRow({ visual, label }: { visual: RoadVisual; label: string }) {
   );
 }
 
-function getProjectFeatureBounds(
-  features: readonly Feature<Geometry, RoadFeatureProps>[],
-  projectId: string
-): L.LatLngBounds | null {
+function getProjectFeatureBounds(features: readonly RoadFeature[], projectId: string): L.LatLngBounds | null {
   const bounds = L.latLngBounds([] as L.LatLngExpression[]);
 
   for (const feature of features) {
     if (feature.properties.projectId !== projectId) continue;
-    extendGeometryBounds(bounds, feature.geometry);
+    for (const line of feature.geometry.coordinates) {
+      for (const [lng, lat] of line) {
+        if (typeof lat === "number" && typeof lng === "number") bounds.extend([lat, lng]);
+      }
+    }
   }
 
   return bounds.isValid() ? bounds : null;
-}
-
-function extendGeometryBounds(bounds: L.LatLngBounds, geometry: Geometry) {
-  switch (geometry.type) {
-    case "Point":
-      extendPositionBounds(bounds, geometry.coordinates);
-      break;
-    case "MultiPoint":
-    case "LineString":
-      extendLineBounds(bounds, geometry.coordinates);
-      break;
-    case "MultiLineString":
-    case "Polygon":
-      for (const line of geometry.coordinates) {
-        extendLineBounds(bounds, line);
-      }
-      break;
-    case "MultiPolygon":
-      for (const polygon of geometry.coordinates) {
-        for (const line of polygon) {
-          extendLineBounds(bounds, line);
-        }
-      }
-      break;
-    case "GeometryCollection":
-      for (const childGeometry of geometry.geometries) {
-        extendGeometryBounds(bounds, childGeometry);
-      }
-      break;
-  }
-}
-
-function extendLineBounds(bounds: L.LatLngBounds, line: Position[]) {
-  for (const position of line) {
-    extendPositionBounds(bounds, position);
-  }
-}
-
-function extendPositionBounds(bounds: L.LatLngBounds, position: Position) {
-  const [lng, lat] = position;
-  if (typeof lat === "number" && typeof lng === "number") {
-    bounds.extend([lat, lng]);
-  }
 }
 
 function readThemeFromDom(): Theme {
@@ -390,7 +377,7 @@ function readThemeFromDom(): Theme {
 }
 
 function useHtmlTheme(): Theme {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>(readThemeFromDom);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -415,26 +402,13 @@ function cssColor(varName: string, fallback: string): string {
   return value || fallback;
 }
 
-function roadVisual(key: DisruptionStatus | "unmatched", theme: Theme): RoadVisual {
-  const visual = ROAD_VISUAL_TOKENS[key];
-
-  return {
-    color: cssColor(visual.cssVar, visual.fallback[theme]),
-    weight: visual.weight,
-    opacity: visual.opacity,
-  };
-}
-
 function getRoadVisuals(theme: Theme): RoadVisuals {
-  return {
-    overdue: roadVisual("overdue", theme),
-    awaiting_closeout: roadVisual("awaiting_closeout", theme),
-    neglected: roadVisual("neglected", theme),
-    active: roadVisual("active", theme),
-    completed: roadVisual("completed", theme),
-    on_hold: roadVisual("on_hold", theme),
-    unmatched: roadVisual("unmatched", theme),
-  };
+  const visuals = {} as RoadVisuals;
+  for (const key of Object.keys(ROAD_VISUAL_TOKENS) as (keyof RoadVisuals)[]) {
+    const token = ROAD_VISUAL_TOKENS[key];
+    visuals[key] = { color: cssColor(token.cssVar, token.fallback[theme]), weight: token.weight, opacity: token.opacity };
+  }
+  return visuals;
 }
 
 export default memo(MumbaiMap);

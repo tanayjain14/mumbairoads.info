@@ -4,12 +4,13 @@ import { notFound } from "next/navigation";
 import DataProvenance from "@/components/DataProvenance";
 import ThemeToggle from "@/components/ThemeToggle";
 import { DateText, StatsGrid } from "@/components/report/ReportPrimitives";
-import { computeDossiers, computeStats } from "@/lib/data/aggregate";
+import { compareOverdueShare, computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { DAYS_OVERDUE_CAVEAT, daysOverdue, deriveDisruption, istDateOfInstant } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
 import type { ContractorDossier, DisruptionStats, Meta, Project } from "@/lib/data/types";
 import { slugToWard, wardToSlug } from "@/lib/data/ward-slug";
 import { formatTimestampIST } from "@/lib/format";
+import { formatOverdueShare, overdueShareTone } from "@/lib/overdue-share";
 
 const SITE_URL = "https://mumbairoadsmonitor.vercel.app";
 const LATE_PROJECT_LIMIT = 20;
@@ -293,24 +294,6 @@ function getWardReportContext(slug: string): WardReportContext {
     lateProjects,
     contractors,
   };
-}
-
-function formatOverdueShare(share: number | null): string {
-  return share === null ? "\u2014" : `${share}%`;
-}
-
-function overdueShareTone(share: number | null): string {
-  if (share === null) return "text-text-muted";
-  if (share > 40) return "text-accent-red";
-  if (share > 15) return "text-accent-orange";
-  return "text-accent-green";
-}
-
-function compareOverdueShare(a: number | null, b: number | null): number {
-  if (a === null && b === null) return 0;
-  if (a === null) return 1;
-  if (b === null) return -1;
-  return b - a;
 }
 
 function getReportableWards(projects: readonly Project[]): string[] {

@@ -1,4 +1,4 @@
-import type { ActiveTender, ActiveTendersFile, Meta, Project, RoadsGeoJson } from "./types";
+import type { RoadsGeoJson } from "./types";
 
 export class DataLoadError extends Error {
   constructor(
@@ -33,47 +33,16 @@ export async function fetchJson<T>(path: string, init?: RequestInit): Promise<T>
   }
 }
 
-export async function loadDashboardData(init?: RequestInit): Promise<{
-  projects: Project[];
-  roads: RoadsGeoJson;
-  meta: Meta;
-  activeTenders: ActiveTender[];
-  activeTendersScrapedAt: string | null;
-}> {
-  const [projects, roads, meta, activeTendersResult] = await Promise.all([
-    fetchJson<Project[]>("/data/projects.json", init),
-    loadRoadsGeoJson(init),
-    fetchJson<Meta>("/data/meta.json", init),
-    loadOptionalActiveTenders(init),
-  ]);
+/** Road geometry is the dashboard's one client-side fetch; projects and meta ship in the page. */
+export async function loadRoadsGeoJson(url: string, init?: RequestInit): Promise<RoadsGeoJson> {
+  const roads = await fetchJson<RoadsGeoJson>(url, init);
+  if (roads?.type !== "FeatureCollection" || !Array.isArray(roads.features)) {
+    throw new DataLoadError(url, `Unexpected road geometry format in ${url}`);
+  }
 
-  return {
-    projects,
-    roads,
-    meta,
-    activeTenders: activeTendersResult.tenders,
-    activeTendersScrapedAt: activeTendersResult.scrapedAt,
-  };
-}
-
-export function loadRoadsGeoJson(init?: RequestInit): Promise<RoadsGeoJson> {
-  return fetchJson<RoadsGeoJson>("/data/roads.geojson", init);
+  return roads;
 }
 
 function isAbortError(cause: unknown): cause is DOMException {
   return cause instanceof Error && cause.name === "AbortError";
-}
-
-async function loadOptionalActiveTenders(
-  init?: RequestInit
-): Promise<{ tenders: ActiveTender[]; scrapedAt: string | null }> {
-  try {
-    const tendersFile = await fetchJson<ActiveTendersFile>("/data/tenders-active.json", init);
-    return { tenders: tendersFile.tenders, scrapedAt: tendersFile.scrapedAt };
-  } catch (cause) {
-    if (isAbortError(cause)) throw cause;
-
-    console.warn("Active tender data could not be loaded; continuing without open tenders.", cause);
-    return { tenders: [], scrapedAt: null };
-  }
 }

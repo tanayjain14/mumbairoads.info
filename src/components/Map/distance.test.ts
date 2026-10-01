@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   haversineDistanceMeters,
   inferWardFromNearestRoads,
-  isWithinRadiusMeters,
   pointToMultiLineStringDistanceMeters,
   pointToSegmentDistanceMeters,
   type LonLat,
@@ -40,20 +39,6 @@ describe("map distance helpers", () => {
     const nearLine: LonLat[] = [segmentStart, segmentEnd];
 
     expect(pointToMultiLineStringDistanceMeters(point, [farLine, nearLine])).toBeCloseTo(105.2, 0);
-  });
-
-  it("supports 3 km radius filtering", () => {
-    const point: LonLat = [72.851, 19];
-    const nearby: LonLat[][] = [[segmentStart, segmentEnd]];
-    const distant: LonLat[][] = [
-      [
-        [72.9, 19],
-        [72.91, 19],
-      ],
-    ];
-
-    expect(isWithinRadiusMeters(point, nearby, 3_000)).toBe(true);
-    expect(isWithinRadiusMeters(point, distant, 3_000)).toBe(false);
   });
 
   it("infers the majority ward from nearby roads", () => {

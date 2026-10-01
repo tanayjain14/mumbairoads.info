@@ -112,14 +112,6 @@ export function pointToMultiLineStringDistanceMeters(
   return best;
 }
 
-export function isWithinRadiusMeters(
-  point: CoordinateLike,
-  coordinates: readonly (readonly CoordinateLike[])[],
-  radiusMeters: number
-): boolean {
-  return pointToMultiLineStringDistanceMeters(point, coordinates) <= radiusMeters;
-}
-
 export function inferWardFromNearestRoads(
   roads: readonly WardInferenceRoad[],
   options: WardInferenceOptions = {}

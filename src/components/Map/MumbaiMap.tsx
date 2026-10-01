@@ -11,6 +11,7 @@ import type { PlaceTarget } from "@/lib/search/geocode";
 import NearMeRoadsControl from "./NearMeRoadsControl";
 import { isRoadFeatureVisible } from "./roadVisibility";
 import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "./statusLabels";
+import { basemapFor } from "./basemap";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 import { useRoadsGeoJson } from "./useRoadsGeoJson";
 
@@ -43,11 +44,6 @@ const ROAD_VISUAL_TOKENS: Record<
   completed: { cssVar: "--status-completed", fallback: { dark: "#5f8a86", light: "#2f7672" }, weight: 2, opacity: 0.6 },
   on_hold: { cssVar: "--status-on-hold", fallback: { dark: "#f0d64a", light: "#867600" }, weight: 3.5, opacity: 0.95 },
   unmatched: { cssVar: "--status-unmatched", fallback: { dark: "#6b6157", light: "#6f665c" }, weight: 1.25, opacity: 0.28 },
-};
-
-const TILE_URLS: Record<Theme, string> = {
-  dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-  light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
 };
 
 const SELECTED_ROAD_HIGHLIGHT: Record<Theme, string> = {
@@ -269,6 +265,7 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
   const [legendOpen, setLegendOpen] = useState(false);
   const theme = useHtmlTheme();
   const roadVisuals = useMemo(() => getRoadVisuals(theme), [theme]);
+  const basemap = basemapFor(theme);
   const [roadsState, retryRoads] = useRoadsGeoJson(roadsUrl);
   const legendRef = useLeafletInteractionContainment<HTMLDivElement>();
 
@@ -281,11 +278,7 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
         preferCanvas
         style={{ height: "100%", width: "100%", background: "var(--map-background)" }}
       >
-        <TileLayer
-          key={theme}
-          url={TILE_URLS[theme]}
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-        />
+        <TileLayer key={theme} url={basemap.url} attribution={basemap.attribution} className={basemap.className} />
         {roadsState.status === "ready" && (
           <RoadsLayer {...layerProps} roads={roadsState.roads} roadVisuals={roadVisuals} theme={theme} />
         )}

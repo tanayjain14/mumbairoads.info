@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState } from "react";
 import type { Meta } from "@/lib/data/types";
-import { formatTimestampIST } from "@/lib/format";
+import { formatDateIST, formatTimestampIST } from "@/lib/format";
 
 interface DataProvenanceProps {
   meta: Meta | null | undefined;
@@ -45,6 +45,7 @@ export default function DataProvenance({
   // server-rendered markup (built right after the refresh) always matches the first render.
   const [observedAt, setObservedAt] = useState<number | null>(null);
   const refreshedAt = formatTimestampIST(meta?.scrapedAt);
+  const bmcEditedOn = formatDateIST(meta?.roadLayerLastEditedAt);
   const isStale = observedAt !== null && isTimestampStale(meta?.scrapedAt, observedAt);
   const matchRate = formatMatchRate(meta);
   const projectCoverage =
@@ -103,6 +104,7 @@ export default function DataProvenance({
         <span className="min-w-0">
           <span className={`md:hidden ${isStale ? "font-semibold text-accent-red" : ""}`}>
             {isStale ? `Data refresh delayed · last ${refreshedAt}` : "Data: BMC · refreshed daily"}
+            {bmcEditedOn && <span className="font-normal text-text-muted"> · BMC progress as of {bmcEditedOn}</span>}
           </span>
           <span className="hidden md:inline">
             Data: <BmcDashboardLink /> ·{" "}
@@ -111,6 +113,13 @@ export default function DataProvenance({
             </span>{" "}
             · last refreshed{" "}
             <span className="font-medium text-text-secondary">{refreshedAt}</span>
+            {bmcEditedOn && (
+              <>
+                {" "}
+                · BMC last updated road progress{" "}
+                <span className="font-medium text-text-secondary">{bmcEditedOn}</span>
+              </>
+            )}
           </span>
         </span>
         <div className="flex shrink-0 items-center gap-2">
@@ -150,6 +159,13 @@ export default function DataProvenance({
             . Disruption statuses are derived from BMC status plus start and end dates at view time. Deleted projects
             are excluded from views but kept in the data files.
           </p>
+          {bmcEditedOn && (
+            <p className="mt-2">
+              We re-download BMC&apos;s data daily, but BMC updates it irregularly. Its road-layer records (map
+              shapes, phase timelines, PQC progress) were last edited by BMC on {bmcEditedOn}. Project statuses come
+              from a separate BMC list that carries no edit dates.
+            </p>
+          )}
           <p className="mt-2">
             Work codes come from two BMC-supplied fields: contractor-name text and the matched road-layer record. A
             blank work code means BMC&apos;s records for that project carried no code; it does not indicate a problem with

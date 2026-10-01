@@ -89,17 +89,20 @@ export function buildDataSnapshot(
   roadLayerPayload: unknown,
   options: BuildSnapshotOptions = {},
 ): DataSnapshot {
-  const layerFeatures = normalizeRoadLayerFeatures(extractRoadLayerFeatures(roadLayerPayload));
+  const rawLayerFeatures = extractRoadLayerFeatures(roadLayerPayload);
+  const layerFeatures = normalizeRoadLayerFeatures(rawLayerFeatures);
   const wardZones = buildWardZoneMap(layerFeatures);
   const projects = normalizeProjects(extractProjectRecords(projectsPayload), wardZones);
   const joined = joinFeaturesToProjects(projects, layerFeatures);
+  const scrapedAt = options.scrapedAt ?? new Date().toISOString();
   const meta = buildMeta(joined.projects, joined.roads, joined.stats, {
-    scrapedAt: options.scrapedAt ?? new Date().toISOString(),
+    scrapedAt,
     sources: options.sources ?? {
       projects: PROJECTS_SOURCE_URL,
       roadLayer: ROAD_LAYER_SOURCE_URL,
     },
   });
+  meta.roadLayerLastEditedAt = latestRoadLayerEdit(rawLayerFeatures, scrapedAt);
 
   return {
     projects: joined.projects,
@@ -107,6 +110,27 @@ export function buildDataSnapshot(
     meta,
     joinStats: joined.stats,
   };
+}
+
+/**
+ * The newest modifiedOn/pqcStatusmodifiedOn timestamp BMC recorded on any road-layer record, so
+ * the site can say how current BMC's own progress data is, separately from when it was scraped.
+ * Timestamps after the scrape (clock or data-entry errors) are ignored.
+ */
+export function latestRoadLayerEdit(features: Record<string, unknown>[], scrapedAt: string): string | null {
+  const ceiling = Date.parse(scrapedAt);
+  let latest = Number.NEGATIVE_INFINITY;
+
+  for (const feature of features) {
+    const properties = isRecord(feature.properties) ? feature.properties : {};
+    const location = isRecord(properties.location) ? properties.location : {};
+    for (const value of [properties.modifiedOn, location.modifiedOn, location.pqcStatusmodifiedOn]) {
+      const editedAt = typeof value === "string" ? Date.parse(value) : Number.NaN;
+      if (Number.isFinite(editedAt) && editedAt <= ceiling && editedAt > latest) latest = editedAt;
+    }
+  }
+
+  return Number.isFinite(latest) ? new Date(latest).toISOString() : null;
 }
 
 export function extractProjectRecords(payload: unknown): Record<string, unknown>[] {

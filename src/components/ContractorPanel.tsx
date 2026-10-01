@@ -155,14 +155,6 @@ export default function ContractorPanel({
                     Wards: {contractor.wards.slice(0, 5).join(", ")}
                     {contractor.wards.length > 5 ? ` +${contractor.wards.length - 5} more` : ""}
                   </div>
-                  {contractor.linked_tenders_count > 0 && (
-                    <div className="border-t border-border-muted pt-2">
-                      <span className="text-xs font-semibold text-civic">
-                        {contractor.linked_tenders_count} linked tender
-                        {contractor.linked_tenders_count !== 1 ? "s" : ""}
-                      </span>
-                    </div>
-                  )}
                   {accountabilityFragments.length > 0 && (
                     <div className="border-t border-border-muted pt-2">
                       <div className="text-xs font-semibold text-text-secondary">Accountability</div>

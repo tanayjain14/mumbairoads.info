@@ -18,7 +18,7 @@ import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "
 import { applyFilters } from "@/lib/data/filter";
 import { loadDashboardData } from "@/lib/data/load";
 import { formatTimestampIST } from "@/lib/format";
-import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project, RoadsGeoJson, Tender } from "@/lib/data/types";
+import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project, RoadsGeoJson } from "@/lib/data/types";
 import type { ContractorSort } from "@/components/ContractorPanel";
 import type { PlaceResult, PlaceTarget } from "@/lib/search/geocode";
 
@@ -79,7 +79,6 @@ function DashboardContent() {
   const searchParams = useSearchParams();
   const [projects, setProjects] = useState<Project[]>([]);
   const [roads, setRoads] = useState<RoadsGeoJson | null>(null);
-  const [tenders, setTenders] = useState<Tender[]>([]);
   const [activeTenders, setActiveTenders] = useState<ActiveTender[]>([]);
   const [activeTendersScrapedAt, setActiveTendersScrapedAt] = useState<string | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
@@ -110,7 +109,6 @@ function DashboardContent() {
         setProjects(data.projects);
         setRoads(data.roads);
         setMeta(data.meta);
-        setTenders(data.tenders);
         setActiveTenders(data.activeTenders);
         setActiveTendersScrapedAt(data.activeTendersScrapedAt);
         setDataError(null);
@@ -170,8 +168,8 @@ function DashboardContent() {
   );
 
   const contractors = useMemo(
-    () => computeDossiers(dossierProjects, tenders, currentTodayIST),
-    [dossierProjects, tenders, currentTodayIST]
+    () => computeDossiers(dossierProjects, currentTodayIST),
+    [dossierProjects, currentTodayIST]
   );
 
   // The KPI reports contractors "currently in view", so it counts distinct
@@ -209,11 +207,6 @@ function DashboardContent() {
     if (!selectedProject) return true;
     return applyFilters([selectedProject], filters, currentTodayIST).length > 0;
   }, [selectedProject, filters, currentTodayIST]);
-
-  const selectedProjectTenders = useMemo(() => {
-    if (!selectedProject) return [];
-    return tenders.filter((tender) => tender.contractor === selectedProject.contractor);
-  }, [selectedProject, tenders]);
 
   const wardList = useMemo(() => {
     return Array.from(
@@ -461,7 +454,6 @@ function DashboardContent() {
                 <div className="md:hidden">
                   <RoadDetailPanel
                     project={selectedProject}
-                    linkedTenders={selectedProjectTenders}
                     disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
                     daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
                     currentTodayIST={currentTodayIST}
@@ -478,7 +470,6 @@ function DashboardContent() {
                 >
                   <RoadDetailPanel
                     project={selectedProject}
-                    linkedTenders={selectedProjectTenders}
                     disruptionStatus={deriveDisruption(selectedProject, currentTodayIST)}
                     daysOverdue={daysOverdue(selectedProject, currentTodayIST)}
                     currentTodayIST={currentTodayIST}

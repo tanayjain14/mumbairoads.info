@@ -29,16 +29,25 @@ story; README describes only the full composite key. Surfacing tier-2 counts is 
 The app tracks road-work disruption and contractor information, not pothole complaints or
 general civic issues.
 
-## D-4 · Leaflet + CartoDB tiles over Mapbox — active (2026-06)
+## D-4 · Leaflet + CARTO tiles over Mapbox — active, revised 2026-10-01 (orig. 2026-06)
 
-No API key requirement and no billing account. *Known risk (2026-07-11 review, finding C3):
-anonymous CARTO tile usage has no documented grant and may not survive a traffic spike —
-revisit before wide publication.*
+Leaflet avoids a Mapbox account and billing. *The original risk (2026-07-11 review, finding C3)
+materialized:* since 23 Sep 2026 CARTO serves an "API key required" watermark to anonymous
+`dark_all`/`light_all` requests, so the live map lost its streets. **Revision:** use a free CARTO
+basemap key (non-commercial tier: 5M tile requests/month, no billing) via
+`NEXT_PUBLIC_CARTO_BASEMAP_KEY`, read at build time. The key is visible in every tile URL by
+design; CARTO's domain restriction protects it, not secrecy. Without a key the map falls back
+to tile.openstreetmap.org, desaturated (inverted in dark mode) so status colours stay legible.
+That fallback is governed by OSMF's tile usage policy, which allows normal interactive use.
 
-## D-5 · Tender data is auxiliary — active (2026-06)
+## D-5 · Tender data is auxiliary — active, revised 2026-10-01 (orig. 2026-06)
 
-Missing `public/data/tenders.json` must never prevent the dashboard from rendering; tender
-reprocessing is a separate pipeline from the BMC refresh.
+Tender data must never prevent the dashboard from building or rendering. **Revision:** the
+tender-PDF summarizer (`tenders.json`) never reached production: mahatenders CAPTCHA-gates
+documents, so it ran only on hand-downloaded PDFs and its output was gitignored. It is archived
+in `archive/tender-pdf-pipeline/` with restore notes. The live Tenders tab reads
+`tenders-active.json` from the separate listing scraper; a missing or malformed file renders an
+empty tab.
 
 ## D-6 · Search is a navigator, not a filter — active (2026-07)
 
@@ -131,3 +140,23 @@ labeled "currently overdue" — an honest statement of today's backlog. Same den
 first sorting preserved, tones inverted. Forward path (not yet built): derive
 `completedObservedAt` per project by diffing daily snapshots in the refresh pipeline, which
 would enable a true on-time metric for roads completing after tracking begins.
+
+## D-16 · Dashboard server-rendered from the snapshot at build time — active (2026-10-01)
+
+The dashboard used to be a client-only page: empty HTML, then ~220 KB of JS, then fetches of
+projects, meta, and tenders. On a throttled phone, stats appeared at ~3.2 s. The page is now
+prerendered with the snapshot: stats, filters, and dossiers are in the HTML (about 111 KB
+brotli), and road geometry is the only browser fetch (content-hashed URL, preloaded). The
+build-time IST date seeds the first render; the client switches to its own IST date after
+hydration and rechecks every minute. Rationale for build time over ISR: every data commit
+already rebuilds the site, and client re-derivation covers the hours between IST midnight and
+the next deploy without runtime function invocations.
+
+## D-17 · Duplicate road geometry is dropped in the pipeline — active (2026-10-01)
+
+BMC's road layer repeats identical geometry for the same location (456 of 2,405 features on
+2026-10-01), so roads were drawn up to six times and "road segments shown" overcounted. The
+join keeps the lowest-id feature per (project, geometry), counts the rest in
+`joinStats.duplicates`, and notes it in `meta.json`. Features with the same shape but different
+projects are kept. The feature-count validation floor moved from 2,200 to 1,800 because it now
+applies to deduplicated output (1,949 on 2026-10-01).

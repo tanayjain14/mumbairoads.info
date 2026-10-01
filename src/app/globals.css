@@ -235,6 +235,15 @@ summary,
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+/* Keyless OSM fallback tiles: neutral grey so road status colours read clearly. */
+.osm-basemap-light {
+  filter: grayscale(1) contrast(0.9) brightness(1.04);
+}
+
+.osm-basemap-dark {
+  filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9);
+}
+
 .leaflet-control-attribution {
   border-top: 1px solid var(--border-muted);
   background: var(--leaflet-attribution-bg) !important;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import type { Meta } from "@/lib/data/types";
 import { formatTimestampIST } from "@/lib/format";
 
@@ -41,12 +41,18 @@ export default function DataProvenance({
 }: DataProvenanceProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [observedAt] = useState(Date.now);
+  // Staleness depends on the viewer's clock, so it is decided after hydration; the
+  // server-rendered markup (built right after the refresh) always matches the first render.
+  const [observedAt, setObservedAt] = useState<number | null>(null);
   const refreshedAt = formatTimestampIST(meta?.scrapedAt);
-  const isStale = isTimestampStale(meta?.scrapedAt, observedAt);
+  const isStale = observedAt !== null && isTimestampStale(meta?.scrapedAt, observedAt);
   const matchRate = formatMatchRate(meta);
   const projectCoverage =
     projectGeometryCoverage === null ? null : `${(projectGeometryCoverage * 100).toFixed(0)}%`;
+
+  useEffect(() => {
+    setObservedAt(Date.now());
+  }, []);
 
   useLayoutEffect(() => {
     try {

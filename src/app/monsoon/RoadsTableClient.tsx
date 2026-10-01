@@ -52,7 +52,7 @@ export default function RoadsTableClient({ roads }: RoadsTableClientProps) {
               <tbody className="divide-y divide-border">
                 {visibleRoads.map((road) => (
                   <tr key={road.id} className="align-top">
-                    <td className="break-words px-4 py-3 font-medium">
+                    <td className="wrap-break-word px-4 py-3 font-medium">
                       <Link
                         href={`/?road=${road.id}`}
                         className="font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
@@ -61,7 +61,7 @@ export default function RoadsTableClient({ roads }: RoadsTableClientProps) {
                       </Link>
                     </td>
                     <td className="px-4 py-3 text-text-secondary">{formatWard(road.ward)}</td>
-                    <td className="break-words px-4 py-3 text-text-secondary">{road.contractor}</td>
+                    <td className="wrap-break-word px-4 py-3 text-text-secondary">{road.contractor}</td>
                     <td className="px-4 py-3 text-right font-mono font-semibold text-accent-red">
                       {road.overdueDays}
                     </td>

@@ -191,12 +191,11 @@ describe("StatsBar", () => {
     expect(neglectedCard).toHaveAttribute("aria-pressed", "false");
   });
 
-  it("applies highlight border when overdueCount > 0 and not active", () => {
+  it("highlights the overdue card when overdueCount > 0 and not active", () => {
     render(<StatsBar stats={baseStats} />);
 
-    // The overdue card should have highlight styling (border-accent-red/50)
     const overdueCard = screen.getByText("45").closest(".stat-card")!;
-    expect(overdueCard.className).toContain("border-accent-red/50");
+    expect(overdueCard.className).toContain("bg-accent-red/10");
   });
 
   it("does not highlight overdue card when overdueCount is 0", () => {
@@ -204,6 +203,6 @@ describe("StatsBar", () => {
 
     const overdueCard = screen.getByText("0").closest(".stat-card")!;
     // First "0" matches overdueCount. Should not have highlight.
-    expect(overdueCard.className).not.toContain("border-accent-red/50");
+    expect(overdueCard.className).not.toContain("bg-accent-red/10");
   });
 });

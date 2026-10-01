@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
 
 export default function HowRoadWorkHappensPage() {
   return (
-    <main className="min-h-[100dvh] bg-background text-text-primary">
+    <main className="min-h-dvh bg-background text-text-primary">
       <header className="border-b-2 border-border bg-surface px-5 py-5 md:px-8">
         <div className="mx-auto flex max-w-4xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
@@ -51,7 +51,7 @@ export default function HowRoadWorkHappensPage() {
             >
               Mumbai Roads Monitor
             </Link>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl md:leading-none">
               How road work happens in Mumbai
             </h1>
           </div>
@@ -181,7 +181,7 @@ export default function HowRoadWorkHappensPage() {
                   href={source.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="break-words font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+                  className="wrap-break-word font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
                 >
                   {source.href}
                 </a>

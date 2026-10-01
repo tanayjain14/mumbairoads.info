@@ -147,7 +147,7 @@ export default function AboutPanel() {
                   className="flex max-h-[92dvh] w-full flex-col border-t-2 border-border bg-surface shadow-ledger md:max-h-[88dvh] md:w-[min(44rem,calc(100vw-2rem))] md:border-2"
                 >
                   <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border px-4 py-3 md:px-5">
-                    <h2 id={titleId} className="text-lg font-extrabold leading-tight text-text-primary md:text-xl">
+                    <h2 id={titleId} className="text-lg font-extrabold leading-tight text-text-primary md:text-xl md:leading-7">
                       About this dashboard
                     </h2>
                     <button
@@ -214,7 +214,7 @@ export default function AboutPanel() {
                           <Link
                             href="/how-road-work-happens"
                             onClick={close}
-                            className="break-words font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+                            className="wrap-break-word font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
                           >
                             How road work happens in Mumbai
                           </Link>
@@ -238,7 +238,7 @@ export default function AboutPanel() {
                               href={source.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="break-words font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+                              className="wrap-break-word font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
                             >
                               {source.label}
                             </a>

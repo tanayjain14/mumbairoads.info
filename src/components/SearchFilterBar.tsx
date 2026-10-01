@@ -121,7 +121,7 @@ export default function SearchFilterBar({
               aria-label="Filter by ward"
               value={filters.ward ?? ""}
               onChange={(e) => onFilterChange({ ...filters, ward: e.target.value || null })}
-              className="select-control h-11 min-w-0 flex-1 border border-border bg-surface-elevated text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-none"
+              className="select-control h-11 min-w-0 flex-1 border border-border bg-surface-elevated text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-hidden"
             >
               <option value="">All Wards</option>
               {wards.map((w) => (
@@ -139,7 +139,7 @@ export default function SearchFilterBar({
             aria-label="Filter by contractor"
             value={filters.contractor ?? ""}
             onChange={(e) => onFilterChange({ ...filters, contractor: e.target.value || null })}
-            className="select-control h-11 min-w-0 border border-border bg-surface-elevated text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-none"
+            className="select-control h-11 min-w-0 border border-border bg-surface-elevated text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-hidden"
           >
             <option value="">All Contractors</option>
             {contractors.map((c) => (

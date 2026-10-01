@@ -291,7 +291,7 @@ export default function SearchNavigator({
           setIsOpen(true);
         }}
         onKeyDown={handleKeyDown}
-        className={`h-11 w-full border border-border bg-surface-elevated pl-9 text-sm text-text-primary shadow-ledger placeholder:text-text-muted transition-colors focus:border-civic focus:outline-none ${
+        className={`h-11 w-full border border-border bg-surface-elevated pl-9 text-sm text-text-primary shadow-ledger placeholder:text-text-muted transition-colors focus:border-civic focus:outline-hidden ${
           query ? "pr-10" : "pr-3"
         }`}
       />
@@ -310,7 +310,7 @@ export default function SearchNavigator({
         <div
           id={listboxId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-[1400] mt-1 max-h-[min(70dvh,28rem)] overflow-y-auto border border-border bg-surface shadow-ledger"
+          className="absolute left-0 right-0 top-full z-1400 mt-1 max-h-[min(70dvh,28rem)] overflow-y-auto border border-border bg-surface shadow-ledger"
         >
           {optionGroups.roads.length > 0 && (
             <OptionGroup title="Roads">

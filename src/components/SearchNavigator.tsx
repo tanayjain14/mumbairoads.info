@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
 import type { DisruptionStatus, Project } from "@/lib/data/types";
 import { geocodeMumbai, type PlaceResult } from "@/lib/search/geocode";
@@ -58,210 +58,165 @@ export default function SearchNavigator({
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listboxId = useId();
-  const [query, setQuery] = useState("");
-  const [querySource, setQuerySource] = useState<"typed" | "selection" | "clear">("clear");
+  const [{ text: query, source: querySource }, setQuery] = useState<{ text: string; source: QuerySource }>({
+    text: "",
+    source: "clear",
+  });
   const [isOpen, setIsOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(-1);
-  const [places, setPlaces] = useState<PlaceResult[]>([]);
-  const [placesLoading, setPlacesLoading] = useState(false);
-  const [placesError, setPlacesError] = useState(false);
-
   const trimmedQuery = query.trim();
   const hasQuery = trimmedQuery.length > 0;
-  const roadMatches = useMemo(() => searchRoads(projects, query, ROAD_LIMIT), [projects, query]);
-  const contractorMatches = useMemo(
-    () => searchContractors(contractors, query, CONTRACTOR_LIMIT),
-    [contractors, query]
-  );
+  const placeSearch = usePlaceSearch(trimmedQuery, querySource);
 
-  const optionGroups = useMemo<OptionGroups>(() => {
-    const roadOptions: RoadOption[] = roadMatches.map((project, index) => ({
-        kind: "road" as const,
-        id: `${listboxId}-option-${index}`,
-        index,
-        label: project.roadName,
-        project,
-    }));
-
-    const contractorOffset = roadOptions.length;
-    const contractorOptions: ContractorOption[] = contractorMatches.map((name, offset) => {
-      const index = contractorOffset + offset;
-      return {
-        kind: "contractor" as const,
-        id: `${listboxId}-option-${index}`,
-        index,
-        label: name,
-        name,
-      };
-    });
-
-    const placeOffset = contractorOffset + contractorOptions.length;
-    const placeOptions: PlaceOption[] = places.map((place, offset) => {
-      const index = placeOffset + offset;
-      return {
-        kind: "place" as const,
-        id: `${listboxId}-option-${index}`,
-        index,
-        label: place.name,
-        place,
-      };
-    });
-
-    return {
-      roads: roadOptions,
-      contractors: contractorOptions,
-      places: placeOptions,
-      all: [...roadOptions, ...contractorOptions, ...placeOptions],
-    };
-  }, [contractorMatches, listboxId, places, roadMatches]);
-
-  const activeOption = activeIndex >= 0 ? optionGroups.all[activeIndex] : undefined;
+  const optionGroups = useSearchOptions(listboxId, projects, contractors, query, placeSearch.places);
+  const optionCount = optionGroups.all.length;
   const dropdownOpen = isOpen && hasQuery;
-  const hasPlaceGroup = placesLoading || placesError || optionGroups.places.length > 0;
-  const showEmptyState =
-    dropdownOpen &&
-    trimmedQuery.length >= 2 &&
-    optionGroups.roads.length === 0 &&
-    optionGroups.contractors.length === 0 &&
-    optionGroups.places.length === 0 &&
-    !placesLoading &&
-    !placesError;
+  const { activeIndex, setActiveIndex, moveActive } = useActiveOption(optionCount, dropdownOpen);
+  const activeOption = activeIndex >= 0 ? optionGroups.all[activeIndex] : undefined;
 
-  useEffect(() => {
-    if (!dropdownOpen || optionGroups.all.length === 0) {
-      setActiveIndex(-1);
-      return;
-    }
+  const close = useCallback(() => {
+    setIsOpen(false);
+    setActiveIndex(-1);
+  }, [setActiveIndex]);
+  useOutsidePointerDown(rootRef, isOpen, close);
 
-    setActiveIndex((index) => (index >= optionGroups.all.length ? optionGroups.all.length - 1 : index));
-  }, [dropdownOpen, optionGroups.all.length]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handlePointerDown = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Node)) return;
-      if (rootRef.current?.contains(target)) return;
-
-      setIsOpen(false);
-      setActiveIndex(-1);
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown, true);
-
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown, true);
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (querySource !== "typed" || trimmedQuery.length < 3) {
-      setPlaces([]);
-      setPlacesLoading(false);
-      setPlacesError(false);
-      return;
-    }
-
-    const controller = new AbortController();
-    let isCurrent = true;
-    const timeoutId = window.setTimeout(() => {
-      setPlacesLoading(true);
-      setPlacesError(false);
-
-      geocodeMumbai(trimmedQuery, { signal: controller.signal })
-        .then((results) => {
-          if (!isCurrent) return;
-          setPlaces(results);
-          setPlacesError(false);
-        })
-        .catch((error) => {
-          if (!isCurrent || error?.name === "AbortError") return;
-          setPlaces([]);
-          setPlacesError(true);
-        })
-        .finally(() => {
-          if (isCurrent) {
-            setPlacesLoading(false);
-          }
-        });
-    }, PLACES_DEBOUNCE_MS);
-
-    return () => {
-      isCurrent = false;
-      window.clearTimeout(timeoutId);
-      controller.abort();
-    };
-  }, [querySource, trimmedQuery]);
-
+  const { reset: resetPlaces } = placeSearch;
   const selectOption = useCallback(
     (option: SearchOption) => {
-      setQuery(option.label);
-      setQuerySource("selection");
-      setIsOpen(false);
-      setActiveIndex(-1);
-      setPlaces([]);
-      setPlacesLoading(false);
-      setPlacesError(false);
+      setQuery({ text: option.label, source: "selection" });
+      close();
+      resetPlaces();
 
-      if (option.kind === "road") {
-        onSelectRoad(option.project.id);
-      } else if (option.kind === "contractor") {
-        onSelectContractor(option.name);
-      } else {
-        onSelectPlace(option.place);
-      }
+      if (option.kind === "road") onSelectRoad(option.project.id);
+      else if (option.kind === "contractor") onSelectContractor(option.name);
+      else onSelectPlace(option.place);
     },
-    [onSelectContractor, onSelectPlace, onSelectRoad]
+    [close, onSelectContractor, onSelectPlace, onSelectRoad, resetPlaces]
   );
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    // Ignore keydowns that belong to an in-flight IME composition, so committing
-    // a candidate with Enter (or arrowing within it) does not move or pick options.
-    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+    const action = listboxKeyAction(event, hasQuery && optionCount > 0, dropdownOpen && activeOption !== undefined);
+    if (!action) return;
 
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      if (!hasQuery || optionGroups.all.length === 0) return;
+    event.preventDefault();
+    if (action === "close") close();
+    else if (action === "select" && activeOption) selectOption(activeOption);
+    else if (action === "next" || action === "previous") {
       setIsOpen(true);
-      setActiveIndex((index) => (index + 1) % optionGroups.all.length);
-      return;
-    }
-
-    if (event.key === "ArrowUp") {
-      event.preventDefault();
-      if (!hasQuery || optionGroups.all.length === 0) return;
-      setIsOpen(true);
-      setActiveIndex((index) => (index <= 0 ? optionGroups.all.length - 1 : index - 1));
-      return;
-    }
-
-    if (event.key === "Enter" && dropdownOpen && activeOption) {
-      event.preventDefault();
-      selectOption(activeOption);
-      return;
-    }
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-      setIsOpen(false);
-      setActiveIndex(-1);
+      moveActive(action === "next" ? 1 : -1);
     }
   };
 
   const clearQuery = () => {
-    setQuery("");
-    setQuerySource("clear");
-    setIsOpen(false);
-    setActiveIndex(-1);
-    setPlaces([]);
-    setPlacesLoading(false);
-    setPlacesError(false);
+    setQuery({ text: "", source: "clear" });
+    close();
+    resetPlaces();
     inputRef.current?.focus();
   };
 
   return (
     <div ref={rootRef} className="relative min-w-0">
+      <SearchInput
+        inputRef={inputRef}
+        query={query}
+        listboxId={listboxId}
+        dropdownOpen={dropdownOpen}
+        activeOptionId={activeOption?.id}
+        onFocus={() => setIsOpen(hasQuery)}
+        onChange={(value) => {
+          setQuery({ text: value, source: "typed" });
+          setIsOpen(true);
+        }}
+        onKeyDown={handleKeyDown}
+        onClear={clearQuery}
+      />
+
+      {dropdownOpen && (
+        <SearchListbox
+          id={listboxId}
+          optionGroups={optionGroups}
+          activeIndex={activeIndex}
+          onActiveIndexChange={setActiveIndex}
+          onSelect={selectOption}
+          currentTodayIST={currentTodayIST}
+          placesLoading={placeSearch.loading}
+          placesError={placeSearch.error}
+          showEmptyState={trimmedQuery.length >= 2 && optionCount === 0 && !placeSearch.loading && !placeSearch.error}
+        />
+      )}
+    </div>
+  );
+}
+
+type ListboxKeyAction = "next" | "previous" | "select" | "close" | "swallow";
+
+function listboxKeyAction(
+  event: KeyboardEvent<HTMLInputElement>,
+  canMove: boolean,
+  canSelect: boolean
+): ListboxKeyAction | null {
+  // Ignore keydowns that belong to an in-flight IME composition, so committing
+  // a candidate with Enter (or arrowing within it) does not move or pick options.
+  if (event.nativeEvent.isComposing || event.keyCode === 229) return null;
+
+  switch (event.key) {
+    case "ArrowDown":
+      return canMove ? "next" : "swallow";
+    case "ArrowUp":
+      return canMove ? "previous" : "swallow";
+    case "Enter":
+      return canSelect ? "select" : null;
+    case "Escape":
+      return "close";
+    default:
+      return null;
+  }
+}
+
+/** Keyboard-highlighted option, wrapping at both ends and reset when the list closes or shrinks. */
+function useActiveOption(optionCount: number, listOpen: boolean) {
+  const [activeIndex, setActiveIndex] = useState(-1);
+
+  useEffect(() => {
+    if (!listOpen || optionCount === 0) {
+      setActiveIndex(-1);
+      return;
+    }
+    setActiveIndex((index) => (index >= optionCount ? optionCount - 1 : index));
+  }, [listOpen, optionCount]);
+
+  const moveActive = useCallback(
+    (step: 1 | -1) => {
+      setActiveIndex((index) => (index < 0 && step < 0 ? optionCount - 1 : (index + step + optionCount) % optionCount));
+    },
+    [optionCount]
+  );
+
+  return { activeIndex, setActiveIndex, moveActive };
+}
+
+function SearchInput({
+  inputRef,
+  query,
+  listboxId,
+  dropdownOpen,
+  activeOptionId,
+  onFocus,
+  onChange,
+  onKeyDown,
+  onClear,
+}: {
+  inputRef: RefObject<HTMLInputElement | null>;
+  query: string;
+  listboxId: string;
+  dropdownOpen: boolean;
+  activeOptionId: string | undefined;
+  onFocus: () => void;
+  onChange: (value: string) => void;
+  onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
+  onClear: () => void;
+}) {
+  return (
+    <>
       <svg
         aria-hidden="true"
         className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
@@ -279,18 +234,12 @@ export default function SearchNavigator({
         aria-autocomplete="list"
         aria-expanded={dropdownOpen}
         aria-controls={dropdownOpen ? listboxId : undefined}
-        aria-activedescendant={activeOption?.id}
+        aria-activedescendant={activeOptionId}
         placeholder="Search roads, contractors, places…"
         value={query}
-        onFocus={() => {
-          if (hasQuery) setIsOpen(true);
-        }}
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setQuerySource("typed");
-          setIsOpen(true);
-        }}
-        onKeyDown={handleKeyDown}
+        onFocus={onFocus}
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={onKeyDown}
         className={`h-11 w-full border border-border bg-surface-elevated pl-9 text-sm text-text-primary shadow-ledger placeholder:text-text-muted transition-colors focus:border-civic focus:outline-hidden ${
           query ? "pr-10" : "pr-3"
         }`}
@@ -299,101 +248,261 @@ export default function SearchNavigator({
         <button
           type="button"
           aria-label="Clear search"
-          onClick={clearQuery}
+          onClick={onClear}
           className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-xl leading-none text-text-muted transition-colors hover:text-text-primary"
         >
           ×
         </button>
       )}
+    </>
+  );
+}
 
-      {dropdownOpen && (
-        <div
-          id={listboxId}
-          role="listbox"
-          className="absolute left-0 right-0 top-full z-1400 mt-1 max-h-[min(70dvh,28rem)] overflow-y-auto border border-border bg-surface shadow-ledger"
-        >
-          {optionGroups.roads.length > 0 && (
-            <OptionGroup title="Roads">
-              {optionGroups.roads.map((option) => (
-                <RoadRow
-                  key={option.id}
-                  option={option}
-                  currentTodayIST={currentTodayIST}
-                  active={activeIndex === option.index}
-                  onSelect={() => selectOption(option)}
-                  onActive={() => setActiveIndex(option.index)}
-                />
-              ))}
-            </OptionGroup>
-          )}
+type QuerySource = "typed" | "selection" | "clear";
 
-          {optionGroups.contractors.length > 0 && (
-            <OptionGroup title="Contractors">
-              {optionGroups.contractors.map((option) => (
-                <button
-                  key={option.id}
-                  id={option.id}
-                  role="option"
-                  type="button"
-                  aria-selected={activeIndex === option.index}
-                  onMouseEnter={() => setActiveIndex(option.index)}
-                  onClick={() => selectOption(option)}
-                  className={`flex min-h-11 w-full items-center px-3 py-2 text-left text-sm font-semibold text-text-primary transition-colors ${
-                    activeIndex === option.index ? "bg-paper" : "hover:bg-paper"
-                  }`}
-                >
-                  {option.name}
-                </button>
-              ))}
-            </OptionGroup>
-          )}
+/** Debounced Photon place lookup for typed queries of three or more characters. */
+function usePlaceSearch(trimmedQuery: string, querySource: QuerySource) {
+  const [places, setPlaces] = useState<PlaceResult[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
-          {hasPlaceGroup && (
-            <OptionGroup title="Places">
-              {placesLoading && (
-                <div className="min-h-11 px-3 py-3 text-sm font-medium text-text-muted">Searching places…</div>
-              )}
-              {placesError && (
-                <div className="min-h-11 px-3 py-3 text-sm font-medium text-text-muted">
-                  Place search unavailable
-                </div>
-              )}
-              {optionGroups.places.map((option) => (
-                <button
-                  key={option.id}
-                  id={option.id}
-                  role="option"
-                  type="button"
-                  aria-selected={activeIndex === option.index}
-                  onMouseEnter={() => setActiveIndex(option.index)}
-                  onClick={() => selectOption(option)}
-                  className={`min-h-11 w-full px-3 py-2.5 text-left transition-colors ${
-                    activeIndex === option.index ? "bg-paper" : "hover:bg-paper"
-                  }`}
-                >
-                  <span className="block truncate text-sm font-semibold text-text-primary">{option.place.name}</span>
-                  {option.place.subtitle && (
-                    <span className="mt-0.5 block truncate text-xs text-text-muted">{option.place.subtitle}</span>
-                  )}
-                </button>
-              ))}
-              {optionGroups.places.length > 0 && (
-                <div className="border-t border-border-muted px-3 py-2 text-[11px] font-medium text-text-muted">
-                  Places © OpenStreetMap contributors (Photon)
-                </div>
-              )}
-            </OptionGroup>
-          )}
+  const reset = useCallback(() => {
+    setPlaces([]);
+    setLoading(false);
+    setError(false);
+  }, []);
 
-          {showEmptyState && (
-            <div className="px-3 py-4 text-sm font-medium leading-5 text-text-muted">
-              No matching road, contractor, or place. Try a road name like &apos;S.V. Road&apos;, a contractor,
-              or a locality.
-            </div>
-          )}
+  useEffect(() => {
+    if (querySource !== "typed" || trimmedQuery.length < 3) {
+      reset();
+      return;
+    }
+
+    const controller = new AbortController();
+    let isCurrent = true;
+    const timeoutId = window.setTimeout(() => {
+      setLoading(true);
+      setError(false);
+
+      geocodeMumbai(trimmedQuery, { signal: controller.signal })
+        .then((results) => {
+          if (!isCurrent) return;
+          setPlaces(results);
+          setError(false);
+        })
+        .catch((cause) => {
+          if (!isCurrent || cause?.name === "AbortError") return;
+          setPlaces([]);
+          setError(true);
+        })
+        .finally(() => {
+          if (isCurrent) setLoading(false);
+        });
+    }, PLACES_DEBOUNCE_MS);
+
+    return () => {
+      isCurrent = false;
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, [querySource, trimmedQuery, reset]);
+
+  return { places, loading, error, reset };
+}
+
+function useOutsidePointerDown(rootRef: RefObject<HTMLElement | null>, active: boolean, onOutside: () => void) {
+  useEffect(() => {
+    if (!active) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node) || rootRef.current?.contains(target)) return;
+      onOutside();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    return () => document.removeEventListener("pointerdown", handlePointerDown, true);
+  }, [active, onOutside, rootRef]);
+}
+
+function useSearchOptions(
+  listboxId: string,
+  projects: readonly Project[],
+  contractors: readonly string[],
+  query: string,
+  places: readonly PlaceResult[]
+): OptionGroups {
+  const roadMatches = useMemo(() => searchRoads(projects, query, ROAD_LIMIT), [projects, query]);
+  const contractorMatches = useMemo(() => searchContractors(contractors, query, CONTRACTOR_LIMIT), [contractors, query]);
+  return useMemo(
+    () => buildOptionGroups(listboxId, roadMatches, contractorMatches, places),
+    [contractorMatches, listboxId, places, roadMatches]
+  );
+}
+
+/** Options are indexed in display order (roads, contractors, places) for keyboard navigation. */
+function buildOptionGroups(
+  listboxId: string,
+  roads: readonly Project[],
+  contractorNames: readonly string[],
+  places: readonly PlaceResult[]
+): OptionGroups {
+  const optionId = (index: number) => `${listboxId}-option-${index}`;
+  const roadOptions: RoadOption[] = roads.map((project, index) => ({
+    kind: "road",
+    id: optionId(index),
+    index,
+    label: project.roadName,
+    project,
+  }));
+  const contractorOptions: ContractorOption[] = contractorNames.map((name, offset) => {
+    const index = roadOptions.length + offset;
+    return { kind: "contractor", id: optionId(index), index, label: name, name };
+  });
+  const placeOptions: PlaceOption[] = places.map((place, offset) => {
+    const index = roadOptions.length + contractorOptions.length + offset;
+    return { kind: "place", id: optionId(index), index, label: place.name, place };
+  });
+
+  return {
+    roads: roadOptions,
+    contractors: contractorOptions,
+    places: placeOptions,
+    all: [...roadOptions, ...contractorOptions, ...placeOptions],
+  };
+}
+
+function SearchListbox({
+  id,
+  optionGroups,
+  activeIndex,
+  onActiveIndexChange,
+  onSelect,
+  currentTodayIST,
+  placesLoading,
+  placesError,
+  showEmptyState,
+}: {
+  id: string;
+  optionGroups: OptionGroups;
+  activeIndex: number;
+  onActiveIndexChange: (index: number) => void;
+  onSelect: (option: SearchOption) => void;
+  currentTodayIST: string;
+  placesLoading: boolean;
+  placesError: boolean;
+  showEmptyState: boolean;
+}) {
+  const hasPlaceGroup = placesLoading || placesError || optionGroups.places.length > 0;
+  const optionClass = (option: OptionBase, layout: string) =>
+    `${layout} transition-colors ${activeIndex === option.index ? "bg-paper" : "hover:bg-paper"}`;
+
+  return (
+    <div
+      id={id}
+      role="listbox"
+      className="absolute left-0 right-0 top-full z-1400 mt-1 max-h-[min(70dvh,28rem)] overflow-y-auto border border-border bg-surface shadow-ledger"
+    >
+      {optionGroups.roads.length > 0 && (
+        <OptionGroup title="Roads">
+          {optionGroups.roads.map((option) => (
+            <RoadRow
+              key={option.id}
+              option={option}
+              currentTodayIST={currentTodayIST}
+              active={activeIndex === option.index}
+              onSelect={() => onSelect(option)}
+              onActive={() => onActiveIndexChange(option.index)}
+            />
+          ))}
+        </OptionGroup>
+      )}
+
+      {optionGroups.contractors.length > 0 && (
+        <OptionGroup title="Contractors">
+          {optionGroups.contractors.map((option) => (
+            <button
+              key={option.id}
+              id={option.id}
+              role="option"
+              type="button"
+              aria-selected={activeIndex === option.index}
+              onMouseEnter={() => onActiveIndexChange(option.index)}
+              onClick={() => onSelect(option)}
+              className={optionClass(option, "flex min-h-11 w-full items-center px-3 py-2 text-left text-sm font-semibold text-text-primary")}
+            >
+              {option.name}
+            </button>
+          ))}
+        </OptionGroup>
+      )}
+
+      {hasPlaceGroup && (
+        <PlaceOptions
+          options={optionGroups.places}
+          loading={placesLoading}
+          error={placesError}
+          optionClass={optionClass}
+          onActiveIndexChange={onActiveIndexChange}
+          onSelect={onSelect}
+          activeIndex={activeIndex}
+        />
+      )}
+
+      {showEmptyState && (
+        <div className="px-3 py-4 text-sm font-medium leading-5 text-text-muted">
+          No matching road, contractor, or place. Try a road name like &apos;S.V. Road&apos;, a contractor, or a
+          locality.
         </div>
       )}
     </div>
+  );
+}
+
+function PlaceOptions({
+  options,
+  loading,
+  error,
+  activeIndex,
+  optionClass,
+  onActiveIndexChange,
+  onSelect,
+}: {
+  options: PlaceOption[];
+  loading: boolean;
+  error: boolean;
+  activeIndex: number;
+  optionClass: (option: OptionBase, layout: string) => string;
+  onActiveIndexChange: (index: number) => void;
+  onSelect: (option: SearchOption) => void;
+}) {
+  return (
+    <OptionGroup title="Places">
+      {loading && <div className="min-h-11 px-3 py-3 text-sm font-medium text-text-muted">Searching places…</div>}
+      {error && <div className="min-h-11 px-3 py-3 text-sm font-medium text-text-muted">Place search unavailable</div>}
+      {options.map((option) => (
+        <button
+          key={option.id}
+          id={option.id}
+          role="option"
+          type="button"
+          aria-selected={activeIndex === option.index}
+          onMouseEnter={() => onActiveIndexChange(option.index)}
+          onClick={() => onSelect(option)}
+          className={optionClass(option, "min-h-11 w-full px-3 py-2.5 text-left")}
+        >
+          <span className="block truncate text-sm font-semibold text-text-primary">{option.place.name}</span>
+          {option.place.subtitle && (
+            <span className="mt-0.5 block truncate text-xs text-text-muted">{option.place.subtitle}</span>
+          )}
+        </button>
+      ))}
+      {options.length > 0 && (
+        <div className="border-t border-border-muted px-3 py-2 text-[11px] font-medium text-text-muted">
+          Places © OpenStreetMap contributors (Photon)
+        </div>
+      )}
+    </OptionGroup>
   );
 }
 

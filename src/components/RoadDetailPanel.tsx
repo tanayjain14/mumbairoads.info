@@ -60,13 +60,206 @@ export default function RoadDetailPanel({
   onClose,
   notInFilterView = false,
 }: RoadDetailPanelProps) {
+  return (
+    <aside
+      aria-label="Selected road details"
+      className="mobile-sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet flex h-[82dvh] flex-col overflow-hidden border-t-2 border-border bg-surface md:static md:z-auto md:h-full md:w-96 md:border-l-2 md:border-t-0"
+    >
+      <RoadDetailHeader project={project} notInFilterView={notInFilterView} onClose={onClose} />
+
+      <div className="flex-1 space-y-5 overflow-y-auto bg-paper p-4">
+        <StatusSection
+          project={project}
+          disruptionStatus={disruptionStatus}
+          daysOverdue={daysOverdue}
+          currentTodayIST={currentTodayIST}
+        />
+        <CompletionPhoto key={project.imagePath ?? project.id} project={project} />
+        {project.timeline && <TimelineBlock timeline={project.timeline} />}
+        <ResponsibilitySection project={project} />
+        <RoadFactsSection project={project} />
+      </div>
+    </aside>
+  );
+}
+
+function RoadDetailHeader({
+  project,
+  notInFilterView,
+  onClose,
+}: {
+  project: Project;
+  notInFilterView: boolean;
+  onClose: () => void;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-4 border-b-2 border-border bg-surface px-4 py-3">
+      <div>
+        <div className="mb-2 h-1 w-12 bg-civic md:hidden" />
+        <h2 className="text-lg font-extrabold leading-tight tracking-tight">{project.roadName}</h2>
+        <div className="mt-1 text-sm text-text-muted">
+          {project.lengthM ? `${(project.lengthM / 1000).toFixed(2)} km` : "Length N/A"}
+          {project.ward && <span className="ml-2">Ward {project.ward}</span>}
+        </div>
+        {project.zone && (
+          <div className="text-text-muted text-xs mt-1">{project.zone}</div>
+        )}
+        {notInFilterView && (
+          <div className="mt-2 inline-flex items-center gap-1.5 border border-border-muted bg-paper px-2 py-1 text-[11px] font-medium text-text-muted">
+            Not in current filter view
+          </div>
+        )}
+      </div>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close road details"
+        className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-muted shadow-ledger transition-colors hover:text-text-primary"
+      >
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
+function PanelSection({ title, bodyClassName, children }: { title: string; bodyClassName: string; children: ReactNode }) {
+  return (
+    <div>
+      <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">{title}</h3>
+      <div className={`${bodyClassName} border border-border bg-surface-elevated p-4 shadow-ledger`}>{children}</div>
+    </div>
+  );
+}
+
+function StatusSection({
+  project,
+  disruptionStatus,
+  daysOverdue,
+  currentTodayIST,
+}: Pick<RoadDetailPanelProps, "project" | "disruptionStatus" | "daysOverdue" | "currentTodayIST">) {
   const badge = getDisruptionBadge(disruptionStatus);
-  const office = wardOffice(project.ward);
   const hasInconsistentDates = hasInconsistentBmcDateRange(project.startDate, project.endDate);
-  const contractorGuaranteeEndYear = getContractorGuaranteeEndYear(project);
   const completionEvidence = bmcCompletionEvidenceLabels(project, currentTodayIST);
   const conflictingEvidence = bmcConflictingEvidenceLabels(project, currentTodayIST);
   const dateConflict = hasBmcDateConflict(project, currentTodayIST);
+
+  return (
+    <PanelSection title="Project Status" bodyClassName="space-y-3">
+      <div className="flex items-center justify-between">
+        <span className={`border px-2 py-1 text-xs font-bold ${badge.cls}`}>
+          {badge.label}
+        </span>
+        {daysOverdue > 0 && (
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-red">
+            <span>{daysOverdue}d overdue</span>
+            <InfoTip term="Days overdue">{DAYS_OVERDUE_CAVEAT}</InfoTip>
+          </span>
+        )}
+      </div>
+      <DetailRow label="BMC Status" value={project.status} />
+      <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />
+      <DetailRow
+        label="Start Date"
+        value={
+          <span className="inline-flex items-center gap-1">
+            <BmcDateText date={project.startDate} />
+            <InfoTip term="Start date">
+              BMC records the currently scheduled work window and reschedules it in place, so work may have
+              begun before this date. It is not a record of when work actually started.
+            </InfoTip>
+          </span>
+        }
+      />
+      <DetailRow
+        label="Expected End"
+        value={
+          <span className="inline-flex flex-col items-end gap-1">
+            <BmcDateText date={project.endDate} />
+            {hasInconsistentDates && <BmcDateRangeFlag />}
+          </span>
+        }
+      />
+      {disruptionStatus === "awaiting_closeout" && (
+        <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
+          BMC&apos;s records report this road finished ({formatEvidenceList(completionEvidence)}) while its status
+          remains In Progress past the end date. It is counted separately from overdue roads.
+        </div>
+      )}
+      {disruptionStatus === "overdue" && conflictingEvidence.length > 0 && (
+        <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
+          BMC&apos;s records also carry {formatEvidenceList(conflictingEvidence)} for this road, but its own
+          progress data does not corroborate completion, so it stays counted as overdue. BMC photos are
+          bulk-uploaded and appear on unfinished roads too.
+        </div>
+      )}
+      {dateConflict && (
+        <div className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
+          BMC&apos;s dates for this road contradict its status: scheduled to start{" "}
+          <BmcDateText date={project.startDate} /> yet listed &quot;{project.status}&quot;.{" "}
+          {project.status === "Completed"
+            ? "It is shown on the map but excluded from statistics and contractor totals."
+            : "It still counts as active disruption."}
+        </div>
+      )}
+    </PanelSection>
+  );
+}
+
+function ResponsibilitySection({ project }: { project: Project }) {
+  const office = wardOffice(project.ward);
+  const contractorGuaranteeEndYear = getContractorGuaranteeEndYear(project);
+
+  return (
+    <PanelSection title="Responsibility" bodyClassName="space-y-3">
+      <div className="font-medium">{project.contractorRaw || project.contractor}</div>
+      {project.contractorRaw !== project.contractor && (
+        <div className="text-xs text-text-muted mt-1">
+          Standardised name: {project.contractor}
+        </div>
+      )}
+      {contractorGuaranteeEndYear !== null && (
+        <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
+          <p>
+            <strong className="font-semibold text-text-secondary">
+              Likely under contractor guarantee until ~{contractorGuaranteeEndYear}.
+            </strong>{" "}
+            BMC&apos;s concretisation contracts carry a roughly 10-year defect-liability period — potholes
+            appearing on this road in that window are the contractor&apos;s responsibility to repair at no public
+            cost. Estimated from BMC&apos;s listed end date; individual contract terms are not published.
+          </p>
+          <Link
+            href="/how-road-work-happens"
+            className="mt-2 inline-flex font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+          >
+            How road work happens in Mumbai →
+          </Link>
+        </div>
+      )}
+      {office && project.ward && (
+        <div className="border-t border-border-muted pt-3 text-sm leading-relaxed text-text-secondary">
+          <div>
+            <span className="font-medium text-text-primary">Ward office of record:</span>{" "}
+            {project.ward} — Assistant Commissioner{" "}
+            <a
+              href={`mailto:${office.acEmail}`}
+              className="font-medium text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+            >
+              {office.acEmail}
+            </a>
+          </div>
+          <p className="mt-2 text-xs text-text-muted">
+            This is the ward office responsible for roads in that ward and the official escalation contact,
+            not the specific engineer on this contract, which BMC does not publish.
+          </p>
+        </div>
+      )}
+    </PanelSection>
+  );
+}
+
+function RoadFactsSection({ project }: { project: Project }) {
   const wardValue = project.ward ? (
     <Link
       href={`/ward/${wardToSlug(project.ward)}`}
@@ -79,171 +272,13 @@ export default function RoadDetailPanel({
   );
 
   return (
-    <aside
-      aria-label="Selected road details"
-      className="mobile-sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet flex h-[82dvh] flex-col overflow-hidden border-t-2 border-border bg-surface md:static md:z-auto md:h-full md:w-96 md:border-l-2 md:border-t-0"
-    >
-      <div className="flex items-start justify-between gap-4 border-b-2 border-border bg-surface px-4 py-3">
-        <div>
-          <div className="mb-2 h-1 w-12 bg-civic md:hidden" />
-          <h2 className="text-lg font-extrabold leading-tight tracking-tight">{project.roadName}</h2>
-          <div className="mt-1 text-sm text-text-muted">
-            {project.lengthM ? `${(project.lengthM / 1000).toFixed(2)} km` : "Length N/A"}
-            {project.ward && <span className="ml-2">Ward {project.ward}</span>}
-          </div>
-          {project.zone && (
-            <div className="text-text-muted text-xs mt-1">{project.zone}</div>
-          )}
-          {notInFilterView && (
-            <div className="mt-2 inline-flex items-center gap-1.5 border border-border-muted bg-paper px-2 py-1 text-[11px] font-medium text-text-muted">
-              Not in current filter view
-            </div>
-          )}
-        </div>
-        <button
-          onClick={onClose}
-          aria-label="Close road details"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-muted shadow-ledger transition-colors hover:text-text-primary"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div className="flex-1 space-y-5 overflow-y-auto bg-paper p-4">
-        <div>
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-            Project Status
-          </h3>
-          <div className="space-y-3 border border-border bg-surface-elevated p-4 shadow-ledger">
-            <div className="flex items-center justify-between">
-              <span className={`border px-2 py-1 text-xs font-bold ${badge.cls}`}>
-                {badge.label}
-              </span>
-              {daysOverdue > 0 && (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-red">
-                  <span>{daysOverdue}d overdue</span>
-                  <InfoTip term="Days overdue">{DAYS_OVERDUE_CAVEAT}</InfoTip>
-                </span>
-              )}
-            </div>
-            <DetailRow label="BMC Status" value={project.status} />
-            <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />
-            <DetailRow
-              label="Start Date"
-              value={
-                <span className="inline-flex items-center gap-1">
-                  <BmcDateText date={project.startDate} />
-                  <InfoTip term="Start date">
-                    BMC records the currently scheduled work window and reschedules it in place, so work may have
-                    begun before this date. It is not a record of when work actually started.
-                  </InfoTip>
-                </span>
-              }
-            />
-            <DetailRow
-              label="Expected End"
-              value={
-                <span className="inline-flex flex-col items-end gap-1">
-                  <BmcDateText date={project.endDate} />
-                  {hasInconsistentDates && <BmcDateRangeFlag />}
-                </span>
-              }
-            />
-            {disruptionStatus === "awaiting_closeout" && (
-              <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
-                BMC&apos;s records report this road finished ({formatEvidenceList(completionEvidence)}) while its status
-                remains In Progress past the end date. It is counted separately from overdue roads.
-              </div>
-            )}
-            {disruptionStatus === "overdue" && conflictingEvidence.length > 0 && (
-              <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
-                BMC&apos;s records also carry {formatEvidenceList(conflictingEvidence)} for this road, but its own
-                progress data does not corroborate completion, so it stays counted as overdue. BMC photos are
-                bulk-uploaded and appear on unfinished roads too.
-              </div>
-            )}
-            {dateConflict && (
-              <div className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
-                BMC&apos;s dates for this road contradict its status: scheduled to start{" "}
-                <BmcDateText date={project.startDate} /> yet listed &quot;{project.status}&quot;.{" "}
-                {project.status === "Completed"
-                  ? "It is shown on the map but excluded from statistics and contractor totals."
-                  : "It still counts as active disruption."}
-              </div>
-            )}
-          </div>
-        </div>
-
-        <CompletionPhoto key={project.imagePath ?? project.id} project={project} />
-
-        {project.timeline && <TimelineBlock timeline={project.timeline} />}
-
-        <div>
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-            Responsibility
-          </h3>
-          <div className="space-y-3 border border-border bg-surface-elevated p-4 shadow-ledger">
-            <div className="font-medium">{project.contractorRaw || project.contractor}</div>
-            {project.contractorRaw !== project.contractor && (
-              <div className="text-xs text-text-muted mt-1">
-                Standardised name: {project.contractor}
-              </div>
-            )}
-            {contractorGuaranteeEndYear !== null && (
-              <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
-                <p>
-                  <strong className="font-semibold text-text-secondary">
-                    Likely under contractor guarantee until ~{contractorGuaranteeEndYear}.
-                  </strong>{" "}
-                  BMC&apos;s concretisation contracts carry a roughly 10-year defect-liability period — potholes
-                  appearing on this road in that window are the contractor&apos;s responsibility to repair at no public
-                  cost. Estimated from BMC&apos;s listed end date; individual contract terms are not published.
-                </p>
-                <Link
-                  href="/how-road-work-happens"
-                  className="mt-2 inline-flex font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
-                >
-                  How road work happens in Mumbai →
-                </Link>
-              </div>
-            )}
-            {office && project.ward && (
-              <div className="border-t border-border-muted pt-3 text-sm leading-relaxed text-text-secondary">
-                <div>
-                  <span className="font-medium text-text-primary">Ward office of record:</span>{" "}
-                  {project.ward} — Assistant Commissioner{" "}
-                  <a
-                    href={`mailto:${office.acEmail}`}
-                    className="font-medium text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
-                  >
-                    {office.acEmail}
-                  </a>
-                </div>
-                <p className="mt-2 text-xs text-text-muted">
-                  This is the ward office responsible for roads in that ward and the official escalation contact,
-                  not the specific engineer on this contract, which BMC does not publish.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div>
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-            Road Details
-          </h3>
-          <div className="space-y-2 border border-border bg-surface-elevated p-4 shadow-ledger">
-            <DetailRow label="Ward" value={wardValue} />
-            <DetailRow label="Zone" value={project.zone ?? "N/A"} />
-            <DetailRow label="Road Type" value={project.roadType ?? "N/A"} />
-            <DetailRow label="Length" value={project.lengthM ? `${project.lengthM.toLocaleString("en-IN")} m` : "N/A"} />
-            <DetailRow label="Width" value={project.widthM ? `${project.widthM.toLocaleString("en-IN")} m` : "N/A"} />
-          </div>
-        </div>
-      </div>
-    </aside>
+    <PanelSection title="Road Details" bodyClassName="space-y-2">
+      <DetailRow label="Ward" value={wardValue} />
+      <DetailRow label="Zone" value={project.zone ?? "N/A"} />
+      <DetailRow label="Road Type" value={project.roadType ?? "N/A"} />
+      <DetailRow label="Length" value={project.lengthM ? `${project.lengthM.toLocaleString("en-IN")} m` : "N/A"} />
+      <DetailRow label="Width" value={project.widthM ? `${project.widthM.toLocaleString("en-IN")} m` : "N/A"} />
+    </PanelSection>
   );
 }
 

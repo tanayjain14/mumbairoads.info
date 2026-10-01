@@ -160,3 +160,21 @@ join keeps the lowest-id feature per (project, geometry), counts the rest in
 `joinStats.duplicates`, and notes it in `meta.json`. Features with the same shape but different
 projects are kept. The feature-count validation floor moved from 2,200 to 1,800 because it now
 applies to deduplicated output (1,949 on 2026-10-01).
+
+## D-18 · Vercel Cron starts the daily refresh; GitHub schedule is a fallback — active (2026-10-01)
+
+From late August 2026 GitHub started the 08:07 IST `schedule` run around 13:00–14:30 IST.
+Vercel Cron now calls `/api/cron/refresh` at 02:37 UTC (within that hour on the Hobby plan). The
+route checks `CRON_SECRET` and dispatches `refresh-data.yml` using `GITHUB_DISPATCH_TOKEN`, a
+fine-grained token limited to this repository's Actions. The GitHub schedule remains as a
+fallback. A guard job skips it when `main` already has a snapshot scraped on the current IST
+day, so a working cron yields one refresh per day, and a broken one still yields a late refresh
+rather than none.
+
+## D-19 · BMC's own last-edit date is shown beside our refresh time — active (2026-10-01)
+
+"Refreshed daily" describes our scrape, not BMC's data. BMC's road layer (shapes, phase
+timelines, PQC progress) was last edited on 10 Jun 2026 per its `modifiedOn` fields, while its
+project list still changes occasionally (about 30 status changes from mid-August to 1 October).
+The pipeline records the newest road-layer edit as `meta.roadLayerLastEditedAt`, and the
+provenance bar shows it so readers can judge how current progress figures are.

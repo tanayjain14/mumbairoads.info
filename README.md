@@ -51,6 +51,10 @@ displayed on the dashboard. Ambiguous joins are refused instead of guessed. BMC 
 identical geometry for the same project (about 450 features); the pipeline keeps one copy and
 records the dropped count in `meta.json`.
 
+BMC updates its data irregularly. `meta.roadLayerLastEditedAt` records the newest edit BMC itself
+made to the road layer (shapes, phase timelines, PQC progress); the dashboard shows it next to our
+refresh time. BMC's project list (statuses) carries no edit timestamps.
+
 Deleted projects are kept in `projects.json` for provenance, but every view and aggregation
 excludes them. Disruption status is not stored in data files; it is derived at render time from
 `status`, `endDate`, and the current IST date.
@@ -68,8 +72,9 @@ Tenders tab rather than failing the build.
 
 The daily refresh is cloud-only:
 
-1. `.github/workflows/refresh-data.yml` is scheduled for 08:07 IST and can be dispatched
-   manually. GitHub's scheduler usually starts it several hours late (early afternoon IST).
+1. Vercel Cron calls `/api/cron/refresh` at 08:07 IST, which dispatches
+   `.github/workflows/refresh-data.yml`. The workflow's own GitHub schedule is a fallback that
+   skips days already refreshed; it can also be dispatched manually.
 2. The workflow requests a validated snapshot from `/api/cloud-refresh/bmc`.
 3. That Vercel Function is pinned to the `bom1` Mumbai region, so BMC access does not depend on a maintainer IP or computer.
 4. GitHub Actions refreshes active tenders, commits the four generated data files, and pushes `main`.
@@ -89,7 +94,7 @@ npm run lint
 npx tsc --noEmit
 ```
 
-Current expected test count: 259 passing tests.
+Current expected test count: 272 passing tests.
 
 Refresh BMC static data from the current checkout (development fallback; production refreshes in
 the cloud):
@@ -104,6 +109,8 @@ npm run refresh-data
 | --- | --- | --- |
 | `NEXT_PUBLIC_CARTO_BASEMAP_KEY` | Vercel (build time) | Free CARTO basemap key from carto.com/basemaps/apikey. Without it the map uses OpenStreetMap tiles. |
 | `CLOUD_REFRESH_TOKEN` | Vercel and GitHub Actions | Shared secret that authorizes the Mumbai-region refresh function. Local direct refreshes do not need it. |
+| `CRON_SECRET` | Vercel | Vercel sends it with cron calls; `/api/cron/refresh` rejects requests without it. |
+| `GITHUB_DISPATCH_TOKEN` | Vercel | Fine-grained token, this repository only, Actions read/write; lets the cron start the refresh workflow. |
 
 ## Development Notes
 

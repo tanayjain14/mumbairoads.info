@@ -40,6 +40,23 @@ describe("DataProvenance", () => {
     expect(screen.getByText(/Data refresh delayed/)).toHaveClass("text-accent-red");
   });
 
+  it("shows when BMC last edited its road progress data, separately from the refresh time", () => {
+    render(<DataProvenance meta={{ ...meta, roadLayerLastEditedAt: "2026-06-10T17:04:19.449Z" }} />);
+
+    expect(screen.getByText(/BMC last updated road progress/)).toHaveTextContent(
+      "BMC last updated road progress 10 Jun 2026",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "About this data" }));
+    expect(screen.getByText(/last edited by BMC on 10 Jun 2026/)).toBeInTheDocument();
+  });
+
+  it("omits BMC's edit date for snapshots that predate it", () => {
+    render(<DataProvenance meta={meta} />);
+
+    expect(screen.queryByText(/BMC last updated road progress/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/BMC progress as of/)).not.toBeInTheDocument();
+  });
+
   it("renders expanded by default and toggles the About panel", () => {
     render(<DataProvenance meta={meta} />);
 

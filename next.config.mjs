@@ -11,7 +11,7 @@ const contentSecurityPolicy = [
   // user-generated HTML, so unsafe-inline is the least brittle option for these templated scripts.
   scriptSrc,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://*.basemaps.cartocdn.com https://roads.mcgm.gov.in https://roads.mcgm.gov.in:3000",
+  "img-src 'self' data: https://*.basemaps.cartocdn.com https://tile.openstreetmap.org https://roads.mcgm.gov.in https://roads.mcgm.gov.in:3000",
   "connect-src 'self' https://photon.komoot.io",
   "font-src 'self' data:",
   "object-src 'none'",

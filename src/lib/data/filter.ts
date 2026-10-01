@@ -1,5 +1,5 @@
 import { deriveDisruption, missedMonsoonDeadline, todayIST as getTodayIST } from "./derive";
-import type { FilterState, Project } from "./types";
+import type { DisruptionStatus, FilterState, Project } from "./types";
 
 export function isFilterActive(filters: FilterState): boolean {
   return (
@@ -8,15 +8,6 @@ export function isFilterActive(filters: FilterState): boolean {
     filters.contractor !== null ||
     filters.monsoonMissed
   );
-}
-
-export function getFilterKeyParts(filters: FilterState): Record<keyof FilterState, string> {
-  return {
-    disruptions: filters.disruptions.join("|"),
-    ward: filters.ward ?? "",
-    contractor: filters.contractor ?? "",
-    monsoonMissed: filters.monsoonMissed ? "monsoon" : "",
-  };
 }
 
 export function applyFilters(
@@ -50,4 +41,12 @@ export function applyFilters(
 
     return true;
   });
+}
+
+export function toggleDisruption(filters: FilterState, disruption: DisruptionStatus): FilterState {
+  const disruptions = filters.disruptions.includes(disruption)
+    ? filters.disruptions.filter((current) => current !== disruption)
+    : [...filters.disruptions, disruption];
+
+  return { ...filters, disruptions };
 }

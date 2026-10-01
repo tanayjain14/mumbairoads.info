@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import Link from "next/link";
 import InfoTip from "@/components/InfoTip";
 import SearchNavigator from "@/components/SearchNavigator";
+import { isFilterActive, toggleDisruption } from "@/lib/data/filter";
 import type { PlaceResult } from "@/lib/search/geocode";
 import type { DisruptionStatus, FilterState, Project } from "@/lib/data/types";
 
@@ -40,18 +41,11 @@ export default function SearchFilterBar({
   onSelectPlace,
   monsoonMissedCount = 0,
 }: SearchFilterBarProps) {
-  const hasActiveFilters =
-    filters.disruptions.length > 0 ||
-    filters.ward !== null ||
-    filters.contractor !== null ||
-    filters.monsoonMissed;
+  const hasActiveFilters = isFilterActive(filters);
   const monsoonLabel = monsoonMissedCount > 0 ? `Past monsoon deadline (${monsoonMissedCount.toLocaleString("en-IN")})` : "Past monsoon deadline";
 
-  const toggleDisruption = useCallback((key: DisruptionStatus) => {
-    const next = filters.disruptions.includes(key)
-      ? filters.disruptions.filter((d) => d !== key)
-      : [...filters.disruptions, key];
-    onFilterChange({ ...filters, disruptions: next });
+  const handleDisruptionToggle = useCallback((key: DisruptionStatus) => {
+    onFilterChange(toggleDisruption(filters, key));
   }, [filters, onFilterChange]);
 
   const toggleMonsoonMissed = useCallback(() => {
@@ -81,7 +75,7 @@ export default function SearchFilterBar({
               return (
                 <button
                   key={chip.key}
-                  onClick={() => toggleDisruption(chip.key)}
+                  onClick={() => handleDisruptionToggle(chip.key)}
                   aria-pressed={isActive}
                   className={`min-h-11 whitespace-nowrap border px-2 py-2 text-xs font-semibold transition-colors ${
                     isActive

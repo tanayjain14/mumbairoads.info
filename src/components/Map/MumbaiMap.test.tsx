@@ -1,87 +1,236 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
-import type { FilterState, RoadsGeoJson } from "@/lib/data/types";
+import type { Project, RoadsGeoJson } from "@/lib/data/types";
 
-const leafletMocks = vi.hoisted(() => ({
-  disableClickPropagation: vi.fn(),
-  disableScrollPropagation: vi.fn(),
-  off: vi.fn(),
-  on: vi.fn(),
-  stopPropagation: vi.fn(),
-}));
+interface FakeLayer {
+  latLngs: unknown;
+  style: Record<string, unknown>;
+  setStyle: (style: Record<string, unknown>) => FakeLayer;
+  bindTooltip: () => FakeLayer;
+  on: () => FakeLayer;
+  bringToFront: ReturnType<typeof vi.fn>;
+}
 
-vi.mock("leaflet", () => ({
-  default: {
-    DomEvent: {
-      disableClickPropagation: leafletMocks.disableClickPropagation,
-      disableScrollPropagation: leafletMocks.disableScrollPropagation,
-      off: leafletMocks.off,
-      on: leafletMocks.on,
-      stopPropagation: leafletMocks.stopPropagation,
+const leaflet = vi.hoisted(() => {
+  const groupLayers = new Set<unknown>();
+  const created: FakeLayer[] = [];
+
+  return {
+    groupLayers,
+    created,
+    polyline: vi.fn((latLngs: unknown) => {
+      const layer: FakeLayer = {
+        latLngs,
+        style: {},
+        setStyle(style) {
+          Object.assign(layer.style, style);
+          return layer;
+        },
+        bindTooltip: () => layer,
+        on: () => layer,
+        bringToFront: vi.fn(),
+      };
+      created.push(layer);
+      return layer;
+    }),
+  };
+});
+
+vi.mock("leaflet", () => {
+  const group = {
+    addTo: () => group,
+    remove: () => group,
+    clearLayers: () => leaflet.groupLayers.clear(),
+    hasLayer: (layer: unknown) => leaflet.groupLayers.has(layer),
+    addLayer: (layer: unknown) => leaflet.groupLayers.add(layer),
+    removeLayer: (layer: unknown) => leaflet.groupLayers.delete(layer),
+  };
+  const noop = vi.fn();
+
+  return {
+    default: {
+      layerGroup: () => group,
+      polyline: leaflet.polyline,
+      latLngBounds: () => ({ extend: noop, isValid: () => true }),
+      DomEvent: {
+        disableClickPropagation: noop,
+        disableScrollPropagation: noop,
+        off: noop,
+        on: noop,
+        stopPropagation: noop,
+      },
     },
-  },
-}));
+  };
+});
 
-vi.mock("react-leaflet", () => ({
-  MapContainer: ({ children }: { children: ReactNode }) => <div data-testid="map-container">{children}</div>,
-  TileLayer: () => null,
-  GeoJSON: ({ data }: { data: RoadsGeoJson }) => (
-    <div data-testid="geojson-layer" data-feature-count={data.features.length} />
-  ),
-  useMap: () => ({ fitBounds: vi.fn(), flyTo: vi.fn() }),
-}));
+vi.mock("react-leaflet", () => {
+  const map = { fitBounds: vi.fn(), flyTo: vi.fn() };
+  return {
+    MapContainer: ({ children }: { children: ReactNode }) => <div data-testid="map-container">{children}</div>,
+    TileLayer: () => null,
+    useMap: () => map,
+  };
+});
 
 vi.mock("./NearMeRoadsControl", () => ({
   default: () => <div data-testid="near-me" />,
 }));
 
-import MumbaiMap from "./MumbaiMap";
+import MumbaiMap, { type MumbaiMapProps } from "./MumbaiMap";
 
-const roadsData: RoadsGeoJson = {
+const ROADS_URL = "/data/roads.geojson?v=test";
+
+const roads: RoadsGeoJson = {
   type: "FeatureCollection",
   features: [
-    {
-      type: "Feature",
-      properties: { id: "f1", projectId: null },
-      geometry: { type: "MultiLineString", coordinates: [[[72.8, 19.0], [72.81, 19.01]]] },
-    },
+    feature("f-active", "active-road"),
+    feature("f-overdue", "overdue-road"),
+    feature("f-unmatched", null),
   ],
 };
 
-const filters: FilterState = { disruptions: [], ward: null, contractor: null, monsoonMissed: false };
+const projectById = new Map<string, Project>([
+  ["active-road", project("active-road", "2026-12-31")],
+  ["overdue-road", project("overdue-road", "2026-06-01")],
+]);
 
-function renderMap() {
-  return render(
-    <MumbaiMap
-      roadsData={roadsData}
-      onProjectSelect={vi.fn()}
-      filters={filters}
-      projects={[]}
-      projectById={new Map()}
-      currentTodayIST="2026-07-04"
-      selectedProjectId={null}
-      placeTarget={null}
-      onPlaceTargetDismiss={vi.fn()}
-    />
-  );
+function feature(id: string, projectId: string | null): RoadsGeoJson["features"][number] {
+  return {
+    type: "Feature",
+    properties: { id, projectId },
+    geometry: { type: "MultiLineString", coordinates: [[[72.8, 19.0], [72.81, 19.01]]] },
+  };
 }
+
+function project(id: string, endDate: string): Project {
+  return {
+    id,
+    roadName: id,
+    workCode: null,
+    contractor: "M/s Builder",
+    contractorRaw: "M/s Builder",
+    ward: "A",
+    zone: null,
+    roadType: null,
+    lengthM: 100,
+    widthM: null,
+    status: "In Progress",
+    startDate: "2026-01-01",
+    endDate,
+    imagePath: null,
+    hasGeometry: true,
+    geometryIds: [],
+  };
+}
+
+function mapProps(overrides: Partial<MumbaiMapProps> = {}): MumbaiMapProps {
+  return {
+    roadsUrl: ROADS_URL,
+    projectById,
+    visibleProjectIds: new Set(projectById.keys()),
+    hasActiveFilters: false,
+    currentTodayIST: "2026-07-04",
+    selectedProjectId: null,
+    onProjectSelect: vi.fn(),
+    ...overrides,
+  };
+}
+
+function respondWith(body: unknown, ok = true) {
+  return Promise.resolve({ ok, status: ok ? 200 : 503, json: () => Promise.resolve(body) } as Response);
+}
+
+const originalFetch = globalThis.fetch;
+
+beforeEach(() => {
+  leaflet.groupLayers.clear();
+  leaflet.created.length = 0;
+  leaflet.polyline.mockClear();
+  globalThis.fetch = vi.fn(() => respondWith(roads)) as typeof fetch;
+});
 
 afterEach(() => {
   cleanup();
-  vi.clearAllMocks();
+  globalThis.fetch = originalFetch;
+  vi.useRealTimers();
 });
 
 describe("MumbaiMap", () => {
-  it("renders supplied geometry immediately without a second data loader", () => {
-    renderMap();
+  it("loads geometry from the versioned URL and draws one polyline per feature", async () => {
+    render(<MumbaiMap {...mapProps()} />);
 
-    expect(screen.getByTestId("geojson-layer")).toHaveAttribute("data-feature-count", "1");
-    expect(screen.getByText("1 road segments shown")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Loading road geometry");
+    expect(await screen.findByText("3 road segments shown")).toBeInTheDocument();
+    expect(globalThis.fetch).toHaveBeenCalledWith(ROADS_URL, expect.objectContaining({ signal: expect.any(AbortSignal) }));
+    expect(leaflet.polyline).toHaveBeenCalledTimes(3);
+    expect(leaflet.created[0]?.latLngs).toEqual([[[19.0, 72.8], [19.01, 72.81]]]);
+  });
+
+  it("restyles and hides layers in place when filters change, without rebuilding them", async () => {
+    const { rerender } = render(<MumbaiMap {...mapProps()} />);
+    await screen.findByText("3 road segments shown");
+    const [activeLayer, overdueLayer, unmatchedLayer] = leaflet.created;
+    expect(overdueLayer?.style.weight).toBe(6);
+
+    rerender(<MumbaiMap {...mapProps({ visibleProjectIds: new Set(["overdue-road"]), hasActiveFilters: true })} />);
+
+    expect(await screen.findByText("1 road segments shown")).toBeInTheDocument();
+    expect(leaflet.polyline).toHaveBeenCalledTimes(3);
+    expect(leaflet.groupLayers.has(overdueLayer)).toBe(true);
+    expect(leaflet.groupLayers.has(activeLayer)).toBe(false);
+    expect(leaflet.groupLayers.has(unmatchedLayer)).toBe(false);
+  });
+
+  it("keeps a filtered-out selection drawn, highlighted, and on top", async () => {
+    const { rerender } = render(<MumbaiMap {...mapProps()} />);
+    await screen.findByText("3 road segments shown");
+    const activeLayer = leaflet.created[0]!;
+
+    rerender(
+      <MumbaiMap
+        {...mapProps({ visibleProjectIds: new Set(["overdue-road"]), hasActiveFilters: true, selectedProjectId: "active-road" })}
+      />
+    );
+
+    expect(await screen.findByText("2 road segments shown")).toBeInTheDocument();
+    expect(leaflet.groupLayers.has(activeLayer)).toBe(true);
+    expect(activeLayer.style).toMatchObject({ weight: 7, opacity: 1 });
+    expect(activeLayer.bringToFront).toHaveBeenCalled();
+  });
+
+  it("re-derives road styles when the IST date rolls over", async () => {
+    const { rerender } = render(<MumbaiMap {...mapProps()} />);
+    await screen.findByText("3 road segments shown");
+    const activeLayer = leaflet.created[0]!;
+    expect(activeLayer.style.weight).toBe(3.5);
+
+    rerender(<MumbaiMap {...mapProps({ currentTodayIST: "2027-01-01" })} />);
+
+    await waitFor(() => expect(activeLayer.style.weight).toBe(6));
+    expect(leaflet.polyline).toHaveBeenCalledTimes(3);
+  });
+
+  it("shows a retryable error when geometry cannot be loaded, leaving the map usable", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    globalThis.fetch = vi.fn(() => respondWith({}, false)) as typeof fetch;
+    render(<MumbaiMap {...mapProps()} />);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_000);
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Road geometry could not be loaded");
+    expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+
+    globalThis.fetch = vi.fn(() => respondWith(roads)) as typeof fetch;
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(await screen.findByText("3 road segments shown")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("opens the disruption legend", () => {
-    renderMap();
+    render(<MumbaiMap {...mapProps()} />);
 
     fireEvent.click(screen.getByRole("button", { name: /disruption status/i }));
 

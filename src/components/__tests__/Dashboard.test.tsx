@@ -1,10 +1,9 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import Dashboard from "../page";
-import { loadDashboardData } from "@/lib/data/load";
+import Dashboard from "../Dashboard";
 import metaFixtureJson from "@/lib/data/fixtures/meta.fixture.json";
 import projectsFixtureJson from "@/lib/data/fixtures/projects.fixture.json";
-import type { ContractorDossier, Meta, Project, RoadsGeoJson } from "@/lib/data/types";
+import type { ContractorDossier, Meta, Project } from "@/lib/data/types";
 
 const navigationStore = vi.hoisted(() => {
   let search = "";
@@ -40,10 +39,6 @@ const navigationStore = vi.hoisted(() => {
       cachedValue = null;
       listeners.clear();
     },
-    replace: vi.fn((url: string) => {
-      const queryIndex = url.indexOf("?");
-      setSearch(queryIndex >= 0 ? url.slice(queryIndex + 1) : "");
-    }),
   };
 });
 
@@ -51,10 +46,8 @@ vi.mock("next/navigation", async () => {
   const React = await import("react");
 
   return {
-    usePathname: () => "/",
     useSearchParams: () =>
       React.useSyncExternalStore(navigationStore.subscribe, navigationStore.getSnapshot, navigationStore.getSnapshot),
-    useRouter: () => ({ replace: navigationStore.replace }),
   };
 });
 
@@ -87,10 +80,6 @@ vi.mock("@/components/ContractorPanel", () => ({
   ),
 }));
 
-vi.mock("@/lib/data/load", () => ({
-  loadDashboardData: vi.fn(),
-}));
-
 vi.mock("@/lib/search/geocode", async () => {
   const actual = await vi.importActual<typeof import("@/lib/search/geocode")>("@/lib/search/geocode");
 
@@ -109,18 +98,13 @@ vi.mock("@/lib/data/derive", async (importOriginal) => {
 const knownFixtureId = "subhash-road-bhandup-west-s-x";
 const metaFixture = metaFixtureJson satisfies Meta;
 const projectsFixture = projectsFixtureJson as Project[] satisfies Project[];
-const roadsFixture: RoadsGeoJson = { type: "FeatureCollection", features: [] };
 const knownProject = projectsFixture.find((project) => project.id === knownFixtureId) as Project;
 const fixtureContractor = "M/s Fixture Builder";
 
+let dashboardProjects: Project[] = [knownProject];
+
 function mockDashboardData(projects: Project[] = [knownProject]) {
-  vi.mocked(loadDashboardData).mockResolvedValue({
-    projects,
-    roads: roadsFixture,
-    meta: metaFixture,
-    activeTenders: [],
-    activeTendersScrapedAt: null,
-  });
+  dashboardProjects = projects;
 }
 
 function projectWith(id: string, overrides: Partial<Project>): Project {
@@ -178,15 +162,30 @@ function dossierScopeProjects(): Project[] {
 async function renderDashboardAt(path: string) {
   const queryIndex = path.indexOf("?");
   navigationStore.setSearch(queryIndex >= 0 ? path.slice(queryIndex + 1) : "");
-  render(<Dashboard />);
+  window.history.replaceState(null, "", path);
+  render(
+    <Dashboard
+      projects={dashboardProjects}
+      meta={metaFixture}
+      activeTenders={[]}
+      activeTendersScrapedAt={null}
+      renderedTodayIST="2026-07-04"
+      roadsUrl="/data/roads.geojson?v=test"
+    />,
+  );
 
   await waitFor(() => {
-    expect(screen.queryByText("Loading dashboard data")).not.toBeInTheDocument();
+    expect(statsSummary()).toBeInTheDocument();
   });
+}
+
+function currentUrl() {
+  return `${window.location.pathname}${window.location.search}`;
 }
 
 beforeEach(() => {
   navigationStore.reset();
+  window.history.replaceState(null, "", "/");
 });
 
 function getDossier(name: string) {
@@ -211,12 +210,13 @@ describe("Dashboard road deep links", () => {
     expect(screen.getByTestId("mock-map")).toHaveAttribute("data-selected-project-id", knownFixtureId);
   });
 
-  it("clears an unknown road id after data loads without throwing", async () => {
-    await renderDashboardAt("/?road=missing-road");
+  it("clears an unknown road id from the URL without throwing", async () => {
+    await renderDashboardAt("/?road=missing-road&ref=share");
 
     await waitFor(() => {
-      expect(screen.getByTestId("mock-map")).toHaveAttribute("data-selected-project-id", "");
+      expect(currentUrl()).toBe("/?ref=share");
     });
+    expect(screen.getByTestId("mock-map")).toHaveAttribute("data-selected-project-id", "");
 
     expect(screen.queryByLabelText("Selected road details")).not.toBeInTheDocument();
     expect(screen.queryAllByRole("heading", { name: knownProject.roadName })).toHaveLength(0);
@@ -370,7 +370,7 @@ describe("Dashboard URL-backed selection", () => {
     fireEvent.change(searchCombobox(), { target: { value: "panel" } });
     fireEvent.click(screen.getByRole("option", { name: /Panel Road/ }));
 
-    expect(navigationStore.replace).toHaveBeenCalledWith("/?road=panel-road", { scroll: false });
+    expect(currentUrl()).toBe("/?road=panel-road");
     await waitFor(() => {
       expect(screen.getByTestId("mock-map")).toHaveAttribute("data-selected-project-id", "panel-road");
     });
@@ -382,7 +382,7 @@ describe("Dashboard URL-backed selection", () => {
     fireEvent.change(searchCombobox(), { target: { value: "panel" } });
     fireEvent.click(screen.getByRole("option", { name: /Panel Road/ }));
 
-    expect(navigationStore.replace).toHaveBeenCalledWith("/?ref=twitter&road=panel-road", { scroll: false });
+    expect(currentUrl()).toBe("/?ref=twitter&road=panel-road");
   });
 
   it("drops ?road= from the URL when the panel is closed", async () => {
@@ -394,7 +394,7 @@ describe("Dashboard URL-backed selection", () => {
 
     fireEvent.click(screen.getAllByRole("button", { name: "Close road details" })[0]);
 
-    expect(navigationStore.replace).toHaveBeenLastCalledWith("/", { scroll: false });
+    expect(currentUrl()).toBe("/");
     await waitFor(() => {
       expect(screen.getByTestId("mock-map")).toHaveAttribute("data-selected-project-id", "");
     });
@@ -423,52 +423,47 @@ describe("Dashboard URL-backed selection", () => {
   });
 });
 
-describe("Dashboard data-load retry", () => {
+describe("Dashboard server-rendered data", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     window.localStorage.clear();
     document.documentElement.className = "";
   });
 
-  function successData(projects: Project[] = [knownProject]) {
-    return { projects, roads: roadsFixture, meta: metaFixture, tenders: [], activeTenders: [], activeTendersScrapedAt: null };
-  }
+  it("renders statistics and contractor dossiers on the first pass, without a loading state", () => {
+    render(
+      <Dashboard
+        projects={dossierScopeProjects()}
+        meta={metaFixture}
+        activeTenders={[]}
+        activeTendersScrapedAt={null}
+        renderedTodayIST="2026-07-04"
+        roadsUrl="/data/roads.geojson?v=test"
+      />,
+    );
 
-  it("recovers when a failed load is retried", async () => {
-    vi.mocked(loadDashboardData)
-      .mockRejectedValueOnce(new Error("network boom"))
-      .mockResolvedValue(successData());
-
-    await renderDashboardAt("/");
-
-    expect(screen.getByText("Data files could not be loaded")).toBeInTheDocument();
-    expect(screen.getByText("network boom")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-
-    await waitFor(() => {
-      expect(statsSummary()).toBeInTheDocument();
-    });
-    expect(screen.queryByText("Data files could not be loaded")).not.toBeInTheDocument();
+    expect(contractorKpiValue()).toBe("2");
+    expect(getDossier(fixtureContractor)).toHaveAttribute("data-total-projects", "4");
+    expect(screen.getByRole("heading", { name: "Mumbai Roads Monitor" })).toBeInTheDocument();
   });
 
-  it("automatically retries once when the browser goes back online", async () => {
-    vi.mocked(loadDashboardData)
-      .mockRejectedValueOnce(new Error("offline"))
-      .mockResolvedValue(successData());
+  it("moves from the server-rendered date to the viewer's IST date after hydration", async () => {
+    render(
+      <Dashboard
+        projects={[projectWith("due-yesterday", { status: "In Progress", endDate: "2026-07-03" })]}
+        meta={metaFixture}
+        activeTenders={[]}
+        activeTendersScrapedAt={null}
+        renderedTodayIST="2026-07-02"
+        roadsUrl="/data/roads.geojson?v=test"
+      />,
+    );
 
-    await renderDashboardAt("/");
-
-    expect(screen.getByText("Data files could not be loaded")).toBeInTheDocument();
-
-    act(() => {
-      window.dispatchEvent(new Event("online"));
-    });
-
+    // todayIST() is mocked to 2026-07-04, a day after the road's end date.
     await waitFor(() => {
-      expect(statsSummary()).toBeInTheDocument();
+      expect(statValue("Overdue")).toBe("1");
     });
-    expect(loadDashboardData).toHaveBeenCalledTimes(2);
+    expect(statValue("Active Work")).toBe("0");
   });
 });
 
@@ -482,5 +477,10 @@ function statsSummary() {
 
 function contractorKpiValue() {
   const card = within(statsSummary()).getByText("Contractors").closest(".stat-card") as HTMLElement;
+  return card.querySelector(".font-mono")?.textContent;
+}
+
+function statValue(label: string) {
+  const card = within(statsSummary()).getByText(label).closest(".stat-card") as HTMLElement;
   return card.querySelector(".font-mono")?.textContent;
 }

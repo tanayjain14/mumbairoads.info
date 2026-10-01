@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { refreshedToday } from "../refreshed-today.mjs";
+
+describe("refreshedToday", () => {
+  const now = Date.parse("2026-10-02T08:00:00.000Z"); // 13:30 IST on 2 Oct
+
+  it("is true for a snapshot scraped earlier the same IST day", () => {
+    expect(refreshedToday("2026-10-02T02:45:00.000Z", now)).toBe(true);
+    expect(refreshedToday("2026-10-01T18:30:00.000Z", now)).toBe(true); // 00:00 IST, 2 Oct
+  });
+
+  it("is false for yesterday's IST snapshot even within 24 hours", () => {
+    expect(refreshedToday("2026-10-01T18:29:00.000Z", now)).toBe(false); // 23:59 IST, 1 Oct
+  });
+
+  it("is false for a missing or malformed timestamp", () => {
+    expect(refreshedToday("not a date", now)).toBe(false);
+    expect(refreshedToday(undefined as unknown as string, now)).toBe(false);
+  });
+});

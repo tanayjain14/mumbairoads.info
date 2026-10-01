@@ -153,14 +153,14 @@ describe("StatsBar", () => {
     expect(toggle).toHaveBeenCalledWith("overdue");
   });
 
-  it("explains all three awaiting-closeout evidence signals", () => {
+  it("explains which evidence moves a road to awaiting closeout, and that photos do not", () => {
     render(<StatsBar stats={baseStats} />);
 
     fireEvent.focus(screen.getByRole("button", { name: "About Awaiting closeout" }));
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("PQC");
-    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC completion date");
-    expect(screen.getByRole("tooltip")).toHaveTextContent("completion photo");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC completion date backed by near-complete progress");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("A completion photo alone does not count");
   });
 
   it("marks a disruption card as pressed when active", () => {

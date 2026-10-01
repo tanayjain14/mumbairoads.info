@@ -1,0 +1,47 @@
+# prek (https://github.com/j178/prek) runs these on every commit. Refresh revs with
+# `prek update --freeze` no sooner than 7 days after an upstream release.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+        exclude: ^(public/data/|scripts/__tests__/fixtures/)
+      - id: trailing-whitespace
+        exclude: ^(public/data/|scripts/__tests__/fixtures/)
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: npx eslint --max-warnings=0 --no-warn-ignored
+        language: system
+        types_or: [javascript, jsx, ts, tsx]
+        exclude: ^archive/
+      - id: typecheck
+        name: tsc --noEmit
+        entry: npx tsc --noEmit
+        language: system
+        types_or: [ts, tsx]
+        pass_filenames: false
+      - id: vitest
+        name: vitest
+        entry: npx vitest run
+        language: system
+        types_or: [javascript, jsx, ts, tsx, json]
+        pass_filenames: false
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/
+      - id: zizmor
+        name: zizmor
+        entry: zizmor
+        language: system
+        files: ^\.github/workflows/

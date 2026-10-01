@@ -86,7 +86,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
   return (
     <section className="border-b-2 border-border bg-surface px-3 py-1.5 md:px-6 md:py-2" aria-label="Road disruption summary">
       <div className="-mx-3 overflow-x-auto px-3 md:mx-0 md:overflow-visible md:px-0">
-        <div className="grid min-w-[1040px] grid-cols-7 divide-x divide-border border border-border bg-surface-elevated shadow-ledger md:min-w-0">
+        <div className="grid min-w-[1040px] grid-cols-7 border border-border bg-surface-elevated shadow-ledger md:min-w-0">
           {statItems.map((item) => {
             const isFilterActive = item.filterKey && activeDisruptions.includes(item.filterKey);
             const isClickable = !!item.filterKey && !!onDisruptionToggle;
@@ -104,13 +104,9 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
                     onDisruptionToggle(item.filterKey!);
                   }
                 } : undefined}
-                className={`stat-card min-h-14 border-0 bg-surface-elevated px-2.5 py-2 text-left md:min-h-[72px] md:px-3 md:py-3 ${
-                  isFilterActive
-                    ? 'stat-filter-active'
-                    : item.highlight
-                      ? 'border-accent-red/50 bg-accent-red/10'
-                      : 'border-border'
-                } ${isClickable ? 'cursor-pointer pressable hover:bg-paper' : ''}`}
+                className={`stat-card min-h-14 border-l border-border bg-surface-elevated px-2.5 py-2 text-left first:border-l-0 md:min-h-[72px] md:px-3 md:py-3 ${
+                  isFilterActive ? "stat-filter-active" : item.highlight ? "bg-accent-red/10" : ""
+                } ${isClickable ? "cursor-pointer pressable hover:bg-paper" : ""}`}
               >
                 <div className={`font-mono text-xl font-semibold leading-none md:text-[1.7rem] ${item.color}`}>
                   {item.value}

@@ -37,7 +37,7 @@ export default function ContractorPanel({
             value={contractorSort}
             onChange={(e) => onContractorSortChange(e.target.value as DossierSort)}
             aria-label="Sort contractors"
-            className="select-control min-h-11 border border-border bg-surface-elevated text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-none"
+            className="select-control min-h-11 border border-border bg-surface-elevated text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-hidden"
           >
             <option value="overdue">Sort: Overdue</option>
             <option value="overdueShare">Sort: Overdue share</option>
@@ -86,7 +86,7 @@ export default function ContractorPanel({
             >
               <div className="flex items-start justify-between">
                 <div className="pr-2 text-sm font-semibold leading-tight">{contractor.name}</div>
-                <div className="flex-shrink-0 text-right">
+                <div className="shrink-0 text-right">
                   <div className={`font-mono text-lg font-semibold ${headlineMetric.tone}`}>
                     {headlineMetric.value}
                   </div>

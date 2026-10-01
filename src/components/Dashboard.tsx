@@ -73,7 +73,7 @@ export default function Dashboard(props: DashboardProps) {
   }, [model.filteredProjects, currentTodayIST]);
 
   return (
-    <div className="flex min-h-[100dvh] flex-col overflow-x-hidden bg-background text-text-primary md:h-[100dvh] md:overflow-hidden">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-background text-text-primary md:h-dvh md:overflow-hidden">
       <Suspense fallback={null}>
         <RoadParamSync onRoadParam={handleRoadParam} />
       </Suspense>
@@ -403,7 +403,7 @@ function DashboardHeader({ scrapedAt, onExport }: { scrapedAt: string; onExport:
             Tracking BMC road works, mainly the ₹17,000-crore concretisation programme
           </div>
           <div className="flex min-w-0 flex-wrap items-center gap-2 sm:mt-1">
-            <h1 className="min-w-0 text-xl font-extrabold leading-none tracking-tight md:text-3xl">
+            <h1 className="min-w-0 text-xl font-extrabold leading-none tracking-tight md:text-3xl md:leading-9">
               Mumbai Roads Monitor
             </h1>
             <AboutPanel />

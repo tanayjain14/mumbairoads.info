@@ -79,7 +79,7 @@ export default async function WardReportPage({ params }: WardPageProps) {
   const hiddenLateProjects = context.lateProjects.length - visibleLateProjects.length;
 
   return (
-    <main className="min-h-[100dvh] bg-background text-text-primary">
+    <main className="min-h-dvh bg-background text-text-primary">
       <header className="border-b-2 border-border bg-surface px-5 py-5 md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>

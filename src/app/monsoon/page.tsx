@@ -80,7 +80,7 @@ export default function MonsoonReportPage() {
   const context = getMonsoonReportContext();
 
   return (
-    <main className="min-h-[100dvh] bg-background text-text-primary">
+    <main className="min-h-dvh bg-background text-text-primary">
       <header className="border-b-2 border-border bg-surface px-5 py-5 md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-4xl">
@@ -90,7 +90,7 @@ export default function MonsoonReportPage() {
             >
               Mumbai Roads Monitor
             </Link>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl md:leading-none">
               {context.headline}
             </h1>
             <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
@@ -175,7 +175,7 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
             <tbody className="divide-y divide-border">
               {contractors.map((contractor) => (
                 <tr key={contractor.name} className="align-top">
-                  <td className="break-words px-3 py-3 font-medium text-text-primary">{contractor.name}</td>
+                  <td className="wrap-break-word px-3 py-3 font-medium text-text-primary">{contractor.name}</td>
                   <td className="px-3 py-3 text-right font-mono font-semibold text-civic">{contractor.count}</td>
                   <td className="px-3 py-3 text-right font-mono text-text-secondary">{contractor.totalKm.toFixed(1)}</td>
                   <td className="px-3 py-3 text-right font-mono font-semibold text-accent-red">

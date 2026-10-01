@@ -276,7 +276,7 @@ function CompletionPhoto({ project }: { project: Project }) {
           height={480}
           loading="lazy"
           unoptimized
-          className="block aspect-[4/3] w-full object-cover"
+          className="block aspect-4/3 w-full object-cover"
           onError={() => setFailed(true)}
         />
       </div>

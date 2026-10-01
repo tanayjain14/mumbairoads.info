@@ -282,7 +282,7 @@ export default function NearMeRoadsControl({
       </div>
 
       {panelOpen && activePoint && (
-        <div className="near-roads-overlay pointer-events-none absolute inset-x-3 bottom-3 z-[1100] md:inset-auto md:bottom-16 md:right-3 md:w-80">
+        <div className="near-roads-overlay pointer-events-none absolute inset-x-3 bottom-3 z-1100 md:inset-auto md:bottom-16 md:right-3 md:w-80">
           <section
             ref={panelRef}
             aria-label="Nearest road works"
@@ -334,7 +334,7 @@ export default function NearMeRoadsControl({
                       <button
                         type="button"
                         onClick={() => selectRoad(road)}
-                        className="grid min-h-14 w-full grid-cols-[1fr_auto] gap-3 px-3 py-2.5 text-left transition-colors hover:bg-paper focus:bg-paper focus:outline-none"
+                        className="grid min-h-14 w-full grid-cols-[1fr_auto] gap-3 px-3 py-2.5 text-left transition-colors hover:bg-paper focus:bg-paper focus:outline-hidden"
                       >
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-bold text-text-primary">{road.roadName}</span>

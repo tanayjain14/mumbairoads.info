@@ -207,7 +207,7 @@ export default function InfoTip({ term, children, content, hitArea = "default" }
               id={tooltipId}
               role="tooltip"
               style={tooltipStyle}
-              className="fixed z-[1300] border border-border bg-surface-elevated px-3 py-2 text-left text-xs font-medium leading-5 text-text-secondary"
+              className="fixed z-1300 border border-border bg-surface-elevated px-3 py-2 text-left text-xs font-medium leading-5 text-text-secondary"
             >
               {tooltipContent}
             </div>,

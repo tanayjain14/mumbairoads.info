@@ -1,141 +1,215 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme inline {
+  /* Colour tokens read per-theme RGB channels (:root dark, html.light), so opacity
+     modifiers such as bg-accent-red/20 keep working. */
+  --color-background: rgb(var(--rgb-background));
+  --color-surface: rgb(var(--rgb-surface));
+  --color-surface-elevated: rgb(var(--rgb-surface-elevated));
+  --color-paper: rgb(var(--rgb-paper));
+  --color-border: rgb(var(--rgb-border));
+  --color-border-muted: rgb(var(--rgb-border-muted));
+  --color-civic: rgb(var(--rgb-civic));
+
+  --color-accent-green: rgb(var(--rgb-status-active));
+  --color-accent-yellow: rgb(var(--rgb-status-on-hold));
+  --color-accent-orange: rgb(var(--rgb-status-neglected));
+  --color-accent-red: rgb(var(--rgb-status-overdue));
+  --color-accent-blue: rgb(var(--rgb-accent-blue));
+  --color-accent-cyan: rgb(var(--rgb-status-completed));
+  --color-accent-civic: rgb(var(--rgb-civic));
+
+  --color-text-primary: rgb(var(--rgb-text-primary));
+  --color-text-secondary: rgb(var(--rgb-text-secondary));
+  --color-text-muted: rgb(var(--rgb-text-muted));
+
+  --shadow-ledger: var(--ledger-shadow);
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  /* v3's absolute line heights: v4's defaults are ratios, which children with a smaller
+     text-[Npx] size inherit as tighter lines. */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl--line-height: 1;
+
+  --z-index-map: 1000;
+  --z-index-backdrop: 1190;
+  --z-index-sheet: 1200;
+}
+
+/* Tailwind v4 defaults borders to currentcolor; keep v3's gray-200 for unstyled borders. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+}
 
 :root {
-  --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  --color-background: 23 18 15;
-  --color-surface: 33 26 21;
-  --color-surface-elevated: 42 34 27;
-  --color-paper: 28 22 18;
-  --color-border: 122 107 88;
-  --color-border-muted: 61 51 41;
-  --color-text-primary: 244 236 223;
-  --color-text-secondary: 202 190 170;
-  --color-text-muted: 150 135 116;
-  --color-civic: 223 120 165;
-  --color-accent-blue: 133 166 214;
-  --color-status-overdue: 255 83 71;
-  --color-status-awaiting-closeout: 106 169 224;
-  --color-status-neglected: 255 154 47;
-  --color-status-active: 61 220 132;
-  --color-status-completed: 95 138 134;
-  --color-status-on-hold: 240 214 74;
-  --color-status-unmatched: 107 97 87;
-  --color-ledger-shadow: 13 10 8;
+  --font-family-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --ledger-shadow: 2px 2px 0 rgb(var(--rgb-ledger-shadow));
+  --rgb-background: 23 18 15;
+  --rgb-surface: 33 26 21;
+  --rgb-surface-elevated: 42 34 27;
+  --rgb-paper: 28 22 18;
+  --rgb-border: 122 107 88;
+  --rgb-border-muted: 61 51 41;
+  --rgb-text-primary: 244 236 223;
+  --rgb-text-secondary: 202 190 170;
+  --rgb-text-muted: 150 135 116;
+  --rgb-civic: 223 120 165;
+  --rgb-accent-blue: 133 166 214;
+  --rgb-status-overdue: 255 83 71;
+  --rgb-status-awaiting-closeout: 106 169 224;
+  --rgb-status-neglected: 255 154 47;
+  --rgb-status-active: 61 220 132;
+  --rgb-status-completed: 95 138 134;
+  --rgb-status-on-hold: 240 214 74;
+  --rgb-status-unmatched: 107 97 87;
+  --rgb-ledger-shadow: 13 10 8;
 
-  --background: rgb(var(--color-background));
-  --surface: rgb(var(--color-surface));
-  --surface-elevated: rgb(var(--color-surface-elevated));
-  --paper: rgb(var(--color-paper));
-  --border: rgb(var(--color-border));
-  --border-muted: rgb(var(--color-border-muted));
-  --text-primary: rgb(var(--color-text-primary));
-  --text-secondary: rgb(var(--color-text-secondary));
-  --text-muted: rgb(var(--color-text-muted));
-  --accent-civic: rgb(var(--color-civic));
-  --accent-blue: rgb(var(--color-accent-blue));
-  --status-overdue: rgb(var(--color-status-overdue));
-  --status-awaiting-closeout: rgb(var(--color-status-awaiting-closeout));
-  --status-neglected: rgb(var(--color-status-neglected));
-  --status-active: rgb(var(--color-status-active));
-  --status-completed: rgb(var(--color-status-completed));
-  --status-on-hold: rgb(var(--color-status-on-hold));
-  --status-unmatched: rgb(var(--color-status-unmatched));
+  --background: rgb(var(--rgb-background));
+  --surface: rgb(var(--rgb-surface));
+  --surface-elevated: rgb(var(--rgb-surface-elevated));
+  --paper: rgb(var(--rgb-paper));
+  --border: rgb(var(--rgb-border));
+  --border-muted: rgb(var(--rgb-border-muted));
+  --text-primary: rgb(var(--rgb-text-primary));
+  --text-secondary: rgb(var(--rgb-text-secondary));
+  --text-muted: rgb(var(--rgb-text-muted));
+  --accent-civic: rgb(var(--rgb-civic));
+  --accent-blue: rgb(var(--rgb-accent-blue));
+  --status-overdue: rgb(var(--rgb-status-overdue));
+  --status-awaiting-closeout: rgb(var(--rgb-status-awaiting-closeout));
+  --status-neglected: rgb(var(--rgb-status-neglected));
+  --status-active: rgb(var(--rgb-status-active));
+  --status-completed: rgb(var(--rgb-status-completed));
+  --status-on-hold: rgb(var(--rgb-status-on-hold));
+  --status-unmatched: rgb(var(--rgb-status-unmatched));
   --grid-line-x: rgb(215 197 170 / 0.06);
   --grid-line-y: rgb(215 197 170 / 0.045);
-  --selection: rgb(var(--color-civic) / 0.28);
+  --selection: rgb(var(--rgb-civic) / 0.28);
   --scrollbar-thumb: rgb(95 81 67);
   --scrollbar-thumb-hover: rgb(130 113 95);
   --select-chevron-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23968774' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  --shadow-ledger: 2px 2px 0 rgb(var(--color-ledger-shadow));
-  --shadow-ledger-soft: 0 1px 0 rgb(var(--color-ledger-shadow) / 0.35);
   --shadow-sheet: 0 -2px 0 var(--border);
   --shadow-tab-active: inset 0 -3px 0 var(--accent-civic);
   --ledger-inset-shadow: inset 0 1px 0 rgb(255 238 211 / 0.08);
   --map-background: rgb(21 17 14);
-  --map-control-bg: rgb(var(--color-surface) / 0.95);
-  --leaflet-attribution-bg: rgb(var(--color-surface) / 0.9);
-  --stat-filter-active-bg: rgb(var(--color-civic) / 0.14);
+  --map-control-bg: rgb(var(--rgb-surface) / 0.95);
+  --leaflet-attribution-bg: rgb(var(--rgb-surface) / 0.9);
+  --stat-filter-active-bg: rgb(var(--rgb-civic) / 0.14);
 }
 
 html.light {
-  --color-background: 244 240 230;
-  --color-surface: 255 253 247;
-  --color-surface-elevated: 255 255 255;
-  --color-paper: 251 247 238;
-  --color-border: 36 33 28;
-  --color-border-muted: 216 208 194;
-  --color-text-primary: 23 20 15;
-  --color-text-secondary: 70 65 57;
-  --color-text-muted: 118 109 96;
-  --color-civic: 183 67 121;
-  --color-accent-blue: 47 95 156;
-  --color-status-overdue: 201 47 42;
-  --color-status-awaiting-closeout: 47 111 176;
-  --color-status-neglected: 185 85 0;
-  --color-status-active: 17 122 65;
-  --color-status-completed: 47 118 114;
-  --color-status-on-hold: 134 118 0;
-  --color-status-unmatched: 111 102 92;
-  --color-ledger-shadow: 36 33 28;
+  --rgb-background: 244 240 230;
+  --rgb-surface: 255 253 247;
+  --rgb-surface-elevated: 255 255 255;
+  --rgb-paper: 251 247 238;
+  --rgb-border: 36 33 28;
+  --rgb-border-muted: 216 208 194;
+  --rgb-text-primary: 23 20 15;
+  --rgb-text-secondary: 70 65 57;
+  --rgb-text-muted: 118 109 96;
+  --rgb-civic: 183 67 121;
+  --rgb-accent-blue: 47 95 156;
+  --rgb-status-overdue: 201 47 42;
+  --rgb-status-awaiting-closeout: 47 111 176;
+  --rgb-status-neglected: 185 85 0;
+  --rgb-status-active: 17 122 65;
+  --rgb-status-completed: 47 118 114;
+  --rgb-status-on-hold: 134 118 0;
+  --rgb-status-unmatched: 111 102 92;
+  --rgb-ledger-shadow: 36 33 28;
 
   --grid-line-x: rgb(36 33 28 / 0.055);
   --grid-line-y: rgb(36 33 28 / 0.045);
-  --selection: rgb(var(--color-civic) / 0.22);
+  --selection: rgb(var(--rgb-civic) / 0.22);
   --scrollbar-thumb: rgb(185 173 155);
   --scrollbar-thumb-hover: rgb(143 131 114);
   --select-chevron-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23766d60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  --shadow-ledger-soft: 0 1px 0 rgb(var(--color-ledger-shadow) / 0.08);
   --ledger-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
   --map-background: rgb(241 234 220);
-  --map-control-bg: rgb(var(--color-surface) / 0.96);
-  --leaflet-attribution-bg: rgb(var(--color-surface) / 0.92);
+  --map-control-bg: rgb(var(--rgb-surface) / 0.96);
+  --leaflet-attribution-bg: rgb(var(--rgb-surface) / 0.92);
   --stat-filter-active-bg: rgb(247 227 236);
 }
 
-html {
-  color-scheme: dark;
-  scroll-behavior: smooth;
-}
+/* Element defaults sit in the base layer so utility classes still override them, as in
+   Tailwind v3, where element selectors lost to classes on specificity. */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
 
-html.light {
-  color-scheme: light;
-}
+  html.light {
+    color-scheme: light;
+  }
 
-body {
-  min-height: 100dvh;
-  background-color: var(--background);
-  background-image:
-    linear-gradient(to right, var(--grid-line-x) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line-y) 1px, transparent 1px);
-  background-size: 32px 32px;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
+  body {
+    min-height: 100dvh;
+    background-color: var(--background);
+    background-image:
+      linear-gradient(to right, var(--grid-line-x) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-y) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 
-button,
-select,
-summary,
-[role="button"] {
-  touch-action: manipulation;
-}
+  button,
+  select,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent-civic);
-  outline-offset: 3px;
-}
+  :focus-visible {
+    outline: 2px solid var(--accent-civic);
+    outline-offset: 3px;
+  }
 
-::selection {
-  background: var(--selection);
+  ::selection {
+    background: var(--selection);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
 }
 
 .select-control {
@@ -153,27 +227,8 @@ summary,
   display: none;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--paper);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
-}
-
 .ledger-shadow {
-  box-shadow: var(--shadow-ledger);
+  box-shadow: var(--ledger-shadow);
 }
 
 .ledger-inset {
@@ -206,9 +261,8 @@ summary,
 }
 
 .stat-filter-active {
-  border-color: var(--accent-civic);
   background: var(--stat-filter-active-bg);
-  box-shadow: inset 0 0 0 1px rgb(var(--color-civic) / 0.25);
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-civic) / 0.25);
 }
 
 .stat-card {
@@ -221,7 +275,7 @@ summary,
 
 .stat-card:hover {
   transform: translate(-1px, -1px);
-  box-shadow: var(--shadow-ledger);
+  box-shadow: var(--ledger-shadow);
 }
 
 .stat-card:active,
@@ -232,7 +286,7 @@ summary,
 
 .leaflet-container {
   background: var(--map-background);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-family-sans);
 }
 
 /* Keyless OSM fallback tiles: neutral grey so road status colours read clearly. */
@@ -253,7 +307,7 @@ summary,
 
 .leaflet-control-zoom {
   border: 1px solid var(--border) !important;
-  box-shadow: var(--shadow-ledger) !important;
+  box-shadow: var(--ledger-shadow) !important;
 }
 
 .leaflet-control-zoom a {
@@ -281,7 +335,7 @@ summary,
 
   /* Applies the stored collapsed state before hydration; SidePanelShell takes over after. */
   html.side-panel-collapsed .side-panel-collapsible-shell {
-    transform: translateX(100%);
+    translate: 100% 0;
   }
 
   /* The expanded desktop side panel overlays the map's right edge. */
@@ -315,7 +369,7 @@ summary,
   border: 1px solid var(--border) !important;
   border-radius: 0 !important;
   background: var(--surface) !important;
-  box-shadow: var(--shadow-ledger) !important;
+  box-shadow: var(--ledger-shadow) !important;
   color: var(--text-primary) !important;
   padding: 0 !important;
 }
@@ -357,7 +411,7 @@ summary,
 .map-control-card {
   border: 1px solid var(--border);
   background: var(--map-control-bg);
-  box-shadow: var(--shadow-ledger);
+  box-shadow: var(--ledger-shadow);
 }
 
 .you-are-here-marker {
@@ -366,7 +420,7 @@ summary,
   border: 3px solid var(--surface-elevated);
   border-radius: 9999px;
   background: var(--accent-blue);
-  box-shadow: 0 0 0 2px var(--border), var(--shadow-ledger);
+  box-shadow: 0 0 0 2px var(--border), var(--ledger-shadow);
 }
 
 summary::-webkit-details-marker {

@@ -17,7 +17,7 @@ Live site: https://mumbairoadsmonitor.vercel.app
 
 M0 through M3 are shipped. The app uses committed static data under `public/data`, excludes `Deleted` projects from every view, and tolerates a missing `tenders-active.json` because the tender scraper can fail independently of the BMC refresh.
 
-Current gate baseline: 259 passing tests, TypeScript clean, lint clean, and `npm run build` generating the dashboard, `/monsoon`, `/how-road-work-happens`, ward report pages, and the authenticated cloud-refresh route. `.github/workflows/ci.yml` runs lint, typecheck, and tests on pushes to `main` and on PRs.
+Current gate baseline: 272 passing tests, TypeScript clean, lint clean, and `npm run build` generating the dashboard, `/monsoon`, `/how-road-work-happens`, ward report pages, and the authenticated cloud-refresh route. `.github/workflows/ci.yml` runs lint, typecheck, and tests on pushes to `main` and on PRs.
 
 The dashboard is server-rendered at build time (decisions.md D-16): `src/app/page.tsx` reads the snapshot and passes non-Deleted projects, meta, and open tenders to the client `Dashboard`. Only road geometry is fetched in the browser, from a content-hashed URL preloaded in the head. `useSearchParams` lives only in the small `RoadParamSync` component behind its own Suspense boundary; using it anywhere else in the dashboard would opt the whole page out of static rendering. Date formatting in `src/lib/format.ts` is hand-rolled rather than `Intl` so server and browser render identical text.
 
@@ -38,7 +38,7 @@ Supabase is removed. The dashboard reads static files from `public/data`:
 
 `src/lib/data/refresh-server.ts` fetches and validates BMC snapshots. `scripts/refresh-data.ts` writes the validated snapshot via a temporary directory and fails rather than committing partial output.
 
-Daily refresh is cloud-only. GitHub Actions schedules the job at 08:07 IST, fetches the BMC snapshot through the authenticated `/api/cloud-refresh/bmc` Vercel Function in the `bom1` Mumbai region, refreshes active tenders, commits the generated files, and lets Vercel's Git integration deploy them. A second cloud workflow checks production freshness every six hours.
+Daily refresh is cloud-only. Vercel Cron dispatches the GitHub Actions job at 08:07 IST (GitHub's own schedule is a fallback that skips already-refreshed days, D-18), fetches the BMC snapshot through the authenticated `/api/cloud-refresh/bmc` Vercel Function in the `bom1` Mumbai region, refreshes active tenders, commits the generated files, and lets Vercel's Git integration deploy them. A second cloud workflow checks production freshness every six hours.
 
 The app derives disruption status at render time from raw BMC status plus `todayIST`. It is never stored in the data files.
 

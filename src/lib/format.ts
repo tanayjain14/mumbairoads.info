@@ -1,33 +1,55 @@
-export function formatTimestampIST(timestamp: string | undefined): string {
-  if (!timestamp) return "Unavailable";
+// Dates are formatted by hand rather than with Intl.DateTimeFormat: ICU data differs between
+// Node and browsers (e.g. "Sep" vs "Sept"), and server-rendered text must match hydration.
+const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const IST_OFFSET_MS = 330 * 60 * 1000;
 
-  const date = new Date(timestamp);
-  if (Number.isNaN(date.getTime())) return timestamp;
-
-  return `${new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date)} IST`;
+interface CalendarParts {
+  year: number;
+  monthIndex: number;
+  day: number;
 }
 
-const istDateFormatter = new Intl.DateTimeFormat("en-IN", {
-  timeZone: "Asia/Kolkata",
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
+function formatCalendarDate({ year, monthIndex, day }: CalendarParts): string {
+  return `${day} ${MONTH_ABBREVIATIONS[monthIndex]} ${year}`;
+}
 
-export function formatDateIST(timestamp: string | null | undefined): string | null {
+function istParts(date: Date): CalendarParts & { hour: number; minute: number } {
+  const shifted = new Date(date.getTime() + IST_OFFSET_MS);
+  return {
+    year: shifted.getUTCFullYear(),
+    monthIndex: shifted.getUTCMonth(),
+    day: shifted.getUTCDate(),
+    hour: shifted.getUTCHours(),
+    minute: shifted.getUTCMinutes(),
+  };
+}
+
+function parseInstant(timestamp: string | null | undefined): Date | null {
   if (!timestamp) return null;
 
   const date = new Date(timestamp);
-  if (Number.isNaN(date.getTime())) return null;
+  return Number.isNaN(date.getTime()) ? null : date;
+}
 
-  return istDateFormatter.format(date);
+/** Formats an ISO instant as e.g. "30 Sep 2026, 02:26 pm IST". */
+export function formatTimestampIST(timestamp: string | undefined): string {
+  if (!timestamp) return "Unavailable";
+
+  const date = parseInstant(timestamp);
+  if (!date) return timestamp;
+
+  const parts = istParts(date);
+  const hour12 = parts.hour % 12 === 0 ? 12 : parts.hour % 12;
+  const meridiem = parts.hour < 12 ? "am" : "pm";
+  const time = `${String(hour12).padStart(2, "0")}:${String(parts.minute).padStart(2, "0")} ${meridiem}`;
+
+  return `${formatCalendarDate(parts)}, ${time} IST`;
+}
+
+/** Formats an ISO instant as its IST calendar date, e.g. "6 Jul 2026"; null when invalid. */
+export function formatDateIST(timestamp: string | null | undefined): string | null {
+  const date = parseInstant(timestamp);
+  return date ? formatCalendarDate(istParts(date)) : null;
 }
 
 export function formatCurrency(amount: number): string {
@@ -35,13 +57,6 @@ export function formatCurrency(amount: number): string {
   if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} L`;
   return `₹${amount.toLocaleString("en-IN")}`;
 }
-
-const bmcDateFormatter = new Intl.DateTimeFormat("en-IN", {
-  timeZone: "UTC",
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
 
 export const MALFORMED_BMC_DATE_LABEL = "N/A (malformed source date)";
 export const INCONSISTENT_BMC_DATE_RANGE_LABEL = "BMC-listed dates are inconsistent for this record.";
@@ -76,7 +91,7 @@ export function formatBmcDate(date: string | null): FormattedBmcDate {
     return malformedBmcDate(date);
   }
 
-  return { label: bmcDateFormatter.format(parsed), isMalformed: false };
+  return { label: formatCalendarDate({ year, monthIndex: month - 1, day }), isMalformed: false };
 }
 
 export function hasInconsistentBmcDateRange(startDate: string | null, endDate: string | null): boolean {

@@ -8,7 +8,7 @@ Live site: https://mumbairoadsmonitor.vercel.app
 
 ## Tech Stack
 
-- Frontend: Next.js 16 App Router, React 19, TypeScript, Tailwind CSS
+- Frontend: Next.js 16 App Router, React 19, TypeScript 6, Tailwind CSS 4 (theme tokens in `src/app/globals.css`; no tailwind.config)
 - Map: Leaflet + react-leaflet; CARTO raster tiles with `NEXT_PUBLIC_CARTO_BASEMAP_KEY`, OpenStreetMap tiles without it
 - Tests: Vitest with `happy-dom`, Testing Library
 - Static data contract: `src/lib/data/types.ts`

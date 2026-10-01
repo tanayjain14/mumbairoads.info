@@ -1,21 +1,46 @@
 name: Refresh static data
 
 on:
-  schedule:
-    # 08:07 IST. The non-round minute avoids GitHub's busiest scheduler boundary.
-    - cron: "37 2 * * *"
+  # Primary trigger: Vercel Cron dispatches this at 08:07 IST (src/app/api/cron/refresh).
   workflow_dispatch:
+  # Fallback: GitHub's scheduler has been starting this ~5 hours late, so it only refreshes when
+  # the Vercel trigger did not already produce today's snapshot.
+  schedule:
+    - cron: "37 2 * * *"
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: refresh-data
   cancel-in-progress: false
 
 jobs:
-  refresh-data:
+  guard:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      refreshed-today: ${{ steps.check.outputs.refreshed-today }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Check for today's snapshot
+        id: check
+        if: github.event_name == 'schedule'
+        run: node scripts/refreshed-today.mjs >> "$GITHUB_OUTPUT"
+
+  refresh-data:
+    needs: guard
+    if: needs.guard.outputs.refreshed-today != 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 15
     env:
       BMC_REFRESH_PROXY_URL: https://mumbairoadsmonitor.vercel.app/api/cloud-refresh/bmc

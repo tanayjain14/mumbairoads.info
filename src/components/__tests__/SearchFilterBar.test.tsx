@@ -81,8 +81,8 @@ describe("SearchFilterBar", () => {
     fireEvent.focus(monsoonInfo);
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("BMC still lists as In Progress");
-    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC completion date");
-    expect(screen.getByRole("tooltip")).toHaveTextContent("completion photo");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC completion date backed by near-complete progress");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("A completion photo alone does not exempt a road");
     expect(screen.getByRole("tooltip")).toHaveTextContent("not counted");
   });
 

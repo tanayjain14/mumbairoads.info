@@ -49,7 +49,7 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
       value: stats.awaitingCloseoutCount,
       color: "text-accent-blue",
       description:
-        "BMC's end date has passed and the status still says In Progress, but BMC's own records report the road finished \u2014 the final concrete (PQC) at 100%, a recorded PQC completion date, or a completion photo on file. These roads are counted separately from overdue roads and are not treated as contractor delay or active disruption.",
+        "BMC's end date has passed and the status still says In Progress, but BMC's own progress data reports the road finished \u2014 the final concrete (PQC) at 100%, or a past PQC completion date backed by near-complete progress. These roads are counted separately from overdue roads and are not treated as contractor delay or active disruption. A completion photo alone does not count: BMC bulk-uploads photos onto unfinished roads too.",
       filterKey: "awaiting_closeout",
     },
     {

@@ -1,4 +1,4 @@
-import { hasValidBearerToken } from "./auth";
+import { hasValidBearerToken } from "@/lib/bearer-auth";
 import { fetchBmcDataSnapshot } from "@/lib/data/refresh-server";
 
 export const runtime = "nodejs";

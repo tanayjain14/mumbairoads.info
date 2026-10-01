@@ -6,7 +6,7 @@ const refreshMocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/data/refresh-server", () => refreshMocks);
 
-import { hasValidBearerToken } from "./auth";
+import { hasValidBearerToken } from "@/lib/bearer-auth";
 import { GET } from "./route";
 
 const originalToken = process.env.CLOUD_REFRESH_TOKEN;

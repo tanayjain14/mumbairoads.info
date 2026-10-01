@@ -42,7 +42,7 @@ function snapshotWith(projects: Project[]): DataSnapshot {
       },
       validation: { joinMatchRate: 1, ambiguousJoins: 0, notes: [] },
     },
-    joinStats: { tier1: 0, tier2: 0, ambiguous: 0, unmatched: 0, matched: 0, total: 0 },
+    joinStats: { tier1: 0, tier2: 0, ambiguous: 0, unmatched: 0, matched: 0, duplicates: 0, total: 0 },
   };
 }
 

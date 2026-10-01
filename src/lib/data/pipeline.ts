@@ -64,8 +64,13 @@ export interface JoinStats {
   ambiguous: number;
   unmatched: number;
   matched: number;
+  /** Source features dropped because BMC repeats identical geometry for the same project. */
+  duplicates: number;
+  /** Source features before duplicates were dropped. */
   total: number;
 }
+
+type JoinOutcome = "tier1" | "tier2" | "ambiguous" | "unmatched";
 
 export interface DataSnapshot {
   projects: Project[];
@@ -280,58 +285,39 @@ export function joinFeaturesToProjects(
     ambiguous: 0,
     unmatched: 0,
     matched: 0,
+    duplicates: 0,
     total: layerFeatures.length,
   };
+  const seenGeometries = new Set<string>();
+  const roadFeatures: RoadFeature[] = [];
 
-  const roadFeatures = layerFeatures.map((layerFeature) => {
-    const tier1Key = layerJoinKey(layerFeature.location, true);
-    const tier1Matches = tier1Key ? tier1Index.get(tier1Key) ?? [] : [];
-    let project: Project | null = null;
+  for (const layerFeature of layerFeatures) {
+    const { project, outcome } = matchLayerFeature(layerFeature.location, tier1Index, tier2Index);
 
-    if (tier1Matches.length === 1) {
-      project = tier1Matches[0] ?? null;
-      stats.tier1 += 1;
-    } else if (tier1Matches.length > 1) {
-      stats.ambiguous += 1;
-    } else {
-      const tier2Key = layerJoinKey(layerFeature.location, false);
-      const tier2Matches = tier2Key ? tier2Index.get(tier2Key) ?? [] : [];
-      if (tier2Matches.length === 1) {
-        project = tier2Matches[0] ?? null;
-        stats.tier2 += 1;
-      } else if (tier2Matches.length > 1) {
-        stats.ambiguous += 1;
-      } else {
-        stats.unmatched += 1;
-      }
+    // Features arrive sorted by id, so the lowest id of each duplicate group is the one kept.
+    const geometryKey = `${project?.id ?? ""}|${JSON.stringify(layerFeature.geometry.coordinates)}`;
+    if (seenGeometries.has(geometryKey)) {
+      stats.duplicates += 1;
+      continue;
     }
+    seenGeometries.add(geometryKey);
+    stats[outcome] += 1;
 
-    if (project) {
+    const mutableProject = project ? projectById.get(project.id) : undefined;
+    if (mutableProject) {
       stats.matched += 1;
-      const mutableProject = projectById.get(project.id);
-      if (mutableProject) {
-        mutableProject.hasGeometry = true;
-        mutableProject.geometryIds.push(layerFeature.id);
-        mutableProject.workCode = mutableProject.workCode ?? layerFeature.location.workCode;
-        mutableProject.zone = mutableProject.zone ?? layerFeature.location.zone;
-        mutableProject.roadType = mutableProject.roadType ?? layerFeature.location.roadType;
-        mutableProject.lengthM = mutableProject.lengthM ?? layerFeature.location.lengthM;
-        mutableProject.widthM = mutableProject.widthM ?? layerFeature.location.widthM;
-        if (mutableProject.status === "In Progress" && layerFeature.location.timeline) {
-          mutableProject.timeline ??= layerFeature.location.timeline;
-        }
-      }
+      attachFeatureToProject(mutableProject, layerFeature);
     }
 
-    return {
+    roadFeatures.push({
       type: "Feature",
       properties: {
         id: layerFeature.id,
         projectId: project?.id ?? null,
       },
       geometry: layerFeature.geometry,
-    } satisfies RoadFeature;
-  });
+    });
+  }
 
   for (const project of projects) {
     project.geometryIds = Array.from(new Set(project.geometryIds)).sort();
@@ -345,6 +331,36 @@ export function joinFeaturesToProjects(
     },
     stats,
   };
+}
+
+function matchLayerFeature(
+  location: NormalizedLayerLocation,
+  tier1Index: Map<string, Project[]>,
+  tier2Index: Map<string, Project[]>,
+): { project: Project | null; outcome: JoinOutcome } {
+  const tier1Key = layerJoinKey(location, true);
+  const tier1Matches = tier1Key ? tier1Index.get(tier1Key) ?? [] : [];
+  if (tier1Matches.length === 1) return { project: tier1Matches[0] ?? null, outcome: "tier1" };
+  if (tier1Matches.length > 1) return { project: null, outcome: "ambiguous" };
+
+  const tier2Key = layerJoinKey(location, false);
+  const tier2Matches = tier2Key ? tier2Index.get(tier2Key) ?? [] : [];
+  if (tier2Matches.length === 1) return { project: tier2Matches[0] ?? null, outcome: "tier2" };
+  return { project: null, outcome: tier2Matches.length > 1 ? "ambiguous" : "unmatched" };
+}
+
+function attachFeatureToProject(project: Project, layerFeature: NormalizedLayerFeature): void {
+  const { location } = layerFeature;
+  project.hasGeometry = true;
+  project.geometryIds.push(layerFeature.id);
+  project.workCode = project.workCode ?? location.workCode;
+  project.zone = project.zone ?? location.zone;
+  project.roadType = project.roadType ?? location.roadType;
+  project.lengthM = project.lengthM ?? location.lengthM;
+  project.widthM = project.widthM ?? location.widthM;
+  if (project.status === "In Progress" && location.timeline) {
+    project.timeline ??= location.timeline;
+  }
 }
 
 function normalizeMultiLineStringGeometry(value: unknown, featureIndex: number): RoadFeatureGeometry {
@@ -490,6 +506,7 @@ function buildMeta(
       ambiguousJoins: joinStats.ambiguous,
       notes: [
         `Join tiers: tier1=${joinStats.tier1}, tier2=${joinStats.tier2}, ambiguous=${joinStats.ambiguous}, unmatched=${joinStats.unmatched}.`,
+        `Dropped ${joinStats.duplicates} of ${joinStats.total} BMC road features that repeat identical geometry for the same project.`,
         "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
       ],
     },

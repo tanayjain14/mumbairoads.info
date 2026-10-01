@@ -270,6 +270,11 @@ summary,
     transition: right 0.2s ease;
   }
 
+  /* Applies the stored collapsed state before hydration; SidePanelShell takes over after. */
+  html.side-panel-collapsed .side-panel-collapsible-shell {
+    transform: translateX(100%);
+  }
+
   /* The expanded desktop side panel overlays the map's right edge. */
   html:not(.side-panel-collapsed) .leaflet-container .leaflet-right {
     right: calc(24rem + 2px);

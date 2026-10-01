@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import ContractorPanel, { type ContractorSort } from "../ContractorPanel";
+import ContractorPanel from "../ContractorPanel";
+import type { DossierSort } from "@/lib/data/aggregate";
 import type { ContractorDossier } from "@/lib/data/types";
 
 function dossierWith(name: string, overrides: Partial<ContractorDossier> = {}): ContractorDossier {
@@ -24,7 +25,7 @@ function dossierWith(name: string, overrides: Partial<ContractorDossier> = {}): 
 
 describe("ContractorPanel", () => {
   const headlineCases: Array<{
-    sort: ContractorSort;
+    sort: DossierSort;
     overrides: Partial<ContractorDossier>;
     value: string;
     sublabel: string;

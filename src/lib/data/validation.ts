@@ -16,7 +16,8 @@ export interface SnapshotValidationOptions {
 
 export const DEFAULT_VALIDATION_OPTIONS = {
   minProjects: 2_000,
-  minFeatures: 2_200,
+  // Counted after duplicate geometry is dropped (~1,950 unique of ~2,400 source features).
+  minFeatures: 1_800,
   minJoinRate: 0.95,
   minProjectGeometryCoverage: 0.8,
   bbox: {

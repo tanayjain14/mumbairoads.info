@@ -65,7 +65,7 @@ function printSummary(snapshot: DataSnapshot, sizes: SerializedSnapshot["sizes"]
     `Matched features: ${snapshot.meta.counts.matchedFeatures}/${snapshot.meta.counts.features} (${matchRate})`,
   );
   console.log(
-    `Join tiers: tier1=${snapshot.joinStats.tier1}, tier2=${snapshot.joinStats.tier2}, ambiguous=${snapshot.joinStats.ambiguous}, unmatched=${snapshot.joinStats.unmatched}`,
+    `Join tiers: tier1=${snapshot.joinStats.tier1}, tier2=${snapshot.joinStats.tier2}, ambiguous=${snapshot.joinStats.ambiguous}, unmatched=${snapshot.joinStats.unmatched}, duplicate geometry dropped=${snapshot.joinStats.duplicates}`,
   );
   console.log(`Projects with geometry: ${snapshot.meta.counts.projectsWithGeometry}`);
   console.log(`Deleted projects kept: ${snapshot.meta.counts.deletedProjects}`);

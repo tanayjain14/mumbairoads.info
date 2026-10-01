@@ -45,7 +45,9 @@ describe("data refresh pipeline", () => {
     const khernagar = snapshot.projects.find(
       (project) => project.id === "khernagar-road-no-04-h-e-2025-01-01",
     );
-    expect(khernagar?.geometryIds).toHaveLength(2);
+    // The fixture mirrors BMC sending this road twice with identical geometry; one copy is kept.
+    expect(khernagar?.geometryIds).toHaveLength(1);
+    expect(snapshot.joinStats.duplicates).toBe(1);
     expect(khernagar?.hasGeometry).toBe(true);
 
     const subhash = snapshot.projects.find(
@@ -66,6 +68,43 @@ describe("data refresh pipeline", () => {
     for (const feature of snapshot.roads.features) {
       expect(Object.keys(feature.properties).sort()).toEqual(["id", "projectId"]);
     }
+  });
+
+  it("drops BMC features that repeat identical geometry for the same project", () => {
+    const khernagar = projectsFixture.find((project) => project.id === "khernagar-road-no-04-h-e-2025-01-01")!;
+    const postOffice = projectsFixture.find((project) => project.id === "post-office-road-m-e-2026-02-25")!;
+    const geometry: RoadFeature["geometry"] = {
+      type: "MultiLineString",
+      coordinates: [[[72.844, 19.06035], [72.84548, 19.06003]]],
+    };
+    const roadFeature = (id: string, projectId: string): RoadFeature => ({
+      type: "Feature",
+      properties: { id, projectId },
+      geometry,
+    });
+
+    const snapshot = buildDataSnapshot(
+      toRawProjectsPayload(projectsFixture),
+      toRawRoadLayerPayload(projectsFixture, [
+        roadFeature("dup-a", khernagar.id),
+        roadFeature("dup-b", khernagar.id),
+        roadFeature("dup-c", khernagar.id),
+        roadFeature("same-shape-other-project", postOffice.id),
+      ]),
+      { scrapedAt: "2026-07-04T01:30:00.000Z", sources: FIXTURE_SOURCES },
+    );
+
+    expect(snapshot.joinStats).toMatchObject({ total: 4, duplicates: 2, matched: 2 });
+    expect(snapshot.roads.features.map((feature) => feature.properties.projectId).sort()).toEqual(
+      [khernagar.id, postOffice.id].sort(),
+    );
+    expect(snapshot.projects.find((project) => project.id === khernagar.id)?.geometryIds).toHaveLength(1);
+    expect(snapshot.meta.counts.matchedFeatures + snapshot.meta.counts.unmatchedFeatures).toBe(
+      snapshot.meta.counts.features,
+    );
+    expect(snapshot.meta.validation.notes).toContain(
+      "Dropped 2 of 4 BMC road features that repeat identical geometry for the same project.",
+    );
   });
 
   it("refuses ambiguous tier-2 matches", () => {

@@ -24,44 +24,12 @@ export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelPr
 
   return (
     <section className="flex h-full flex-col" aria-labelledby="open-tenders-heading">
-      <div className="border-b border-border bg-surface px-3 py-3">
-        <div className="flex items-start justify-between gap-3 border border-border bg-surface-elevated p-3 shadow-ledger">
-          <div className="min-w-0">
-            <h2 id="open-tenders-heading" className="text-sm font-extrabold uppercase tracking-[0.12em] text-text-secondary">
-              Open tenders
-            </h2>
-            <div className="mt-1 text-xs leading-5 text-text-muted">
-              Active BMC Roads tenders from mahatenders.gov.in
-            </div>
-            {scrapedAtLabel && (
-              <div className="mt-1 text-[11px] leading-4 text-text-muted">
-                Tender list as of {scrapedAtLabel}
-              </div>
-            )}
-          </div>
-          <div className="shrink-0 text-right">
-            <div className="font-mono text-lg font-semibold text-civic">{openCount}</div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Open</div>
-          </div>
-        </div>
-
-        {tenders.length > 0 && (
-          <div className="mt-2 grid grid-cols-2 divide-x divide-border border border-border bg-paper text-center shadow-ledger">
-            <div className="p-2">
-              <div className="font-mono text-sm font-semibold text-accent-green">
-                {totalEstimatedValue > 0 ? formatCurrency(totalEstimatedValue) : "-"}
-              </div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Listed value</div>
-            </div>
-            <div className="p-2">
-              <div className="font-mono text-sm font-semibold text-text-secondary">
-                {formatClosingDate(tenders[0]?.closingDate ?? null)}
-              </div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Next close</div>
-            </div>
-          </div>
-        )}
-      </div>
+      <TenderSummary
+        tenders={tenders}
+        openCount={openCount}
+        totalEstimatedValue={totalEstimatedValue}
+        scrapedAtLabel={scrapedAtLabel}
+      />
 
       <div className="flex-1 overflow-y-auto bg-paper p-3">
         {tenders.length === 0 ? (
@@ -73,61 +41,119 @@ export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelPr
         ) : (
           <div className="space-y-3" role="list">
             {items.map(({ tender, status }) => (
-              <article
-                key={tender.tenderId}
-                role="listitem"
-                className={`border border-border bg-surface-elevated p-3 shadow-ledger ${
-                  status === "closed" ? "opacity-60" : ""
-                }`}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold leading-snug text-text-primary">
-                      {tender.title}
-                    </div>
-                    {tender.workDescription !== tender.title && (
-                      <p className="mt-1 text-xs leading-5 text-text-secondary">
-                        {tender.workDescription}
-                      </p>
-                    )}
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <div className="font-mono text-sm font-semibold text-accent-green">
-                      {tender.estValueRupees === null ? "-" : formatCurrency(tender.estValueRupees)}
-                    </div>
-                    <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
-                      Listed value
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-3 grid gap-2 border-t border-border-muted pt-3 text-xs text-text-muted">
-                  <div className="grid grid-cols-[6rem_1fr] gap-2">
-                    <span className="font-semibold uppercase tracking-[0.12em]">Closing</span>
-                    <span className="flex flex-wrap items-center gap-2 font-semibold text-text-secondary">
-                      {formatClosingDate(tender.closingDate)}
-                      {status === "closed" && (
-                        <span className="border border-border-muted bg-paper px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-text-muted">
-                          Closed
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                  <TenderMeta label="Department" value={departmentLabel(tender.orgChain)} />
-                  {tender.wardHint && <TenderMeta label="Ward hint" value={tender.wardHint} />}
-                  {tender.category && <TenderMeta label="Category" value={tender.category} />}
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
-                  <span className="border border-border-muted bg-paper px-2 py-1">{tender.refNo}</span>
-                  <span className="border border-border-muted bg-paper px-2 py-1">{tender.tenderId}</span>
-                </div>
-              </article>
+              <TenderCard key={tender.tenderId} tender={tender} status={status} />
             ))}
           </div>
         )}
       </div>
     </section>
+  );
+}
+
+function TenderCard({ tender, status }: { tender: ActiveTender; status: TenderClosingStatus }) {
+  return (
+    <article
+      role="listitem"
+      className={`border border-border bg-surface-elevated p-3 shadow-ledger ${
+        status === "closed" ? "opacity-60" : ""
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="text-sm font-semibold leading-snug text-text-primary">
+            {tender.title}
+          </div>
+          {tender.workDescription !== tender.title && (
+            <p className="mt-1 text-xs leading-5 text-text-secondary">
+              {tender.workDescription}
+            </p>
+          )}
+        </div>
+        <div className="shrink-0 text-right">
+          <div className="font-mono text-sm font-semibold text-accent-green">
+            {tender.estValueRupees === null ? "-" : formatCurrency(tender.estValueRupees)}
+          </div>
+          <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
+            Listed value
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 grid gap-2 border-t border-border-muted pt-3 text-xs text-text-muted">
+        <div className="grid grid-cols-[6rem_1fr] gap-2">
+          <span className="font-semibold uppercase tracking-[0.12em]">Closing</span>
+          <span className="flex flex-wrap items-center gap-2 font-semibold text-text-secondary">
+            {formatClosingDate(tender.closingDate)}
+            {status === "closed" && (
+              <span className="border border-border-muted bg-paper px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-text-muted">
+                Closed
+              </span>
+            )}
+          </span>
+        </div>
+        <TenderMeta label="Department" value={departmentLabel(tender.orgChain)} />
+        {tender.wardHint && <TenderMeta label="Ward hint" value={tender.wardHint} />}
+        {tender.category && <TenderMeta label="Category" value={tender.category} />}
+      </div>
+
+      <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
+        <span className="border border-border-muted bg-paper px-2 py-1">{tender.refNo}</span>
+        <span className="border border-border-muted bg-paper px-2 py-1">{tender.tenderId}</span>
+      </div>
+    </article>
+  );
+}
+
+function TenderSummary({
+  tenders,
+  openCount,
+  totalEstimatedValue,
+  scrapedAtLabel,
+}: {
+  tenders: ActiveTender[];
+  openCount: number;
+  totalEstimatedValue: number;
+  scrapedAtLabel: string | null;
+}) {
+  return (
+    <div className="border-b border-border bg-surface px-3 py-3">
+      <div className="flex items-start justify-between gap-3 border border-border bg-surface-elevated p-3 shadow-ledger">
+        <div className="min-w-0">
+          <h2 id="open-tenders-heading" className="text-sm font-extrabold uppercase tracking-[0.12em] text-text-secondary">
+            Open tenders
+          </h2>
+          <div className="mt-1 text-xs leading-5 text-text-muted">
+            Active BMC Roads tenders from mahatenders.gov.in
+          </div>
+          {scrapedAtLabel && (
+            <div className="mt-1 text-[11px] leading-4 text-text-muted">
+              Tender list as of {scrapedAtLabel}
+            </div>
+          )}
+        </div>
+        <div className="shrink-0 text-right">
+          <div className="font-mono text-lg font-semibold text-civic">{openCount}</div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Open</div>
+        </div>
+      </div>
+
+      {tenders.length > 0 && (
+        <div className="mt-2 grid grid-cols-2 divide-x divide-border border border-border bg-paper text-center shadow-ledger">
+          <div className="p-2">
+            <div className="font-mono text-sm font-semibold text-accent-green">
+              {totalEstimatedValue > 0 ? formatCurrency(totalEstimatedValue) : "-"}
+            </div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Listed value</div>
+          </div>
+          <div className="p-2">
+            <div className="font-mono text-sm font-semibold text-text-secondary">
+              {formatClosingDate(tenders[0]?.closingDate ?? null)}
+            </div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Next close</div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 

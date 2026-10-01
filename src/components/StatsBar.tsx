@@ -19,15 +19,17 @@ interface StatsBarProps {
   onDisruptionToggle?: (disruption: DisruptionStatus) => void;
 }
 
-function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBarProps) {
-  const statItems: {
-    label: string;
-    value: number | string;
-    color: string;
-    description: ReactNode;
-    filterKey?: DisruptionStatus;
-    highlight?: boolean;
-  }[] = [
+interface StatItem {
+  label: string;
+  value: number | string;
+  color: string;
+  description: ReactNode;
+  filterKey?: DisruptionStatus;
+  highlight?: boolean;
+}
+
+function buildStatItems(stats: DisruptionStats): StatItem[] {
+  return [
     {
       label: "Road Projects",
       value: stats.totalProjects,
@@ -82,6 +84,10 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
         "The distinct contractors BMC assigned to the roads currently in view, after merging work-code suffixes and punctuation variants of the same contractor. This dataset is BMC's road-concretisation programme, awarded as a few large zone-wise packages, so a small number of large infrastructure contractors account for nearly all of it.",
     },
   ];
+}
+
+function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBarProps) {
+  const statItems = buildStatItems(stats);
 
   return (
     <section className="border-b-2 border-border bg-surface px-3 py-1.5 md:px-6 md:py-2" aria-label="Road disruption summary">

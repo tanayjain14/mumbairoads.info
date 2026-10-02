@@ -72,7 +72,8 @@ Tenders tab rather than failing the build.
 
 The daily refresh is cloud-only:
 
-1. Vercel Cron calls `/api/cron/refresh` at 08:07 IST, which dispatches
+1. Vercel Cron calls `/api/cron/refresh` between 08:07 and 09:07 IST (the Hobby plan runs crons
+   within the scheduled hour), which dispatches
    `.github/workflows/refresh-data.yml`. The workflow's own GitHub schedule is a fallback that
    skips days already refreshed; it can also be dispatched manually.
 2. The workflow requests a validated snapshot from `/api/cloud-refresh/bmc`.

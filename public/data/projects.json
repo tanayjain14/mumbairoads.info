@@ -516,7 +516,7 @@
     "imagePath": "LocationCompletedRoads/161 layout road_completed_1751348439815.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674077503e48051fa810dc8d-1lgs3bg"
+      "road-674077503e48051fa810dc8d"
     ]
   },
   {
@@ -1693,7 +1693,7 @@
         "plannedStart": "2025-10-18",
         "plannedEnd": "2027-04-07"
       },
-      "pqcPercentProgress": 34.21,
+      "pqcPercentProgress": 52,
       "pqcCompletedOn": null
     }
   },
@@ -1858,20 +1858,22 @@
   {
     "id": "5th-cross-road-l-t-garden-to-inaya-chs-k-w-2025-11-10",
     "roadName": "5th Cross Road (L T Garden to Inaya CHS)",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 430,
     "widthM": 12.2,
     "status": "Completed",
     "startDate": "2025-11-10",
     "endDate": "2027-04-15",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2026-02-19 at 2.50.28 PM_completed_1771573883655.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6740823f3e48051fa810ef50"
+    ]
   },
   {
     "id": "5th-kumbharwada-road-c-x",
@@ -1994,20 +1996,22 @@
   {
     "id": "60-ft-dp-road-k-w-2025-04-27",
     "roadName": "60 ft DP Road",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 180,
     "widthM": 18.3,
     "status": "Completed",
     "startDate": "2025-04-27",
     "endDate": "2026-03-31",
     "imagePath": "LocationCompletedRoads/60 feet._completed_1773989487170.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-699410e24ea70133847cc8a3"
+    ]
   },
   {
     "id": "60-pmgp-road-m-e-2024-12-01",
@@ -2026,7 +2030,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 17.06.48_completed_1753789152768.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674088c93e48051fa810f924-puifpd"
+      "road-674088c93e48051fa810f924"
     ]
   },
   {
@@ -2280,7 +2284,7 @@
     "imagePath": "LocationCompletedRoads/IMG-20250731-WA0111_completed_1754029496260.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674087973e48051fa810f720-1gqeyoy"
+      "road-674087973e48051fa810f720"
     ]
   },
   {
@@ -2770,26 +2774,28 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 1.14.44 PM_completed_1753170671117.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446fdea81d603548baee4a-13g58l7"
+      "road-67446fdea81d603548baee4a"
     ]
   },
   {
     "id": "abhechand-gandhi-marg-cross-lane-b-2025-01-31",
     "roadName": "Abhechand Gandhi Marg Cross Lane",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 30,
     "widthM": 6.5,
     "status": "Completed",
     "startDate": "2025-01-31",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.47.28 PM_completed_1753170056321.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee4e"
+    ]
   },
   {
     "id": "abhuday-nagar-road-no-1-f-s-2025-11-05",
@@ -3002,15 +3008,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 170,
     "widthM": 5.8,
     "status": "Completed",
     "startDate": "2026-01-05",
     "endDate": "2026-05-27",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-696094c745db553e48d604c6"
+    ]
   },
   {
     "id": "adarsh-nagar-road-from-balasaheb-devras-marg-to-h-p-petrol-pump-jn-k-w-2023-11-23",
@@ -4491,8 +4499,7 @@
     "imagePath": "LocationCompletedRoads/photo bj patel 2_completed_1781026189573.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740797b3e48051fa810e1c0-16909lk",
-      "road-6740797b3e48051fa810e1c0-1fc4doz"
+      "road-6740797b3e48051fa810e1c0"
     ]
   },
   {
@@ -4645,7 +4652,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.17.03 PM_completed_1753169199751.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446fdea81d603548baee4f-55x72s"
+      "road-67446fdea81d603548baee4f"
     ]
   },
   {
@@ -4803,20 +4810,22 @@
   {
     "id": "bajaj-road-k-w-2025-10-01",
     "roadName": "Bajaj road",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 720,
     "widthM": 13,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-12-31",
     "imagePath": "LocationCompletedRoads/Bajaj Road 2_completed_1780479569220.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6740823e3e48051fa810ef46"
+    ]
   },
   {
     "id": "baji-prabhu-deshpande-marg-k-e-2023-04-20",
@@ -4901,20 +4910,22 @@
   {
     "id": "bajiprabhu-deshpande-road-k-w-2025-10-01",
     "roadName": "Bajiprabhu Deshpande Road",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 485,
     "widthM": 13,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/Bajiprabhu Deshpande Road 2_completed_1780479787706.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674077503e48051fa810dc84"
+    ]
   },
   {
     "id": "bakeram-tiwari-marg-t-2025-01-02",
@@ -5020,20 +5031,22 @@
   {
     "id": "balance-roads-of-161-layout-k-w-2025-05-10",
     "roadName": "Balance roads of 161 Layout",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 300,
     "widthM": 8.8,
     "status": "Completed",
     "startDate": "2025-05-10",
     "endDate": "2026-03-31",
     "imagePath": "LocationCompletedRoads/161 balance completion_completed_1773986058311.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-699410154ea70133847cc855"
+    ]
   },
   {
     "id": "balaram-baboo-khedekar-road-scheme-no-57-road-no-33-a-sewree-wadala-tilak-road-to-mmgs-road-f-n-2025-11-19",
@@ -5148,7 +5161,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446fdea81d603548baee51-1c3yzen"
+      "road-67446fdea81d603548baee51"
     ]
   },
   {
@@ -5172,38 +5185,42 @@
   {
     "id": "balu-changu-patil-marg-3-b-2025-10-01",
     "roadName": "Balu Changu Patil Marg-3",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 65,
     "widthM": 7.4,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.15.52 PM_completed_1753169633440.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674473fca81d603548baf663"
+    ]
   },
   {
     "id": "balu-changu-patil-marg-4-b-2025-01-15",
     "roadName": "Balu Changu Patil Marg-4",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 45,
     "widthM": 6.8,
     "status": "Completed",
     "startDate": "2025-01-15",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.14.42 PM_completed_1753169906599.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee50"
+    ]
   },
   {
     "id": "banaji-street-a-2025-11-05",
@@ -5568,7 +5585,7 @@
     "imagePath": "LocationCompletedRoads/Besant road 2_completed_1780480617297.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674077503e48051fa810dc83-17jgimb"
+      "road-674077503e48051fa810dc83"
     ]
   },
   {
@@ -5957,15 +5974,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 300,
     "widthM": 8.2,
     "status": "Not Started",
     "startDate": null,
     "endDate": "2026-06-23",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6960926645db553e48d60485"
+    ]
   },
   {
     "id": "bharat-nagar-road-mankhurd-station-m-e-2024-12-01",
@@ -6171,15 +6190,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 150,
     "widthM": 8.5,
     "status": "Completed",
     "startDate": "2026-01-01",
     "endDate": "2026-05-29",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69609f7645db553e48d626b6"
+    ]
   },
   {
     "id": "bhramhan-sabha-hall-road-malad-w-p-n-2024-12-01",
@@ -6198,7 +6219,7 @@
     "imagePath": "LocationCompletedRoads/Brahman Sabha Hall Road_completed_1751534777057.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740797b3e48051fa810e1c8-10ol819"
+      "road-6740797b3e48051fa810e1c8"
     ]
   },
   {
@@ -6438,20 +6459,22 @@
   {
     "id": "bombay-hospital-lane-a-2024-10-01",
     "roadName": "Bombay Hospital Lane",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 205.5,
     "widthM": 24.3,
     "status": "Completed",
     "startDate": "2024-10-01",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/Picture22_completed_1753081937223.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744739ca81d603548baf55d"
+    ]
   },
   {
     "id": "bora-bazar-street-a-2024-10-01",
@@ -7310,15 +7333,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 130,
     "widthM": 8,
     "status": "Completed",
     "startDate": "2026-01-10",
     "endDate": "2026-05-07",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69609d0845db553e48d6053b"
+    ]
   },
   {
     "id": "chamdawadi-road-no-02-h-e-2026-01-12",
@@ -7328,15 +7353,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 80,
     "widthM": 8,
     "status": "Completed",
     "startDate": "2026-01-12",
     "endDate": "2026-05-15",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69609d7445db553e48d60548"
+    ]
   },
   {
     "id": "chamdawadi-road-no-03-h-e-2026-01-15",
@@ -7346,15 +7373,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 200,
     "widthM": 8,
     "status": "Completed",
     "startDate": "2026-01-15",
     "endDate": "2026-05-23",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69609de445db553e48d60555"
+    ]
   },
   {
     "id": "chamdawadi-road-no-04-h-e-2026-01-10",
@@ -7364,15 +7393,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 140,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2026-01-10",
     "endDate": "2026-05-17",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69609e4b45db553e48d60562"
+    ]
   },
   {
     "id": "champsi-bhimji-road-e-2025-10-10",
@@ -8090,17 +8121,15 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "K/E",
     "zone": "WS",
-    "roadType": "Mega CC Road",
+    "roadType": null,
     "lengthM": 430,
     "widthM": 9.15,
     "status": "Deleted",
     "startDate": null,
     "endDate": "2026-12-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-65ec5981c9892f2d7c2c5770"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "chincholi-bunder-extention-road-goregaon-west-p-s-2024-10-01",
@@ -8415,20 +8444,22 @@
   {
     "id": "clive-road-no-1-b-2025-03-30",
     "roadName": "Clive Road no.1",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 50,
     "widthM": 7.5,
     "status": "Completed",
     "startDate": "2025-03-30",
     "endDate": "2025-05-15",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.20.12 PM (3)_completed_1753167905634.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee4c"
+    ]
   },
   {
     "id": "cochin-street-a-2026-10-01",
@@ -8886,15 +8917,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 470,
     "widthM": 13.4,
     "status": "Completed",
     "startDate": "2023-12-10",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-24 at 11.24.04 AM_completed_1753337696028.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da58aa9071cf82aa0b5"
+    ]
   },
   {
     "id": "cross-road-joining-nanasaheb-dharmadhikari-marg-to-madhusudan-kalelkar-marg-a-opp-jade-garden-h-e-2024-10-16",
@@ -10358,15 +10391,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 160,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2025-12-10",
     "endDate": "2026-04-06",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69609fde45db553e48d626c3"
+    ]
   },
   {
     "id": "deodhar-road-f-n-2025-10-27",
@@ -11106,20 +11141,22 @@
   {
     "id": "dr-kuwarsi-raysi-marg-masjid-siding-road-b-2024-10-01",
     "roadName": "Dr. Kuwarsi Raysi Marg (Masjid Siding Road)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 466,
     "widthM": 12.15,
     "status": "Completed",
     "startDate": "2024-10-01",
     "endDate": "2025-01-08",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.19.13 PM_completed_1753168490991.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee4d"
+    ]
   },
   {
     "id": "dr-m-kane-marg-a-2025-11-15",
@@ -11666,20 +11703,22 @@
   {
     "id": "ew-road-k-w-2025-04-30",
     "roadName": "EW Road",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 300,
     "widthM": 12.2,
     "status": "Completed",
     "startDate": "2025-04-30",
     "endDate": "2026-03-31",
     "imagePath": "LocationCompletedRoads/EW 3_completed_1773989990722.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-699411284ea70133847cc8c5"
+    ]
   },
   {
     "id": "extension-of-baji-prabhu-deshpande-marg-from-road-no-10-to-road-no-15-m-e-2025-02-01",
@@ -12238,7 +12277,7 @@
     "imagePath": "LocationCompletedRoads/Ganeshwadi_completed_1753779086854.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740882f3e48051fa810f823-1lmn1ra"
+      "road-6740882f3e48051fa810f823"
     ]
   },
   {
@@ -12583,7 +12622,7 @@
     "imagePath": "LocationCompletedRoads/Garodia Nagar _completed_1751454341014.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674089633e48051fa810fa2e-b4421"
+      "road-674089633e48051fa810fa2e"
     ]
   },
   {
@@ -12643,7 +12682,7 @@
     "imagePath": "LocationCompletedRoads/Gautam Nagar Bhimwadi Rd_completed_1753794083296.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674088ca3e48051fa810f928-nf448t"
+      "road-674088ca3e48051fa810f928"
     ],
     "timeline": {
       "excavation": {
@@ -12719,20 +12758,22 @@
   {
     "id": "gayan-samrat-ustad-azmat-hussain-khaan-dilrang-marg-a-2024-12-12",
     "roadName": "Gayan Samrat Ustad Azmat Hussain khaan Dilrang marg",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 123,
     "widthM": 16.4,
     "status": "Completed",
     "startDate": "2024-12-12",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/IMG-20250721-WA0020_completed_1753100767112.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744735ba81d603548baf467"
+    ]
   },
   {
     "id": "gayaprasad-dhanuka-road-goregaon-w-p-s-2023-11-01",
@@ -12938,7 +12979,7 @@
         "plannedStart": "2026-11-01",
         "plannedEnd": "2027-03-31"
       },
-      "pqcPercentProgress": 36,
+      "pqcPercentProgress": 55,
       "pqcCompletedOn": null
     }
   },
@@ -13274,7 +13315,7 @@
     "imagePath": "LocationCompletedRoads/Govandi Station Road_completed_1753794553260.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674088ca3e48051fa810f92c-1lskygt"
+      "road-674088ca3e48051fa810f92c"
     ]
   },
   {
@@ -13550,20 +13591,22 @@
   {
     "id": "gulmohar-cross-road-no-09-k-w-2025-10-01",
     "roadName": "Gulmohar Cross Road no.09",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 144,
     "widthM": 16.8,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-04-20",
     "imagePath": "LocationCompletedRoads/Gulmohar x rd  9_completed_1773989345290.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6740823f3e48051fa810ef56"
+    ]
   },
   {
     "id": "gulmohar-road-ganesh-sai-mandir-to-posha-nakhawa-school-k-w-2025-11-30",
@@ -13573,15 +13616,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 250,
     "widthM": 10,
     "status": "Completed",
     "startDate": "2025-11-30",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2026-02-24 at 11.45.01 AM_completed_1771916578627.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da48aa9071cf82aa0b1"
+    ]
   },
   {
     "id": "gulmohar-road-no-07-k-w-x",
@@ -13936,20 +13981,22 @@
   {
     "id": "haji-bacchu-ali-road-b-2025-10-27",
     "roadName": "Haji Bacchu Ali Road",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 39,
     "widthM": 9.12,
     "status": "Completed",
     "startDate": "2025-10-27",
     "endDate": "2025-12-15",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee52"
+    ]
   },
   {
     "id": "haji-bapu-road-patch-malad-e-part-a-p-n-2024-10-01",
@@ -14057,15 +14104,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 300,
     "widthM": 8,
     "status": "Completed",
     "startDate": "2026-02-06",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6960a5524839c35facb9217f"
+    ]
   },
   {
     "id": "hanuman-tekdi-to-sant-ramdas-road-dahisar-e-r-n-2023-11-01",
@@ -14213,15 +14262,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 520,
     "widthM": 15,
     "status": "Completed",
     "startDate": "2023-03-25",
     "endDate": "2024-12-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-23 at 4.42.04 PM_completed_1753336828319.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da18aa9071cf82aa082"
+    ]
   },
   {
     "id": "harne-guruji-marg-h-e-2024-10-01",
@@ -15502,7 +15553,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67408ac63e48051fa810fe77-1u72igg"
+      "road-67408ac63e48051fa810fe77"
     ],
     "timeline": {
       "excavation": {
@@ -15859,15 +15910,33 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 600,
     "widthM": 13.4,
     "status": "In Progress",
     "startDate": "2024-10-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-23 at 4.55.53 PM_completed_1753337028603.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65ec5b7cc9892f2d7c2c5a26"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2026-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2026-02-28"
+      },
+      "pqcPercentProgress": 95.83,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jahangir-vima-dalal-road-f-n-2024-11-25",
@@ -15910,20 +15979,22 @@
   {
     "id": "jail-road-north-b-2025-01-15",
     "roadName": "Jail Road (North)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 189,
     "widthM": 8.75,
     "status": "Completed",
     "startDate": "2025-01-15",
     "endDate": "2025-12-02",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.16.29 PM_completed_1753169424676.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674473fca81d603548baf66c"
+    ]
   },
   {
     "id": "jail-road-south-b-x",
@@ -16390,20 +16461,22 @@
   {
     "id": "janjikar-street-m-ali-road-to-abdul-rehman-street-b-2025-11-15",
     "roadName": "Janjikar Street (M Ali Road to Abdul Rehman street)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 150,
     "widthM": 7.2,
     "status": "Completed",
     "startDate": "2025-11-15",
     "endDate": "2026-05-15",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674473fca81d603548baf66b"
+    ]
   },
   {
     "id": "jankalyan-charkop-road-malad-w-p-n-2023-10-12",
@@ -16918,20 +16991,38 @@
   {
     "id": "jawahar-nagar-road-no-2-side-strip-p-s-2026-02-16",
     "roadName": "Jawahar Nagar road no.2 (Side Strip)",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "P/S",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 247,
     "widthM": 2.3,
     "status": "In Progress",
     "startDate": "2026-02-16",
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6992ef879253ae2e3890ff46"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-16",
+        "plannedEnd": "2027-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-16",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-16",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 56.68,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jawahar-nagar-road-no-3-goregaon-w-p-s-2024-01-01",
@@ -17316,20 +17407,22 @@
   {
     "id": "jijibai-dadabhai-marg-a-2024-10-01",
     "roadName": "Jijibai Dadabhai Marg",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 150,
     "widthM": 6.3,
     "status": "Completed",
     "startDate": "2024-10-01",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/IMG-20250526-WA0087_completed_1753100275516.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744739ca81d603548baf56b"
+    ]
   },
   {
     "id": "jitendra-road-malad-east-p-n-2023-11-02",
@@ -17535,15 +17628,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 410,
     "widthM": 17.6,
     "status": "Completed",
     "startDate": "2023-11-06",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-23 at 4.50.05 PM_completed_1753336937556.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da28aa9071cf82aa08d"
+    ]
   },
   {
     "id": "jss-road-d-2024-10-01",
@@ -17645,15 +17740,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 400,
     "widthM": 18.3,
     "status": "Completed",
     "startDate": "2023-12-10",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-24 at 11.24.22 AM_completed_1753337732988.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da58aa9071cf82aa0b3"
+    ]
   },
   {
     "id": "jwala-mukhi-mandir-marg-l-2024-03-10",
@@ -18041,15 +18138,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 598,
     "widthM": 13.4,
     "status": "Completed",
     "startDate": "2023-11-23",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 3.54.04 PM_completed_1753180630966.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da18aa9071cf82aa087"
+    ]
   },
   {
     "id": "kalpana-chawla-road-r-n-2024-10-01",
@@ -18108,7 +18207,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.27.59 PM_completed_1753170854907.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1e0-cxttfm"
+      "road-67406dbc3e48051fa810d1e0"
     ]
   },
   {
@@ -18128,7 +18227,7 @@
     "imagePath": "LocationCompletedRoads/Kamla Raman Nagar road_completed_1753795560789.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67408ac63e48051fa810fe70-15n97gh"
+      "road-67408ac63e48051fa810fe70"
     ]
   },
   {
@@ -18386,20 +18485,22 @@
   {
     "id": "karmaveer-pt-shobhnath-mishra-marg-b-road-a-2025-10-29",
     "roadName": "Karmaveer Pt. Shobhnath Mishra Marg (B Road)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 298.3,
     "widthM": 15,
     "status": "Completed",
     "startDate": "2025-10-29",
     "endDate": "2026-05-30",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744739ca81d603548baf562"
+    ]
   },
   {
     "id": "karmveer-bhaurao-patil-marg-f-n-x",
@@ -18594,7 +18695,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-674473fca81d603548baf66f-1cl3ogq"
+      "road-674473fca81d603548baf66f"
     ],
     "timeline": {
       "excavation": {
@@ -19798,20 +19899,22 @@
   {
     "id": "l-n-jadhav-marg-b-2025-12-01",
     "roadName": "L.N.Jadhav Marg",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 176,
     "widthM": 12,
     "status": "Completed",
     "startDate": "2025-12-01",
     "endDate": "2026-04-20",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee54"
+    ]
   },
   {
     "id": "l-t-road-dahisar-west-r-n-2024-01-24",
@@ -19923,7 +20026,7 @@
         "plannedStart": "2025-02-15",
         "plannedEnd": "2027-05-28"
       },
-      "pqcPercentProgress": 4.62,
+      "pqcPercentProgress": 5,
       "pqcCompletedOn": null
     }
   },
@@ -19986,20 +20089,22 @@
   {
     "id": "lajpatrai-road-k-w-2024-10-01",
     "roadName": "Lajpatrai Road",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 505,
     "widthM": 9.4,
     "status": "Completed",
     "startDate": "2024-10-01",
     "endDate": "2026-04-30",
     "imagePath": "LocationCompletedRoads/Lajpatrai road 2_completed_1775542086699.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6740823e3e48051fa810ef48"
+    ]
   },
   {
     "id": "lal-dongar-road-from-v-n-purav-marg-to-altavista-bldg-m-w-2023-11-20",
@@ -20380,8 +20485,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-03 at 1.32.31 PM_completed_1751529872422.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740797b3e48051fa810e1bd-1exszfl",
-      "road-6740797b3e48051fa810e1bd-mvv64e"
+      "road-6740797b3e48051fa810e1bd"
     ]
   },
   {
@@ -20401,8 +20505,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-03 at 12.22.48 PM_completed_1751525734678.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740797b3e48051fa810e1c2-1mkih9s",
-      "road-6740797b3e48051fa810e1c2-qikc7m"
+      "road-6740797b3e48051fa810e1c2"
     ]
   },
   {
@@ -20744,33 +20847,37 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 400,
     "widthM": 12.4,
     "status": "Completed",
     "startDate": "2023-03-25",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-24 at 3.16.43 PM_completed_1753358711929.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da18aa9071cf82aa081"
+    ]
   },
   {
     "id": "lohiya-nagar-road-a-k-w-2025-10-01",
     "roadName": "Lohiya Nagar Road-A",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 245,
     "widthM": 9.5,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6740823f3e48051fa810ef52"
+    ]
   },
   {
     "id": "lok-rounak-road-marol-k-e-2023-11-17",
@@ -20894,15 +21001,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 135,
     "widthM": 8.35,
     "status": "Completed",
     "startDate": "2025-12-20",
     "endDate": "2026-03-16",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6960953145db553e48d604e0"
+    ]
   },
   {
     "id": "lourdes-colony-road-p-n-2026-01-13",
@@ -21414,15 +21523,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 638,
     "widthM": 13.4,
     "status": "Completed",
     "startDate": "2023-11-23",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 3.53.04 PM_completed_1753180581355.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da18aa9071cf82aa07f"
+    ]
   },
   {
     "id": "madhur-society-road-goregaon-west-p-s-2024-10-01",
@@ -21880,15 +21991,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 80,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2026-02-20",
     "endDate": "2026-04-23",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6960a17745db553e48d679fa"
+    ]
   },
   {
     "id": "mahavir-platinum-to-g-m-link-road-m-e-2024-02-02",
@@ -21971,22 +22084,20 @@
   {
     "id": "main-panjrapole-road-c-2024-11-23",
     "roadName": "Main Panjrapole Road",
-    "workCode": "C-320",
+    "workCode": null,
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "C",
     "zone": "City",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 310,
     "widthM": 8.5,
     "status": "Completed",
     "startDate": "2024-11-23",
     "endDate": "2026-01-14",
     "imagePath": "LocationCompletedRoads/main panjrapole_completed_1753085466500.jpg",
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-6744728ba81d603548baf14f"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "main-rokadia-lane-r-c-2024-10-01",
@@ -22329,22 +22440,20 @@
   {
     "id": "mandala-village-road-m-e-x",
     "roadName": "Mandala Village Road",
-    "workCode": "E-322",
+    "workCode": null,
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "M/E",
     "zone": "ES",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 475,
     "widthM": 7.5,
     "status": "On Hold",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": "LocationCompletedRoads/Mandala Village Road_completed_1753794960068.jpg",
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-6740882f3e48051fa810f81a-19vqkka"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "mangaldas-road-c-x",
@@ -22873,38 +22982,42 @@
   {
     "id": "masjid-siding-low-level-road-b-2025-02-15",
     "roadName": "Masjid Siding Low Level Road",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 110,
     "widthM": 6.7,
     "status": "Completed",
     "startDate": "2025-02-15",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.46.05 PM_completed_1753170490179.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee58"
+    ]
   },
   {
     "id": "masjid-siding-road-parallel-to-y-m-road-b-2024-11-07",
     "roadName": "Masjid Siding Road (Parallel to Y.M.Road)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 199,
     "widthM": 8.9,
     "status": "Completed",
     "startDate": "2024-11-07",
     "endDate": "2025-01-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.46.47 PM_completed_1753170256328.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee55"
+    ]
   },
   {
     "id": "masjid-yasin-marg-k-w-2024-10-01",
@@ -22980,7 +23093,7 @@
     "imagePath": "LocationCompletedRoads/2_completed_1751722553545.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674078a23e48051fa810df44-1wjkvej"
+      "road-674078a23e48051fa810df44"
     ]
   },
   {
@@ -23199,15 +23312,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 750,
     "widthM": 18.3,
     "status": "Completed",
     "startDate": "2024-02-15",
     "endDate": "2024-11-01",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 3.34.13 PM_completed_1753789121384.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65ec5b7cc9892f2d7c2c5a28"
+    ]
   },
   {
     "id": "mavji-rathod-road-b-2025-01-15",
@@ -23226,7 +23341,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.17.49 PM (2)_completed_1753168989231.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67447480a81d603548baf762-1lxb3jr"
+      "road-67447480a81d603548baf762"
     ]
   },
   {
@@ -23448,20 +23563,22 @@
   {
     "id": "mhada-colony-road-natwar-parekh-compound-m-e-2024-11-11",
     "roadName": "Mhada Colony road (Natwar Parekh Compound)",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "M/E",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 160,
     "widthM": 8.1,
     "status": "Completed",
     "startDate": "2024-11-11",
     "endDate": "2025-05-24",
     "imagePath": "LocationCompletedRoads/Natvar Parekh Mhada Colony_completed_1753795987702.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674087973e48051fa810f72f"
+    ]
   },
   {
     "id": "mhada-colony-rsc-road-no-2-malad-w-p-n-2024-09-30",
@@ -23540,20 +23657,22 @@
   {
     "id": "mia-ahmad-chotani-marg-b-2025-10-01",
     "roadName": "Mia Ahmad Chotani Marg",
-    "workCode": null,
+    "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 40,
     "widthM": 9.1,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446c9da81d603548bae942"
+    ]
   },
   {
     "id": "midc-a-cross-road-k-e-2023-04-19",
@@ -25152,20 +25271,22 @@
   {
     "id": "n-s-road-no-09-k-w-2024-10-10",
     "roadName": "N.S.Road no.09",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 640,
     "widthM": 12.3,
     "status": "Completed",
     "startDate": "2024-10-10",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2026-02-19 at 2.06.46 PM_completed_1771574471672.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6740767e3e48051fa810db6b"
+    ]
   },
   {
     "id": "n-s-road-no-11-k-w-2024-12-14",
@@ -25551,27 +25672,29 @@
         "plannedStart": "2024-11-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 26.67,
+      "pqcPercentProgress": 35.29,
       "pqcCompletedOn": null
     }
   },
   {
     "id": "nanabhai-moose-marg-a-2025-11-01",
     "roadName": "Nanabhai Moose Marg",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 222,
     "widthM": 8.8,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-697c543c9c659b0d747606ba"
+    ]
   },
   {
     "id": "nanak-bhojwani-garden-road-from-bmc-toilet-to-gurudwara-m-w-2025-11-01",
@@ -25760,7 +25883,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67447481a81d603548baf76d-16t69zv"
+      "road-67447481a81d603548baf76d"
     ]
   },
   {
@@ -26098,22 +26221,20 @@
   {
     "id": "natwar-nagar-road-no-4-k-e-x",
     "roadName": "Natwar Nagar Road no.4",
-    "workCode": "W-445",
+    "workCode": null,
     "contractor": "M/s AIC Infrastructures Pvt Ltd",
     "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
     "ward": "K/E",
     "zone": "WS",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 230,
     "widthM": 7,
     "status": "Deleted",
     "startDate": null,
     "endDate": "2027-03-05",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-674075583e48051fa810d908"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "natwar-nagar-road-no-5-k-e-2023-11-08",
@@ -26295,15 +26416,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 230,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2025-12-03",
     "endDate": "2026-01-27",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6960931045db553e48d6049f"
+    ]
   },
   {
     "id": "navy-colony-road-p-n-2026-01-13",
@@ -26416,7 +26539,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 1.29.59 PM_completed_1753172326054.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1e2-1bnfze9"
+      "road-67406dbc3e48051fa810d1e2"
     ]
   },
   {
@@ -26523,15 +26646,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 220,
     "widthM": 13.4,
     "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-24 at 11.23.27 AM_completed_1753337214781.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65ec5b7cc9892f2d7c2c5a27"
+    ]
   },
   {
     "id": "new-link-road-to-monginese-factory-c-t-s-no-650-3-k-w-2023-12-10",
@@ -26541,15 +26666,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 160,
     "widthM": 18.3,
     "status": "Completed",
     "startDate": "2023-12-10",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-24 at 11.24.46 AM_completed_1753337825630.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da58aa9071cf82aa0b7"
+    ]
   },
   {
     "id": "new-mhada-road-p-n-2024-10-01",
@@ -26568,7 +26695,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-03 at 1.36.59 PM (1)_completed_1751535831384.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674078f43e48051fa810e0b9-8wjngk"
+      "road-674078f43e48051fa810e0b9"
     ]
   },
   {
@@ -27007,7 +27134,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.18.30 PM_completed_1753168763624.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446fdea81d603548baee59-11jndhb"
+      "road-67446fdea81d603548baee59"
     ]
   },
   {
@@ -27027,7 +27154,8 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446fdea81d603548baee5c-1mlli9o"
+      "road-67446fdea81d603548baee5c-1mlli9o",
+      "road-67446fdea81d603548baee5c-q2yckd"
     ]
   },
   {
@@ -27047,7 +27175,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744702ca81d603548baef4e-1udvd64"
+      "road-6744702ca81d603548baef4e"
     ]
   },
   {
@@ -27107,7 +27235,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744702ca81d603548baef54-1i4lpis"
+      "road-6744702ca81d603548baef54"
     ]
   },
   {
@@ -27127,7 +27255,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744702ca81d603548baef57-13xobsj"
+      "road-6744702ca81d603548baef57"
     ]
   },
   {
@@ -27187,7 +27315,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.13.47 PM_completed_1753167535562.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446fdea81d603548baee5a-15599jy"
+      "road-67446fdea81d603548baee5a"
     ]
   },
   {
@@ -27207,7 +27335,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446fdea81d603548baee5b-493qcz"
+      "road-67446fdea81d603548baee5b"
     ]
   },
   {
@@ -27233,20 +27361,22 @@
   {
     "id": "oak-lane-abdul-razzak-allana-marg-a-2026-03-01",
     "roadName": "Oak Lane (Abdul Razzak Allana Marg)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 70,
     "widthM": 6.8,
     "status": "Completed",
     "startDate": "2026-03-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674473fca81d603548baf666"
+    ]
   },
   {
     "id": "oasis-road-m-e-2026-02-27",
@@ -28029,15 +28159,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 750,
     "widthM": 13.4,
     "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 4.20.33 PM_completed_1753182079739.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da18aa9071cf82aa085"
+    ]
   },
   {
     "id": "p-l-deshpande-road-k-e-2026-02-04",
@@ -28118,38 +28250,42 @@
   {
     "id": "p-m-shukla-nirzhar-marg-c-road-a-2025-10-29",
     "roadName": "P.M.Shukla ‘Nirzhar’ Marg(C Road)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 270,
     "widthM": 15.2,
     "status": "Completed",
     "startDate": "2025-10-29",
     "endDate": "2026-05-30",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446f56a81d603548baed55"
+    ]
   },
   {
     "id": "p-p-patil-marg-a-2024-12-05",
     "roadName": "P P Patil Marg",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 62.8,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2024-12-05",
     "endDate": "2025-03-31",
     "imagePath": "LocationCompletedRoads/Picture9_completed_1752720723718.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446f56a81d603548baed62"
+    ]
   },
   {
     "id": "p-soman-marg-vikhroli-station-road-vikhroli-west-s-x",
@@ -28570,20 +28706,22 @@
   {
     "id": "pandey-road-a-2024-11-13",
     "roadName": "Pandey Road",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 90,
     "widthM": 8.3,
     "status": "Completed",
     "startDate": "2024-11-13",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/Picture5_completed_1752720551568.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446f56a81d603548baed5d"
+    ]
   },
   {
     "id": "pandit-gunidas-marg-g-n-2025-01-28",
@@ -28657,7 +28795,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2027-05-30"
       },
-      "pqcPercentProgress": 6.62,
+      "pqcPercentProgress": 7.56,
       "pqcCompletedOn": null
     }
   },
@@ -28669,15 +28807,17 @@
     "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
     "ward": "R/S",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 520,
     "widthM": 9.15,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-698095b2d0b0cf13787c4308"
+    ]
   },
   {
     "id": "panduran-naik-marg-g-n-2024-12-22",
@@ -29150,15 +29290,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 150,
     "widthM": 8.5,
     "status": "Completed",
     "startDate": "2026-02-15",
     "endDate": "2026-05-23",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69609f0a45db553e48d626a9"
+    ]
   },
   {
     "id": "park-view-lane-ghatkopar-east-n-x",
@@ -29302,22 +29444,20 @@
   {
     "id": "parsi-colony-road-no-4-f-n-2025-11-01",
     "roadName": "Parsi Colony Road no 4",
-    "workCode": "C-320",
+    "workCode": null,
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "F/N",
     "zone": "City",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 239,
     "widthM": 11,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-6744756da81d603548bafa73-1f7ffqm"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "parsi-colony-road-no-6-f-n-2024-11-14",
@@ -29378,20 +29518,22 @@
   {
     "id": "patan-jain-mandal-marg-f-road-a-2025-10-29",
     "roadName": "Patan Jain Mandal Marg (F Road)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 205,
     "widthM": 16.1,
     "status": "Completed",
     "startDate": "2025-10-29",
     "endDate": "2026-05-30",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674473fca81d603548baf669"
+    ]
   },
   {
     "id": "patel-nahar-road-kapol-school-r-s-2025-10-01",
@@ -29504,7 +29646,7 @@
     "imagePath": "LocationCompletedRoads/1000457401_completed_1767603753742.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740882f3e48051fa810f824-1iaxruf"
+      "road-6740882f3e48051fa810f824"
     ]
   },
   {
@@ -30137,15 +30279,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 200,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2026-02-20",
     "endDate": "2026-05-09",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-696093a245db553e48d604ac"
+    ]
   },
   {
     "id": "prabodhankar-thakarey-road-side-strip-p-s-2026-02-16",
@@ -30616,20 +30760,22 @@
   {
     "id": "prof-shaikh-hasan-marg-1-1st-flank-road-b-2026-01-01",
     "roadName": "Prof.Shaikh Hasan Marg-1 (1st Flank Road)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 122,
     "widthM": 8.75,
     "status": "Completed",
     "startDate": "2026-01-01",
     "endDate": "2026-02-12",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744702ca81d603548baef51"
+    ]
   },
   {
     "id": "prof-shaikh-hasan-marg-2-2nd-flank-road-b-2025-02-10",
@@ -30648,7 +30794,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 1.33.35 PM_completed_1753172028541.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744702ca81d603548baef52-1iypt3q"
+      "road-6744702ca81d603548baef52"
     ]
   },
   {
@@ -30708,7 +30854,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.27.49 PM_completed_1753171034015.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1df-13v98hm"
+      "road-67406dbc3e48051fa810d1df"
     ]
   },
   {
@@ -31152,7 +31298,7 @@
     "imagePath": "LocationCompletedRoads/Rafi Nagar road_completed_1753796443609.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740882f3e48051fa810f81e-3y43tt"
+      "road-6740882f3e48051fa810f81e"
     ],
     "timeline": {
       "excavation": {
@@ -31346,7 +31492,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.27.38 PM_completed_1753171205981.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1de-6p1ukj"
+      "road-67406dbc3e48051fa810d1de"
     ]
   },
   {
@@ -31513,15 +31659,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 280,
     "widthM": 12.2,
     "status": "Completed",
     "startDate": "2023-04-03",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 3.05.45 PM_completed_1753789703362.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da18aa9071cf82aa084"
+    ]
   },
   {
     "id": "rajiv-gandhi-maidan-road-goregaon-w-p-s-2023-12-01",
@@ -31602,22 +31750,20 @@
   {
     "id": "rajwadkar-stt-a-x",
     "roadName": "Rajwadkar Stt.",
-    "workCode": "C-320",
+    "workCode": null,
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 220,
     "widthM": 8.6,
     "status": "Deleted",
     "startDate": null,
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-67446f56a81d603548baed64-1ipr9yo"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "rajyogi-jaymalsingh-marg-f-n-2024-12-10",
@@ -32008,7 +32154,7 @@
     "imagePath": "LocationCompletedRoads/Picture24_completed_1753081996083.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446f56a81d603548baed5f-19x75o9"
+      "road-67446f56a81d603548baed5f"
     ]
   },
   {
@@ -32412,7 +32558,7 @@
     "imagePath": "LocationCompletedRoads/Revedandkar Road 1_completed_1751354154018.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674077503e48051fa810dc91-1nthxsf"
+      "road-674077503e48051fa810dc91"
     ]
   },
   {
@@ -32668,7 +32814,7 @@
     "imagePath": "LocationCompletedRoads/a and b block_completed_1753779798912.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674088ca3e48051fa810f929-bm75t5"
+      "road-674088ca3e48051fa810f929"
     ]
   },
   {
@@ -32971,15 +33117,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 100,
     "widthM": 7,
     "status": "Completed",
     "startDate": "2025-12-03",
     "endDate": "2026-01-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69608f2445db553e48d60478"
+    ]
   },
   {
     "id": "road-from-church-road-to-sunni-masjid-valmiki-apt-k-e-2024-11-01",
@@ -34256,20 +34404,22 @@
   {
     "id": "road-leading-to-rupal-industries-n-2024-12-09",
     "roadName": "Road leading to Rupal Industries",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "N",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 100,
     "widthM": 9,
     "status": "Completed",
     "startDate": "2024-12-09",
     "endDate": "2026-03-20",
     "imagePath": "LocationCompletedRoads/Rupal_completed_1751454943559.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674089633e48051fa810fa2d"
+    ]
   },
   {
     "id": "road-near-borbadevi-m-e-2025-10-01",
@@ -35001,7 +35151,7 @@
     "imagePath": "LocationCompletedRoads/7f05328e-087a-4366-b67c-907f72155a9e_completed_1756118657892.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67447885a81d603548bafd80-1m89gpz"
+      "road-67447885a81d603548bafd80"
     ]
   },
   {
@@ -35193,22 +35343,20 @@
   {
     "id": "road-no-31-a-f-n-2025-10-15",
     "roadName": "Road no 31 A",
-    "workCode": "C-320",
+    "workCode": null,
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "F/N",
     "zone": "City",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 320,
     "widthM": 10.5,
     "status": "Completed",
     "startDate": "2025-10-15",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-67447609a81d603548bafb6e-1q0ymch"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "road-no-31-sion-east-f-n-x",
@@ -35468,20 +35616,22 @@
   {
     "id": "road-parreral-to-govandi-bridge-m-e-2024-01-10",
     "roadName": "Road Parreral to Govandi Bridge",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "M/E",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 230,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2024-01-10",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/road parallel to govandi bridge_completed_1753779854913.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674088c93e48051fa810f920"
+    ]
   },
   {
     "id": "road-rd-leading-to-rly-track-from-kirol-fish-market-n-2024-11-12",
@@ -35611,15 +35761,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 250,
     "widthM": 9,
     "status": "Completed",
     "startDate": "2025-12-03",
     "endDate": "2026-05-17",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6960a0a945db553e48d679e0"
+    ]
   },
   {
     "id": "roads-from-building-no-12-f-n-2024-11-07",
@@ -35664,22 +35816,20 @@
   {
     "id": "roof-top-road-k-e-x",
     "roadName": "Roof Top Road",
-    "workCode": "W-445",
+    "workCode": null,
     "contractor": "M/s AIC Infrastructures Pvt Ltd",
     "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
     "ward": "K/E",
     "zone": "WS",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 52,
     "widthM": 9,
     "status": "Deleted",
     "startDate": null,
     "endDate": "2027-03-05",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-674075583e48051fa810d914"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "ropa-lane-c-2024-11-23",
@@ -37532,7 +37682,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.20.12 PM_completed_1753167842154.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744702ca81d603548baef53-1tm42by"
+      "road-6744702ca81d603548baef53"
     ]
   },
   {
@@ -37782,20 +37932,22 @@
   {
     "id": "s-n-patil-lane-k-w-2025-04-01",
     "roadName": "S.N. Patil Lane",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 380,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2025-04-01",
     "endDate": "2026-03-31",
     "imagePath": "LocationCompletedRoads/S N PATIL_completed_1774334382129.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-699410584ea70133847cc86f"
+    ]
   },
   {
     "id": "s-p-murai-cross-road-f-s-2024-11-16",
@@ -38309,15 +38461,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 400,
     "widthM": 6.2,
     "status": "Not Started",
     "startDate": null,
     "endDate": "2026-05-14",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-696095a145db553e48d604ed"
+    ]
   },
   {
     "id": "sai-mandir-to-ambedakar-chowk-p-n-2023-11-20",
@@ -38778,20 +38932,22 @@
   {
     "id": "samarth-ramdas-marg-side-strips-k-w-2025-04-27",
     "roadName": "Samarth Ramdas Marg Side Strips",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 850,
     "widthM": 7.2,
     "status": "Completed",
     "startDate": "2025-04-27",
     "endDate": "2026-03-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2026-03-27 at 2.31.37 PM_completed_1774602285443.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69940f9c4ea70133847cc83b"
+    ]
   },
   {
     "id": "samata-nagar-road-kandivali-e-r-s-2023-10-26",
@@ -39198,7 +39354,7 @@
     "imagePath": "LocationCompletedRoads/Sant Dyaneshwar road_completed_1773987832373.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740823e3e48051fa810ef44-1u8d8m6"
+      "road-6740823e3e48051fa810ef44"
     ]
   },
   {
@@ -39288,15 +39444,17 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "M/E",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 705,
     "widthM": 10,
     "status": "Completed",
     "startDate": "2024-01-24",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 5.40.12 PM_completed_1753791696465.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df311c8aa9071cf82aa571"
+    ]
   },
   {
     "id": "sant-mary-s-road-h-e-2023-04-24",
@@ -39395,7 +39553,8 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-02 at 4.24.26 PM (1)_completed_1751454295542.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674089633e48051fa810fa30-1071fjo"
+      "road-674089633e48051fa810fa30-t0y4j1",
+      "road-674089633e48051fa810fa30-t405to"
     ],
     "timeline": {
       "excavation": {
@@ -39473,20 +39632,22 @@
   {
     "id": "sant-tukaram-road-y-m-road-to-devji-ratansing-marg-b-2025-11-01",
     "roadName": "Sant Tukaram Road (Y M Road to Devji Ratansing Marg)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 120,
     "widthM": 9.8,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-02-28",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744702ca81d603548baef58"
+    ]
   },
   {
     "id": "santaji-dhanaji-road-malad-east-p-n-2024-05-01",
@@ -39645,7 +39806,7 @@
     "imagePath": "LocationCompletedRoads/sarojini rd no 2_completed_1780480923539.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-674077503e48051fa810dc80-1dbw57n"
+      "road-674077503e48051fa810dc80"
     ]
   },
   {
@@ -39823,26 +39984,29 @@
     "imagePath": "LocationCompletedRoads/savitri bai phule_completed_1753856549620.jpg",
     "hasGeometry": true,
     "geometryIds": [
+      "road-674088c93e48051fa810f921-1mw3z6x",
       "road-674088c93e48051fa810f921-d6dvpq"
     ]
   },
   {
     "id": "savtamali-to-n-g-park-dahisar-e-thakkar-avenue-bldg-to-n-g-park-bldg-no-03-r-n-x",
     "roadName": "Savtamali to N G Park Dahisar (E) - Thakkar Avenue bldg. To N.G. Park Bldg. No.03",
-    "workCode": null,
+    "workCode": "W-447",
     "contractor": "M/s BSCPL Infrastructure Ltd",
     "contractorRaw": "M/s. BSCPL Infrastructure Ltd.",
     "ward": "R/N",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 443,
     "widthM": 13.8,
     "status": "Not Started",
     "startDate": null,
     "endDate": "2026-05-30",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6a352ef3d3458240d8135b23"
+    ]
   },
   {
     "id": "sayyed-mukri-street-b-2026-01-01",
@@ -39861,7 +40025,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67447481a81d603548baf765-13boluf"
+      "road-67447481a81d603548baf765"
     ]
   },
   {
@@ -40103,7 +40267,7 @@
     "roadType": "Mega CC Road",
     "lengthM": 250,
     "widthM": 13.4,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
@@ -40220,7 +40384,7 @@
         "plannedStart": "2025-03-17",
         "plannedEnd": "2027-04-27"
       },
-      "pqcPercentProgress": 30.22,
+      "pqcPercentProgress": 43.31,
       "pqcCompletedOn": null
     }
   },
@@ -40583,15 +40747,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 378,
     "widthM": 12.2,
     "status": "Completed",
     "startDate": "2023-12-15",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 3.52.06 PM_completed_1753180519947.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da58aa9071cf82aa0bd"
+    ]
   },
   {
     "id": "shastri-nagar-road-no-2-goregaon-w-p-s-2023-04-07",
@@ -40967,15 +41133,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 360,
     "widthM": 8,
     "status": "Completed",
     "startDate": "2025-12-03",
     "endDate": "2026-05-10",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6960a06545db553e48d626dd"
+    ]
   },
   {
     "id": "shivaji-nagar-rd-no-1-m-e-x",
@@ -41135,15 +41303,17 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "M/E",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 670,
     "widthM": 7,
     "status": "Completed",
     "startDate": "2023-12-10",
     "endDate": "2025-12-19",
     "imagePath": "LocationCompletedRoads/rd no 4_completed_1753862148453.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df311d8aa9071cf82aa578"
+    ]
   },
   {
     "id": "shivaji-nagar-road-no-6-no-swd-work-in-scope-m-e-2024-02-02",
@@ -41296,7 +41466,7 @@
     "imagePath": "LocationCompletedRoads/Mukund ngr_completed_1753269000283.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-65df311c8aa9071cf82aa572-13shg23"
+      "road-65df311c8aa9071cf82aa572"
     ]
   },
   {
@@ -43274,7 +43444,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 12.27.24 PM_completed_1753171380932.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1e1-1omnxlu"
+      "road-67406dbc3e48051fa810d1e1"
     ]
   },
   {
@@ -44047,15 +44217,33 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "M/E",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 965,
     "widthM": 18.3,
     "status": "In Progress",
     "startDate": "2024-10-01",
     "endDate": "2026-12-31",
     "imagePath": "LocationCompletedRoads/In Progress Image_completed_1753704296424.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df311d8aa9071cf82aa576"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-12-15",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-01",
+        "plannedEnd": "2025-05-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 62.69,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "st-xaviers-road-k-w-2024-10-01",
@@ -44226,20 +44414,22 @@
   {
     "id": "subhash-mhatre-parallel-road-p-s-2026-02-16",
     "roadName": "Subhash Mhatre Parallel Road",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "P/S",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 145,
     "widthM": 9.2,
     "status": "Completed",
     "startDate": "2026-02-16",
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6992eec59253ae2e3890ff31"
+    ]
   },
   {
     "id": "subhash-nagar-13-40-m-d-p-road-jogeshwari-k-e-2023-10-04",
@@ -44376,20 +44566,22 @@
   {
     "id": "subhash-udyog-road-l-2025-10-01",
     "roadName": "Subhash udyog road",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "L",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 160,
     "widthM": 6.2,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67408a7e3e48051fa810fd6c"
+    ]
   },
   {
     "id": "succex-cross-lane-e-2024-11-08",
@@ -44439,15 +44631,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 278,
     "widthM": 10.6,
     "status": "Completed",
     "startDate": "2023-12-20",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 4.20.08 PM_completed_1753182120430.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da58aa9071cf82aa0b8"
+    ]
   },
   {
     "id": "suhasini-pawskar-road-from-crystal-building-to-narayan-tea-centre-road-dahisar-e-r-n-2023-11-23",
@@ -44582,8 +44776,7 @@
     "imagePath": "LocationCompletedRoads/Sunder Lane 1_completed_1751534339574.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740797b3e48051fa810e1cb-1tyc56s",
-      "road-6740797b3e48051fa810e1cb-avpioj"
+      "road-6740797b3e48051fa810e1cb"
     ]
   },
   {
@@ -44709,20 +44902,22 @@
   {
     "id": "surat-street-b-2024-11-04",
     "roadName": "Surat street",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 300,
     "widthM": 12,
     "status": "Completed",
     "startDate": "2024-11-04",
     "endDate": "2025-03-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 1.48.26 PM_completed_1753694194886.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67456a2ea81d603548baffea"
+    ]
   },
   {
     "id": "surya-nagar-road-vikroli-west-s-2024-12-14",
@@ -46139,15 +46334,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 120,
     "widthM": 9.15,
     "status": "Completed",
     "startDate": "2023-12-10",
     "endDate": "2025-05-01",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-24 at 11.24.35 AM_completed_1753337773980.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da58aa9071cf82aa0be"
+    ]
   },
   {
     "id": "tribhuvan-road-d-x",
@@ -46349,20 +46546,22 @@
   {
     "id": "tullak-marg-a-2024-11-08",
     "roadName": "Tullak Marg",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 100,
     "widthM": 9.2,
     "status": "Completed",
     "startDate": "2024-11-08",
     "endDate": "2025-04-30",
     "imagePath": "LocationCompletedRoads/IMG-20250722-WA0081_completed_1753187210935.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744739ca81d603548baf55c"
+    ]
   },
   {
     "id": "turel-pakhadi-road-malad-w-p-n-2024-10-14",
@@ -47064,20 +47263,22 @@
   {
     "id": "v-v-rao-marg-cross-lane-a-2024-11-20",
     "roadName": "V.V. Rao Marg Cross Lane",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 47,
     "widthM": 8.2,
     "status": "Completed",
     "startDate": "2024-11-20",
     "endDate": "2025-02-28",
     "imagePath": "LocationCompletedRoads/Picture21_completed_1753081902535.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674473fca81d603548baf65f"
+    ]
   },
   {
     "id": "vachha-gandhi-road-d-2025-10-03",
@@ -47223,15 +47424,17 @@
     "contractorRaw": "M/s NCC Ltd. W-421",
     "ward": "H/E",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 275,
     "widthM": 7.5,
     "status": "Completed",
     "startDate": "2025-12-03",
     "endDate": "2026-01-22",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6960a11845db553e48d679ed"
+    ]
   },
   {
     "id": "vakola-pipeline-road-h-e-2024-10-01",
@@ -47413,15 +47616,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 500,
     "widthM": 27.45,
     "status": "Completed",
     "startDate": "2023-11-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 3.05.45 PM_completed_1753789662809.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65ec5b7cc9892f2d7c2c5a25"
+    ]
   },
   {
     "id": "veermata-jijabai-technical-institute-road-f-n-x",
@@ -47670,20 +47875,22 @@
   {
     "id": "vidyanidhi-cross-road-swami-mitra-chs-to-juhu-jivan-k-w-2025-11-10",
     "roadName": "Vidyanidhi Cross Road-Swami Mitra CHS to Juhu Jivan",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 63,
     "widthM": 9.8,
     "status": "Completed",
     "startDate": "2025-11-10",
     "endDate": "2026-04-20",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2026-02-19 at 3.35.01 PM_completed_1771574812732.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674077503e48051fa810dc8b"
+    ]
   },
   {
     "id": "vidyapith-road-t-2025-11-13",
@@ -47896,20 +48103,22 @@
   {
     "id": "vishnu-nagar-road-m-w-2024-11-12",
     "roadName": "Vishnu Nagar road",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "M/W",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 100,
     "widthM": 7,
     "status": "Completed",
     "startDate": "2024-11-12",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 17.03.55_completed_1753788966561.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674088c93e48051fa810f91c"
+    ]
   },
   {
     "id": "vishnu-shivam-x-road-r-s-2025-12-02",
@@ -48466,20 +48675,22 @@
   {
     "id": "women-s-graduates-marg-roadside-strip-footpath-a-2025-11-01",
     "roadName": "Women’s Graduates Marg (roadside strip & footpath)",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 200,
     "widthM": 3.2,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-697c55969c659b0d747606e1"
+    ]
   },
   {
     "id": "y-r-tawade-internal-road-r-n-2024-10-01",

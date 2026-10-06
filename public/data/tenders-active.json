@@ -1,21 +1,7 @@
 {
-  "scrapedAt": "2026-10-05T03:33:29.679Z",
+  "scrapedAt": "2026-10-06T03:33:27.259Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
-    {
-      "refNo": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "tenderId": "2026_MCGM_1330743_1",
-      "title": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "workDescription": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "category": "Civil Works - Roads / Precinct Development Phase-2",
-      "estValueRupees": 92303835,
-      "emdRupees": 923040,
-      "ePublishedDate": "25-Aug-2026 11:00 AM",
-      "closingDate": "07-Oct-2026 04:00 PM",
-      "openingDate": "08-Oct-2026 04:15 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
-      "wardHint": "A"
-    },
     {
       "refNo": "E-330 MGC/F/1272 Dt.17.07.2026",
       "tenderId": "2026_MCGM_1337757_1",
@@ -26,9 +12,23 @@
       "emdRupees": 648500,
       "ePublishedDate": "24-Sep-2026 11:00 AM",
       "closingDate": "14-Oct-2026 04:00 PM",
-      "openingDate": "15-Oct-2026 04:10 PM",
+      "openingDate": "15-Oct-2026 09:03 AM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
       "wardHint": "S"
+    },
+    {
+      "refNo": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
+      "tenderId": "2026_MCGM_1330743_1",
+      "title": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
+      "workDescription": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
+      "category": "Civil Works - Roads / Precinct Development Phase-2",
+      "estValueRupees": 92303835,
+      "emdRupees": 923040,
+      "ePublishedDate": "25-Aug-2026 11:00 AM",
+      "closingDate": "15-Oct-2026 04:00 PM",
+      "openingDate": "16-Oct-2026 04:15 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+      "wardHint": "A"
     },
     {
       "refNo": "Reinstment of Trenchs taken by various external and internal Utilities in BMC period of 2 years Z-I",

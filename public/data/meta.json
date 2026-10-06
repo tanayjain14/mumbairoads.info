@@ -1,26 +1,26 @@
 {
-  "scrapedAt": "2026-10-05T03:33:26.518Z",
+  "scrapedAt": "2026-10-06T03:33:23.773Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
   },
   "counts": {
     "projects": 2247,
-    "features": 1949,
-    "matchedFeatures": 1947,
-    "unmatchedFeatures": 2,
-    "projectsWithGeometry": 1917,
-    "deletedProjects": 63
+    "features": 2029,
+    "matchedFeatures": 2028,
+    "unmatchedFeatures": 1,
+    "projectsWithGeometry": 1999,
+    "deletedProjects": 64
   },
   "validation": {
-    "joinMatchRate": 0.9989738327347357,
+    "joinMatchRate": 0.9995071463775259,
     "ambiguousJoins": 0,
     "notes": [
-      "Join tiers: tier1=1747, tier2=200, ambiguous=0, unmatched=2.",
-      "Dropped 456 of 2405 BMC road features that repeat identical geometry for the same project.",
+      "Join tiers: tier1=1830, tier2=198, ambiguous=0, unmatched=1.",
+      "Dropped 406 of 2435 BMC road features that repeat identical geometry for the same project.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
-      "Output byte sizes: roads.geojson=544376, projects.json=1447823."
+      "Output byte sizes: roads.geojson=572613, projects.json=1453087."
     ]
   },
-  "roadLayerLastEditedAt": "2026-06-10T17:04:19.449Z"
+  "roadLayerLastEditedAt": "2026-10-01T14:36:26.274Z"
 }

@@ -12428,7 +12428,7 @@
         "plannedStart": "2025-02-24",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 46.17,
+      "pqcPercentProgress": 98.54,
       "pqcCompletedOn": null
     }
   },
@@ -40264,17 +40264,15 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "N",
     "zone": "ES",
-    "roadType": "Mega CC Road",
+    "roadType": null,
     "lengthM": 250,
     "widthM": 13.4,
     "status": "Deleted",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-65ec622dc9892f2d7c2c60f2"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "shaikh-memon-street-c-2024-11-19",
@@ -43779,6 +43777,24 @@
     "status": "In Progress",
     "startDate": "0206-03-28",
     "endDate": "2026-12-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
+    "id": "ss-of-st-sabastian-road-h-w-x",
+    "roadName": "SS of St Sabastian Road",
+    "workCode": "W-421",
+    "contractor": "M/s NCC Ltd",
+    "contractorRaw": "M/s NCC Ltd. W-421",
+    "ward": "H/W",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 270,
+    "widthM": 3,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": false,
     "geometryIds": []

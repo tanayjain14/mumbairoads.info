@@ -31846,7 +31846,7 @@
     ]
   },
   {
-    "id": "ram-maruti-cross-road-g-n-x",
+    "id": "ram-maruti-cross-road-g-n-2025-10-08",
     "roadName": "Ram Maruti Cross Road",
     "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
@@ -31856,14 +31856,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 90,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-08",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447609a81d603548bafb75"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-08",
+        "plannedEnd": "2026-03-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-22",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-16",
+        "plannedEnd": "2026-03-21"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ram-tekdi-marg-f-s-2025-11-01",

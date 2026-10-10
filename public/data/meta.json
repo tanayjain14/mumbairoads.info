@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-10-09T03:33:29.347Z",
+  "scrapedAt": "2026-10-10T03:33:15.303Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
@@ -10,7 +10,7 @@
     "matchedFeatures": 2027,
     "unmatchedFeatures": 1,
     "projectsWithGeometry": 1998,
-    "deletedProjects": 64
+    "deletedProjects": 72
   },
   "validation": {
     "joinMatchRate": 0.9995069033530573,
@@ -19,7 +19,7 @@
       "Join tiers: tier1=1831, tier2=196, ambiguous=0, unmatched=1.",
       "Dropped 406 of 2434 BMC road features that repeat identical geometry for the same project.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
-      "Output byte sizes: roads.geojson=572380, projects.json=1453890."
+      "Output byte sizes: roads.geojson=572380, projects.json=1451053."
     ]
   },
   "roadLayerLastEditedAt": "2026-10-05T10:49:55.538Z"

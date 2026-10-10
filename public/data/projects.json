@@ -2844,30 +2844,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 449,
     "widthM": 10.1,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-11-05",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf976"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-12-16",
-        "plannedEnd": "2026-05-15"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-26",
-        "plannedEnd": "2026-05-15"
-      },
-      "concreting": {
-        "plannedStart": "2026-01-20",
-        "plannedEnd": "2026-05-25"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "abhuday-nagar-road-no-4-f-s-2026-02-01",
@@ -4225,7 +4209,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 595,
     "widthM": 21.1,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-05-30",
     "imagePath": null,
@@ -4473,7 +4457,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 750,
     "widthM": 19,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-05-10",
     "imagePath": null,
@@ -13193,30 +13177,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 207,
     "widthM": 12.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-11-10",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446e37a81d603548baeb58-1f6t1oz"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-13",
-        "plannedEnd": "2026-01-06"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-05",
-        "plannedEnd": "2025-12-18"
-      },
-      "concreting": {
-        "plannedStart": "2025-11-01",
-        "plannedEnd": "2026-01-24"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "golden-krida-mandal-r-c-x",
@@ -19717,7 +19685,7 @@
     }
   },
   {
-    "id": "kuber-gally-f-s-x",
+    "id": "kuber-gally-f-s-2026-02-01",
     "roadName": "Kuber Gally",
     "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
@@ -19727,14 +19695,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 65,
     "widthM": 6.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-02-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6744756da81d603548bafa6f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-11",
+        "plannedEnd": "2026-02-10"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-06",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-21",
+        "plannedEnd": "2026-03-20"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kulupwadi-road-from-we-highway-to-joshi-nivas-hanuman-mandir-r-c-x",
@@ -19847,7 +19831,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 800,
     "widthM": 17,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
@@ -19995,7 +19979,7 @@
     ]
   },
   {
-    "id": "lady-laxmibai-jagmohandas-marg-nepean-sea-road-d-2024-10-01",
+    "id": "lady-laxmibai-jagmohandas-marg-nepean-sea-road-d-x",
     "roadName": "Lady Laxmibai Jagmohandas Marg (Nepean sea Road)",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -20005,30 +19989,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 1950,
     "widthM": 23,
-    "status": "In Progress",
-    "startDate": "2024-10-01",
+    "status": "Deleted",
+    "startDate": null,
     "endDate": "2027-05-10",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-01 at 3.21.23 PM_completed_1751363730728.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e523e48051fa810d3e0-1270sbl"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-30",
-        "plannedEnd": "2027-05-14"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-15",
-        "plannedEnd": "2027-05-01"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-15",
-        "plannedEnd": "2027-05-28"
-      },
-      "pqcPercentProgress": 5,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "lady-pochkhanwala-path-d-2024-10-01",
@@ -21958,30 +21926,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 630,
     "widthM": 9,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-11-18",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/MP 3_completed_1751543272163.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-67406ee43e48051fa810d4e4"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-12-01",
-        "plannedEnd": "2026-05-05"
-      },
-      "ducting": {
-        "plannedStart": "2024-11-20",
-        "plannedEnd": "2026-04-10"
-      },
-      "concreting": {
-        "plannedStart": "2024-12-12",
-        "plannedEnd": "2026-05-17"
-      },
-      "pqcPercentProgress": 94.6,
-      "pqcCompletedOn": "2026-03-31"
-    }
+    ]
   },
   {
     "id": "mahatma-society-road-h-e-2026-02-20",
@@ -22190,7 +22142,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 520,
     "widthM": 29,
-    "status": "On Hold",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2026-05-31",
     "imagePath": null,
@@ -25069,30 +25021,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 360,
     "widthM": 10.8,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-12-01",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/3_completed_1752474741768.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-674472aca81d603548baf257-c8tkul"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-12-21",
-        "plannedEnd": "2025-04-15"
-      },
-      "ducting": {
-        "plannedStart": "2024-12-11",
-        "plannedEnd": "2025-05-25"
-      },
-      "concreting": {
-        "plannedStart": "2025-01-16",
-        "plannedEnd": "2025-04-30"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": "2025-12-31"
-    }
+    ]
   },
   {
     "id": "n-p-thakkar-road-k-e-x",
@@ -28764,7 +28700,7 @@
     ]
   },
   {
-    "id": "pandita-ramabai-marg-d-2025-10-01",
+    "id": "pandita-ramabai-marg-d-x",
     "roadName": "Pandita Ramabai Marg",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -28774,30 +28710,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 680,
     "widthM": 22,
-    "status": "In Progress",
-    "startDate": "2025-10-01",
+    "status": "Deleted",
+    "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e9"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-01",
-        "plannedEnd": "2027-05-10"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-01",
-        "plannedEnd": "2027-05-20"
-      },
-      "concreting": {
-        "plannedStart": "2025-11-01",
-        "plannedEnd": "2027-05-30"
-      },
-      "pqcPercentProgress": 7.56,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "panditlal-tiwari-road-r-s-2025-10-01",
@@ -30400,30 +30320,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 190,
     "widthM": 13,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-11-15",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446e37a81d603548baeb5b"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-13",
-        "plannedEnd": "2026-01-24"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-07",
-        "plannedEnd": "2026-01-12"
-      },
-      "concreting": {
-        "plannedStart": "2025-11-18",
-        "plannedEnd": "2026-02-18"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "pranay-nagar-road-borivali-west-r-c-2023-12-08",
@@ -30738,7 +30642,7 @@
     ]
   },
   {
-    "id": "principal-vamanrao-mahadik-road-f-s-x",
+    "id": "principal-vamanrao-mahadik-road-f-s-2025-11-15",
     "roadName": "Principal Vamanrao Mahadik Road",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -30748,14 +30652,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 150,
     "widthM": 20,
-    "status": "On Hold",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-15",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446e37a81d603548baeb5a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-13",
+        "plannedEnd": "2026-01-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-07",
+        "plannedEnd": "2026-01-18"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-07",
+        "plannedEnd": "2026-02-18"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "prof-shaikh-hasan-marg-1-1st-flank-road-b-2026-01-01",
@@ -38132,7 +38052,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 1220,
     "widthM": 25,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
@@ -40151,30 +40071,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 510,
     "widthM": 13,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-11-18",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/ss4_completed_1752213712110.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-67406ee43e48051fa810d4ea"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-12-01",
-        "plannedEnd": "2025-05-05"
-      },
-      "ducting": {
-        "plannedStart": "2024-11-20",
-        "plannedEnd": "2025-04-10"
-      },
-      "concreting": {
-        "plannedStart": "2024-12-12",
-        "plannedEnd": "2025-05-17"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": "2025-05-31"
-    }
+    ]
   },
   {
     "id": "sg-barve-marg-side-strips-drain-from-kurla-west-station-to-sclr-l-2025-10-01",
@@ -44362,30 +44266,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 250,
     "widthM": 12,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-08",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6744735ba81d603548baf462"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-08",
-        "plannedEnd": "2026-03-07"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-22",
-        "plannedEnd": "2026-02-28"
-      },
-      "concreting": {
-        "plannedStart": "2025-11-16",
-        "plannedEnd": "2026-03-21"
-      },
-      "pqcPercentProgress": 68,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "subhash-cross-road-k-e-2025-10-01",
@@ -46983,7 +46871,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 800,
     "widthM": 14.1,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2026-05-31",
     "imagePath": null,

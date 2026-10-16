@@ -1,21 +1,7 @@
 {
-  "scrapedAt": "2026-10-15T03:33:28.034Z",
+  "scrapedAt": "2026-10-16T03:33:28.590Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
-    {
-      "refNo": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "tenderId": "2026_MCGM_1330743_1",
-      "title": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "workDescription": "C-329 -Kala Ghoda Precinct Development Phase-2 A in A ward in City Division",
-      "category": "Civil Works - Roads / Precinct Development Phase-2",
-      "estValueRupees": 92303835,
-      "emdRupees": 923040,
-      "ePublishedDate": "25-Aug-2026 11:00 AM",
-      "closingDate": "15-Oct-2026 04:00 PM",
-      "openingDate": "16-Oct-2026 04:15 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
-      "wardHint": "A"
-    },
     {
       "refNo": "Reinstment of Trenchs taken by various external and internal Utilities in BMC period of 2 years Z-I",
       "tenderId": "2026_MCGM_1341161_1",
@@ -25,8 +11,8 @@
       "estValueRupees": 428600000,
       "emdRupees": 4286000,
       "ePublishedDate": "30-Sep-2026 12:00 PM",
-      "closingDate": "15-Oct-2026 04:00 PM",
-      "openingDate": "16-Oct-2026 04:10 PM",
+      "closingDate": "26-Oct-2026 04:00 PM",
+      "openingDate": "27-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
     },
@@ -39,8 +25,8 @@
       "estValueRupees": 428600000,
       "emdRupees": 4286000,
       "ePublishedDate": "30-Sep-2026 12:00 PM",
-      "closingDate": "15-Oct-2026 04:00 PM",
-      "openingDate": "16-Oct-2026 04:10 PM",
+      "closingDate": "26-Oct-2026 04:00 PM",
+      "openingDate": "27-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
     },
@@ -53,8 +39,8 @@
       "estValueRupees": 428600000,
       "emdRupees": 4286000,
       "ePublishedDate": "30-Sep-2026 12:00 PM",
-      "closingDate": "15-Oct-2026 04:00 PM",
-      "openingDate": "16-Oct-2026 04:10 PM",
+      "closingDate": "26-Oct-2026 04:00 PM",
+      "openingDate": "27-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
     },
@@ -67,8 +53,8 @@
       "estValueRupees": 428600000,
       "emdRupees": 4286000,
       "ePublishedDate": "30-Sep-2026 12:00 PM",
-      "closingDate": "15-Oct-2026 04:00 PM",
-      "openingDate": "16-Oct-2026 04:10 PM",
+      "closingDate": "26-Oct-2026 04:00 PM",
+      "openingDate": "27-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
     },
@@ -81,8 +67,8 @@
       "estValueRupees": 428600000,
       "emdRupees": 4286000,
       "ePublishedDate": "30-Sep-2026 12:00 PM",
-      "closingDate": "15-Oct-2026 04:00 PM",
-      "openingDate": "16-Oct-2026 04:10 PM",
+      "closingDate": "26-Oct-2026 04:00 PM",
+      "openingDate": "27-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
     },
@@ -95,8 +81,8 @@
       "estValueRupees": 428500000,
       "emdRupees": 4285000,
       "ePublishedDate": "30-Sep-2026 12:00 PM",
-      "closingDate": "15-Oct-2026 04:00 PM",
-      "openingDate": "16-Oct-2026 04:10 PM",
+      "closingDate": "26-Oct-2026 04:00 PM",
+      "openingDate": "27-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
     },
@@ -109,8 +95,8 @@
       "estValueRupees": 428500000,
       "emdRupees": 4285000,
       "ePublishedDate": "30-Sep-2026 12:00 PM",
-      "closingDate": "15-Oct-2026 04:00 PM",
-      "openingDate": "16-Oct-2026 04:10 PM",
+      "closingDate": "26-Oct-2026 04:00 PM",
+      "openingDate": "27-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
     }

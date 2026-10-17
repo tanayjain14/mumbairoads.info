@@ -5369,22 +5369,20 @@
   {
     "id": "barjorji-bharucha-marg-a-x",
     "roadName": "Barjorji Bharucha Marg",
-    "workCode": "C-322",
+    "workCode": null,
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
     "ward": "A",
     "zone": "City",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 110,
     "widthM": 8.63,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-67446afaa81d603548bae84a-8vd1z0"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "baroda-street-b-2025-10-20",
@@ -12822,22 +12820,24 @@
     ]
   },
   {
-    "id": "ghodapdeo-road-no-4-e-x",
+    "id": "ghodapdeo-road-no-4-e-2025-12-01",
     "roadName": "Ghodapdeo Road No. 4",
-    "workCode": null,
+    "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
     "ward": "E",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 275,
     "widthM": 12,
-    "status": "Deleted",
-    "startDate": null,
+    "status": "Completed",
+    "startDate": "2025-12-01",
     "endDate": "2027-03-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446e37a81d603548baeb55-10hmnnv"
+    ]
   },
   {
     "id": "gilder-cross-lane-d-2025-10-15",
@@ -25495,22 +25495,24 @@
     ]
   },
   {
-    "id": "namdev-umaji-bhalinge-road-e-x",
+    "id": "namdev-umaji-bhalinge-road-e-2024-11-16",
     "roadName": "Namdev Umaji Bhalinge Road",
-    "workCode": null,
+    "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
     "ward": "E",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 225,
     "widthM": 8.8,
-    "status": "Deleted",
-    "startDate": null,
+    "status": "Completed",
+    "startDate": "2024-11-16",
     "endDate": "2026-12-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 16.16.55_7034f617_completed_1753945231876.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67406e523e48051fa810d3ec"
+    ]
   },
   {
     "id": "nanabhai-moose-marg-a-2025-11-01",

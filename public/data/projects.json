@@ -15637,30 +15637,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 4200,
     "widthM": 27.45,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2023-10-20",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/J P road2_completed_1751365150720.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2da58aa9071cf82aa0bf"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2023-11-30",
-        "plannedEnd": "2025-11-30"
-      },
-      "ducting": {
-        "plannedStart": "2023-11-30",
-        "plannedEnd": "2025-11-30"
-      },
-      "concreting": {
-        "plannedStart": "2023-12-15",
-        "plannedEnd": "2026-02-01"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "jagar-office-cross-road-no-2-goregaon-west-p-s-2024-12-15",
@@ -20743,7 +20727,7 @@
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
-    "imagePath": null,
+    "imagePath": "LocationCompletedRoads/WhatsApp Image 2026-10-17 at 12.54.51 PM (1)_completed_1792226796421.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-6740823f3e48051fa810ef52"
@@ -27920,40 +27904,22 @@
     ]
   },
   {
-    "id": "p-d-mello-road-side-strip-b-2025-10-10",
+    "id": "p-d-mello-road-side-strip-b-x",
     "roadName": "P D'mello Road ( Side Strip )",
-    "workCode": "C-322",
+    "workCode": null,
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
     "ward": "B",
     "zone": "City",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 1710,
     "widthM": 5,
-    "status": "In Progress",
-    "startDate": "2025-10-10",
+    "status": "Deleted",
+    "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-67406e123e48051fa810d2d6-1tup8iz"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-17",
-        "plannedEnd": "2027-05-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-18",
-        "plannedEnd": "2027-05-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-01-25",
-        "plannedEnd": "2027-05-31"
-      },
-      "pqcPercentProgress": 47.19,
-      "pqcCompletedOn": null
-    }
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "p-godrej-marg-junction-to-sai-enclave-building-vikhroli-east-s-2026-03-15",

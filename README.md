@@ -9,7 +9,7 @@ It shows:
 - disruption status derived from raw BMC status and the current IST date
 - road geometry on a Leaflet map
 - a "near me" control that finds active or overdue road works within 3 km of the user's location
-- contractor-level contractor metrics
+- contractor-level metrics
 - contractor dossiers with delivered kilometres and currently-overdue shares
 - open BMC Roads tenders scraped from mahatenders.gov.in
 - ward road reports at /ward/[slug]

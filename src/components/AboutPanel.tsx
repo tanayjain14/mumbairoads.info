@@ -180,7 +180,7 @@ export default function AboutPanel() {
 
                   <div className="min-h-0 overflow-y-auto px-4 py-4 text-sm leading-6 text-text-secondary md:px-5">
                     <p>
-                      Mumbai Roads Monitor is a public view of the Brihanmumbai Municipal
+                      Mumbai Roads Monitor is a map and dashboard of the Brihanmumbai Municipal
                       Corporation&apos;s (BMC) road data. It shows which BMC road projects exist, which contractor is
                       responsible, whether active work is running late, and where the work sits on the map. The data is
                       BMC&apos;s own public road dashboard, refreshed daily.

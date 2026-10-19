@@ -42,7 +42,7 @@ describe("RoadDetailPanel", () => {
   it("renders the verified ward office mailto link for a known ward", () => {
     renderPanel(baseProject);
 
-    expect(screen.getByText("Responsibility")).toBeInTheDocument();
+    expect(screen.getByText("Contractor and ward office")).toBeInTheDocument();
     expect(screen.getByText("M/s Test Contractor W-001")).toBeInTheDocument();
     expect(screen.getByText("Ward office of record:").closest("div")).toHaveTextContent(
       "Ward office of record: M/E — Assistant Commissioner ac.meast@mcgm.gov.in",

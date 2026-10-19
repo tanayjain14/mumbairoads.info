@@ -54,7 +54,7 @@ export function deriveDisruption(
  * future and is corroborated by near-complete progress (PQC >= 95 or unreported).
  * Photos are deliberately excluded: they are batch uploads that also appear on active
  * and not-started roads, and uncorroborated pqcCompletedOn values contradict their own
- * PQC percentage in 12 of 14 cases (decisions.md D-11; docs/government-data-gaps.md §9).
+ * PQC percentage in 12 of 14 cases (decisions.md D-11).
  */
 export function hasBmcCompletionEvidence(
   project: CompletionEvidenceProject,

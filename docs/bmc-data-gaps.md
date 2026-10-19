@@ -2,8 +2,7 @@
 
 What BMC's public roads dashboard does not tell the public, in plain terms. Each point is
 measured from BMC's own records (snapshot of 19 October 2026, with daily history since 4 July
-2026). How the site works around each gap is in [`methodology.md`](methodology.md); the longer
-evidence write-up is [`government-data-gaps.md`](government-data-gaps.md).
+2026). How the site works around each gap is in [`methodology.md`](methodology.md).
 
 ## Reporting
 
@@ -45,7 +44,7 @@ evidence write-up is [`government-data-gaps.md`](government-data-gaps.md).
 
 ## Data quality
 
-8. **Obvious data-entry errors go straight to the public.** Dates in the year 0206 and 0001,
+8. **Data-entry errors are published as-is.** Dates in the year 0206 and 0001,
    road shapes that are a single point (3), listed lengths that differ from the drawn road by more
    than three times (27 roads), work codes from the wrong contract, and road names containing
    line breaks or doubled spaces (18).

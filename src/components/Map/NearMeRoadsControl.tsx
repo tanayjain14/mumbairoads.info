@@ -444,7 +444,7 @@ function findNearestDisruptedRoads({
   const nearestByProject = new Map<string, NearbyRoad>();
 
   // Use the full project/road set here, not the active filtered GeoJSON layer:
-  // a citizen asking what is dug up nearby needs the truth for their location.
+  // someone asking what road work is nearby needs the answer for their location.
   for (const feature of roadsData.features) {
     const projectId = feature.properties.projectId;
     if (!projectId) continue;

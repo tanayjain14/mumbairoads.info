@@ -77,7 +77,7 @@ export default function RoadDetailPanel({
         />
         <ProgressPhoto key={project.imagePath ?? project.id} project={project} />
         {project.timeline && <TimelineBlock timeline={project.timeline} />}
-        <AccountabilitySection project={project} />
+        <ContractorSection project={project} />
         <RoadFactsSection project={project} />
       </div>
     </aside>
@@ -220,12 +220,12 @@ function StatusSection({
   );
 }
 
-function AccountabilitySection({ project }: { project: Project }) {
+function ContractorSection({ project }: { project: Project }) {
   const office = wardOffice(project.ward);
   const contractorGuaranteeEndYear = getContractorGuaranteeEndYear(project);
 
   return (
-    <PanelSection title="Accountability" bodyClassName="space-y-3">
+    <PanelSection title="Contractor and ward office" bodyClassName="space-y-3">
       <div className="font-medium">{project.contractorRaw || project.contractor}</div>
       {project.contractorRaw !== project.contractor && (
         <div className="text-xs text-text-muted mt-1">

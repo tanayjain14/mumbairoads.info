@@ -141,7 +141,7 @@ export default function HowRoadWorkHappensPage() {
             <p>
               Road contracts in Mumbai carry a{" "}
               <strong className="font-extrabold text-text-primary">defect-liability period</strong>: a window after
-              completion during which road failures are the contractor&apos;s problem, not the taxpayer&apos;s.
+              completion during which the contractor repairs road defects at its own cost.
             </p>
             <ul className="list-disc space-y-2 pl-5">
               <li>
@@ -155,7 +155,7 @@ export default function HowRoadWorkHappensPage() {
               </li>
               <li>
                 Critics argue these windows are too short: a 2017 Maharashtra PWD resolution envisages concrete roads
-                built to a 30-year standard, and citizen groups have demanded matching defect-liability periods.
+                built to a 30-year standard, and some groups have asked for matching defect-liability periods.
               </li>
               <li>
                 The courts add pressure of their own: the Bombay High Court has fixed compensation of ₹6 lakh for

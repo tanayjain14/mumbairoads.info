@@ -26,7 +26,7 @@ story; README describes only the full composite key. Surfacing tier-2 counts is 
 
 ## D-3 · Disruption-first product focus — active (2026-06)
 
-The app tracks road-work disruption and contractor accountability, not pothole complaints or
+The app tracks road-work disruption and which contractor is responsible, not pothole complaints or
 general civic issues.
 
 ## D-4 · Leaflet + CARTO tiles over Mapbox — active, revised 2026-10-01 (orig. 2026-06)
@@ -112,7 +112,7 @@ PQC=100 was the only internally consistent signal. **Revised rule: overdue → a
 only on PQC=100, or a recorded `pqcCompletedOn` that is not in the future and is corroborated
 by PQC ≥ 95 or unreported (adds 1 road today).** Photos and uncorroborated completion dates
 render a visible "conflicting BMC evidence" note on overdue roads but never reclassify.
-Evidence: `docs/government-data-gaps.md` §9, `docs/adversarial-review-2026-07-11.md` A1.
+Evidence: internal review notes of 2026-07-11, removed from the working tree on 2026-10-19 (still in git history).
 
 ## D-12 · startDate/endDate are scheduled windows, not observed work dates — active (2026-07-11)
 

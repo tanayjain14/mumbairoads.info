@@ -127,7 +127,7 @@ async function fetchBmcJson(url: string, label: string): Promise<unknown> {
   const response = await fetch(url, {
     headers: {
       "User-Agent":
-        "MumbaiRoadsMonitor/1.0 (civic accountability dashboard; +https://mumbairoadsmonitor.vercel.app)",
+        "MumbaiRoadsMonitor/1.0 (Mumbai road works dashboard; +https://mumbairoadsmonitor.vercel.app)",
     },
     signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS),
   });

@@ -123,8 +123,8 @@ included. Tenders are not linked to the roads on the map.
 
 We read only the public listing and tender pages any visitor can open without logging in or
 solving a CAPTCHA: about ten requests a day, half a second apart, identifying the site by name.
-The portal's `robots.txt` asks automated clients not to crawl it; we treat our small daily read
-of public procurement notices as fair civic use and will stop if the portal asks.
+The portal's `robots.txt` asks automated clients not to crawl it; we treat a small daily read of
+public procurement notices as reasonable use and will stop if the portal asks.
 
 The tab shows open tenders only. Tenders that closed since the last check are listed separately;
 a day with no open tenders says so; and if the tender data could not be loaded, the tab says it

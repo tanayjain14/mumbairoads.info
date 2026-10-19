@@ -17,7 +17,7 @@ const MCGM_ORGANISATION = "Municipal Corporation of Greater Mumbai";
 const ROADS_DEPARTMENT = "Roads and Traffic Department";
 const TRAFFIC_SUBDEPARTMENT = /\(Traffic\)/;
 // Identifies the site honestly; about 10 requests a day, 500 ms apart (methodology: docs/methodology.md).
-const USER_AGENT = "MumbaiRoadsMonitor/1.0 (civic accountability dashboard; +https://mumbairoadsmonitor.vercel.app)";
+const USER_AGENT = "MumbaiRoadsMonitor/1.0 (Mumbai road works dashboard; +https://mumbairoadsmonitor.vercel.app)";
 
 interface ListingColumnIndexes {
   serial: number;
@@ -261,7 +261,7 @@ export function parseRoadTenderListing(html: string): MahatendersListingRow[] {
 
     const orgChain = cleanText(cells.eq(columns.orgChain).text());
     if (!orgChain.includes(ROADS_DEPARTMENT)) continue;
-    // Road works are under "(Roads)"; "(Traffic)" is parking and signals, out of scope for road-work accountability.
+    // Road works are under "(Roads)"; "(Traffic)" is parking and signals, out of scope for road works.
     if (TRAFFIC_SUBDEPARTMENT.test(orgChain)) continue;
 
     const titleCell = cells.eq(columns.titleAndIds);

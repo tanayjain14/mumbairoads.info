@@ -1,6 +1,6 @@
 # Mumbai Roads Monitor
 
-Citizen accountability dashboard for Mumbai road projects. The app shows which BMC road projects exist, where matched road geometry is available, which contractors are responsible, and whether active work is late.
+Dashboard of BMC road projects in Mumbai. The app shows which BMC road projects exist, where matched road geometry is available, which contractors are responsible, and whether active work is late.
 
 `decisions.md` at the repo root is the decision register. Read it before any review, audit, or refactor — entries there are deliberate choices, and a finding that contradicts one must engage its recorded rationale (with data) rather than report the behavior as an oversight. Record new deliberate decisions there when they are made.
 
@@ -154,7 +154,7 @@ Road geometry:
    Road geometry is matched to projects with normalized road name, ward, and start date. Ambiguous joins are refused rather than guessed.
 
 3. Disruption-first status.
-   The app tracks road work disruption and contractor accountability, not pothole complaints.
+   The app tracks road-work disruption and which contractor is responsible, not pothole complaints.
 
 4. Leaflet over Mapbox.
    Leaflet with keyed CARTO tiles (OpenStreetMap fallback) is the current map implementation.

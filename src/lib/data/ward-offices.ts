@@ -33,7 +33,8 @@ export const WARD_OFFICES = {
  * Returns the verified BMC Assistant Commissioner office contact for a ward.
  *
  * Source:
- *   docs/road-accountability-operational.md, "Per-ward contact data", verified 2026-07-04.
+ *   BMC's published directory "Address & E-mail ID's of Ward Assistant Commissioner/CFC"
+ *   (portal.mcgm.gov.in), verified 2026-07-04.
  *
  * @param ward Canonical ward code from projects.json, e.g. "K/W".
  * @returns Office-level Assistant Commissioner email, or null for blank/unknown wards.

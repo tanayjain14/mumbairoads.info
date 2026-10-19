@@ -25,8 +25,7 @@ The dashboard linked tenders to projects by canonical contractor name
 
 ## Why it was archived
 
-It never reached production. Mahatenders puts every tender document behind a CAPTCHA
-(`docs/tender-scraping-findings.md`), so PDFs could only be downloaded by hand, and the
+It never reached production. Mahatenders puts every tender document behind a CAPTCHA, so PDFs could only be downloaded by hand, and the
 generated `tenders.json` was gitignored. The live site requested `/data/tenders.json` on
 every page load and got a 404.
 

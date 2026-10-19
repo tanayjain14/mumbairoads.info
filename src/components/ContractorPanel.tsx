@@ -52,13 +52,13 @@ export default function ContractorPanel({
       <div className="flex-1 space-y-3 overflow-y-auto bg-paper p-4">
         {(showAllContractors ? sortedContractors : sortedContractors.slice(0, 10)).map((contractor) => {
           const headlineMetric = getHeadlineMetric(contractor, contractorSort);
-          const summaryFragments: string[] = [];
+          const deliveryFragments: string[] = [];
 
           if (contractor.delivered_km > 0) {
-            summaryFragments.push(`${contractor.delivered_km} km delivered`);
+            deliveryFragments.push(`${contractor.delivered_km} km delivered`);
           }
           if (contractor.overdue_projects > 0 && contractor.avg_days_overdue > 0) {
-            summaryFragments.push(
+            deliveryFragments.push(
               `${contractor.overdue_projects} project${
                 contractor.overdue_projects !== 1 ? "s" : ""
               } overdue by avg ${contractor.avg_days_overdue} days`
@@ -160,11 +160,11 @@ export default function ContractorPanel({
                     Wards: {contractor.wards.slice(0, 5).join(", ")}
                     {contractor.wards.length > 5 ? ` +${contractor.wards.length - 5} more` : ""}
                   </div>
-                  {summaryFragments.length > 0 && (
+                  {deliveryFragments.length > 0 && (
                     <div className="border-t border-border-muted pt-2">
-                      <div className="text-xs font-semibold text-text-secondary">Responsibility</div>
+                      <div className="text-xs font-semibold text-text-secondary">Delivery</div>
                       <div className="mt-1 text-xs text-text-muted">
-                        {summaryFragments.join(" \u00b7 ")}
+                        {deliveryFragments.join(" \u00b7 ")}
                       </div>
                     </div>
                   )}

@@ -148,6 +148,11 @@ export default function ContractorPanel({
                         <span className="text-accent-orange">
                           Not Started: {contractor.not_started_projects}
                         </span>
+                        {contractor.not_started_past_deadline_projects > 0 && (
+                          <span className="ml-1 text-text-muted">
+                            ({contractor.not_started_past_deadline_projects} past BMC&apos;s deadline)
+                          </span>
+                        )}
                       </div>
                     )}
                   </div>

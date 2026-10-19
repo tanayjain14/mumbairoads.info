@@ -16,6 +16,19 @@ describe("searchRoads", () => {
     expect(results.map((project) => project.roadName)).toEqual(["S.V. Road"]);
   });
 
+  it("matches names whose words BMC joins with dots and no spaces", () => {
+    const projects = [
+      projectWith("joined", "S.V.Road (Side Strip) from J.P.Road to V.M.Road"),
+      projectWith("nair", "A.B.Nair Road"),
+      projectWith("spaced", "M G Road"),
+      projectWith("other", "Linking Road"),
+    ];
+
+    expect(searchRoads(projects, "SV Road", 6).map((project) => project.id)).toEqual(["joined"]);
+    expect(searchRoads(projects, "A.B. Nair Road", 6).map((project) => project.id)).toEqual(["nair"]);
+    expect(searchRoads(projects, "M.G. Road", 6).map((project) => project.id)).toEqual(["spaced"]);
+  });
+
   it("ranks prefix matches before mid-string matches, then alphabetically", () => {
     const results = searchRoads(
       [

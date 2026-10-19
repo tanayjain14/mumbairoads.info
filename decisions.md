@@ -90,7 +90,9 @@ Monsoon deadline is defined as 31 May of the current year — the last pre-onset
 
 `Deleted` rows stay in `projects.json` for provenance; every caller must exclude them before
 deriving disruption. (2026-07-11 finding B2 found the `?road=` deep link bypassing this — on
-the fix list, which strengthens rather than changes this decision.)
+the fix list, which strengthens rather than changes this decision.) *2026-10-19:* deleted roads are
+still excluded from every count, but the ledger keeps their pre-deletion record and `/deleted`
+lists them (D-20).
 
 ## D-11 · Completion-evidence rule for overdue roads — active, revised 2026-07-11 (orig. 2026-07-04)
 
@@ -121,6 +123,9 @@ season) while already being physically complete or in progress. Future-start `Co
 are therefore early delivery against a rescheduled window, not malformed data. Records where
 `startDate > endDate` (2 known) are genuine inconsistencies to quarantine. Display and
 aggregation code must not treat `startDate` as "when work began."
+*Refined 2026-10-19 (D-20):* 23 daily snapshots show start dates change only together with a status
+change — filled in, backdated, on In Progress/Completed; cleared on On Hold/Deleted — and end dates
+never change.
 
 ## D-14 · Date-conflicted Completed records are excluded from statistics — active (2026-07-11)
 
@@ -178,3 +183,52 @@ timelines, PQC progress) was last edited on 10 Jun 2026 per its `modifiedOn` fie
 project list still changes occasionally (about 30 status changes from mid-August to 1 October).
 The pipeline records the newest road-layer edit as `meta.roadLayerLastEditedAt`, and the
 provenance bar shows it so readers can judge how current progress figures are.
+
+## D-20 · A history ledger gives every road a permanent id and remembers deletions — active (2026-10-19)
+
+BMC rewrites a road's start date whenever its status changes (all 29 start-date changes in 23
+snapshots, 4 Jul–19 Oct 2026, came with a status change), and project ids embedded the start date,
+so 14 shared `?road=` links broke in one week. BMC also deletes records without notice (34 since
+July, one overdue at 52%; 5 later returned as Completed), which erased them from every view.
+`public/data/ledger.json` now records every project ever seen with a permanent public id, every
+change to status, start/end date, contractor, name, and ward (dated by first observation), and
+the record as it stood before each deletion. The daily refresh merges each snapshot into it and
+rewrites the snapshot to permanent ids; old ids resolve as aliases. Matching uses end dates, which
+BMC has never changed, before names, and only pairs keys unique on both sides. Work code and length
+are not logged as changes because the pipeline can take them from a joined road-layer record.
+Backfilled from git history by `scripts/backfill-ledger.ts`. Deleted roads stay out of all counts
+(D-10) but are listed on `/deleted`.
+
+## D-21 · "Not Started, deadline passed" is a flag, not overdue — active (2026-10-19)
+
+49 Not Started roads (11.0 km) are past their end date. They are flagged in the road panel,
+dossiers, the Not Started tooltip, and the CSV, but not counted as overdue or in overdue share.
+Reasons, from the data: end dates are season targets shared by batches whose roads are at very
+different stages, so a passed batch deadline does not show this road was due; BMC's Not Started
+status is often stale (of 9 such roads whose status later changed, 7 had backdated starts before
+their deadline); and BMC publishes no reason for a road not starting. In Progress roads with no
+end date (15) stay Active, with a panel note that there is no deadline to be late against.
+
+## D-22 · Malformed BMC dates are excluded, and id collisions no longer halt the refresh — active (2026-10-19)
+
+Dates with a year before 2015 or more than three years after the scrape (BMC has sent 0206-03-28
+and 0001-01-01) become null for all calculations, with the raw value kept in
+`Project.malformedDates` and listed in `meta.json` notes; validation rejects any that slip through.
+Two BMC records deriving the same pipeline id get their end date appended instead of throwing,
+because a throw froze the whole site until a code change.
+
+## D-23 · Tenders: honest scraping, open-only summaries, empty days are written — active (2026-10-19)
+
+The scraper identifies itself (it sent a desktop Chrome user agent) and reads only public listing
+pages, about ten requests a day; mahatenders' `robots.txt` disallows all crawling, and the
+methodology says so and commits to stopping if asked. A listing with zero Roads tenders is now
+written as an empty list with its timestamp (a listing with no rows at all still fails as a broken
+page). The panel counts, totals, and "next close" cover open tenders only; closed ones are grouped
+separately, a stale list (over 36 h) is labelled, and a load failure reads "unavailable" rather
+than "none".
+
+## D-24 · The refresh job runs no dependency code with secrets present — active (2026-10-19)
+
+`npm ci --ignore-scripts`, the cloud-refresh token scoped to the one step that uses it, and no
+persisted checkout credential; the commit step supplies the push token itself. Tenders and the
+commit step run even when the BMC step fails, so the two sources stay independent (D-5).

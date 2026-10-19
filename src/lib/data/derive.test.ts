@@ -85,7 +85,7 @@ describe("deriveDisruption", () => {
     expect(bmcConflictingEvidenceLabels(project, "2026-07-04")).toEqual(["a PQC completion date"]);
   });
 
-  it("keeps past-end In Progress roads with only a BMC completion photo as overdue", () => {
+  it("keeps past-end In Progress roads with only a BMC progress photo as overdue", () => {
     const project = projectWith({
       status: "In Progress",
       endDate: "2026-07-01",
@@ -95,7 +95,7 @@ describe("deriveDisruption", () => {
 
     expect(deriveDisruption(project, "2026-07-04")).toBe("overdue");
     expect(daysOverdue(project, "2026-07-04")).toBe(3);
-    expect(bmcConflictingEvidenceLabels(project, "2026-07-04")).toEqual(["a completion photo"]);
+    expect(bmcConflictingEvidenceLabels(project, "2026-07-04")).toEqual(["a progress photo"]);
   });
 
   it("accepts a past PQC completion date corroborated by near-complete or absent progress", () => {

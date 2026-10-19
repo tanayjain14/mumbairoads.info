@@ -44,8 +44,10 @@ export interface Project {
   lengthM: number | null;
   widthM: number | null;
   status: BmcStatus;
-  startDate: string | null; // ISO date "2023-04-01"
+  startDate: string | null; // ISO date "2023-04-01"; null when BMC sent none or a malformed one
   endDate: string | null;
+  // Raw BMC values excluded from calculations as obviously malformed (e.g. year 0206); emitted only when present.
+  malformedDates?: { startDate?: string; endDate?: string };
   imagePath: string | null;
   hasGeometry: boolean;
   geometryIds: string[]; // feature ids in roads.geojson
@@ -138,6 +140,8 @@ export interface DisruptionStats {
   overdue_count: number;
   awaiting_closeout_count: number;
   neglected_count: number;
+  /** Not Started roads whose BMC deadline has passed; a subset of neglected_count (decisions.md D-21). */
+  not_started_past_deadline_count: number;
   active_count: number;
   completed_count: number;
   total_disrupted_km: number;
@@ -150,6 +154,7 @@ export interface ContractorDossier {
   completed_projects: number;
   in_progress_projects: number;
   not_started_projects: number;
+  not_started_past_deadline_projects: number;
   overdue_projects: number;
   awaiting_closeout_projects: number;
   total_length_km: number;

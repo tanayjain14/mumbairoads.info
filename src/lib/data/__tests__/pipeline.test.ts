@@ -70,6 +70,42 @@ describe("data refresh pipeline", () => {
     }
   });
 
+  it("excludes malformed BMC dates from calculations and keeps the raw value", () => {
+    const [base] = projectsFixture;
+    const records = toRawProjectsPayload([base!]).data.map((record) => ({
+      ...record,
+      startDate: "0206-03-28T00:00:00.000Z",
+      endDate: "2026-12-31T00:00:00.000Z",
+    }));
+    const snapshot = buildDataSnapshot({ data: records }, { type: "FeatureCollection", features: [] }, {
+      scrapedAt: "2026-10-19T03:33:00.000Z",
+      sources: FIXTURE_SOURCES,
+    });
+
+    const [project] = snapshot.projects;
+    expect(project?.startDate).toBeNull();
+    expect(project?.endDate).toBe("2026-12-31");
+    expect(project?.malformedDates).toEqual({ startDate: "0206-03-28" });
+    expect(snapshot.meta.validation.notes.some((note) => note.includes("0206-03-28"))).toBe(true);
+  });
+
+  it("keeps refreshing when two BMC records derive the same id", () => {
+    const [base] = projectsFixture;
+    const records = toRawProjectsPayload([base!, base!]).data.map((record, index) => ({
+      ...record,
+      startDate: undefined,
+      endDate: index === 0 ? "2024-05-31T00:00:00.000Z" : "2025-05-31T00:00:00.000Z",
+    }));
+    const snapshot = buildDataSnapshot({ data: records }, { type: "FeatureCollection", features: [] }, {
+      scrapedAt: "2026-10-19T03:33:00.000Z",
+      sources: FIXTURE_SOURCES,
+    });
+
+    const ids = snapshot.projects.map((project) => project.id);
+    expect(new Set(ids).size).toBe(2);
+    expect(ids.every((id) => id.endsWith("-2024-05-31") || id.endsWith("-2025-05-31"))).toBe(true);
+  });
+
   it("drops BMC features that repeat identical geometry for the same project", () => {
     const khernagar = projectsFixture.find((project) => project.id === "khernagar-road-no-04-h-e-2025-01-01")!;
     const postOffice = projectsFixture.find((project) => project.id === "post-office-road-m-e-2026-02-25")!;

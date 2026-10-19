@@ -11,8 +11,8 @@ import type { ContractorDossier, DisruptionStats, Meta, Project } from "@/lib/da
 import { slugToWard, wardToSlug } from "@/lib/data/ward-slug";
 import { formatTimestampIST } from "@/lib/format";
 import { formatOverdueShare, overdueShareTone } from "@/lib/overdue-share";
+import { SITE_PREVIEW_IMAGE, SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://mumbairoadsmonitor.vercel.app";
 const LATE_PROJECT_LIMIT = 20;
 
 export const dynamicParams = false;
@@ -63,11 +63,13 @@ export async function generateMetadata({ params }: WardPageProps): Promise<Metad
       description,
       type: "website",
       url,
+      images: [SITE_PREVIEW_IMAGE],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
+      images: [SITE_PREVIEW_IMAGE.url],
     },
   };
 }

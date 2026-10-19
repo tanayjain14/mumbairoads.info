@@ -1,4 +1,4 @@
-import { daysOverdue, deriveDisruption, isQuarantinedFromStats } from "./derive";
+import { daysOverdue, deriveDisruption, isNotStartedPastDeadline, isQuarantinedFromStats } from "./derive";
 import type { ContractorDossier, DisruptionStats, Project } from "./types";
 
 export function computeStats(projects: readonly Project[], currentTodayIST: string): DisruptionStats {
@@ -7,6 +7,7 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
     overdue_count: 0,
     awaiting_closeout_count: 0,
     neglected_count: 0,
+    not_started_past_deadline_count: 0,
     active_count: 0,
     completed_count: 0,
     total_disrupted_km: 0,
@@ -30,6 +31,7 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
         break;
       case "neglected":
         stats.neglected_count++;
+        if (isNotStartedPastDeadline(project, currentTodayIST)) stats.not_started_past_deadline_count++;
         break;
       case "active":
         stats.active_count++;
@@ -57,6 +59,7 @@ export function computeDossiers(
       completedProjects: number;
       inProgressProjects: number;
       notStartedProjects: number;
+      notStartedPastDeadlineProjects: number;
       overdueProjects: number;
       awaitingCloseoutProjects: number;
       totalLengthKm: number;
@@ -76,6 +79,7 @@ export function computeDossiers(
       completedProjects: 0,
       inProgressProjects: 0,
       notStartedProjects: 0,
+      notStartedPastDeadlineProjects: 0,
       overdueProjects: 0,
       awaitingCloseoutProjects: 0,
       totalLengthKm: 0,
@@ -99,6 +103,7 @@ export function computeDossiers(
       current.inProgressKm += lengthKm;
     }
     if (project.status === "Not Started") current.notStartedProjects++;
+    if (isNotStartedPastDeadline(project, currentTodayIST)) current.notStartedPastDeadlineProjects++;
 
     const disruption = deriveDisruption(project, currentTodayIST);
     const overdueDays = daysOverdue(project, currentTodayIST);
@@ -122,6 +127,7 @@ export function computeDossiers(
       completed_projects: dossier.completedProjects,
       in_progress_projects: dossier.inProgressProjects,
       not_started_projects: dossier.notStartedProjects,
+      not_started_past_deadline_projects: dossier.notStartedPastDeadlineProjects,
       overdue_projects: dossier.overdueProjects,
       awaiting_closeout_projects: dossier.awaitingCloseoutProjects,
       total_length_km: roundTo(dossier.totalLengthKm, 2),

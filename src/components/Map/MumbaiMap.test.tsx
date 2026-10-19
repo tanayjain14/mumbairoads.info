@@ -65,7 +65,7 @@ vi.mock("leaflet", () => {
 });
 
 vi.mock("react-leaflet", () => {
-  const map = { fitBounds: vi.fn(), flyTo: vi.fn() };
+  const map = { fitBounds: vi.fn(), flyTo: vi.fn(), invalidateSize: vi.fn(), getContainer: () => document.body };
   return {
     MapContainer: ({ children }: { children: ReactNode }) => <div data-testid="map-container">{children}</div>,
     TileLayer: () => null,

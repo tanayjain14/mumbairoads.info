@@ -12,7 +12,7 @@ describe("projectsToCsv", () => {
 
     expect(csv.startsWith("\uFEFF")).toBe(true);
     expect(csv.split("\n")[0]).toBe(
-      "\uFEFFroad_name,contractor_name,ward,status,disruption_status,days_overdue,start_date,end_date,length_m,width_m"
+      "\uFEFFroad_name,contractor_name,ward,status,disruption_status,days_overdue,start_date,end_date,length_m,width_m,not_started_past_deadline"
     );
   });
 

@@ -11,6 +11,7 @@ function dossierWith(name: string, overrides: Partial<ContractorDossier> = {}): 
     completed_projects: 0,
     in_progress_projects: 1,
     not_started_projects: 0,
+    not_started_past_deadline_projects: 0,
     overdue_projects: 0,
     awaiting_closeout_projects: 0,
     total_length_km: 1,

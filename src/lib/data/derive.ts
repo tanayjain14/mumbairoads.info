@@ -93,7 +93,7 @@ export function bmcConflictingEvidenceLabels(
     labels.push("a PQC completion date");
   }
   if (project.imagePath != null) {
-    labels.push("a completion photo");
+    labels.push("a progress photo");
   }
 
   return labels;
@@ -125,6 +125,18 @@ export function isQuarantinedFromStats(
   currentTodayIST: string
 ): boolean {
   return project.status === "Completed" && hasBmcDateConflict(project, currentTodayIST);
+}
+
+/**
+ * BMC still lists the road as Not Started although its deadline has passed. Flagged, never counted
+ * as overdue: the status is often stale (roads that later moved on had backdated start dates
+ * before their deadline), and a package deadline does not show this road was due (decisions.md D-21).
+ */
+export function isNotStartedPastDeadline(
+  project: Pick<Project, "status" | "endDate">,
+  currentTodayIST: string
+): boolean {
+  return project.status === "Not Started" && project.endDate !== null && project.endDate < currentTodayIST;
 }
 
 export function monsoonDeadline(year: number): string {

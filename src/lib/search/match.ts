@@ -6,12 +6,12 @@ interface RankedMatch<T> {
   rank: number;
 }
 
+/**
+ * Drops case, punctuation, and spaces, because BMC writes the same name many ways: "S.V.Road",
+ * "S.V. Road", "SV Road", and "S V Road" all compare as "svroad".
+ */
 export function normalizeSearchText(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 export function searchRoads(projects: readonly Project[], query: string, limit: number): Project[] {

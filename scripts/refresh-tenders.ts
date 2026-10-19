@@ -16,8 +16,8 @@ const DETAIL_DELAY_MS = 500;
 const MCGM_ORGANISATION = "Municipal Corporation of Greater Mumbai";
 const ROADS_DEPARTMENT = "Roads and Traffic Department";
 const TRAFFIC_SUBDEPARTMENT = /\(Traffic\)/;
-const DESKTOP_USER_AGENT =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+// Identifies the site honestly; about 10 requests a day, 500 ms apart (methodology: docs/methodology.md).
+const USER_AGENT = "MumbaiRoadsMonitor/1.0 (Mumbai road works dashboard; +https://mumbairoadsmonitor.vercel.app)";
 
 interface ListingColumnIndexes {
   serial: number;
@@ -101,7 +101,7 @@ class FetchSession {
     for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
       try {
         const headers: HeadersInit = {
-          "User-Agent": DESKTOP_USER_AGENT,
+          "User-Agent": USER_AGENT,
           Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
           "Accept-Language": "en-IN,en;q=0.9",
         };
@@ -241,6 +241,7 @@ export function parseRoadTenderListing(html: string): MahatendersListingRow[] {
 
   const columns = listingColumnIndexes($, rows[headerIndex]!);
   const tenders: MahatendersListingRow[] = [];
+  let listedRows = 0;
 
   for (const row of rows.slice(headerIndex + 1)) {
     const cells = $(row).children("td");
@@ -256,6 +257,7 @@ export function parseRoadTenderListing(html: string): MahatendersListingRow[] {
 
     const serialText = cleanText(cells.eq(columns.serial).text());
     if (!/^\d+$/.test(serialText)) continue;
+    listedRows += 1;
 
     const orgChain = cleanText(cells.eq(columns.orgChain).text());
     if (!orgChain.includes(ROADS_DEPARTMENT)) continue;
@@ -284,6 +286,11 @@ export function parseRoadTenderListing(html: string): MahatendersListingRow[] {
       orgChain,
       detailHref: decodeHtmlAttribute(href),
     });
+  }
+
+  // An MCGM listing with no rows at all is a broken page, not a day without tenders.
+  if (listedRows === 0) {
+    throw new Error("Mahatenders listing shape changed: the MCGM tender table has no rows");
   }
 
   return tenders;
@@ -386,10 +393,6 @@ export function assertValidActiveTendersFile(payload: ActiveTendersFile): void {
   if (!Array.isArray(payload.tenders)) {
     throw new Error("Invalid active tenders file: tenders must be an array");
   }
-  if (payload.tenders.length === 0) {
-    throw new Error("No active Roads and Traffic Department tenders found; refusing to write an empty file");
-  }
-
   for (let index = 0; index < payload.tenders.length; index += 1) {
     const tender = payload.tenders[index]!;
     assertNonEmptyString(tender.refNo, `tenders[${index}].refNo`);

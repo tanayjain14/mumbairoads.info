@@ -5,5 +5,8 @@
 /data/
 /.agents/
 /.claude/
-/docs/
+# /methodology and /bmc-data-gaps render these two at build time.
+/docs/*
+!/docs/methodology.md
+!/docs/bmc-data-gaps.md
 /PLAN.md

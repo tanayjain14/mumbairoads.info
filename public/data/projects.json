@@ -21102,7 +21102,7 @@
     ]
   },
   {
-    "id": "m-g-road-n-2026-01-01",
+    "id": "m-g-road-n-x",
     "roadName": "M.G. Road",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
@@ -21112,30 +21112,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 443,
     "widthM": 18.3,
-    "status": "In Progress",
-    "startDate": "2026-01-01",
+    "status": "On Hold",
+    "startDate": null,
     "endDate": "2027-04-30",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb21"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-04-01",
-        "plannedEnd": "2026-05-16"
-      },
-      "ducting": {
-        "plannedStart": "2025-04-15",
-        "plannedEnd": "2026-05-21"
-      },
-      "concreting": {
-        "plannedStart": "2025-05-02",
-        "plannedEnd": "2026-05-31"
-      },
-      "pqcPercentProgress": 6.77,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "m-g-road-side-strip-k-e-2025-10-30",
@@ -33448,7 +33432,7 @@
     ]
   },
   {
-    "id": "road-from-mamtadeep-heights-to-sai-arpan-bldg-mukund-nagar-road-m-w-x",
+    "id": "road-from-mamtadeep-heights-to-sai-arpan-bldg-mukund-nagar-road-m-w-2026-10-15",
     "roadName": "Road from Mamtadeep Heights to Sai Arpan Bldg. (Mukund Nagar Road)",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
@@ -33458,14 +33442,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 320,
     "widthM": 12,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-15",
     "endDate": "2027-05-11",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa811008b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-27",
+        "plannedEnd": "2027-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2027-04-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-27",
+        "plannedEnd": "2027-05-15"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-from-mangal-anand-hospital-to-emarald-club-m-w-x",
@@ -37464,7 +37464,7 @@
     ]
   },
   {
-    "id": "s-a-brelvy-road-a-x",
+    "id": "s-a-brelvy-road-a-2026-10-01",
     "roadName": "S.A. Brelvy Road",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -37474,14 +37474,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 195,
     "widthM": 17.31,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446afaa81d603548bae846-1szut41"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "s-b-patil-road-khar-w-h-w-x",
@@ -41132,7 +41148,7 @@
     ]
   },
   {
-    "id": "shivsagar-ram-gulam-marg-a-x",
+    "id": "shivsagar-ram-gulam-marg-a-2025-10-01",
     "roadName": "Shivsagar Ram Gulam Marg",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -41142,14 +41158,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 300,
     "widthM": 14.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446afaa81d603548bae83f-1ppnx53"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-08",
+        "plannedEnd": "2027-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-08",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-10-08",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shivshakti-nagar-road-mukund-nagar-pap-road-m-w-2023-11-15",

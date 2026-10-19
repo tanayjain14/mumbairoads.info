@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import AboutPanel from "@/components/AboutPanel";
 import DataProvenance from "@/components/DataProvenance";
@@ -216,9 +217,15 @@ function TopBarsToggle({ collapsed, onToggle, summary }: { collapsed: boolean; o
         aria-label={collapsed ? "Show stats and filters" : "Hide stats and filters"}
         title={collapsed ? "Show stats and filters" : "Hide stats and filters for a full map"}
         onClick={onToggle}
-        className="pressable pointer-events-auto inline-flex min-h-8 items-center gap-1.5 border border-t-0 border-border bg-surface px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+        className="pressable pointer-events-auto inline-flex min-h-9 items-center gap-1.5 border border-t-0 border-border bg-surface px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-primary shadow-ledger transition-colors hover:border-civic hover:text-civic"
       >
-        {collapsed && <span>{summary}</span>}
+        {collapsed ? (
+          <span>
+            Show stats &amp; filters<span className="hidden font-semibold text-text-muted sm:inline"> · {summary}</span>
+          </span>
+        ) : (
+          <span>Full map</span>
+        )}
         <svg
           className={`h-3.5 w-3.5 text-civic transition-transform ${collapsed ? "rotate-180" : ""}`}
           aria-hidden="true"
@@ -477,6 +484,12 @@ function DashboardHeader({ scrapedAt, onExport }: { scrapedAt: string; onExport:
               Mumbai Roads Monitor
             </h1>
             <AboutPanel />
+            <Link
+              href="/methodology"
+              className="pressable inline-flex min-h-11 shrink-0 items-center border border-border bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary transition-colors hover:border-civic hover:text-civic"
+            >
+              Methodology
+            </Link>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 text-sm text-text-muted sm:gap-3">

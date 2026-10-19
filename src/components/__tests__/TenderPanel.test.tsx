@@ -6,6 +6,7 @@ import type { ActiveTender } from "@/lib/data/types";
 // Pinned to a moment before every mockTenders closing date so the shared fixtures
 // all read as open; individual tests override the fixtures to exercise closed rows.
 const NOW_MS = Date.parse("2026-07-01T00:00:00+05:30");
+const SCRAPED_AT = "2026-06-30T22:00:00.000Z";
 
 const mockTenders: ActiveTender[] = [
   {
@@ -79,14 +80,45 @@ describe("TenderPanel", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders an empty state when no active tenders are passed", () => {
-    render(<TenderPanel tenders={[]} />);
+  it("says there are no open tenders when the scrape found none", () => {
+    render(<TenderPanel tenders={[]} scrapedAt={SCRAPED_AT} />);
 
-    expect(screen.getByText("Open BMC Roads tenders from mahatenders.gov.in will appear here when any are published.")).toBeInTheDocument();
+    expect(screen.getByText("No open BMC Roads & Traffic tenders as of 1 Jul 2026.")).toBeInTheDocument();
+  });
+
+  it("says tender data is unavailable when the tender file could not be loaded", () => {
+    render(<TenderPanel tenders={[]} scrapedAt={null} />);
+
+    expect(screen.getByText(/Tender data is unavailable right now/)).toBeInTheDocument();
+    expect(screen.queryByText(/No open BMC Roads/)).not.toBeInTheDocument();
+  });
+
+  it("summarises only open tenders and groups closed ones separately", () => {
+    render(
+      <TenderPanel
+        scrapedAt={SCRAPED_AT}
+        tenders={[
+          makeTender({ tenderId: "closed-1", title: "Closed tender", closingDate: "25-Jun-2026 04:00 PM", estValueRupees: 50000000 }),
+          makeTender({ tenderId: "late-1", title: "Later tender", closingDate: "20-Aug-2026 04:00 PM" }),
+          makeTender({ tenderId: "soon-1", title: "Sooner tender", closingDate: "10-Jul-2026 04:00 PM" }),
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("₹2.0 Cr")).toBeInTheDocument();
+    const nextClose = screen.getByText("Next close").previousElementSibling;
+    expect(nextClose).toHaveTextContent("10-Jul-2026 04:00 PM");
+    expect(screen.getByText("Closed since last check (1)")).toBeInTheDocument();
+  });
+
+  it("flags a tender list older than 36 hours as possibly out of date", () => {
+    render(<TenderPanel tenders={mockTenders} scrapedAt="2026-06-28T00:00:00.000Z" />);
+
+    expect(screen.getByText(/may be out of date/)).toBeInTheDocument();
   });
 
   it("renders open tender rows", () => {
-    render(<TenderPanel tenders={mockTenders} />);
+    render(<TenderPanel tenders={mockTenders} scrapedAt={SCRAPED_AT} />);
 
     expect(screen.getByRole("heading", { name: "Open tenders" })).toBeInTheDocument();
     expect(screen.getByText("Supply of coldmix for monsoon")).toBeInTheDocument();
@@ -95,7 +127,7 @@ describe("TenderPanel", () => {
   });
 
   it("renders rows in the scraper-provided order", () => {
-    render(<TenderPanel tenders={mockTenders} />);
+    render(<TenderPanel tenders={mockTenders} scrapedAt={SCRAPED_AT} />);
 
     const rows = screen.getAllByRole("listitem");
     expect(rows[0]).toHaveTextContent("Supply of coldmix");
@@ -104,7 +136,7 @@ describe("TenderPanel", () => {
   });
 
   it("renders count, total listed value, and next close", () => {
-    render(<TenderPanel tenders={mockTenders} />);
+    render(<TenderPanel tenders={mockTenders} scrapedAt={SCRAPED_AT} />);
 
     expect(screen.getByText("3")).toBeInTheDocument();
     expect(screen.getByText("₹4.8 Cr")).toBeInTheDocument();
@@ -112,7 +144,7 @@ describe("TenderPanel", () => {
   });
 
   it("renders value, department, ward hint, category, ref, and tender id", () => {
-    render(<TenderPanel tenders={mockTenders} />);
+    render(<TenderPanel tenders={mockTenders} scrapedAt={SCRAPED_AT} />);
 
     expect(screen.getByText("₹1.9 Cr")).toBeInTheDocument();
     expect(screen.getAllByText("Deputy Chief Engineer (Roads) City")).toHaveLength(3);
@@ -123,7 +155,7 @@ describe("TenderPanel", () => {
   });
 
   it("shows a dash when estimated value is unavailable", () => {
-    render(<TenderPanel tenders={mockTenders} />);
+    render(<TenderPanel tenders={mockTenders} scrapedAt={SCRAPED_AT} />);
 
     const unavailableValueRow = screen.getByText("AC-215").closest("article");
     expect(unavailableValueRow).toHaveTextContent("-");
@@ -133,6 +165,7 @@ describe("TenderPanel", () => {
   it("excludes a closed tender from the open count and labels it Closed", () => {
     render(
       <TenderPanel
+        scrapedAt={SCRAPED_AT}
         tenders={[
           makeTender({ tenderId: "open-1", title: "Open tender", closingDate: "20-Aug-2026 04:00 PM" }),
           makeTender({ tenderId: "closed-1", title: "Closed tender", closingDate: "25-Jun-2026 04:00 PM" }),
@@ -154,7 +187,10 @@ describe("TenderPanel", () => {
 
   it("counts a tender whose closing date is still in the future as open", () => {
     render(
-      <TenderPanel tenders={[makeTender({ tenderId: "future-1", closingDate: "20-Aug-2026 04:00 PM" })]} />,
+      <TenderPanel
+        scrapedAt={SCRAPED_AT}
+        tenders={[makeTender({ tenderId: "future-1", closingDate: "20-Aug-2026 04:00 PM" })]}
+      />,
     );
 
     const openBox = screen.getByText("Open").parentElement;
@@ -165,6 +201,7 @@ describe("TenderPanel", () => {
   it("tolerates an unparseable closing date, keeping the tender open and unlabeled", () => {
     render(
       <TenderPanel
+        scrapedAt={SCRAPED_AT}
         tenders={[makeTender({ tenderId: "bad-date", title: "Unparseable tender", closingDate: "To be announced" })]}
       />,
     );

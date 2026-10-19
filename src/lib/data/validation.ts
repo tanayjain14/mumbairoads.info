@@ -1,5 +1,5 @@
 import type { DataSnapshot } from "./pipeline";
-import { isBmcStatus } from "./normalization";
+import { isBmcStatus, isPlausibleBmcYear } from "./normalization";
 
 export interface SnapshotValidationOptions {
   minProjects?: number;
@@ -50,9 +50,16 @@ export function validateSnapshot(
     errors.push(`Road feature count ${snapshot.roads.features.length} is below floor ${config.minFeatures}`);
   }
 
+  const referenceYear = new Date(snapshot.meta.scrapedAt).getUTCFullYear();
   for (const project of snapshot.projects) {
     if (!isBmcStatus(project.status)) {
       errors.push(`Unknown status on project ${project.id}: ${String(project.status)}`);
+    }
+    for (const field of ["startDate", "endDate"] as const) {
+      const date = project[field];
+      if (date !== null && !isCalculableDate(date, referenceYear)) {
+        errors.push(`Project ${project.id} has an implausible ${field} ${date}`);
+      }
     }
   }
 
@@ -122,6 +129,11 @@ export function assertValidSnapshot(
   if (errors.length > 0) {
     throw new Error(`Data snapshot validation failed:\n- ${errors.join("\n- ")}`);
   }
+}
+
+function isCalculableDate(date: string, referenceYear: number): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  return match !== null && isPlausibleBmcYear(Number(match[1]), referenceYear);
 }
 
 function formatPercent(value: number): string {

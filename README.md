@@ -14,7 +14,12 @@ It shows:
 - open BMC Roads tenders scraped from mahatenders.gov.in
 - ward road reports at /ward/[slug]
 - a monsoon deadline report at `/monsoon`
-- road detail panels with completion photos and phase timelines where BMC provides them
+- every road BMC has deleted since tracking began, as it stood before deletion, at `/deleted`
+- road detail panels with BMC progress photos and phase timelines where BMC provides them
+
+How every number is defined: [docs/methodology.md](docs/methodology.md) (also at `/methodology`).
+What BMC's own data does not tell the public: [docs/bmc-data-gaps.md](docs/bmc-data-gaps.md)
+(also at `/bmc-data-gaps`).
 
 ## Architecture
 
@@ -23,6 +28,8 @@ It shows:
   - `roads.geojson`: slim road geometries with project ids, one feature per distinct geometry
   - `meta.json`: scrape provenance, counts, and validation notes
   - `tenders-active.json`: open BMC Roads tenders; may be missing without breaking the build
+  - `ledger.json`: daily history since 4 July 2026 — permanent road ids, every status and date
+    change, and each deleted road's last record
 - Every page is prerendered at build time, and every daily data commit triggers a rebuild. The
   dashboard's HTML already contains the stats, filters, and contractor dossiers. Projects and
   meta ship inside the page, so the browser does not fetch them separately.
@@ -59,8 +66,13 @@ Deleted projects are kept in `projects.json` for provenance, but every view and 
 excludes them. Disruption status is not stored in data files; it is derived at render time from
 `status`, `endDate`, and the current IST date.
 
-Open-tender data is auxiliary: a missing or malformed `tenders-active.json` renders an empty
-Tenders tab rather than failing the build.
+Open-tender data is auxiliary: a missing or malformed `tenders-active.json` shows the Tenders tab
+as unavailable rather than failing the build.
+
+BMC rewrites start dates, renames roads, and deletes records without a change log. The refresh
+merges each snapshot into `ledger.json`, which gives every road a permanent id (so `?road=` links
+survive BMC edits) and keeps the record of every deleted road. `scripts/backfill-ledger.ts`
+rebuilds it from the git history of `projects.json`.
 
 ## Data Notes
 
@@ -78,7 +90,7 @@ The daily refresh is cloud-only:
    skips days already refreshed; it can also be dispatched manually.
 2. The workflow requests a validated snapshot from `/api/cloud-refresh/bmc`.
 3. That Vercel Function is pinned to the `bom1` Mumbai region, so BMC access does not depend on a maintainer IP or computer.
-4. GitHub Actions refreshes active tenders, commits the four generated data files, and pushes `main`.
+4. GitHub Actions refreshes active tenders, commits the five generated data files, and pushes `main`.
 5. Vercel's Git integration deploys the committed snapshot; no deploy CLI or local checkout is involved.
 
 `.github/workflows/freshness-monitor.yml` checks both production timestamps every six hours and

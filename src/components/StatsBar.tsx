@@ -7,6 +7,7 @@ interface DisruptionStats {
   overdueCount: number;
   awaitingCloseoutCount: number;
   neglectedCount: number;
+  notStartedPastDeadlineCount: number;
   activeCount: number;
   completedCount: number;
   disruptedKm: string;
@@ -51,22 +52,22 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.awaitingCloseoutCount,
       color: "text-accent-blue",
       description:
-        "BMC's end date has passed and the status still says In Progress, but BMC's own progress data reports the road finished \u2014 the final concrete (PQC) at 100%, or a past PQC completion date backed by near-complete progress. These roads are counted separately from overdue roads and are not treated as contractor delay or active disruption. A completion photo alone does not count: BMC bulk-uploads photos onto unfinished roads too.",
+        "BMC's end date has passed and the status still says In Progress, but BMC's own progress data reports the road finished \u2014 the final concrete (PQC) at 100%, or a past PQC completion date backed by near-complete progress. These roads are counted separately from overdue roads and are not treated as contractor delay or active disruption. A BMC progress photo alone does not count: BMC bulk-uploads photos onto unfinished roads too.",
       filterKey: "awaiting_closeout",
     },
     {
       label: "Not Started",
       value: stats.neglectedCount,
       color: "text-accent-orange",
-      description:
-        "BMC lists these roads in the programme but marks them Not Started. BMC provides no start date for them, so it is not possible to tell whether work is overdue to begin or simply not yet scheduled.",
+      description: `BMC lists these roads in the programme but marks them Not Started, with no start date. ${stats.notStartedPastDeadlineCount.toLocaleString("en-IN")} of them are past the deadline BMC set for the road. They are flagged but not counted as overdue: BMC's Not Started status is often out of date (roads that later moved on turned out to have started before their deadline), and BMC gives no reason, such as a pending permission, for a road not starting.`,
       filterKey: "neglected",
     },
     {
       label: "Active Work",
       value: stats.activeCount,
       color: "text-accent-green",
-      description: "A road that is In Progress and not yet past its expected end date.",
+      description:
+        "A road that is In Progress and not yet past BMC's deadline for it. Roads BMC lists In Progress with no deadline at all are counted here too, since there is no date to be late against.",
       filterKey: "active",
     },
     {

@@ -1,9 +1,14 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import {
+  applyPublicIds,
+  mergeSnapshotIntoLedger,
+  serializeLedger,
+  type ProjectLedger,
+} from "../src/lib/data/ledger";
 import type { DataSnapshot } from "../src/lib/data/pipeline";
 import { assertValidSnapshot } from "../src/lib/data/validation";
 import {
-  DATA_OUTPUT_FILES,
   fetchBmcDataSnapshot,
   fetchCloudDataSnapshot,
   formatBytes,
@@ -11,14 +16,32 @@ import {
   type SerializedSnapshot,
 } from "../src/lib/data/refresh-server";
 
+const LEDGER_FILE = "ledger.json";
+
 async function main(): Promise<void> {
   const snapshot = await loadSnapshot();
+  const { ledger, publicIds } = mergeSnapshotIntoLedger(
+    await readLedger(),
+    snapshot.projects,
+    snapshot.meta.scrapedAt,
+  );
+  applyPublicIds(snapshot.projects, snapshot.roads, publicIds);
   const serialized = serializeDataSnapshot(snapshot);
   snapshot.meta = serialized.meta;
 
   assertValidSnapshot(snapshot);
-  await writeSnapshotFiles(serialized);
+  await writeSnapshotFiles({ ...serialized.files, [LEDGER_FILE]: serializeLedger(ledger) });
   printSummary(snapshot, serialized.sizes);
+}
+
+/** The ledger is the site's memory of BMC's records; a missing file starts a new one. */
+async function readLedger(): Promise<ProjectLedger | null> {
+  try {
+    return JSON.parse(await fs.readFile(path.join(process.cwd(), "public", "data", LEDGER_FILE), "utf8"));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
 }
 
 function loadSnapshot(): Promise<DataSnapshot> {
@@ -29,7 +52,7 @@ function loadSnapshot(): Promise<DataSnapshot> {
   return fetchCloudDataSnapshot(proxyUrl, process.env.BMC_REFRESH_PROXY_TOKEN ?? "");
 }
 
-async function writeSnapshotFiles(serialized: SerializedSnapshot): Promise<void> {
+async function writeSnapshotFiles(files: Record<string, string>): Promise<void> {
   const publicDir = path.join(process.cwd(), "public");
   const dataDir = path.join(publicDir, "data");
 
@@ -38,14 +61,14 @@ async function writeSnapshotFiles(serialized: SerializedSnapshot): Promise<void>
 
   try {
     await Promise.all(
-      Object.entries(serialized.files).map(([filename, contents]) =>
+      Object.entries(files).map(([filename, contents]) =>
         fs.writeFile(path.join(tempDir, filename), contents),
       ),
     );
 
     await fs.mkdir(dataDir, { recursive: true });
     await Promise.all(
-      Object.values(DATA_OUTPUT_FILES).map((filename) =>
+      Object.keys(files).map((filename) =>
         fs.rename(path.join(tempDir, filename), path.join(dataDir, filename)),
       ),
     );

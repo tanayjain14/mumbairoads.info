@@ -7,6 +7,7 @@ const baseStats = {
   overdueCount: 45,
   awaitingCloseoutCount: 12,
   neglectedCount: 120,
+  notStartedPastDeadlineCount: 30,
   activeCount: 800,
   completedCount: 1000,
   disruptedKm: "342.5 km",
@@ -160,7 +161,7 @@ describe("StatsBar", () => {
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("PQC");
     expect(screen.getByRole("tooltip")).toHaveTextContent("PQC completion date backed by near-complete progress");
-    expect(screen.getByRole("tooltip")).toHaveTextContent("A completion photo alone does not count");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("A BMC progress photo alone does not count");
   });
 
   it("marks a disruption card as pressed when active", () => {

@@ -102,7 +102,7 @@ export default function SearchFilterBar({
               <InfoTip term="Past monsoon deadline">
                 Roads BMC still lists as In Progress whose end date fell on or before 31 May - the pre-monsoon
                 deadline. Roads whose BMC records show the final concrete (PQC) at 100%, or a past PQC completion
-                date backed by near-complete progress, are not counted. A completion photo alone does not exempt a
+                date backed by near-complete progress, are not counted. A BMC progress photo alone does not exempt a
                 road.
               </InfoTip>
             </div>

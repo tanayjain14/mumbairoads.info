@@ -84,8 +84,10 @@ export default function HowRoadWorkHappensPage() {
             <p>
               <strong className="font-extrabold text-text-primary">Ward-level maintenance.</strong> The lettered ward
               offices (A, K/W, M/E…) handle the roads not yet concretised — pothole patching with mastic asphalt and
-              cold-mix, tendered as smaller recurring contracts. This is reactive repair, not construction; it is what
-              the &quot;Open tenders&quot; panel on the dashboard usually shows.
+              cold-mix, tendered as smaller recurring contracts. This is reactive repair, not construction. The
+              dashboard&apos;s &quot;Open tenders&quot; panel lists only central Roads &amp; Traffic Department tenders
+              (concretisation packages, zone-wide pothole and trench-reinstatement contracts), not these ward-office
+              works.
             </p>
           </div>
         </section>
@@ -124,7 +126,7 @@ export default function HowRoadWorkHappensPage() {
           <p className="mt-4 text-sm leading-6 text-text-secondary md:text-base md:leading-7">
             Publicly, no. BMC&apos;s public dashboard (this site&apos;s data source) tracks{" "}
             <strong className="font-extrabold text-text-primary">delivery</strong> — each project&apos;s status, dates,
-            and a completion photo — and stops there. Whether a completed road <em>stays</em> pothole-free is not
+            and a progress photo — and stops there. Whether a completed road <em>stays</em> pothole-free is not
             publicly tracked: pothole complaints live inside BMC&apos;s mobile app with no public feed, and the
             promised public pothole dashboard has been marked &quot;under maintenance.&quot; The programme&apos;s core
             promise — the outcome, not just the output — currently has no public measurement.

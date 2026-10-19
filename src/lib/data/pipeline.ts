@@ -20,8 +20,8 @@ import {
   roundCoordinate,
   slugPart,
   stableHash,
+  toBmcDate,
   toFiniteNumber,
-  toIsoDate,
   toPercentProgress,
 } from "./normalization";
 
@@ -89,12 +89,13 @@ export function buildDataSnapshot(
   roadLayerPayload: unknown,
   options: BuildSnapshotOptions = {},
 ): DataSnapshot {
-  const rawLayerFeatures = extractRoadLayerFeatures(roadLayerPayload);
-  const layerFeatures = normalizeRoadLayerFeatures(rawLayerFeatures);
-  const wardZones = buildWardZoneMap(layerFeatures);
-  const projects = normalizeProjects(extractProjectRecords(projectsPayload), wardZones);
-  const joined = joinFeaturesToProjects(projects, layerFeatures);
   const scrapedAt = options.scrapedAt ?? new Date().toISOString();
+  const referenceYear = new Date(scrapedAt).getUTCFullYear();
+  const rawLayerFeatures = extractRoadLayerFeatures(roadLayerPayload);
+  const layerFeatures = normalizeRoadLayerFeatures(rawLayerFeatures, referenceYear);
+  const wardZones = buildWardZoneMap(layerFeatures);
+  const projects = normalizeProjects(extractProjectRecords(projectsPayload), wardZones, referenceYear);
+  const joined = joinFeaturesToProjects(projects, layerFeatures);
   const meta = buildMeta(joined.projects, joined.roads, joined.stats, {
     scrapedAt,
     sources: options.sources ?? {
@@ -170,14 +171,21 @@ export function extractRoadLayerFeatures(payload: unknown): Record<string, unkno
 export function normalizeProjects(
   records: Record<string, unknown>[],
   wardZones = new Map<string, string>(),
+  referenceYear = new Date().getUTCFullYear(),
 ): Project[] {
   const projects = records.map((record, index) => {
     const contractor = canonicalizeContractor(record.contractorName);
     const ward = canonicalizeWard(record.ward).ward;
-    const startDate = toIsoDate(record.startDate);
-    const endDate = toIsoDate(record.endDate ?? record.estimatedCompletionDate);
+    const start = toBmcDate(record.startDate, referenceYear);
+    const end = toBmcDate(record.endDate ?? record.estimatedCompletionDate, referenceYear);
+    const startDate = start.date;
+    const endDate = end.date;
     const roadName = nonEmptyString(record.roadName) ?? "";
     const status = normalizeBmcStatus(record.status, `project ${index} (${roadName || "unnamed"})`);
+    const malformedDates = {
+      ...(start.malformed ? { startDate: start.malformed } : {}),
+      ...(end.malformed ? { endDate: end.malformed } : {}),
+    };
 
     return {
       id: projectSlugId(roadName, ward, startDate),
@@ -196,30 +204,48 @@ export function normalizeProjects(
       imagePath: nonEmptyString(record.completedRaodImagePath),
       hasGeometry: false,
       geometryIds: [],
+      ...(Object.keys(malformedDates).length > 0 ? { malformedDates } : {}),
     } satisfies Project;
   });
 
-  const seenIds = new Map<string, number>();
-  for (const project of projects) {
-    seenIds.set(project.id, (seenIds.get(project.id) ?? 0) + 1);
+  return disambiguateProjectIds(projects).sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/**
+ * Two BMC records can share road name, ward, and start date (BMC clears start dates when a road
+ * goes On Hold or Deleted). Rather than halting the refresh, colliding records get their end date
+ * appended (end dates are the stable part of BMC's records), then a counter as a last resort.
+ * Permanent public ids are assigned later from the history ledger, so these are only join keys.
+ */
+function disambiguateProjectIds(projects: Project[]): Project[] {
+  const counts = new Map<string, number>();
+  for (const project of projects) counts.set(project.id, (counts.get(project.id) ?? 0) + 1);
+
+  const used = new Set<string>();
+  const ordered = [...projects].sort((a, b) =>
+    projectOrderKey(a).localeCompare(projectOrderKey(b)),
+  );
+  for (const project of ordered) {
+    let id = (counts.get(project.id) ?? 0) > 1 ? `${project.id}-${slugPart(project.endDate)}` : project.id;
+    for (let suffix = 2; used.has(id); suffix += 1) id = `${project.id}-${slugPart(project.endDate)}-${suffix}`;
+    used.add(id);
+    project.id = id;
   }
 
-  const duplicateIds = Array.from(seenIds.entries()).filter(([, count]) => count > 1);
-  if (duplicateIds.length > 0) {
-    throw new Error(
-      `Project identity collision for deterministic IDs: ${duplicateIds
-        .slice(0, 10)
-        .map(([id, count]) => `${id} (${count})`)
-        .join(", ")}`,
-    );
-  }
+  return projects;
+}
 
-  return projects.sort((a, b) => a.id.localeCompare(b.id));
+function projectOrderKey(project: Project): string {
+  return [project.id, project.endDate, project.contractor, project.workCode, project.lengthM, project.status]
+    .map((part) => String(part ?? ""))
+    .join("|");
 }
 
 export function normalizeRoadLayerFeatures(
   features: Record<string, unknown>[],
+  referenceYear = new Date().getUTCFullYear(),
 ): NormalizedLayerFeature[] {
+  const parseDate = (value: unknown) => toBmcDate(value, referenceYear).date;
   const withoutIds = features.map((feature, index) => {
     const properties = isRecord(feature.properties) ? feature.properties : {};
     const location = isRecord(properties.location) ? properties.location : {};
@@ -252,9 +278,9 @@ export function normalizeRoadLayerFeatures(
         lengthM: toFiniteNumber(location.length),
         widthM: toFiniteNumber(location.width),
         status: locationStatus,
-        startDate: toIsoDate(location.startDate),
-        endDate: toIsoDate(location.endDate),
-        timeline: normalizeProjectTimeline(location),
+        startDate: parseDate(location.startDate),
+        endDate: parseDate(location.endDate),
+        timeline: normalizeProjectTimeline(location, parseDate),
         locationId,
         sourceFeatureId,
       } satisfies NormalizedLayerLocation,
@@ -420,22 +446,25 @@ function normalizeMultiLineStringGeometry(value: unknown, featureIndex: number):
   };
 }
 
-function normalizeProjectTimeline(location: Record<string, unknown>): ProjectTimeline | null {
+function normalizeProjectTimeline(
+  location: Record<string, unknown>,
+  parseDate: (value: unknown) => string | null,
+): ProjectTimeline | null {
   const timeline: ProjectTimeline = {
     excavation: {
-      plannedStart: toIsoDate(location.excavationPlannedStartDate),
-      plannedEnd: toIsoDate(location.excavationPlannedEndDate),
+      plannedStart: parseDate(location.excavationPlannedStartDate),
+      plannedEnd: parseDate(location.excavationPlannedEndDate),
     },
     ducting: {
-      plannedStart: toIsoDate(location.layingOfDuctPlannedStartDate),
-      plannedEnd: toIsoDate(location.layingOfDuctPlannedEndDate),
+      plannedStart: parseDate(location.layingOfDuctPlannedStartDate),
+      plannedEnd: parseDate(location.layingOfDuctPlannedEndDate),
     },
     concreting: {
-      plannedStart: toIsoDate(location.pqcPlannedStartDate),
-      plannedEnd: toIsoDate(location.pqcPlannedEndDate),
+      plannedStart: parseDate(location.pqcPlannedStartDate),
+      plannedEnd: parseDate(location.pqcPlannedEndDate),
     },
     pqcPercentProgress: toPercentProgress(location.pqcPercentProgress),
-    pqcCompletedOn: toIsoDate(location.completionDateOfPQC),
+    pqcCompletedOn: parseDate(location.completionDateOfPQC),
   };
 
   return hasTimelineValue(timeline) ? timeline : null;
@@ -532,7 +561,17 @@ function buildMeta(
         `Join tiers: tier1=${joinStats.tier1}, tier2=${joinStats.tier2}, ambiguous=${joinStats.ambiguous}, unmatched=${joinStats.unmatched}.`,
         `Dropped ${joinStats.duplicates} of ${joinStats.total} BMC road features that repeat identical geometry for the same project.`,
         "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
+        ...malformedDateNotes(projects),
       ],
     },
   };
+}
+
+function malformedDateNotes(projects: Project[]): string[] {
+  const values = projects.flatMap((project) =>
+    Object.entries(project.malformedDates ?? {}).map(([field, raw]) => `${project.roadName} ${field}=${raw}`),
+  );
+  if (values.length === 0) return [];
+
+  return [`Excluded ${values.length} malformed BMC date(s) from calculations: ${values.slice(0, 10).join("; ")}.`];
 }

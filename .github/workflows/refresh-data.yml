@@ -42,16 +42,14 @@ jobs:
     permissions:
       contents: write
     timeout-minutes: 15
-    env:
-      BMC_REFRESH_PROXY_URL: https://mumbairoadsmonitor.vercel.app/api/cloud-refresh/bmc
-      BMC_REFRESH_PROXY_TOKEN: ${{ secrets.CLOUD_REFRESH_TOKEN }}
 
     steps:
       - name: Checkout
-        # The commit step pushes refreshed data with the checkout credential.
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          # No credential on disk while third-party code runs; the commit step supplies its own.
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -59,22 +57,33 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Lifecycle scripts are disabled so no dependency code runs at install time; the
+      # refresh secret is scoped to the one step that needs it.
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Refresh BMC road data through Mumbai cloud compute
+        id: bmc
+        env:
+          BMC_REFRESH_PROXY_URL: https://mumbairoadsmonitor.vercel.app/api/cloud-refresh/bmc
+          BMC_REFRESH_PROXY_TOKEN: ${{ secrets.CLOUD_REFRESH_TOKEN }}
         run: npm run refresh-data
 
+      # Tenders are independent of BMC (D-5): refresh and commit them even when the BMC step fails.
       - name: Refresh active tenders
         id: tenders
+        if: ${{ !cancelled() }}
         continue-on-error: true
         run: npm run refresh-tenders
 
       - name: Commit refreshed data
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/data/roads.geojson public/data/projects.json public/data/meta.json public/data/tenders-active.json
+          git add -- public/data/roads.geojson public/data/projects.json public/data/meta.json public/data/ledger.json public/data/tenders-active.json
 
           if git diff --cached --quiet; then
             echo "Data snapshot is unchanged"
@@ -82,6 +91,7 @@ jobs:
           fi
 
           git commit -m "chore(data): refresh $(TZ=Asia/Kolkata date +%F) [cloud]"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 
           for attempt in 1 2 3; do
             git pull --rebase origin main

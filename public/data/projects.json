@@ -1646,7 +1646,7 @@
     ]
   },
   {
-    "id": "3rd-kumbharwada-road-c-x",
+    "id": "3rd-kumbharwada-road-c-2025-11-12",
     "roadName": "3rd Kumbharwada Road",
     "workCode": null,
     "contractor": "M/s NCC Ltd",
@@ -3576,7 +3576,7 @@
     ]
   },
   {
-    "id": "anandji-lane-n-2026-01-01",
+    "id": "anandji-lane-n-x",
     "roadName": "Anandji Lane",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
@@ -5309,7 +5309,7 @@
     ]
   },
   {
-    "id": "bapu-bagve-road-dahisar-w-maheshwari-chs-to-flyover-bridge-r-n-2025-03-13",
+    "id": "bapu-bagve-road-dahisar-w-maheshwari-chs-to-flyover-bridge-r-n-x",
     "roadName": "Bapu Bagve Road Dahisar (W) - Maheshwari CHS to flyover bridge",
     "workCode": null,
     "contractor": "M/s BSCPL Infrastructure Ltd",
@@ -6926,7 +6926,7 @@
     }
   },
   {
-    "id": "captain-prakash-pethe-backbay-depo-jog-singh-deora-marg-a-x",
+    "id": "captain-prakash-pethe-a-x",
     "roadName": "Captain Prakash Pethe (Backbay Depo\nJog Singh Deora Marg)",
     "workCode": null,
     "contractor": "M/s GHV (India) Pvt Ltd",
@@ -19573,7 +19573,7 @@
     }
   },
   {
-    "id": "kuber-gally-f-s-2026-02-01",
+    "id": "kuber-gally-f-s-x",
     "roadName": "Kuber Gally",
     "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
@@ -21102,7 +21102,7 @@
     ]
   },
   {
-    "id": "m-g-road-n-x",
+    "id": "m-g-road-n-2026-01-01",
     "roadName": "M.G. Road",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
@@ -21308,10 +21308,13 @@
     "widthM": 7,
     "status": "Deleted",
     "startDate": null,
-    "endDate": "0001-01-01",
+    "endDate": null,
     "imagePath": null,
     "hasGeometry": false,
-    "geometryIds": []
+    "geometryIds": [],
+    "malformedDates": {
+      "endDate": "0001-01-01"
+    }
   },
   {
     "id": "madhavrao-gangan-marg-e-x",
@@ -22090,10 +22093,13 @@
     "widthM": 8,
     "status": "Deleted",
     "startDate": null,
-    "endDate": "0001-01-01",
+    "endDate": null,
     "imagePath": null,
     "hasGeometry": false,
-    "geometryIds": []
+    "geometryIds": [],
+    "malformedDates": {
+      "endDate": "0001-01-01"
+    }
   },
   {
     "id": "mamletdarwadi-road-no-1-p-n-2026-01-13",
@@ -22256,7 +22262,7 @@
     ]
   },
   {
-    "id": "mandala-village-road-m-e-2024-10-01",
+    "id": "mandala-village-road-m-e-x",
     "roadName": "Mandala Village Road",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
@@ -23205,7 +23211,7 @@
     ]
   },
   {
-    "id": "meghraj-sethi-marg-morland-road-to-b-j-marg-e-2025-11-20",
+    "id": "meghraj-sethi-marg-morland-road-to-b-j-marg-e-x",
     "roadName": "Meghraj Sethi Marg (Morland Road to B J Marg)",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -27888,7 +27894,7 @@
     ]
   },
   {
-    "id": "p-d-mello-road-side-strip-b-x",
+    "id": "p-d-mello-road-side-strip-b-2025-10-10",
     "roadName": "P D'mello Road ( Side Strip )",
     "workCode": null,
     "contractor": "M/s NCC Ltd",
@@ -29019,7 +29025,7 @@
     ]
   },
   {
-    "id": "paresh-parkar-marg-vikhroli-east-s-x",
+    "id": "paresh-parkar-marg-vikhroli-east-s-2026-03-15",
     "roadName": "Paresh Parkar Marg, Vikhroli East",
     "workCode": "E-289",
     "contractor": "M/s Eagle Infra India Pvt Ltd",
@@ -30444,7 +30450,7 @@
     ]
   },
   {
-    "id": "principal-vamanrao-mahadik-road-f-s-2025-11-15",
+    "id": "principal-vamanrao-mahadik-road-f-s-x",
     "roadName": "Principal Vamanrao Mahadik Road",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -31554,7 +31560,7 @@
     ]
   },
   {
-    "id": "ram-maruti-cross-road-g-n-2025-10-08",
+    "id": "ram-maruti-cross-road-g-n-x",
     "roadName": "Ram Maruti Cross Road",
     "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
@@ -32812,7 +32818,7 @@
     "geometryIds": []
   },
   {
-    "id": "road-from-c-g-road-to-julianwadi-sharadwadi-m-e-2025-10-01",
+    "id": "road-from-c-g-road-to-julianwadi-sharadwadi-m-e-x",
     "roadName": "Road from C.G.Road to Julianwadi, Sharadwadi",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
@@ -33432,7 +33438,7 @@
     ]
   },
   {
-    "id": "road-from-mamtadeep-heights-to-sai-arpan-bldg-mukund-nagar-road-m-w-2026-10-15",
+    "id": "road-from-mamtadeep-heights-to-sai-arpan-bldg-mukund-nagar-road-m-w-x",
     "roadName": "Road from Mamtadeep Heights to Sai Arpan Bldg. (Mukund Nagar Road)",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
@@ -34102,7 +34108,7 @@
     ]
   },
   {
-    "id": "road-in-front-of-bhimashankar-ht-dahisar-w-link-road-to-dahisar-river-r-n-2025-12-05",
+    "id": "road-in-front-of-bhimashankar-ht-dahisar-w-link-road-to-dahisar-river-r-n-x",
     "roadName": "Road in front of Bhimashankar ht. Dahisar(W)- Link road to Dahisar River",
     "workCode": "W-415",
     "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
@@ -37464,7 +37470,7 @@
     ]
   },
   {
-    "id": "s-a-brelvy-road-a-2026-10-01",
+    "id": "s-a-brelvy-road-a-x",
     "roadName": "S.A. Brelvy Road",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -39759,7 +39765,7 @@
     ]
   },
   {
-    "id": "savtamali-to-n-g-park-dahisar-e-thakkar-avenue-bldg-to-n-g-park-bldg-no-03-r-n-2025-02-21",
+    "id": "savtamali-to-n-g-park-dahisar-e-thakkar-avenue-bldg-to-n-g-park-bldg-no-03-r-n-x",
     "roadName": "Savtamali to N G Park Dahisar (E) - Thakkar Avenue bldg. To N.G. Park Bldg. No.03",
     "workCode": "W-447",
     "contractor": "M/s BSCPL Infrastructure Ltd",
@@ -39935,7 +39941,7 @@
     ],
     "timeline": {
       "excavation": {
-        "plannedStart": "0025-12-07",
+        "plannedStart": null,
         "plannedEnd": "2025-12-21"
       },
       "ducting": {
@@ -40089,7 +40095,7 @@
     ]
   },
   {
-    "id": "shamaldas-gandhi-marg-c-x",
+    "id": "shamaldas-gandhi-marg-c-2024-12-01",
     "roadName": "Shamaldas Gandhi Marg",
     "workCode": null,
     "contractor": "M/s NCC Ltd",
@@ -40750,7 +40756,7 @@
     }
   },
   {
-    "id": "shiv-vallab-cross-road-dahisar-e-gokuland-hotel-to-umesh-apt-r-n-2025-02-21",
+    "id": "shiv-vallab-cross-road-dahisar-e-gokuland-hotel-to-umesh-apt-r-n-x",
     "roadName": "Shiv Vallab Cross Road Dahisar (E) - Gokuland Hotel to Umesh Apt.",
     "workCode": null,
     "contractor": "M/s BSCPL Infrastructure Ltd",
@@ -41148,7 +41154,7 @@
     ]
   },
   {
-    "id": "shivsagar-ram-gulam-marg-a-2025-10-01",
+    "id": "shivsagar-ram-gulam-marg-a-x",
     "roadName": "Shivsagar Ram Gulam Marg",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
@@ -43477,11 +43483,14 @@
     "lengthM": 580,
     "widthM": 7.5,
     "status": "In Progress",
-    "startDate": "0206-03-28",
+    "startDate": null,
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": false,
-    "geometryIds": []
+    "geometryIds": [],
+    "malformedDates": {
+      "startDate": "0206-03-28"
+    }
   },
   {
     "id": "ss-of-st-sabastian-road-h-w-x",
@@ -47785,7 +47794,7 @@
     ]
   },
   {
-    "id": "vishnu-nagar-road-m-w-2024-11-12",
+    "id": "vishnu-nagar-road-m-e-2024-11-12",
     "roadName": "Vishnu Nagar road",
     "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",

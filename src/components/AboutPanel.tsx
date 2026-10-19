@@ -4,6 +4,24 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+const FURTHER_READING = [
+  {
+    href: "/methodology",
+    label: "Methodology",
+    description: "How every number on this site is worked out from BMC's data, and what it cannot tell you.",
+  },
+  {
+    href: "/bmc-data-gaps",
+    label: "Gaps in BMC's road data",
+    description: "What BMC's dashboard does not publish: no definition of late, no completion dates, silent deletions.",
+  },
+  {
+    href: "/deleted",
+    label: "Roads BMC deleted",
+    description: "Every road BMC has deleted since July 2026, as it stood before deletion.",
+  },
+];
+
 const sources = [
   {
     label:
@@ -224,6 +242,18 @@ export default function AboutPanel() {
                             contractor guarantee.
                           </p>
                         </li>
+                        {FURTHER_READING.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={close}
+                              className="wrap-break-word font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+                            >
+                              {item.label}
+                            </Link>
+                            <p className="mt-1 text-sm leading-6 text-text-secondary">{item.description}</p>
+                          </li>
+                        ))}
                       </ul>
                     </section>
 

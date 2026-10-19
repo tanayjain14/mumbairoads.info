@@ -8,6 +8,7 @@ import {
   bmcCompletionEvidenceLabels,
   bmcConflictingEvidenceLabels,
   hasBmcDateConflict,
+  isNotStartedPastDeadline,
   DAYS_OVERDUE_CAVEAT,
 } from "@/lib/data/derive";
 import { wardOffice } from "@/lib/data/ward-offices";
@@ -74,7 +75,7 @@ export default function RoadDetailPanel({
           daysOverdue={daysOverdue}
           currentTodayIST={currentTodayIST}
         />
-        <CompletionPhoto key={project.imagePath ?? project.id} project={project} />
+        <ProgressPhoto key={project.imagePath ?? project.id} project={project} />
         {project.timeline && <TimelineBlock timeline={project.timeline} />}
         <AccountabilitySection project={project} />
         <RoadFactsSection project={project} />
@@ -164,7 +165,7 @@ function StatusSection({
         label="Start Date"
         value={
           <span className="inline-flex items-center gap-1">
-            <BmcDateText date={project.startDate} />
+            <BmcDateText date={project.malformedDates?.startDate ?? project.startDate} />
             <InfoTip term="Start date">
               BMC records the currently scheduled work window and reschedules it in place, so work may have
               begun before this date. It is not a record of when work actually started.
@@ -176,11 +177,23 @@ function StatusSection({
         label="Expected End"
         value={
           <span className="inline-flex flex-col items-end gap-1">
-            <BmcDateText date={project.endDate} />
+            <BmcDateText date={project.malformedDates?.endDate ?? project.endDate} />
             {hasInconsistentDates && <BmcDateRangeFlag />}
           </span>
         }
       />
+      {isNotStartedPastDeadline(project, currentTodayIST) && (
+        <div className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
+          BMC&apos;s deadline for this road has passed and BMC still lists it Not Started. It is flagged, not counted
+          as overdue: BMC&apos;s Not Started status is often out of date, and BMC gives no reason for a road not
+          starting.
+        </div>
+      )}
+      {project.status === "In Progress" && !project.endDate && (
+        <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
+          BMC lists no deadline for this road, so it cannot be counted as late. It is shown as active work.
+        </div>
+      )}
       {disruptionStatus === "awaiting_closeout" && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
           BMC&apos;s records report this road finished ({formatEvidenceList(completionEvidence)}) while its status
@@ -291,7 +304,7 @@ function getContractorGuaranteeEndYear(project: Project): number | null {
   return Number(project.endDate.slice(0, 4)) + 10;
 }
 
-function CompletionPhoto({ project }: { project: Project }) {
+function ProgressPhoto({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
 
   if (!project.imagePath || failed) {
@@ -301,12 +314,12 @@ function CompletionPhoto({ project }: { project: Project }) {
   return (
     <div>
       <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-        Completion photo (BMC)
+        Progress photo (BMC)
       </h3>
       <div className="overflow-hidden border border-border bg-surface-elevated shadow-ledger">
         <Image
           src={bmcImageUrl(project.imagePath)}
-          alt={`Completion photo for ${project.roadName}`}
+          alt={`BMC progress photo for ${project.roadName}`}
           width={640}
           height={480}
           loading="lazy"

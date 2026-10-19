@@ -118,6 +118,7 @@ describe("computeStats", () => {
       overdue_count: 1,
       awaiting_closeout_count: 1,
       neglected_count: 1,
+      not_started_past_deadline_count: 1,
       active_count: 1,
       completed_count: 0,
       total_disrupted_km: 0.35,

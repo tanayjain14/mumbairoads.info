@@ -157,7 +157,15 @@ export default function DataProvenance({
               not on the map</>
             ) : null}
             . Disruption statuses are derived from BMC status plus start and end dates at view time. Deleted projects
-            are excluded from views but kept in the data files.
+            are excluded from views but kept in a public history:{" "}
+            <a href="/deleted" className="font-medium text-civic underline underline-offset-4">
+              roads BMC deleted
+            </a>
+            . Every rule is written up in the{" "}
+            <a href="/methodology" className="font-medium text-civic underline underline-offset-4">
+              methodology
+            </a>
+            .
           </p>
           {bmcEditedOn && (
             <p className="mt-2">

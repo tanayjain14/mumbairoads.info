@@ -1,52 +1,90 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { isTimestampStale } from "@/components/DataProvenance";
 import type { ActiveTender } from "@/lib/data/types";
 import { formatCurrency, formatDateIST } from "@/lib/format";
 
+// mahatenders detail links are session-bound; this public page lists MCGM's tenders by organisation.
+const MAHATENDERS_ORG_URL = "https://mahatenders.gov.in/nicgep/app?page=FrontEndTendersByOrganisation&service=page";
+
 interface TenderPanelProps {
   tenders: ActiveTender[];
+  /** Null when the tender file could not be loaded (the scraper fails independently, D-5). */
   scrapedAt?: string | null;
 }
 
-export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelProps) {
-  const totalEstimatedValue = useMemo(() => {
-    return tenders.reduce((sum, tender) => sum + (tender.estValueRupees ?? 0), 0);
-  }, [tenders]);
+interface TenderItem {
+  tender: ActiveTender;
+  status: TenderClosingStatus;
+  closingMs: number | null;
+}
 
+export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelProps) {
   const [nowMs] = useState(Date.now);
-  const items = tenders.map((tender) => ({
-    tender,
-    status: activeTenderClosingStatus(tender.closingDate, nowMs),
-  }));
-  const openCount = items.filter((item) => item.status !== "closed").length;
+  const items: TenderItem[] = tenders.map((tender) => {
+    const closingMs = parseIstClosingTimestamp(tender.closingDate);
+    return { tender, closingMs, status: activeTenderClosingStatus(tender.closingDate, nowMs) };
+  });
+  const open = items.filter((item) => item.status !== "closed");
+  const closed = items.filter((item) => item.status === "closed");
+  const nextClosing = open
+    .filter((item) => item.closingMs !== null)
+    .sort((a, b) => a.closingMs! - b.closingMs!)[0];
   const scrapedAtLabel = formatDateIST(scrapedAt);
+  const unavailable = scrapedAt === null;
 
   return (
     <section className="flex h-full flex-col" aria-labelledby="open-tenders-heading">
       <TenderSummary
-        tenders={tenders}
-        openCount={openCount}
-        totalEstimatedValue={totalEstimatedValue}
+        openCount={open.length}
+        openValue={open.reduce((sum, item) => sum + (item.tender.estValueRupees ?? 0), 0)}
+        nextClose={nextClosing?.tender.closingDate ?? null}
         scrapedAtLabel={scrapedAtLabel}
+        stale={!unavailable && isTimestampStale(scrapedAt, nowMs)}
       />
 
       <div className="flex-1 overflow-y-auto bg-paper p-3">
-        {tenders.length === 0 ? (
-          <div className="border border-dashed border-border bg-surface px-4 py-8 text-center shadow-ledger">
-            <div className="mx-auto max-w-[32ch] text-sm font-semibold leading-6 text-text-secondary">
-              Open BMC Roads tenders from mahatenders.gov.in will appear here when any are published.
-            </div>
-          </div>
+        {unavailable ? (
+          <EmptyState>
+            Tender data is unavailable right now. Open tenders are listed on{" "}
+            <a href={MAHATENDERS_ORG_URL} target="_blank" rel="noopener noreferrer" className="text-civic underline">
+              mahatenders.gov.in
+            </a>
+            .
+          </EmptyState>
+        ) : open.length === 0 ? (
+          <EmptyState>No open BMC Roads &amp; Traffic tenders as of {scrapedAtLabel}.</EmptyState>
         ) : (
           <div className="space-y-3" role="list">
-            {items.map(({ tender, status }) => (
+            {open.map(({ tender, status }) => (
               <TenderCard key={tender.tenderId} tender={tender} status={status} />
             ))}
           </div>
         )}
+
+        {closed.length > 0 && (
+          <details className="mt-3 border border-border bg-surface shadow-ledger">
+            <summary className="cursor-pointer px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
+              Closed since last check ({closed.length})
+            </summary>
+            <div className="space-y-3 p-3" role="list">
+              {closed.map(({ tender, status }) => (
+                <TenderCard key={tender.tenderId} tender={tender} status={status} />
+              ))}
+            </div>
+          </details>
+        )}
       </div>
     </section>
+  );
+}
+
+function EmptyState({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="border border-dashed border-border bg-surface px-4 py-8 text-center shadow-ledger">
+      <div className="mx-auto max-w-[32ch] text-sm font-semibold leading-6 text-text-secondary">{children}</div>
+    </div>
   );
 }
 
@@ -96,24 +134,35 @@ function TenderCard({ tender, status }: { tender: ActiveTender; status: TenderCl
         {tender.category && <TenderMeta label="Category" value={tender.category} />}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
-        <span className="border border-border-muted bg-paper px-2 py-1">{tender.refNo}</span>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
+        <span className="max-w-full wrap-break-word border border-border-muted bg-paper px-2 py-1">{tender.refNo}</span>
         <span className="border border-border-muted bg-paper px-2 py-1">{tender.tenderId}</span>
+        <a
+          href={MAHATENDERS_ORG_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Open "Municipal Corporation of Greater Mumbai", then find Tender ID ${tender.tenderId}`}
+          className="normal-case tracking-normal text-civic underline underline-offset-4"
+        >
+          Source on mahatenders
+        </a>
       </div>
     </article>
   );
 }
 
 function TenderSummary({
-  tenders,
   openCount,
-  totalEstimatedValue,
+  openValue,
+  nextClose,
   scrapedAtLabel,
+  stale,
 }: {
-  tenders: ActiveTender[];
   openCount: number;
-  totalEstimatedValue: number;
+  openValue: number;
+  nextClose: string | null;
   scrapedAtLabel: string | null;
+  stale: boolean;
 }) {
   return (
     <div className="border-b border-border bg-surface px-3 py-3">
@@ -123,11 +172,12 @@ function TenderSummary({
             Open tenders
           </h2>
           <div className="mt-1 text-xs leading-5 text-text-muted">
-            Active BMC Roads tenders from mahatenders.gov.in
+            BMC Roads &amp; Traffic Department tenders from mahatenders.gov.in. Ward-office road works are not included.
           </div>
           {scrapedAtLabel && (
-            <div className="mt-1 text-[11px] leading-4 text-text-muted">
+            <div className={`mt-1 text-[11px] leading-4 ${stale ? "font-semibold text-accent-orange" : "text-text-muted"}`}>
               Tender list as of {scrapedAtLabel}
+              {stale && " — may be out of date"}
             </div>
           )}
         </div>
@@ -137,18 +187,16 @@ function TenderSummary({
         </div>
       </div>
 
-      {tenders.length > 0 && (
+      {openCount > 0 && (
         <div className="mt-2 grid grid-cols-2 divide-x divide-border border border-border bg-paper text-center shadow-ledger">
           <div className="p-2">
             <div className="font-mono text-sm font-semibold text-accent-green">
-              {totalEstimatedValue > 0 ? formatCurrency(totalEstimatedValue) : "-"}
+              {openValue > 0 ? formatCurrency(openValue) : "-"}
             </div>
             <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Listed value</div>
           </div>
           <div className="p-2">
-            <div className="font-mono text-sm font-semibold text-text-secondary">
-              {formatClosingDate(tenders[0]?.closingDate ?? null)}
-            </div>
+            <div className="font-mono text-sm font-semibold text-text-secondary">{formatClosingDate(nextClose)}</div>
             <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Next close</div>
           </div>
         </div>

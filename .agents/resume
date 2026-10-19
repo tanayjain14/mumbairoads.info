@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Amp orb resume: nothing to authenticate. Warn (without installing) if setup output is missing.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ ! -d "$repo_root/node_modules" ]]; then
+  echo "node_modules is missing; run .agents/setup" >&2
+fi

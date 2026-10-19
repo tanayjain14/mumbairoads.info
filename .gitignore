@@ -42,10 +42,15 @@ next-env.d.ts
 /data/tenders/*.pdf
 .env*
 
-# Local tooling (agent skills, Claude Code local state)
-.agents/
+# Local tooling (agent skills, Claude Code local state); Amp orb lifecycle scripts are committed
+.agents/*
+!.agents/setup
+!.agents/resume
 .claude/
 skills-lock.json
+
+# Amp orb portals
+.amp/portals/*
 
 # Output of the archived PDF tender pipeline (archive/tender-pdf-pipeline); active tender data is served.
 public/data/tenders.json

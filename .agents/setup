@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Amp orb setup: Node 24 (matches package.json engines, CI, and Vercel), npm dependencies,
+# and Playwright's headless Chromium for `npm run screenshot`. Idempotent; safe on a warm snapshot.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+step() {
+  local label="$1"
+  shift
+  local start=$SECONDS
+  echo "==> $label"
+  "$@"
+  echo "    $label took $((SECONDS - start))s"
+}
+
+node_major=24
+node_home="$HOME/.local/share/node-v$node_major"
+
+install_node() {
+  if [[ -x "$node_home/bin/node" && "$("$node_home/bin/node" --version)" == "v$node_major."* ]]; then
+    echo "    using $("$node_home/bin/node" --version) at $node_home"
+    return
+  fi
+
+  local base="https://nodejs.org/dist/latest-v$node_major.x"
+  local tmp
+  tmp="$(mktemp -d)"
+  local line
+  line="$(curl -fsSL --retry 3 "$base/SHASUMS256.txt" | grep -E "node-v$node_major\.[0-9.]+-linux-x64\.tar\.xz$")"
+  local sha="${line%% *}"
+  local file="${line##* }"
+  curl -fsSL --retry 3 -o "$tmp/$file" "$base/$file"
+  echo "$sha  $tmp/$file" | sha256sum -c --quiet -
+  rm -rf "$node_home"
+  mkdir -p "$node_home"
+  tar -xJf "$tmp/$file" -C "$node_home" --strip-components=1
+  rm -rf "$tmp"
+  echo "    installed $("$node_home/bin/node" --version) at $node_home"
+}
+
+persist_node_path() {
+  local marker="# mumbai-roads-monitor Node $node_major"
+  if grep -Fqx "$marker" "$HOME/.bash_profile" 2>/dev/null; then
+    return
+  fi
+  cat >> "$HOME/.bash_profile" <<PROFILE
+
+$marker
+case "\$PWD" in
+  "$repo_root"|"$repo_root"/*)
+    case ":\$PATH:" in
+      *":$node_home/bin:"*) ;;
+      *) export PATH="$node_home/bin:\$PATH" ;;
+    esac
+    ;;
+esac
+PROFILE
+}
+
+step "Node $node_major" install_node
+step "Persist Node $node_major PATH" persist_node_path
+export PATH="$node_home/bin:$PATH"
+
+step "npm ci" npm ci --no-audit --no-fund --loglevel=error
+step "Playwright Chromium" npx --no-install playwright install chromium --only-shell

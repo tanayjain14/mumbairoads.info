@@ -113,6 +113,7 @@ describe("refresh-tenders parser", () => {
     };
 
     expect(() => assertValidActiveTendersFile(valid)).not.toThrow();
-    expect(() => assertValidActiveTendersFile({ ...valid, tenders: [] })).toThrow(/No active Roads/);
+    // A day with no open Roads tenders is written as an empty list with its timestamp.
+    expect(() => assertValidActiveTendersFile({ ...valid, tenders: [] })).not.toThrow();
   });
 });

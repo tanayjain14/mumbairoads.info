@@ -21,6 +21,7 @@ import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Me
 import { formatTimestampIST } from "@/lib/format";
 import type { PlaceResult, PlaceTarget } from "@/lib/search/geocode";
 import { SIDE_PANEL_COLLAPSED_CLASS, SIDE_PANEL_COLLAPSED_KEY } from "@/lib/side-panel";
+import { TOP_BARS_COLLAPSED_CLASS, TOP_BARS_COLLAPSED_KEY } from "@/lib/top-bars";
 
 const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
   ssr: false,
@@ -36,6 +37,10 @@ export interface DashboardProps {
   /** IST date the server rendered with; the client moves to its own date after hydration. */
   renderedTodayIST: string;
   roadsUrl: string;
+  /** Ids a road was published under before, mapped to its permanent id (decisions.md D-20). */
+  roadIdAliases?: Readonly<Record<string, string>>;
+  /** Roads BMC deleted after tracking began; their links open the deleted-roads record. */
+  deletedRoadIds?: readonly string[];
 }
 
 const DEFAULT_FILTERS: FilterState = {
@@ -46,15 +51,24 @@ const DEFAULT_FILTERS: FilterState = {
 };
 
 const TODAY_RECHECK_MS = 60 * 1000;
+const NO_ALIASES: Readonly<Record<string, string>> = {};
+const NO_IDS: readonly string[] = [];
 
 export default function Dashboard(props: DashboardProps) {
   const { projects, meta, activeTenders, activeTendersScrapedAt, renderedTodayIST, roadsUrl } = props;
+  const { roadIdAliases = NO_ALIASES, deletedRoadIds = NO_IDS } = props;
   const currentTodayIST = useCurrentTodayIST(renderedTodayIST);
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const panels = usePanelVisibility();
+  const topBars = useTopBarsCollapsed();
   const model = useDashboardModel(projects, filters, currentTodayIST);
   const dossier = useDossierState(model.dossiers);
-  const { selectedProject, selectRoad, handleRoadParam } = useRoadSelection(model.projectById, panels.revealRoad);
+  const { selectedProject, selectRoad, handleRoadParam } = useRoadSelection(
+    model.projectById,
+    panels.revealRoad,
+    roadIdAliases,
+    deletedRoadIds
+  );
   const search = useSearchNavigation({
     selectRoad,
     setFilters,
@@ -81,32 +95,39 @@ export default function Dashboard(props: DashboardProps) {
       <DashboardHeader scrapedAt={meta.scrapedAt} onExport={handleExport} />
 
       <main className="flex min-h-0 flex-1 flex-col">
-        <StatsBar
-          stats={model.statsBarPayload}
-          activeDisruptions={filters.disruptions}
-          onDisruptionToggle={handleDisruptionToggle}
-        />
+        <div id="dashboard-top-bars" className="dashboard-top-bars">
+          <StatsBar
+            stats={model.statsBarPayload}
+            activeDisruptions={filters.disruptions}
+            onDisruptionToggle={handleDisruptionToggle}
+          />
 
-        <SearchFilterBar
-          projects={projects}
-          wards={model.wardList}
-          contractors={model.contractorNames}
-          filters={filters}
-          onFilterChange={setFilters}
-          currentTodayIST={currentTodayIST}
-          onSelectRoad={search.onSelectRoad}
-          onSelectContractor={search.onSelectContractor}
-          onSelectPlace={search.onSelectPlace}
-          monsoonMissedCount={model.monsoonMissedCount}
-        />
+          <SearchFilterBar
+            projects={projects}
+            wards={model.wardList}
+            contractors={model.contractorNames}
+            filters={filters}
+            onFilterChange={setFilters}
+            currentTodayIST={currentTodayIST}
+            onSelectRoad={search.onSelectRoad}
+            onSelectContractor={search.onSelectContractor}
+            onSelectPlace={search.onSelectPlace}
+            monsoonMissedCount={model.monsoonMissedCount}
+          />
 
-        <DataProvenance
-          meta={meta}
-          projectGeometryCoverage={model.projectGeometryCoverage}
-          className="border-b border-border-muted bg-surface"
-        />
+          <DataProvenance
+            meta={meta}
+            projectGeometryCoverage={model.projectGeometryCoverage}
+            className="border-b border-border-muted bg-surface"
+          />
+        </div>
 
         <div className="relative flex min-h-0 flex-1 flex-col md:flex-row md:overflow-hidden">
+          <TopBarsToggle
+            collapsed={topBars.collapsed}
+            onToggle={topBars.toggle}
+            summary={`${model.statsBarPayload.overdueCount} overdue · ${model.statsBarPayload.disruptedKm} disrupted`}
+          />
           <MapSection
             roadsUrl={roadsUrl}
             projectById={model.projectById}
@@ -183,10 +204,39 @@ function useSearchNavigation({ selectRoad, setFilters, showContractor, revealDos
   return { placeTarget, clearPlaceTarget, onSelectRoad, onSelectContractor, onSelectPlace };
 }
 
+/** Hangs from the map's top edge: hides the stats, filter, and data bars so the map fills the view. */
+function TopBarsToggle({ collapsed, onToggle, summary }: { collapsed: boolean; onToggle: () => void; summary: string }) {
+  // Centred by a flex wrapper, not a translate: .pressable:active sets translate, which would move it mid-click.
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-1100 flex justify-center">
+      <button
+        type="button"
+        aria-controls="dashboard-top-bars"
+        aria-expanded={!collapsed}
+        aria-label={collapsed ? "Show stats and filters" : "Hide stats and filters"}
+        title={collapsed ? "Show stats and filters" : "Hide stats and filters for a full map"}
+        onClick={onToggle}
+        className="pressable pointer-events-auto inline-flex min-h-8 items-center gap-1.5 border border-t-0 border-border bg-surface px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+      >
+        {collapsed && <span>{summary}</span>}
+        <svg
+          className={`h-3.5 w-3.5 text-civic transition-transform ${collapsed ? "rotate-180" : ""}`}
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 function MapSection(props: MumbaiMapProps) {
   return (
     <section
-      className="relative h-[360px] flex-none border-b-2 border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0"
+      className="dashboard-map-section relative h-[360px] flex-none border-b-2 border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0"
       aria-label="Mumbai road disruption map"
     >
       <ErrorBoundary fallback={(retry) => <MapPlaceholder label="The map failed to load" onRetry={retry} />}>
@@ -202,7 +252,12 @@ function MapSection(props: MumbaiMapProps) {
 }
 
 /** One road selection, backed by ?road= so it can be shared and survives reloads. */
-function useRoadSelection(projectById: Map<string, Project>, onRoadSelected: () => void) {
+function useRoadSelection(
+  projectById: Map<string, Project>,
+  onRoadSelected: () => void,
+  roadIdAliases: Readonly<Record<string, string>>,
+  deletedRoadIds: readonly string[]
+) {
   const [requestedRoadId, setRequestedRoadId] = useState<string | null>(null);
   const selectedProject = requestedRoadId ? projectById.get(requestedRoadId) ?? null : null;
 
@@ -217,15 +272,29 @@ function useRoadSelection(projectById: Map<string, Project>, onRoadSelected: () 
 
   const handleRoadParam = useCallback(
     (roadId: string | null) => {
-      // A ?road= that names no listed project (unknown or Deleted) is dropped from the URL.
-      if (roadId && !projectById.has(roadId)) {
+      if (!roadId) {
+        setRequestedRoadId(null);
+        return;
+      }
+
+      // Links shared under an earlier id resolve to the road's permanent id.
+      const resolvedId = projectById.has(roadId) ? roadId : roadIdAliases[roadId] ?? roadId;
+      if (deletedRoadIds.includes(resolvedId)) {
+        window.location.replace(`/deleted#${encodeURIComponent(resolvedId)}`);
+        return;
+      }
+      // A ?road= that names no listed project (unknown, or Deleted before tracking) is dropped.
+      if (!projectById.has(resolvedId)) {
         writeRoadParam(null);
         setRequestedRoadId(null);
         return;
       }
-      setRequestedRoadId(roadId);
+
+      if (resolvedId !== roadId) writeRoadParam(resolvedId);
+      setRequestedRoadId(resolvedId);
+      onRoadSelected();
     },
-    [projectById]
+    [projectById, roadIdAliases, deletedRoadIds, onRoadSelected]
   );
 
   return { selectedProject, selectRoad, handleRoadParam };
@@ -359,6 +428,7 @@ function useDashboardModel(projects: Project[], filters: FilterState, currentTod
       overdueCount: stats.overdue_count,
       awaitingCloseoutCount: stats.awaiting_closeout_count,
       neglectedCount: stats.neglected_count,
+      notStartedPastDeadlineCount: stats.not_started_past_deadline_count,
       activeCount: stats.active_count,
       completedCount: stats.completed_count,
       disruptedKm: `${stats.total_disrupted_km.toFixed(1)} km`,
@@ -556,6 +626,30 @@ function useCurrentTodayIST(renderedTodayIST: string): string {
   }, []);
 
   return currentTodayIST;
+}
+
+/** Top bars (stats, filters, data) collapse for a full map; persisted like the side panel. */
+function useTopBarsCollapsed() {
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    setCollapsed(document.documentElement.classList.contains(TOP_BARS_COLLAPSED_CLASS));
+  }, []);
+
+  const toggle = useCallback(() => {
+    setCollapsed((current) => {
+      const next = !current;
+      document.documentElement.classList.toggle(TOP_BARS_COLLAPSED_CLASS, next);
+      try {
+        window.localStorage.setItem(TOP_BARS_COLLAPSED_KEY, next ? "true" : "false");
+      } catch {
+        // The visible state still applies if storage is unavailable.
+      }
+      return next;
+    });
+  }, []);
+
+  return { collapsed, toggle };
 }
 
 /** Desktop side-panel collapse (persisted) and the phone dossier sheet. */

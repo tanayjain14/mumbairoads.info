@@ -1,3 +1,5 @@
+import { isPlausibleBmcYear } from "@/lib/data/normalization";
+
 // Dates are formatted by hand rather than with Intl.DateTimeFormat: ICU data differs between
 // Node and browsers (e.g. "Sep" vs "Sept"), and server-rendered text must match hydration.
 const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -77,9 +79,7 @@ export function formatBmcDate(date: string | null): FormattedBmcDate {
   const year = Number(rawYear);
   const month = Number(rawMonth);
   const day = Number(rawDay);
-  const currentYear = new Date().getFullYear();
-
-  if (year < 2015 || year > currentYear + 3) return malformedBmcDate(date);
+  if (!isPlausibleBmcYear(year, new Date().getFullYear())) return malformedBmcDate(date);
 
   const parsed = new Date(Date.UTC(year, month - 1, day));
   if (

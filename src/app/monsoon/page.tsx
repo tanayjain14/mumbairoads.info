@@ -15,8 +15,8 @@ import {
 import { loadStaticRoadData } from "@/lib/data/static-load";
 import type { Meta, Project } from "@/lib/data/types";
 import { formatTimestampIST } from "@/lib/format";
+import { SITE_PREVIEW_IMAGE, SITE_URL } from "@/lib/site";
 
-const SITE_URL = "https://mumbairoadsmonitor.vercel.app";
 const CONTRACTOR_LIMIT = 10;
 
 export const dynamic = "force-static";
@@ -67,11 +67,13 @@ export function generateMetadata(): Metadata {
       description,
       type: "website",
       url,
+      images: [SITE_PREVIEW_IMAGE],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
+      images: [SITE_PREVIEW_IMAGE.url],
     },
   };
 }
@@ -95,7 +97,7 @@ export default function MonsoonReportPage() {
             </h1>
             <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
               Roads whose BMC records report the final concrete (PQC) at 100%, or a past recorded PQC completion date
-              consistent with near-complete progress, are not counted. A completion photo alone no longer exempts a
+              consistent with near-complete progress, are not counted. A BMC progress photo alone no longer exempts a
               road — BMC bulk-uploads photos onto unfinished roads too. This is a live count — roads leave it
               as BMC records completion. It is not a historical tally of every road that missed the deadline.
             </p>

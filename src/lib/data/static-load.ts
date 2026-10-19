@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { ProjectLedger } from "./ledger";
 import type { ActiveTender, ActiveTendersFile, Meta, Project } from "./types";
 
 export interface StaticRoadData {
@@ -22,6 +23,22 @@ export function loadStaticRoadData(): StaticRoadData {
   };
 
   return cachedData;
+}
+
+let cachedLedger: ProjectLedger | null | undefined;
+
+/** The project history ledger (decisions.md D-20); absent only before the first ledger refresh. */
+export function loadStaticLedger(): ProjectLedger | null {
+  if (cachedLedger === undefined) {
+    try {
+      cachedLedger = JSON.parse(readDataFile("ledger.json")) as ProjectLedger;
+    } catch (cause) {
+      if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
+      cachedLedger = null;
+    }
+  }
+
+  return cachedLedger;
 }
 
 /**

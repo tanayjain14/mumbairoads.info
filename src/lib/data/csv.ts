@@ -1,4 +1,4 @@
-import { daysOverdue, deriveDisruption } from "./derive";
+import { daysOverdue, deriveDisruption, isNotStartedPastDeadline } from "./derive";
 import type { DisruptionStatus, Project } from "./types";
 
 const BOM = "\uFEFF";
@@ -14,6 +14,7 @@ const CSV_COLUMNS = [
   "end_date",
   "length_m",
   "width_m",
+  "not_started_past_deadline",
 ] as const;
 
 const FORMULA_PREFIX_CHARS = /^[=+\-@\t\r]/;
@@ -34,6 +35,7 @@ export function projectsToCsv(projects: readonly Project[], currentTodayIST: str
         project.endDate,
         project.lengthM,
         project.widthM,
+        isNotStartedPastDeadline(project, currentTodayIST) ? "yes" : "no",
       ]
         .map(escapeCsv)
         .join(",")

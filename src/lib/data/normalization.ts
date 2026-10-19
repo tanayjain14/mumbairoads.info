@@ -142,6 +142,34 @@ export function toIsoDate(value: unknown): string | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString().slice(0, 10);
 }
 
+/**
+ * BMC road programme dates fall between 2015 and a few years ahead of the scrape. Anything outside
+ * that window (BMC has sent 0001-01-01 and 0206-03-28) is a data-entry slip, so it is excluded from
+ * calculations rather than guessed at; the raw value is kept for display.
+ */
+export const EARLIEST_PLAUSIBLE_BMC_YEAR = 2015;
+export const PLAUSIBLE_BMC_YEARS_AHEAD = 3;
+
+export interface BmcDate {
+  date: string | null;
+  malformed: string | null;
+}
+
+export function toBmcDate(value: unknown, referenceYear: number): BmcDate {
+  const iso = toIsoDate(value);
+  if (iso === null) {
+    return { date: null, malformed: value instanceof Date ? null : nonEmptyString(value) };
+  }
+
+  return isPlausibleBmcYear(Number(iso.slice(0, 4)), referenceYear)
+    ? { date: iso, malformed: null }
+    : { date: null, malformed: iso };
+}
+
+export function isPlausibleBmcYear(year: number, referenceYear: number): boolean {
+  return year >= EARLIEST_PLAUSIBLE_BMC_YEAR && year <= referenceYear + PLAUSIBLE_BMC_YEARS_AHEAD;
+}
+
 export function toFiniteNumber(value: unknown): number | null {
   if (value === null || value === undefined || value === "") {
     return null;

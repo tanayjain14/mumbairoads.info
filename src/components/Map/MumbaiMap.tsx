@@ -88,6 +88,20 @@ interface RoadLookup {
  * Builds one polyline per road feature once per geometry snapshot, then restyles and toggles
  * visibility in place, so filter, selection, and theme changes never rebuild the layer set.
  */
+/** Leaflet only tracks window resizes; the map also grows when the dashboard's top bars collapse. */
+function MapResizeSync() {
+  const map = useMap();
+
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
+
+  return null;
+}
+
 function RoadsLayer({
   roads,
   projectById,
@@ -279,12 +293,14 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
         style={{ height: "100%", width: "100%", background: "var(--map-background)" }}
       >
         <TileLayer key={theme} url={basemap.url} attribution={basemap.attribution} className={basemap.className} />
+        <MapResizeSync />
         {roadsState.status === "ready" && (
           <RoadsLayer {...layerProps} roads={roadsState.roads} roadVisuals={roadVisuals} theme={theme} />
         )}
       </MapContainer>
 
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-map flex flex-col items-center gap-2">
+      {/* Starts below the dashboard's top-bars toggle, which hangs from the map's top edge. */}
+      <div className="pointer-events-none absolute inset-x-3 top-11 z-map flex flex-col items-center gap-2">
         {layerProps.hasActiveFilters && (
           <div className="border border-border bg-surface px-3 py-1.5 shadow-ledger">
             <span className="text-xs font-semibold text-civic">Filtered view</span>

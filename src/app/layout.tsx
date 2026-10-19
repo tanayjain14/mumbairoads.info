@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { SIDE_PANEL_COLLAPSED_CLASS, SIDE_PANEL_COLLAPSED_KEY } from "@/lib/side-panel";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { TOP_BARS_COLLAPSED_CLASS, TOP_BARS_COLLAPSED_KEY } from "@/lib/top-bars";
 import "./globals.css";
 
 // Runs before first paint so the stored theme and side-panel state never flash.
@@ -22,16 +24,33 @@ const preferencesInitScript = `
     if (panelCollapsed && panelCollapsed !== "true" && panelCollapsed !== "false") {
       window.localStorage.removeItem("${SIDE_PANEL_COLLAPSED_KEY}");
     }
+
+    root.classList.toggle("${TOP_BARS_COLLAPSED_CLASS}", window.localStorage.getItem("${TOP_BARS_COLLAPSED_KEY}") === "true");
   } catch (_) {
-    root.classList.remove("light", "${SIDE_PANEL_COLLAPSED_CLASS}");
+    root.classList.remove("light", "${SIDE_PANEL_COLLAPSED_CLASS}", "${TOP_BARS_COLLAPSED_CLASS}");
     root.style.colorScheme = "dark";
   }
 })();
 `;
 
 export const metadata: Metadata = {
-  title: "Mumbai Roads Monitor",
-  description: "Track BMC road projects across Mumbai: which contractor is responsible, what BMC lists as In Progress, and which roads are past their expected end dates — from BMC's own public data.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

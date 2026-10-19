@@ -327,6 +327,17 @@ html.light {
   }
 }
 
+/* Applies the stored collapsed state before hydration; the dashboard toggle takes over after. */
+html.top-bars-collapsed .dashboard-top-bars {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  html.top-bars-collapsed .dashboard-map-section {
+    height: 75dvh;
+  }
+}
+
 @media (min-width: 768px) {
   .leaflet-container .leaflet-right,
   .leaflet-container .near-roads-overlay {
@@ -436,4 +447,89 @@ summary::-webkit-details-marker {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Repository documents rendered as pages (src/components/report/MarkdownDoc.tsx). */
+.markdown-doc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.markdown-doc h1 {
+  margin-bottom: 1rem;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.markdown-doc h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.markdown-doc p,
+.markdown-doc ul,
+.markdown-doc ol,
+.markdown-doc table {
+  margin-top: 0.75rem;
+}
+
+.markdown-doc ul,
+.markdown-doc ol {
+  padding-left: 1.25rem;
+}
+
+.markdown-doc ul {
+  list-style: disc;
+}
+
+.markdown-doc ol {
+  list-style: decimal;
+}
+
+.markdown-doc li + li {
+  margin-top: 0.4rem;
+}
+
+.markdown-doc strong {
+  color: var(--color-text-primary);
+}
+
+.markdown-doc a {
+  color: var(--color-civic);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.markdown-doc code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.markdown-doc table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.markdown-doc th,
+.markdown-doc td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-doc th {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
 }

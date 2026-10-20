@@ -5433,8 +5433,8 @@
     "roadType": null,
     "lengthM": 150,
     "widthM": 11,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2026-12-20",
     "imagePath": null,
     "hasGeometry": false,
@@ -7837,17 +7837,15 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "M/W",
     "zone": "ES",
-    "roadType": "Mega CC Road",
+    "roadType": null,
     "lengthM": 77,
     "widthM": 7.5,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2026-12-30",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-65df311c8aa9071cf82aa570"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "chembur-camp-road-from-bmc-toilet-to-excellent-fabricators-m-w-2025-01-01",
@@ -7877,17 +7875,15 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "M/W",
     "zone": "ES",
-    "roadType": "Mega CC Road",
+    "roadType": null,
     "lengthM": 194,
     "widthM": 7,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2026-12-30",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-65ec6229c9892f2d7c2c60d4"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "chembur-camp-road-from-sarvoday-school-to-c-g-road-mini-star-stores-m-w-2025-01-01",
@@ -18687,6 +18683,24 @@
     }
   },
   {
+    "id": "khandawala-road-no-02-extension-h-e-x",
+    "roadName": "Khandawala Road no. 02 (Extension)",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "H/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 200,
+    "widthM": 9.3,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "khanderao-dongri-road-kulupwadi-masjid-r-c-x",
     "roadName": "Khanderao Dongri Road (Kulupwadi Masjid)",
     "workCode": null,
@@ -19873,7 +19887,7 @@
     "ward": "D",
     "zone": "City",
     "roadType": "Mega CC Phase 2",
-    "lengthM": 1950,
+    "lengthM": 90,
     "widthM": 23,
     "status": "Completed",
     "startDate": "2024-10-01",
@@ -25652,15 +25666,17 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "L",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 200,
     "widthM": 9.3,
     "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6abb606f56ea0704d8572f9a"
+    ]
   },
   {
     "id": "narayan-dhuru-street-b-2025-12-01",
@@ -27483,6 +27499,24 @@
     ]
   },
   {
+    "id": "off-sunder-nagar-road-no-03-extension-h-e-2026-10-01",
+    "roadName": "Off. Sunder Nagar Road no. 03 (Extension)",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "H/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 190,
+    "widthM": 13.3,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "off-sunder-nagar-road-no-03-h-e-2024-10-01",
     "roadName": "Off. Sunder Nagar Road no. 03",
     "workCode": "W-445",
@@ -27896,20 +27930,38 @@
   {
     "id": "p-d-mello-road-side-strip-b-2025-10-10",
     "roadName": "P D'mello Road ( Side Strip )",
-    "workCode": null,
+    "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 1710,
     "widthM": 5,
-    "status": "Deleted",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-10",
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67406e123e48051fa810d2d6-1tup8iz"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-17",
+        "plannedEnd": "2027-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-18",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 47.19,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "p-godrej-marg-junction-to-sai-enclave-building-vikhroli-east-s-2026-03-15",
@@ -28568,7 +28620,7 @@
     "ward": "D",
     "zone": "City",
     "roadType": "Mega CC Phase 2",
-    "lengthM": 680,
+    "lengthM": 45,
     "widthM": 22,
     "status": "Completed",
     "startDate": "2025-10-01",
@@ -29791,15 +29843,17 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "L",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 290,
     "widthM": 9.5,
     "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6abb614e56ea0704d8572fc1"
+    ]
   },
   {
     "id": "police-station-road-no1-nehru-nagar-l-x",
@@ -29809,15 +29863,17 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "L",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 350,
     "widthM": 9.3,
     "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6abb610a56ea0704d8572fb4"
+    ]
   },
   {
     "id": "popatlal-oza-marg-f-s-2025-11-10",
@@ -31060,7 +31116,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 200,
     "widthM": 14.3,
-    "status": "Not Started",
+    "status": "On Hold",
     "startDate": null,
     "endDate": "2026-04-22",
     "imagePath": null,
@@ -32984,14 +33040,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 456,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-15",
     "endDate": "2027-04-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674478d1a81d603548bafe9f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2026-12-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2026-12-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-15",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "road-from-gajanan-maharaj-mandir-to-anmol-fortune-near-parmarth-niketan-goregaon-west-p-s-2025-01-01",
@@ -34151,15 +34223,17 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "L",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 100,
     "widthM": 9.5,
     "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6abb60bd56ea0704d8572fa7"
+    ]
   },
   {
     "id": "road-infront-of-sunrise-tower-goregaon-w-p-s-2023-11-01",
@@ -34416,6 +34490,24 @@
     "geometryIds": [
       "road-6740722e3e48051fa810d5e4"
     ]
+  },
+  {
+    "id": "road-no-05-tps-iii-h-e-2026-10-01",
+    "roadName": "Road no. 05, TPS III",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "H/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 320,
+    "widthM": 9.5,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "road-no-05-tps-v-h-e-2024-10-08",
@@ -38829,15 +38921,17 @@
     "contractorRaw": "M/s. Eagle Infra India Pvt. Ltd. E-289.",
     "ward": "L",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 150,
     "widthM": 9,
     "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6abb601456ea0704d8572f8d"
+    ]
   },
   {
     "id": "samir-chandavarkar-road-kandivali-w-r-s-2023-11-22",
@@ -39104,14 +39198,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 157,
     "widthM": 9.15,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-01",
     "endDate": "2026-05-07",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67408c123e48051fa811019a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-05",
+        "plannedEnd": "2025-12-24"
+      },
+      "ducting": {
+        "plannedStart": "2025-12-01",
+        "plannedEnd": "2026-03-02"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-11",
+        "plannedEnd": "2026-03-03"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sant-dyaneshvar-road-k-w-2025-11-30",
@@ -42630,6 +42740,24 @@
     }
   },
   {
+    "id": "side-strips-of-road-no-11-tps-iii-h-e-2026-10-01",
+    "roadName": "Side Strips of Road no. 11, TPS III",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "H/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 360,
+    "widthM": 15.71,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "sidestrip-of-juhu-road-h-w-x",
     "roadName": "Sidestrip of Juhu Road",
     "workCode": "W-421",
@@ -43619,30 +43747,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 356,
     "widthM": 9.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-12-07",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/1_completed_1754386283959.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ba73e48051fa811008d"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-01",
-        "plannedEnd": "2026-04-15"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-07",
-        "plannedEnd": "2026-04-21"
-      },
-      "concreting": {
-        "plannedStart": "2025-01-20",
-        "plannedEnd": "2026-04-30"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "st-anthony-road-h-e-2023-12-01",
@@ -44021,7 +44133,7 @@
     "roadType": null,
     "lengthM": 170,
     "widthM": 6,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2026-12-31",
     "imagePath": null,
@@ -45454,6 +45566,24 @@
     "widthM": 6.21,
     "status": "Not Started",
     "startDate": null,
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
+    "id": "teacher-s-colony-road-swargdwar-road-h-e-2026-10-01",
+    "roadName": "Teacher's Colony Road (Swargdwar Road)",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "H/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 180,
+    "widthM": 13.3,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,

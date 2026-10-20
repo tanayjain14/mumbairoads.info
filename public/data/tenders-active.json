@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-10-19T03:33:28.555Z",
+  "scrapedAt": "2026-10-20T03:33:27.945Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
     {
@@ -24,7 +24,7 @@
       "category": "Civil Works - Roads",
       "estValueRupees": 428600000,
       "emdRupees": 4286000,
-      "ePublishedDate": "30-Sep-2026 12:00 PM",
+      "ePublishedDate": "11-Jan-2019 05:00 PM",
       "closingDate": "26-Oct-2026 04:00 PM",
       "openingDate": "27-Oct-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
@@ -97,6 +97,20 @@
       "ePublishedDate": "30-Sep-2026 12:00 PM",
       "closingDate": "26-Oct-2026 04:00 PM",
       "openingDate": "27-Oct-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
+    },
+    {
+      "refNo": "Silicon Joint Sealent",
+      "tenderId": "2026_MCGM_1345243_1",
+      "title": "Joint Sealing of Concrete panels with Silicon Sealant in BMC Jurisdiction",
+      "workDescription": "Joint Sealing of Concrete panels with Silicon Sealant in BMC Jurisdiction",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 250000000,
+      "emdRupees": 2500000,
+      "ePublishedDate": "19-Oct-2026 03:00 PM",
+      "closingDate": "02-Nov-2026 04:00 PM",
+      "openingDate": "03-Nov-2026 04:00 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
     }

@@ -626,30 +626,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 145,
     "widthM": 18.3,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2fab8aa9071cf82aa441"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-03-01",
-        "plannedEnd": "2025-05-24"
-      },
-      "ducting": {
-        "plannedStart": "2025-03-01",
-        "plannedEnd": "2025-04-30"
-      },
-      "concreting": {
-        "plannedStart": "2025-05-05",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 82.76,
-      "pqcCompletedOn": "2026-01-18"
-    }
+    ]
   },
   {
     "id": "18-30-m-dp-road-parallel-to-eeh-way-f-n-x",
@@ -2550,6 +2534,24 @@
     ]
   },
   {
+    "id": "aasha-nagar-road-side-strip-kandivali-e-r-s-2026-10-01",
+    "roadName": "Aasha nagar Road Side Strip, Kandivali(E)",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 870,
+    "widthM": 18.3,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2027-01-30",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "aashirwad-hotel-road-malad-east-p-n-x",
     "roadName": "Aashirwad Hotel Road, Malad (East)",
     "workCode": "W-414",
@@ -4046,6 +4048,24 @@
     "geometryIds": [
       "road-674089a43e48051fa810fb34-1d24vyi"
     ]
+  },
+  {
+    "id": "ashok-nagar-road-1-kandivali-e-r-s-2026-10-01",
+    "roadName": "Ashok nagar Road 1, Kandivali(E)",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 175,
+    "widthM": 9.15,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2026-11-20",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "ashok-nagar-road-bhandup-east-s-2025-10-01",
@@ -9892,6 +9912,24 @@
     "geometryIds": [
       "road-65df31898aa9071cf82aa78f"
     ]
+  },
+  {
+    "id": "dattani-park-road-side-strip-kandivali-east-r-s-2026-10-01",
+    "roadName": "Dattani park Road Side Strip, Kandivali East",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 1050,
+    "widthM": 18.3,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2027-03-15",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "dattapada-cross-road-1-r-c-2024-10-01",
@@ -16553,6 +16591,24 @@
     ]
   },
   {
+    "id": "janupada-thakur-village-road-kandivali-e-r-s-2026-10-01",
+    "roadName": "Janupada Thakur Village Road, Kandivali(E)",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 550,
+    "widthM": 18.3,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2026-11-30",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "jari-mari-road-h-w-2024-10-01",
     "roadName": "Jari Mari Road",
     "workCode": "W-421",
@@ -17179,7 +17235,7 @@
     "ward": "N",
     "zone": "ES",
     "roadType": "Mega CC Road",
-    "lengthM": 750,
+    "lengthM": 270,
     "widthM": 18.3,
     "status": "In Progress",
     "startDate": "2023-11-01",
@@ -21008,7 +21064,7 @@
     "ward": "S",
     "zone": "ES",
     "roadType": "Mega CC Road",
-    "lengthM": 375,
+    "lengthM": 190,
     "widthM": 10.1,
     "status": "In Progress",
     "startDate": "2026-02-15",
@@ -21031,7 +21087,7 @@
         "plannedStart": "2026-03-25",
         "plannedEnd": "2027-05-15"
       },
-      "pqcPercentProgress": 88.89,
+      "pqcPercentProgress": 47.37,
       "pqcCompletedOn": null
     }
   },
@@ -27938,30 +27994,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 1710,
     "widthM": 5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-10",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2d6-1tup8iz"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-17",
-        "plannedEnd": "2027-05-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-18",
-        "plannedEnd": "2027-05-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-01-25",
-        "plannedEnd": "2027-05-31"
-      },
-      "pqcPercentProgress": 47.19,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "p-godrej-marg-junction-to-sai-enclave-building-vikhroli-east-s-2026-03-15",
@@ -27972,32 +28012,16 @@
     "ward": "S",
     "zone": "ES",
     "roadType": "Mega CC Road",
-    "lengthM": 270,
+    "lengthM": 40,
     "widthM": 16,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-03-15",
     "endDate": "2027-05-15",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae6f4a68894f1bc42d0b99"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2026-04-01",
-        "plannedEnd": "2027-03-30"
-      },
-      "ducting": {
-        "plannedStart": "2026-04-01",
-        "plannedEnd": "2027-03-30"
-      },
-      "concreting": {
-        "plannedStart": "2026-05-05",
-        "plannedEnd": "2027-05-15"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "p-l-deshpande-k-w-x",
@@ -28218,14 +28242,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 120,
     "widthM": 6.8,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb2f-1xx7zns"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-07",
+        "plannedEnd": "2027-02-26"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-07",
+        "plannedEnd": "2027-03-07"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-20",
+        "plannedEnd": "2027-04-07"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pachlegaonkar-maharaj-road-no-1-t-2025-11-13",
@@ -29534,7 +29574,7 @@
     "ward": "F/N",
     "zone": "City",
     "roadType": null,
-    "lengthM": 460,
+    "lengthM": 277,
     "widthM": 12,
     "status": "In Progress",
     "startDate": "2025-11-04",
@@ -30192,6 +30232,24 @@
     "geometryIds": [
       "road-67446e37a81d603548baeb5b"
     ]
+  },
+  {
+    "id": "pramod-tanna-road-kandivali-east-r-s-2026-10-01",
+    "roadName": "Pramod Tanna Road Kandivali East",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 270,
+    "widthM": 18.3,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2026-11-30",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "pranay-nagar-road-borivali-west-r-c-2023-12-08",
@@ -32836,6 +32894,24 @@
     ]
   },
   {
+    "id": "road-from-bhoomi-valley-udyan-to-dead-end-kandivali-e-r-s-2026-10-01",
+    "roadName": "Road from Bhoomi Valley udyan to Dead end, Kandivali(E)",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 310,
+    "widthM": 13.4,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2026-11-30",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "road-from-bldg-no-29-to-pmgp-colony-to-90-feet-road-m-e-2023-12-20",
     "roadName": "Road from Bldg no.29 to PMGP Colony to 90' Feet Road",
     "workCode": "E-289",
@@ -33462,7 +33538,7 @@
     "roadType": null,
     "lengthM": 200,
     "widthM": 9,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-14",
     "endDate": "2027-05-30",
     "imagePath": null,
@@ -34158,6 +34234,24 @@
     "geometryIds": [
       "road-65df311b8aa9071cf82aa55d"
     ]
+  },
+  {
+    "id": "road-from-w-e-h-to-sant-dnyaneshwar-chowk-kandivali-e-r-s-2026-10-01",
+    "roadName": "Road from W.E.H.to Sant Dnyaneshwar chowk, Kandivali ( E)",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 720,
+    "widthM": 15,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2027-01-05",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "road-from-wire-galli-to-kuba-masjid-l-2024-12-09",
@@ -39315,8 +39409,8 @@
     "roadType": null,
     "lengthM": 200,
     "widthM": 7.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "Completed",
+    "startDate": "2025-02-21",
     "endDate": "2026-02-05",
     "imagePath": null,
     "hasGeometry": false,
@@ -41064,7 +41158,7 @@
     "ward": "M/E",
     "zone": "ES",
     "roadType": null,
-    "lengthM": 515,
+    "lengthM": 180,
     "widthM": 7,
     "status": "In Progress",
     "startDate": "2026-10-01",
@@ -42256,32 +42350,16 @@
     "ward": "S",
     "zone": "ES",
     "roadType": "Mega CC Road",
-    "lengthM": 750,
+    "lengthM": 455,
     "widthM": 4.8,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2023-10-23",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/f8ac546f-6142-4656-acd0-8ad776426700_completed_1754568815399.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32098aa9071cf82aad86-urykof"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-11-14",
-        "plannedEnd": "2025-12-12"
-      },
-      "ducting": {
-        "plannedStart": "2024-11-23",
-        "plannedEnd": "2025-12-17"
-      },
-      "concreting": {
-        "plannedStart": "2024-12-07",
-        "plannedEnd": "2026-01-06"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "side-strip-of-k-c-marg-h-w-2023-10-01",
@@ -43010,6 +43088,24 @@
     ]
   },
   {
+    "id": "sing-estate-road-thakur-village-kandivali-east-r-s-2026-04-01",
+    "roadName": "Sing Estate Road Thakur Village Kandivali East",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 590,
+    "widthM": 36.6,
+    "status": "In Progress",
+    "startDate": "2026-04-01",
+    "endDate": "2027-01-15",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "sir-bhalchandra-road-f-n-2024-12-15",
     "roadName": "Sir Bhalchandra Road",
     "workCode": null,
@@ -43200,6 +43296,24 @@
     "geometryIds": [
       "road-674075583e48051fa810d906"
     ]
+  },
+  {
+    "id": "smata-nagar-road-side-strip-kandivali-e-r-s-2026-10-01",
+    "roadName": "Smata nagar Road Side Strip, Kandivali(E)",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 720,
+    "widthM": 18.3,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
+    "endDate": "2027-01-30",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "smt-amravati-sharda-prasad-singh-marg-ghatkopar-east-n-2026-01-01",
@@ -44339,8 +44453,8 @@
     "ward": "S",
     "zone": "ES",
     "roadType": "Mega CC Road",
-    "lengthM": 380,
-    "widthM": 14.3,
+    "lengthM": 270,
+    "widthM": 18.3,
     "status": "In Progress",
     "startDate": null,
     "endDate": null,
@@ -44362,7 +44476,7 @@
         "plannedStart": "2024-12-07",
         "plannedEnd": "2026-01-04"
       },
-      "pqcPercentProgress": 100,
+      "pqcPercentProgress": 77.78,
       "pqcCompletedOn": null
     }
   },
@@ -47820,32 +47934,16 @@
     "ward": "S",
     "zone": "ES",
     "roadType": "Mega CC Road",
-    "lengthM": 950,
+    "lengthM": 550,
     "widthM": 13,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-04 at 12.35.21_completed_1751613019555.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32088aa9071cf82aad84"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-11-15",
-        "plannedEnd": "2025-12-14"
-      },
-      "ducting": {
-        "plannedStart": "2024-11-20",
-        "plannedEnd": "2025-12-18"
-      },
-      "concreting": {
-        "plannedStart": "2024-12-06",
-        "plannedEnd": "2026-01-07"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "vinaykumar-amrutlal-oza-road-f-n-2025-11-01",

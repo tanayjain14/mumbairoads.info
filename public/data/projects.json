@@ -5547,30 +5547,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 640,
     "widthM": 18.3,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-01-05",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-30 at 12.07.44 PM_completed_1753857654928.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2da58aa9071cf82aa0bb"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-02-15",
-        "plannedEnd": "2025-12-31"
-      },
-      "ducting": {
-        "plannedStart": "2024-02-15",
-        "plannedEnd": "2025-12-31"
-      },
-      "concreting": {
-        "plannedStart": "2024-02-15",
-        "plannedEnd": "2025-12-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "best-staff-quarter-road-beside-gorai-pumping-station-r-c-2024-10-01",
@@ -5889,7 +5873,7 @@
     "roadType": null,
     "lengthM": 250,
     "widthM": 6.5,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -18734,7 +18718,7 @@
         "plannedStart": "2025-01-14",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 99.17,
+      "pqcPercentProgress": 33.06,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -27603,14 +27587,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 103,
     "widthM": 12.2,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-01",
     "endDate": "2026-04-30",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67408c113e48051fa8110197"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-21"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-17",
+        "plannedEnd": "2026-01-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-18",
+        "plannedEnd": "2026-01-25"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "off-veena-nagar-road-t-2024-12-21",
@@ -29363,7 +29363,7 @@
         "plannedStart": "2026-04-05",
         "plannedEnd": "2026-12-25"
       },
-      "pqcPercentProgress": 83.33,
+      "pqcPercentProgress": 86.11,
       "pqcCompletedOn": null
     }
   },
@@ -33938,7 +33938,7 @@
     "roadType": "Mega CC Road",
     "lengthM": 190,
     "widthM": 9,
-    "status": "On Hold",
+    "status": "Not Started",
     "startDate": null,
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/rathod medical to gaiwala road_completed_1754029525349.jpg",

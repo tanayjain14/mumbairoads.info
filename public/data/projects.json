@@ -3266,6 +3266,24 @@
     ]
   },
   {
+    "id": "akurli-road-from-budhvihar-to-lodha-building-r-s-x",
+    "roadName": "Akurli Road (from Budhvihar to Lodha Building)",
+    "workCode": "W-415",
+    "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
+    "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
+    "ward": "R/S",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 157,
+    "widthM": 13.4,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2026-10-15",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "akurli-road-kandivali-e-r-s-2023-11-01",
     "roadName": "Akurli Road, Kandivali (E)",
     "workCode": "W-415",

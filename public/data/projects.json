@@ -3276,8 +3276,8 @@
     "roadType": null,
     "lengthM": 157,
     "widthM": 13.4,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "Completed",
+    "startDate": "2026-04-14",
     "endDate": "2026-10-15",
     "imagePath": null,
     "hasGeometry": false,
@@ -4866,14 +4866,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 70,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2026-05-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6740882f3e48051fa810f825-1otpezy"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-13",
+        "plannedEnd": "2025-05-17"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-13",
+        "plannedEnd": "2025-05-17"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-28",
+        "plannedEnd": "2025-05-24"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bajiprabhu-deshpande-road-k-w-2025-10-01",
@@ -6203,14 +6219,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 1500,
     "widthM": 22,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2027-05-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e2-1iy75fe"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2026-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2026-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-30",
+        "plannedEnd": "2026-05-20"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bhuleshwar-road-c-x",
@@ -7782,14 +7814,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 540,
     "widthM": 13.4,
-    "status": "Completed",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-01 at 11.57.09 AM_completed_1751352896442.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5e4dc9892f2d7c2c5cd9"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-13",
+        "plannedEnd": "2025-05-01"
+      },
+      "ducting": {
+        "plannedStart": "2024-02-04",
+        "plannedEnd": "2025-05-11"
+      },
+      "concreting": {
+        "plannedStart": "2024-11-03",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "chedda-nagar-road-no-2-m-w-2023-12-30",
@@ -18503,14 +18551,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 390,
     "widthM": 13.4,
-    "status": "Completed",
+    "status": "In Progress",
     "startDate": "2023-11-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-01 at 12.08.43 PM_completed_1751352821610.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5e50c9892f2d7c2c5cf6"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-04-13",
+        "plannedEnd": "2025-03-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-02-17",
+        "plannedEnd": "2025-04-26"
+      },
+      "concreting": {
+        "plannedStart": "2024-05-01",
+        "plannedEnd": "2025-01-31"
+      },
+      "pqcPercentProgress": 100,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kelipada-road-kandivali-e-r-s-2024-10-01",
@@ -23329,7 +23393,7 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 80,
     "widthM": 8.2,
-    "status": "Not Started",
+    "status": "On Hold",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
@@ -27451,30 +27515,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 120,
     "widthM": 9.15,
-    "status": "In Progress",
-    "startDate": "2025-10-25",
+    "status": "On Hold",
+    "startDate": null,
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa2b"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-03-13",
-        "plannedEnd": "2025-05-16"
-      },
-      "ducting": {
-        "plannedStart": "2025-03-21",
-        "plannedEnd": "2025-05-24"
-      },
-      "concreting": {
-        "plannedStart": "2025-03-28",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 69.17,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "off-rhb-road-t-2026-01-01",
@@ -28209,7 +28257,7 @@
         "plannedStart": "2024-12-05",
         "plannedEnd": "2026-01-05"
       },
-      "pqcPercentProgress": 85.42,
+      "pqcPercentProgress": 91.67,
       "pqcCompletedOn": "2026-12-15"
     }
   },
@@ -30865,7 +30913,7 @@
         "plannedStart": "2025-01-15",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 83.33,
+      "pqcPercentProgress": 84.17,
       "pqcCompletedOn": null
     }
   },
@@ -34255,7 +34303,7 @@
   },
   {
     "id": "road-from-w-e-h-to-sant-dnyaneshwar-chowk-kandivali-e-r-s-2026-10-01",
-    "roadName": "Road from W.E.H.to Sant Dnyaneshwar chowk, Kandivali ( E)",
+    "roadName": "Road from Mahindra yellow gate to Sant dnyaneshwar chowk",
     "workCode": "W-415",
     "contractor": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt Ltd",
     "contractorRaw": "M/s Dineshchandra Ramchandra Agrawal Infracon Pvt. Ltd. W-415.",
@@ -37812,14 +37860,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 150,
     "widthM": 15,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-15",
     "endDate": "2026-02-15",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446c9da81d603548bae954"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-02-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-02-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-05",
+        "plannedEnd": "2026-02-08"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "s-m-jadhav-road-road-no-2-f-s-2025-11-20",
@@ -40366,14 +40430,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 210,
     "widthM": 11,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67408a7e3e48051fa810fd6f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2025-05-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-03",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shankar-mattham-road-f-n-2024-12-23",

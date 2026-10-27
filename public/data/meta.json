@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-10-26T03:33:27.351Z",
+  "scrapedAt": "2026-10-27T03:33:23.709Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
@@ -16,12 +16,12 @@
     "joinMatchRate": 0.9995019920318725,
     "ambiguousJoins": 0,
     "notes": [
-      "Join tiers: tier1=1845, tier2=162, ambiguous=0, unmatched=1.",
+      "Join tiers: tier1=1848, tier2=159, ambiguous=0, unmatched=1.",
       "Dropped 396 of 2404 BMC road features that repeat identical geometry for the same project.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
       "Excluded 3 malformed BMC date(s) from calculations: Madh market Road , Malad (West) endDate=0001-01-01; Mamletdarwadi Road no.1 Malad (W). endDate=0001-01-01; SS of Saraswati Road startDate=0206-03-28.",
-      "Output byte sizes: roads.geojson=566050, projects.json=1453325."
+      "Output byte sizes: roads.geojson=566050, projects.json=1455320."
     ]
   },
-  "roadLayerLastEditedAt": "2026-10-23T05:57:40.001Z"
+  "roadLayerLastEditedAt": "2026-10-26T17:59:53.691Z"
 }

@@ -19949,6 +19949,24 @@
     ]
   },
   {
+    "id": "l-j-road-from-sena-bhavan-to-mahim-church-g-n-x",
+    "roadName": "L.J. Road from sena bhavan to Mahim church",
+    "workCode": null,
+    "contractor": "M/s NCC Ltd",
+    "contractorRaw": "M/s N.C.C Ltd",
+    "ward": "G/N",
+    "zone": "City",
+    "roadType": null,
+    "lengthM": 1700,
+    "widthM": 20,
+    "status": "In Progress",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "l-n-jadhav-marg-b-2025-12-01",
     "roadName": "L.N.Jadhav Marg",
     "workCode": "C-320",
@@ -22073,20 +22091,22 @@
   {
     "id": "main-panjrapole-road-c-2024-11-23",
     "roadName": "Main Panjrapole Road",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "C",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 310,
     "widthM": 8.5,
     "status": "Completed",
     "startDate": "2024-11-23",
     "endDate": "2026-01-14",
     "imagePath": "LocationCompletedRoads/main panjrapole_completed_1753085466500.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744728ba81d603548baf14f"
+    ]
   },
   {
     "id": "main-rokadia-lane-r-c-2024-10-01",

@@ -667,7 +667,7 @@ function useTopBarsCollapsed() {
 
 /** Desktop side-panel collapse (persisted) and the phone dossier sheet. */
 function usePanelVisibility() {
-  const [sidePanelCollapsed, setCollapsedState] = useState(false);
+  const [sidePanelCollapsed, setCollapsedState] = useState(true);
   const [isMobileDossierOpen, setIsMobileDossierOpen] = useState(false);
 
   useEffect(() => {

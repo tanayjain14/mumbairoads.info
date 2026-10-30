@@ -20,14 +20,16 @@ const preferencesInitScript = `
     }
 
     var panelCollapsed = window.localStorage.getItem("${SIDE_PANEL_COLLAPSED_KEY}");
-    root.classList.toggle("${SIDE_PANEL_COLLAPSED_CLASS}", panelCollapsed === "true");
+    // Collapsed by default; only an explicit "false" (the visitor opened it) keeps it open.
+    root.classList.toggle("${SIDE_PANEL_COLLAPSED_CLASS}", panelCollapsed !== "false");
     if (panelCollapsed && panelCollapsed !== "true" && panelCollapsed !== "false") {
       window.localStorage.removeItem("${SIDE_PANEL_COLLAPSED_KEY}");
     }
 
     root.classList.toggle("${TOP_BARS_COLLAPSED_CLASS}", window.localStorage.getItem("${TOP_BARS_COLLAPSED_KEY}") === "true");
   } catch (_) {
-    root.classList.remove("light", "${SIDE_PANEL_COLLAPSED_CLASS}", "${TOP_BARS_COLLAPSED_CLASS}");
+    root.classList.remove("light", "${TOP_BARS_COLLAPSED_CLASS}");
+    root.classList.add("${SIDE_PANEL_COLLAPSED_CLASS}");
     root.style.colorScheme = "dark";
   }
 })();

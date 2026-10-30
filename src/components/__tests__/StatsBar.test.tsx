@@ -160,8 +160,8 @@ describe("StatsBar", () => {
     fireEvent.focus(screen.getByRole("button", { name: "About Awaiting closeout" }));
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("PQC");
-    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC completion date backed by near-complete progress");
-    expect(screen.getByRole("tooltip")).toHaveTextContent("A BMC progress photo alone does not count");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("PQC) is at 100% or has a past completion date");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("A progress photo alone does not count");
   });
 
   it("marks a disruption card as pressed when active", () => {

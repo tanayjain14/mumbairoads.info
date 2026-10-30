@@ -232,3 +232,9 @@ than "none".
 `npm ci --ignore-scripts`, the cloud-refresh token scoped to the one step that uses it, and no
 persisted checkout credential; the commit step supplies the push token itself. Tenders and the
 commit step run even when the BMC step fails, so the two sources stay independent (D-5).
+
+## D-25 · The contractors/tenders side panel starts collapsed — active (2026-10-30)
+
+First-time visitors see the full map; the panel opens from its toggle, by selecting a road, or by
+opening a contractor dossier. Once a visitor opens or closes it, that choice persists in
+localStorage (`sidePanelCollapsed`), so only an explicit "false" keeps it open on load.

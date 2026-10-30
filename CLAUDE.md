@@ -8,6 +8,8 @@ Dashboard of BMC road projects in Mumbai. The app shows which BMC road projects 
 
 Live site: https://mumbairoads.info
 
+`README.md` is the public explainer for non-developers; keep it consistent with the methodology. Developer setup, architecture, the refresh pipeline, and environment variables live in `CONTRIBUTING.md`.
+
 ## Tech Stack
 
 - Frontend: Next.js 16 App Router, React 19, TypeScript 6, Tailwind CSS 4 (theme tokens in `src/app/globals.css`; no tailwind.config)

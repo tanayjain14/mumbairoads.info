@@ -29,7 +29,7 @@ describe("cron refresh trigger", () => {
 
     expect(response.status).toBe(200);
     expect(globalThis.fetch).toHaveBeenCalledWith(
-      "https://api.github.com/repos/tanayjain14/mumbai-roads-monitor/actions/workflows/refresh-data.yml/dispatches",
+      "https://api.github.com/repos/tanayjain14/mumbairoads.info/actions/workflows/refresh-data.yml/dispatches",
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({ ref: "main" }),

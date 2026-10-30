@@ -497,7 +497,7 @@ function DashboardHeader({ scrapedAt, onExport }: { scrapedAt: string; onExport:
             Last refreshed <span className="font-medium text-text-secondary">{formatTimestampIST(scrapedAt)}</span>
           </span>
           <a
-            href="https://github.com/tanayjain14/mumbai-roads-monitor"
+            href="https://github.com/tanayjain14/mumbairoads.info"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View source on GitHub"

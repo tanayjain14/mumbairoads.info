@@ -65,7 +65,7 @@ jobs:
       - name: Refresh BMC road data through Mumbai cloud compute
         id: bmc
         env:
-          BMC_REFRESH_PROXY_URL: https://mumbairoadsmonitor.vercel.app/api/cloud-refresh/bmc
+          BMC_REFRESH_PROXY_URL: https://mumbairoads.info/api/cloud-refresh/bmc
           BMC_REFRESH_PROXY_TOKEN: ${{ secrets.CLOUD_REFRESH_TOKEN }}
         run: npm run refresh-data
 

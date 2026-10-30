@@ -238,3 +238,18 @@ commit step run even when the BMC step fails, so the two sources stay independen
 First-time visitors see the full map; the panel opens from its toggle, by selecting a road, or by
 opening a contractor dossier. Once a visitor opens or closes it, that choice persists in
 localStorage (`sidePanelCollapsed`), so only an explicit "false" keeps it open on load.
+
+## D-26 · main is protected by rulesets; only the refresh bot pushes directly — prepared (2026-10-30), applied when the repo goes public
+
+Before the repository went public, `main` got two rulesets. The first blocks force pushes and
+deletion with no bypass for anyone. The second requires a pull request with one approving review,
+code-owner review (`.github/CODEOWNERS`), and dismissal of stale approvals. The GitHub Actions app
+may always bypass the second ruleset, so `refresh-data.yml` keeps committing the daily snapshot to
+`main` with `GITHUB_TOKEN` (D-15). Routing the snapshot through a pull request would need a
+non-bot approver every day and would stop the site's daily freshness. The repository admin role
+bypasses it only when merging a pull request, because GitHub does not let authors approve their
+own PRs and the maintainer is the only code owner. Admin direct pushes stay blocked. Trade-off:
+any workflow running with a write-scoped `GITHUB_TOKEN` can push to `main`. So contributors work
+from forks, whose pull-request workflows get read-only tokens, rather than with write access. If
+write collaborators are ever added, move the push to a deploy key held in a `main`-only
+environment and make that key the bypass actor instead.

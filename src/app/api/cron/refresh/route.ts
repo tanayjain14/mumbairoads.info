@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const WORKFLOW_DISPATCH_URL =
-  "https://api.github.com/repos/tanayjain14/mumbai-roads-monitor/actions/workflows/refresh-data.yml/dispatches";
+  "https://api.github.com/repos/tanayjain14/mumbairoads.info/actions/workflows/refresh-data.yml/dispatches";
 const GITHUB_TIMEOUT_MS = 15_000;
 
 /**

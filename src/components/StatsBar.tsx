@@ -36,14 +36,14 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.totalProjects,
       color: "text-text-primary",
       description:
-        "Every BMC road construction or repair project in the public dashboard dataset: one contractor-assigned road stretch with a status, ward, and start/end dates. Projects BMC has marked Deleted are excluded from this view.",
+        "Every BMC road project: one road stretch with a contractor, ward, and dates. Roads BMC has deleted are left out.",
     },
     {
       label: "Overdue",
       value: stats.overdueCount,
       color: "text-accent-red",
       description:
-        "A road that is In Progress, past its expected end date, and whose BMC records do not yet report the road finished.",
+        "In Progress and past its expected end date, with no sign in BMC's records that the road is finished.",
       filterKey: "overdue",
       highlight: stats.overdueCount > 0,
     },
@@ -52,14 +52,14 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.awaitingCloseoutCount,
       color: "text-accent-blue",
       description:
-        "BMC's end date has passed and the status still says In Progress, but BMC's own progress data reports the road finished \u2014 the final concrete (PQC) at 100%, or a past PQC completion date backed by near-complete progress. These roads are counted separately from overdue roads and are not treated as contractor delay or active disruption. A BMC progress photo alone does not count: BMC bulk-uploads photos onto unfinished roads too.",
+        "Past its end date and still marked In Progress, but BMC's own data says the road is finished: the final concrete layer (PQC) is at 100% or has a past completion date. Not counted as overdue. A progress photo alone does not count.",
       filterKey: "awaiting_closeout",
     },
     {
       label: "Not Started",
       value: stats.neglectedCount,
       color: "text-accent-orange",
-      description: `BMC lists these roads in the programme but marks them Not Started, with no start date. ${stats.notStartedPastDeadlineCount.toLocaleString("en-IN")} of them are past the deadline BMC set for the road. They are flagged but not counted as overdue: BMC's Not Started status is often out of date (roads that later moved on turned out to have started before their deadline), and BMC gives no reason, such as a pending permission, for a road not starting.`,
+      description: `BMC lists these roads but has not started them. ${stats.notStartedPastDeadlineCount.toLocaleString("en-IN")} are already past their deadline. Flagged, not counted as overdue, because BMC's Not Started status is often out of date.`,
       filterKey: "neglected",
     },
     {
@@ -67,7 +67,7 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.activeCount,
       color: "text-accent-green",
       description:
-        "A road that is In Progress and not yet past BMC's deadline for it. Roads BMC lists In Progress with no deadline at all are counted here too, since there is no date to be late against.",
+        "In Progress and not yet past its deadline. Roads with no deadline count here too.",
       filterKey: "active",
     },
     {
@@ -75,14 +75,14 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.disruptedKm,
       color: "text-accent-yellow",
       description:
-        "Total kilometres of road physically disrupted right now: the combined length of active and overdue works. Roads BMC has not started and roads awaiting closeout are not counted.",
+        "Kilometres of road under work right now: active plus overdue roads.",
     },
     {
       label: "Contractors",
       value: stats.contractors,
       color: "text-civic",
       description:
-        "The distinct contractors BMC assigned to the roads currently in view, after merging work-code suffixes and punctuation variants of the same contractor. This dataset is BMC's road-concretisation programme, awarded as a few large zone-wise packages, so a small number of large infrastructure contractors account for nearly all of it.",
+        "Distinct contractors on the roads in view. A few large firms hold most of the work, because BMC awards it in big zone-wise packages.",
     },
   ];
 }

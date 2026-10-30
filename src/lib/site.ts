@@ -1,4 +1,4 @@
-export const SITE_URL = "https://mumbairoadsmonitor.vercel.app";
+export const SITE_URL = "https://mumbairoads.info";
 export const SITE_NAME = "Mumbai Roads Monitor";
 export const SITE_DESCRIPTION =
   "Track BMC road projects across Mumbai: which contractor is responsible, what BMC lists as In Progress, and which roads are past their expected end dates — from BMC's own public data.";

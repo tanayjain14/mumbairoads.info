@@ -42,7 +42,7 @@ Each road gets one status, worked out from BMC's own status and dates every time
 | Orange | **Not Started** | BMC says Not Started. When the end date has also passed (49 roads today, 11.0 km) the road is flagged "deadline passed" but **not** counted as overdue — see below. |
 | Cyan | **Completed** | BMC says Completed. BMC publishes no completion date, so we cannot say whether it finished on time. |
 | Yellow | **On Hold** | BMC says On Hold. |
-| — | **Deleted** | BMC says Deleted. Excluded from every map, count, and list, but kept in the history ledger and on the [deleted roads page](https://mumbairoadsmonitor.vercel.app/deleted). |
+| — | **Deleted** | BMC says Deleted. Excluded from every map, count, and list, but kept in the history ledger and on the [deleted roads page](https://mumbairoads.info/deleted). |
 
 **Why a progress photo does not count as finished.** BMC uploaded its road photos in bulk, between
 July and August 2025. They appear on 67 of 185 active roads and even on a road BMC still lists as
@@ -106,7 +106,7 @@ rebuilt from every daily snapshot since.
 - Every change BMC makes to a road's status, start date, end date, contractor, name, or ward is
   logged with the date we first saw it.
 - When BMC deletes a road, the ledger keeps the record as it stood the day before. The
-  [deleted roads page](https://mumbairoadsmonitor.vercel.app/deleted) lists every deletion since
+  [deleted roads page](https://mumbairoads.info/deleted) lists every deletion since
   tracking began, with the road's status at the time (34 so far; one was overdue at 52% done).
   Deleted is not always final: 5 roads BMC deleted came back, usually as Completed.
 

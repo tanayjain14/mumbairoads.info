@@ -17,7 +17,7 @@ const MCGM_ORGANISATION = "Municipal Corporation of Greater Mumbai";
 const ROADS_DEPARTMENT = "Roads and Traffic Department";
 const TRAFFIC_SUBDEPARTMENT = /\(Traffic\)/;
 // Identifies the site honestly; about 10 requests a day, 500 ms apart (methodology: docs/methodology.md).
-const USER_AGENT = "MumbaiRoadsMonitor/1.0 (Mumbai road works dashboard; +https://mumbairoadsmonitor.vercel.app)";
+const USER_AGENT = "MumbaiRoadsMonitor/1.0 (Mumbai road works dashboard; +https://mumbairoads.info)";
 
 interface ListingColumnIndexes {
   serial: number;

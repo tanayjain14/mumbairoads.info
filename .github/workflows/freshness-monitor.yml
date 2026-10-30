@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
 
       - name: Check road-data freshness
-        run: node scripts/check-data-freshness.mjs https://mumbairoadsmonitor.vercel.app/data/meta.json scrapedAt 36
+        run: node scripts/check-data-freshness.mjs https://mumbairoads.info/data/meta.json scrapedAt 36
 
       - name: Check active-tender freshness
-        run: node scripts/check-data-freshness.mjs https://mumbairoadsmonitor.vercel.app/data/tenders-active.json scrapedAt 36
+        run: node scripts/check-data-freshness.mjs https://mumbairoads.info/data/tenders-active.json scrapedAt 36

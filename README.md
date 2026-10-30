@@ -1,7 +1,7 @@
 # Mumbai Roads Monitor
 
 Mumbai Roads Monitor is a Next.js dashboard for BMC road project data. Live site:
-https://mumbairoadsmonitor.vercel.app
+https://mumbairoads.info
 
 It shows:
 

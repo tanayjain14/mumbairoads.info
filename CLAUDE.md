@@ -6,7 +6,7 @@ Dashboard of BMC road projects in Mumbai. The app shows which BMC road projects 
 
 `docs/methodology.md` is the public methodology (served at `/methodology`); update it whenever a counting rule changes.
 
-Live site: https://mumbairoadsmonitor.vercel.app
+Live site: https://mumbairoads.info
 
 ## Tech Stack
 

@@ -16003,14 +16003,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 350,
     "widthM": 16,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-15",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446eada81d603548baec53-18r64gl"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-20",
+        "plannedEnd": "2026-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-05",
+        "plannedEnd": "2026-04-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-10",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jain-hospital-cross-road-no-2-goregaon-west-p-s-2026-02-15",

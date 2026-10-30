@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   freshness:
@@ -24,3 +25,10 @@ jobs:
 
       - name: Check active-tender freshness
         run: node scripts/check-data-freshness.mjs https://mumbairoads.info/data/tenders-active.json scrapedAt 36
+
+      - name: Open an issue when production data is stale
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: .github/scripts/report-failure.sh "Production data is stale"

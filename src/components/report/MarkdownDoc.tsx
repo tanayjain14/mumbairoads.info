@@ -11,8 +11,18 @@ const DOC_ROUTES: Record<string, string> = {
   "../public/data/ledger.json": "/data/ledger.json",
 };
 
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 const markdown = new Marked({
   renderer: {
+    // Docs are contributor-editable and the page is injected as HTML, so raw HTML is shown as text.
+    html({ text }) {
+      return escapeHtml(text);
+    },
+    image({ href, text }) {
+      return /^(https:|\/)/.test(href) ? `<img src="${escapeHtml(href)}" alt="${escapeHtml(text)}">` : escapeHtml(text);
+    },
     heading({ tokens, depth, text }) {
       const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>`;
@@ -22,13 +32,13 @@ const markdown = new Marked({
       const [file, hash] = href.split("#");
       const target = /^https?:/.test(href) ? href : href.startsWith("#") ? href : DOC_ROUTES[file ?? ""];
       if (!target) return text;
-      return `<a href="${target}${target === href || !hash ? "" : `#${hash}`}">${text}</a>`;
+      return `<a href="${escapeHtml(target)}${target === href || !hash ? "" : `#${escapeHtml(hash)}`}">${text}</a>`;
     },
   },
 });
 
 /**
- * Renders a trusted document from docs/ at build time, so the published methodology is the same
+ * Renders a document from docs/ at build time, with raw HTML escaped, so the published methodology is the same
  * text as the repository copy. The page ships no client JavaScript for the document itself.
  */
 export default function MarkdownDoc({ file }: { file: string }) {

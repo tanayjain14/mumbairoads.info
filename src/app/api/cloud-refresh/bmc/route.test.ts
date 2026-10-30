@@ -22,7 +22,7 @@ describe("cloud BMC refresh route", () => {
 
     const response = await GET(new Request("https://example.test/api/cloud-refresh/bmc"));
 
-    expect(response.status).toBe(503);
+    expect(response.status).toBe(401);
     expect(refreshMocks.fetchBmcDataSnapshot).not.toHaveBeenCalled();
   });
 

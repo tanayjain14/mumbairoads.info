@@ -43,7 +43,7 @@ describe("cron refresh trigger", () => {
 
     const response = await GET(cronRequest("Bearer cron-secret"));
 
-    expect(response.status).toBe(503);
+    expect(response.status).toBe(401);
     expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 

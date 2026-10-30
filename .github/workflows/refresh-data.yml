@@ -41,7 +41,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    timeout-minutes: 15
+      issues: write
+    # Step budgets below (BMC 11 + tenders 4) leave time to commit whatever succeeded.
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
@@ -64,6 +66,7 @@ jobs:
 
       - name: Refresh BMC road data through Mumbai cloud compute
         id: bmc
+        timeout-minutes: 11
         env:
           BMC_REFRESH_PROXY_URL: https://mumbairoads.info/api/cloud-refresh/bmc
           BMC_REFRESH_PROXY_TOKEN: ${{ secrets.CLOUD_REFRESH_TOKEN }}
@@ -74,16 +77,25 @@ jobs:
         id: tenders
         if: ${{ !cancelled() }}
         continue-on-error: true
+        timeout-minutes: 4
         run: npm run refresh-tenders
 
       - name: Commit refreshed data
         if: ${{ !cancelled() }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          BMC_OK: ${{ steps.bmc.outcome == 'success' }}
+          TENDERS_OK: ${{ steps.tenders.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- public/data/roads.geojson public/data/projects.json public/data/meta.json public/data/ledger.json public/data/tenders-active.json
+          # Commit only what each step completed, so a failed BMC step can't publish a mixed snapshot.
+          if [ "$BMC_OK" = "true" ]; then
+            git add -- public/data/roads.geojson public/data/projects.json public/data/meta.json public/data/ledger.json
+          fi
+          if [ "$TENDERS_OK" = "true" ]; then
+            git add -- public/data/tenders-active.json
+          fi
 
           if git diff --cached --quiet; then
             echo "Data snapshot is unchanged"
@@ -111,3 +123,10 @@ jobs:
         run: |
           echo "Road data was refreshed, but the active-tender scraper failed." >&2
           exit 1
+
+      - name: Open an issue when the refresh fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: .github/scripts/report-failure.sh "Daily data refresh failed"

@@ -15,11 +15,9 @@ const GITHUB_TIMEOUT_MS = 15_000;
 export async function GET(request: Request): Promise<Response> {
   const cronSecret = process.env.CRON_SECRET;
   const dispatchToken = process.env.GITHUB_DISPATCH_TOKEN;
-  if (!cronSecret || !dispatchToken) {
-    return Response.json({ error: "Refresh trigger is not configured" }, { status: 503 });
-  }
-
-  if (!hasValidBearerToken(request.headers.get("authorization"), cronSecret)) {
+  // An unconfigured deployment answers like a wrong token, so callers can't probe its setup.
+  if (!cronSecret || !dispatchToken) console.error("CRON_SECRET or GITHUB_DISPATCH_TOKEN is not configured");
+  if (!cronSecret || !dispatchToken || !hasValidBearerToken(request.headers.get("authorization"), cronSecret)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

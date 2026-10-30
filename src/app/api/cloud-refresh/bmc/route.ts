@@ -7,11 +7,9 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request): Promise<Response> {
   const configuredToken = process.env.CLOUD_REFRESH_TOKEN;
-  if (!configuredToken) {
-    return Response.json({ error: "Cloud refresh is not configured" }, { status: 503 });
-  }
-
-  if (!hasValidBearerToken(request.headers.get("authorization"), configuredToken)) {
+  // An unconfigured deployment answers like a wrong token, so callers can't probe its setup.
+  if (!configuredToken) console.error("CLOUD_REFRESH_TOKEN is not configured");
+  if (!configuredToken || !hasValidBearerToken(request.headers.get("authorization"), configuredToken)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

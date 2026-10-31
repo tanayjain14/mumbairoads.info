@@ -3507,7 +3507,7 @@
         "plannedStart": "2025-02-22",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 73.33,
+      "pqcPercentProgress": 80,
       "pqcCompletedOn": null
     }
   },
@@ -15047,6 +15047,24 @@
     }
   },
   {
+    "id": "improvement-of-junction-at-vidya-vihar-rob-rajawadi-7th-road-n-x",
+    "roadName": "improvement of junction at vidya vihar ROB & rajawadi 7th Road",
+    "workCode": null,
+    "contractor": "M/s Gawar Construction Ltd",
+    "contractorRaw": "M/s. Gawar Construction Ltd.",
+    "ward": "N",
+    "zone": "ES",
+    "roadType": null,
+    "lengthM": 155,
+    "widthM": 23,
+    "status": "In Progress",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "indira-nagar-cross-road-janta-nagar-cross-road-m-e-2026-01-01",
     "roadName": "Indira Nagar cross road (Janta nagar cross road)",
     "workCode": "E-322",
@@ -17318,7 +17336,7 @@
         "plannedStart": "2025-02-25",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 66.67,
+      "pqcPercentProgress": 72.22,
       "pqcCompletedOn": null
     }
   },
@@ -19766,7 +19784,7 @@
         "plannedStart": "2024-12-06",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 38.78,
+      "pqcPercentProgress": 43.44,
       "pqcCompletedOn": null
     }
   },

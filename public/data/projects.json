@@ -3507,7 +3507,7 @@
         "plannedStart": "2025-02-22",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 80,
+      "pqcPercentProgress": 86.67,
       "pqcCompletedOn": null
     }
   },
@@ -17336,7 +17336,7 @@
         "plannedStart": "2025-02-25",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 72.22,
+      "pqcPercentProgress": 77.78,
       "pqcCompletedOn": null
     }
   },
@@ -18362,7 +18362,7 @@
         "plannedStart": "2025-02-01",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 62.2,
+      "pqcPercentProgress": 80.49,
       "pqcCompletedOn": null
     }
   },
@@ -24078,7 +24078,7 @@
         "plannedStart": "2026-04-15",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 80,
+      "pqcPercentProgress": 91.43,
       "pqcCompletedOn": null
     }
   },
@@ -24114,7 +24114,7 @@
         "plannedStart": "2025-04-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 75,
+      "pqcPercentProgress": 87.5,
       "pqcCompletedOn": null
     }
   },
@@ -25563,30 +25563,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 229,
     "widthM": 8.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2023-12-22",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/Naidu Colony_completed_1751435759738.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df318a8aa9071cf82aa7a4"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-12-02",
-        "plannedEnd": "2025-05-07"
-      },
-      "ducting": {
-        "plannedStart": "2024-12-09",
-        "plannedEnd": "2025-05-14"
-      },
-      "concreting": {
-        "plannedStart": "2025-01-10",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 93.89,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "nakhuda-street-b-x",
@@ -30959,7 +30943,7 @@
         "plannedStart": "2025-02-21",
         "plannedEnd": "2027-01-21"
       },
-      "pqcPercentProgress": 8.33,
+      "pqcPercentProgress": 9.17,
       "pqcCompletedOn": "2027-01-21"
     }
   },
@@ -43083,7 +43067,7 @@
         "plannedStart": "2025-02-25",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 21.54,
+      "pqcPercentProgress": 33.85,
       "pqcCompletedOn": null
     }
   },
@@ -45068,7 +45052,7 @@
         "plannedStart": "2025-02-21",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 50,
+      "pqcPercentProgress": 53.75,
       "pqcCompletedOn": "2027-01-21"
     }
   },
@@ -46107,7 +46091,7 @@
         "plannedStart": "2025-01-15",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 53.33,
+      "pqcPercentProgress": 63.33,
       "pqcCompletedOn": null
     }
   },

@@ -20301,30 +20301,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 190,
     "widthM": 7.45,
-    "status": "In Progress",
-    "startDate": "2025-11-28",
+    "status": "On Hold",
+    "startDate": null,
     "endDate": "2027-03-05",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67408b0b3e48051fa810ff82"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-01",
-        "plannedEnd": "2026-02-14"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-01",
-        "plannedEnd": "2026-02-14"
-      },
-      "concreting": {
-        "plannedStart": "2025-11-17",
-        "plannedEnd": "2026-03-21"
-      },
-      "pqcPercentProgress": 21.05,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "lane-opposite-canara-bank-ghatkopa-east-n-x",
@@ -38921,7 +38905,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 87.78,
+      "pqcPercentProgress": 93.33,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -42405,7 +42389,7 @@
         "plannedStart": "2023-10-01",
         "plannedEnd": "2025-05-30"
       },
-      "pqcPercentProgress": 84.06,
+      "pqcPercentProgress": 85.63,
       "pqcCompletedOn": null
     }
   },

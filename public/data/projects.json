@@ -11929,14 +11929,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 270,
     "widthM": 14.1,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e4"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-04-25",
+        "plannedEnd": "2026-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-04-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-20",
+        "plannedEnd": "2026-04-20"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "fun-republic-road-side-strips-k-w-2024-01-05",

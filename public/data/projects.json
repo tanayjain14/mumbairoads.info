@@ -10604,20 +10604,38 @@
   {
     "id": "development-of-36-60m-wide-dp-road-from-zamalal-chowk-to-collector-colony-road-m-w-2026-02-23",
     "roadName": "Development of 36.60m wide DP Road from Zamalal Chowk to Collector Colony Road",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "M/W",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 200,
     "widthM": 36.6,
     "status": "In Progress",
     "startDate": "2026-02-23",
     "endDate": "2027-03-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69a811ec3a23fd2b60002f2f"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-04-22",
+        "plannedEnd": "2026-11-30"
+      },
+      "ducting": {
+        "plannedStart": "2026-03-15",
+        "plannedEnd": "2026-11-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-05-01",
+        "plannedEnd": "2027-01-31"
+      },
+      "pqcPercentProgress": 30,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "devi-dayal-road-road-side-strips-t-x",
@@ -18357,30 +18375,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 820,
     "widthM": 13,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2023-11-01",
     "endDate": "2025-05-01",
-    "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-08-29 at 4.18.34 PM_completed_1756464642194.jpg",
+    "imagePath": "LocationCompletedRoads/WhatsApp Image 2026-11-04 at 10.14.00 PM (1)_completed_1793810796819.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec6228c9892f2d7c2c60c4"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-21",
-        "plannedEnd": "2025-12-22"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-21",
-        "plannedEnd": "2025-12-22"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2025-12-31"
-      },
-      "pqcPercentProgress": 80.49,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "kamla-nehru-main-road-and-vasanji-lalji-road-kandivali-w-r-s-2023-11-01",
@@ -28124,7 +28126,7 @@
     "ward": "B",
     "zone": "City",
     "roadType": "Mega CC Phase 2",
-    "lengthM": 1710,
+    "lengthM": 805,
     "widthM": 5,
     "status": "Completed",
     "startDate": "2025-10-10",
@@ -32520,20 +32522,22 @@
   {
     "id": "resurfacing-of-panjarapol-junction-in-mastic-asphalt-m-w-2026-02-01",
     "roadName": "Resurfacing of Panjarapol Junction in Mastic Asphalt",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "M/W",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 530.3,
     "widthM": 27.7,
     "status": "Completed",
     "startDate": "2026-02-01",
     "endDate": "2027-01-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-69a812683a23fd2b60002f3c"
+    ]
   },
   {
     "id": "revdankar-road-k-w-2024-10-01",

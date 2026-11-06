@@ -7460,7 +7460,7 @@
     "imagePath": "LocationCompletedRoads/chandanwadi_completed_1753085204388.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744702ca81d603548baef5b-1uxe0hk"
+      "road-6744702ca81d603548baef5b"
     ]
   },
   {
@@ -10981,14 +10981,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 310,
     "widthM": 12,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-07",
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446cf5a81d603548baea4e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-07",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 79.03,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dog-kennel-road-hindu-smashan-bhumi-deonar-to-dr-apj-abdul-kalam-garden-m-e-2023-10-20",
@@ -12003,14 +12019,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 170,
     "widthM": 9.15,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5980c9892f2d7c2c5768"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-03-15",
+        "plannedEnd": "2026-12-24"
+      },
+      "ducting": {
+        "plannedStart": "2026-03-15",
+        "plannedEnd": "2026-12-24"
+      },
+      "concreting": {
+        "plannedStart": "2026-03-15",
+        "plannedEnd": "2026-12-24"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "g-b-jukar-k-w-x",
@@ -19802,7 +19834,7 @@
         "plannedStart": "2024-12-06",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 43.44,
+      "pqcPercentProgress": 48.97,
       "pqcCompletedOn": null
     }
   },
@@ -26289,14 +26321,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 83,
     "widthM": 7,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-03-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446cf5a81d603548baea53"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-07",
+        "plannedEnd": "2026-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-05-10"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "naval-dockyard-road-a-x",
@@ -28120,22 +28168,20 @@
   {
     "id": "p-d-mello-road-side-strip-b-2025-10-10",
     "roadName": "P D'mello Road ( Side Strip )",
-    "workCode": "C-322",
+    "workCode": null,
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
     "ward": "B",
     "zone": "City",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 805,
     "widthM": 5,
     "status": "Completed",
     "startDate": "2025-10-10",
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-67406e123e48051fa810d2d6-1tup8iz"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "p-godrej-marg-junction-to-sai-enclave-building-vikhroli-east-s-2026-03-15",
@@ -31890,14 +31936,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 220,
     "widthM": 9.15,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec597fc9892f2d7c2c575f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ramabai-colony-road-no-1-n-x",
@@ -32124,14 +32186,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 340,
     "widthM": 9.15,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5980c9892f2d7c2c576b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-11-20"
+      },
+      "ducting": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-11-20"
+      },
+      "concreting": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-11-20"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ramnath-goenka-road-a-2024-11-17",
@@ -38679,7 +38757,7 @@
         "plannedStart": "2025-02-15",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 64.86,
+      "pqcPercentProgress": 68.11,
       "pqcCompletedOn": null
     }
   },
@@ -45501,8 +45579,7 @@
     "imagePath": "LocationCompletedRoads/tadwadi_completed_1753085016123.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744702ca81d603548baef5d-iybsqs",
-      "road-6744702ca81d603548baef5d-yuqpy8"
+      "road-6744702ca81d603548baef5d"
     ]
   },
   {

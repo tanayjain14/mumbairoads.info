@@ -9876,7 +9876,7 @@
     "roadType": null,
     "lengthM": 750,
     "widthM": 17,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -12957,7 +12957,7 @@
         "plannedStart": "2025-02-03",
         "plannedEnd": "2027-04-06"
       },
-      "pqcPercentProgress": 38.5,
+      "pqcPercentProgress": 39.5,
       "pqcCompletedOn": null
     }
   },
@@ -17453,7 +17453,7 @@
     "roadType": null,
     "lengthM": 620,
     "widthM": 11,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -26948,7 +26948,7 @@
     "roadType": null,
     "lengthM": 250,
     "widthM": 13.4,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -27556,7 +27556,7 @@
         "plannedStart": "2025-11-12",
         "plannedEnd": "2025-12-26"
       },
-      "pqcPercentProgress": 40.94,
+      "pqcPercentProgress": 58.48,
       "pqcCompletedOn": null
     }
   },

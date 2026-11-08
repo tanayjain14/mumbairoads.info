@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-11-07T03:33:21.331Z",
+  "scrapedAt": "2026-11-08T03:33:21.194Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
     {
@@ -29,6 +29,104 @@
       "openingDate": "16-Nov-2026 04:00 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
       "wardHint": null
+    },
+    {
+      "refNo": "E-335 Improvement of various Roads in C.C., C.C. passage and sides strips in CC passage in Z-V ES",
+      "tenderId": "2026_MCGM_1350534_1",
+      "title": "E-335 Improvement of various Roads in C.C., C.C. passage and sides strips in CC passage in Z-V ES",
+      "workDescription": "E-335 Improvement of various Roads in C.C., C.C. passage and sides strips in CC passage in L, M/East and M/West ward of Zone-V in Eastern Suburbs Division",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 9789782767,
+      "emdRupees": 97897900,
+      "ePublishedDate": "07-Nov-2026 11:00 AM",
+      "closingDate": "27-Nov-2026 04:00 PM",
+      "openingDate": "30-Nov-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
+      "wardHint": "M/W"
+    },
+    {
+      "refNo": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in Z-VI ES",
+      "tenderId": "2026_MCGM_1350565_1",
+      "title": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in N, S and T ward of Zone-VI in Eastern Suburbs Division.",
+      "workDescription": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in N, S and T ward of Zone-VI in Eastern Suburbs Division.",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 8658179762,
+      "emdRupees": 86581800,
+      "ePublishedDate": "07-Nov-2026 11:00 AM",
+      "closingDate": "27-Nov-2026 04:00 PM",
+      "openingDate": "30-Nov-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
+      "wardHint": "N/S/T"
+    },
+    {
+      "refNo": "C-334 Strengthening Imp of various Rds side broken panels in Zone II",
+      "tenderId": "2026_MCGM_1350600_1",
+      "title": "C-334 Strengthening and Imp of various Roads, side strips, broken panels and Junctions in C.C., C.C. passage and Mastic Asphalt in G/S, G/N, F/S and F/N wardof Zone-II in City Division",
+      "workDescription": "C-334 Strengthening and Improvement of various Roads, side strips, broken panels and Junctions in C.C., C.C. passage and Mastic Asphalt in G/South, G/North, F/South and F/North ward of Zone-II in City Division",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 9207664912,
+      "emdRupees": 92076650,
+      "ePublishedDate": "07-Nov-2026 11:00 AM",
+      "closingDate": "27-Nov-2026 04:00 PM",
+      "openingDate": "30-Nov-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+      "wardHint": "F/N"
+    },
+    {
+      "refNo": "C-333 Strengthening and Improvement of various roads in Zone I of City Division",
+      "tenderId": "2026_MCGM_1350746_1",
+      "title": "C-333 Strengthening and Improvement of various Roads, side strips and broken panels in C.C., C.C. passage and Resurfacing of Roads and Junctions in Mastic Asphalt in A, B, C, D and E ward of Zone-I in City Division.",
+      "workDescription": "C-333 Strengthening and Improvement of various Roads, side strips and broken panels in C.C., C.C. passage and Resurfacing of Roads and Junctions in Mastic Asphalt in A, B, C, D and E ward of Zone-I in City Division.",
+      "category": "Civil Works - Roads / Strengthening and Improvement",
+      "estValueRupees": 11143994214,
+      "emdRupees": 111439950,
+      "ePublishedDate": "07-Nov-2026 11:00 AM",
+      "closingDate": "27-Nov-2026 04:00 PM",
+      "openingDate": "30-Nov-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
+      "wardHint": "A/B/C/D/E"
+    },
+    {
+      "refNo": "W-460 Imp of C.C Rds and C.C Passage in Z-III",
+      "tenderId": "2026_MCGM_1350905_1",
+      "title": "W-460 Imp of various rds in C.C and C.C Passage in HW,HE, and KE in Zone III",
+      "workDescription": "W-460 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in H-West H-East and K/East ward of Zone-III in Western Suburbs Division.",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 12730579341,
+      "emdRupees": 127305800,
+      "ePublishedDate": "06-Nov-2026 09:00 AM",
+      "closingDate": "27-Nov-2026 04:00 PM",
+      "openingDate": "30-Nov-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Western Suburbs",
+      "wardHint": "K/E"
+    },
+    {
+      "refNo": "W-461 Imp of C.C Rds and C.C Passage in Z-IV",
+      "tenderId": "2026_MCGM_1350909_1",
+      "title": "W-461 Improvement of various roads in C.C.C.C. Passage,sides strips in CC Passage and junctions in CC Passage in K/West P/South P/North ward of Zone-IV in Western Suburbs Division.",
+      "workDescription": "W-461 Improvement of various roads in C.C.C.C. Passage,sides strips in CC Passage and junctions in CC Passage in K/West P/South P/North ward of Zone-IV in Western Suburbs Division.",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 22122174396,
+      "emdRupees": 221221800,
+      "ePublishedDate": "07-Nov-2026 11:00 AM",
+      "closingDate": "27-Nov-2026 04:00 PM",
+      "openingDate": "30-Nov-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Western Suburbs",
+      "wardHint": "P/N"
+    },
+    {
+      "refNo": "W-462 Imp of C.C Rds and C.C Passage in Z-VII",
+      "tenderId": "2026_MCGM_1350912_1",
+      "title": "W-462 Improvement of various Roads in C.C., C.C. passage and sides strips in CC passage in R/South, R/Central R/North ward of Zone-VII in Western Suburbs Division",
+      "workDescription": "W-462 Improvement of various Roads in C.C., C.C. passage and sides strips in CC passage in R/South, R/Central R/North ward of Zone-VII in Western Suburbs Division",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 12493180639,
+      "emdRupees": 124932000,
+      "ePublishedDate": "07-Nov-2026 11:00 AM",
+      "closingDate": "27-Nov-2026 04:00 PM",
+      "openingDate": "30-Nov-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Western Suburbs",
+      "wardHint": "R/N"
     }
   ]
 }

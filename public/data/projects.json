@@ -23989,22 +23989,20 @@
   {
     "id": "milind-nagar-kurla-carshade-road-l-2025-10-10",
     "roadName": "Milind nagar kurla carshade road",
-    "workCode": "E-322",
+    "workCode": null,
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "L",
     "zone": "ES",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 350,
     "widthM": 7,
     "status": "Completed",
     "startDate": "2025-10-10",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-674087973e48051fa810f728-9p1ew5"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "milind-nagar-road-s-2025-10-01",

@@ -6510,7 +6510,7 @@
         "plannedStart": "2025-02-20",
         "plannedEnd": "2025-03-08"
       },
-      "pqcPercentProgress": 93.75,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -18997,14 +18997,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 190,
     "widthM": 11.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-14",
     "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674472aca81d603548baf252-29tp3p"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-31",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-05",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 26.32,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "khandubai-desai-road-k-w-2024-10-01",
@@ -19459,14 +19475,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 120,
     "widthM": 8,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2026-05-01",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674470aca81d603548baf04f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-04-18",
+        "plannedEnd": "2026-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2024-04-14",
+        "plannedEnd": "2026-03-05"
+      },
+      "concreting": {
+        "plannedStart": "2024-04-22",
+        "plannedEnd": "2026-04-30"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "khilachand-road-kandivali-w-r-s-2024-10-01",
@@ -23989,20 +24021,22 @@
   {
     "id": "milind-nagar-kurla-carshade-road-l-2025-10-10",
     "roadName": "Milind nagar kurla carshade road",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "L",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 350,
     "widthM": 7,
     "status": "Completed",
     "startDate": "2025-10-10",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674087973e48051fa810f728"
+    ]
   },
   {
     "id": "milind-nagar-road-s-2025-10-01",
@@ -27036,20 +27070,22 @@
   {
     "id": "nitu-mandke-road-m-e-2024-10-01",
     "roadName": "Nitu Mandke Road",
-    "workCode": null,
+    "workCode": "E-322",
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "M/E",
     "zone": "ES",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 373,
     "widthM": 12,
     "status": "Completed",
     "startDate": "2024-10-01",
     "endDate": "2025-12-07",
     "imagePath": "LocationCompletedRoads/Nitu Mandake Road_completed_1753795409187.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6740882f3e48051fa810f820"
+    ]
   },
   {
     "id": "nityanand-baug-road-from-c-g-road-sattu-sweets-to-walia-compound-road-m-w-2024-10-10",
@@ -31748,7 +31784,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-08-29 at 6.32.10 PM_completed_1756546799818.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67408a7e3e48051fa810fd7d-1lvvc3z"
+      "road-67408a7e3e48051fa810fd7d"
     ]
   },
   {
@@ -40072,7 +40108,7 @@
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-14 at 12.20.27 PM (2)_completed_1752477077184.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744735ba81d603548baf45a-1f2xa27"
+      "road-6744735ba81d603548baf45a"
     ]
   },
   {

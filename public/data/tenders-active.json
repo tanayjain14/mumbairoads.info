@@ -1,21 +1,7 @@
 {
-  "scrapedAt": "2026-11-12T03:33:23.818Z",
+  "scrapedAt": "2026-11-13T03:33:28.654Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
-    {
-      "refNo": "DMC/INFRA/3503",
-      "tenderId": "2026_MCGM_1351463_1",
-      "title": "Scraping of unserviceable items equipments i.e. Batch mix plant, Drum mix plant and Road Rollers situated at Asphalt Plant worli",
-      "workDescription": "Scraping of unserviceable items equipments i.e. Batch mix plant, Drum mix plant and Road Rollers situated at Asphalt Plant worli.",
-      "category": "Scrap/Disposables",
-      "estValueRupees": 3592500,
-      "emdRupees": 35925,
-      "ePublishedDate": "06-Nov-2026 11:00 AM",
-      "closingDate": "12-Nov-2026 04:00 PM",
-      "openingDate": "13-Nov-2026 04:00 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
-      "wardHint": null
-    },
     {
       "refNo": "Silicon Joint Sealent",
       "tenderId": "2026_MCGM_1345243_1",

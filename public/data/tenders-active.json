@@ -1,21 +1,7 @@
 {
-  "scrapedAt": "2026-11-13T03:33:28.654Z",
+  "scrapedAt": "2026-11-14T03:33:23.509Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
-    {
-      "refNo": "Silicon Joint Sealent",
-      "tenderId": "2026_MCGM_1345243_1",
-      "title": "Joint Sealing of Concrete panels with Silicon Sealant in BMC Jurisdiction",
-      "workDescription": "Joint Sealing of Concrete panels with Silicon Sealant in BMC Jurisdiction",
-      "category": "Civil Works - Roads",
-      "estValueRupees": 250000000,
-      "emdRupees": 2500000,
-      "ePublishedDate": "19-Oct-2026 03:00 PM",
-      "closingDate": "13-Nov-2026 04:00 PM",
-      "openingDate": "16-Nov-2026 04:00 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
-      "wardHint": null
-    },
     {
       "refNo": "E-335 Improvement of various Roads in C.C., C.C. passage and sides strips in CC passage in Z-V ES",
       "tenderId": "2026_MCGM_1350534_1",

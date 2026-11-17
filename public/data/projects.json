@@ -5562,7 +5562,7 @@
         "plannedStart": "2025-01-30",
         "plannedEnd": "2025-05-15"
       },
-      "pqcPercentProgress": 51.43,
+      "pqcPercentProgress": 57.14,
       "pqcCompletedOn": null
     }
   },
@@ -12957,7 +12957,7 @@
         "plannedStart": "2025-02-03",
         "plannedEnd": "2027-04-06"
       },
-      "pqcPercentProgress": 39.5,
+      "pqcPercentProgress": 40,
       "pqcCompletedOn": null
     }
   },
@@ -17402,7 +17402,7 @@
         "plannedStart": "2025-02-25",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 77.78,
+      "pqcPercentProgress": 88.89,
       "pqcCompletedOn": null
     }
   },
@@ -21950,7 +21950,7 @@
         "plannedStart": "2025-04-07",
         "plannedEnd": "2026-01-31"
       },
-      "pqcPercentProgress": 43.58,
+      "pqcPercentProgress": 43.88,
       "pqcCompletedOn": null
     }
   },
@@ -24144,7 +24144,7 @@
         "plannedStart": "2026-04-15",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 91.43,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -24180,7 +24180,7 @@
         "plannedStart": "2025-04-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 87.5,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -28405,7 +28405,7 @@
         "plannedStart": "2024-12-05",
         "plannedEnd": "2026-01-05"
       },
-      "pqcPercentProgress": 91.67,
+      "pqcPercentProgress": 95.83,
       "pqcCompletedOn": "2026-12-15"
     }
   },
@@ -28801,7 +28801,7 @@
         "plannedStart": "2025-02-11",
         "plannedEnd": "2025-05-16"
       },
-      "pqcPercentProgress": 32.61,
+      "pqcPercentProgress": 65.22,
       "pqcCompletedOn": null
     }
   },
@@ -31025,7 +31025,7 @@
         "plannedStart": "2025-02-21",
         "plannedEnd": "2027-01-21"
       },
-      "pqcPercentProgress": 9.17,
+      "pqcPercentProgress": 10,
       "pqcCompletedOn": "2027-01-21"
     }
   },
@@ -44756,7 +44756,7 @@
         "plannedStart": "2024-12-07",
         "plannedEnd": "2026-01-04"
       },
-      "pqcPercentProgress": 77.78,
+      "pqcPercentProgress": 83.33,
       "pqcCompletedOn": null
     }
   },
@@ -45168,7 +45168,7 @@
         "plannedStart": "2025-02-21",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 53.75,
+      "pqcPercentProgress": 56.25,
       "pqcCompletedOn": "2027-01-21"
     }
   },

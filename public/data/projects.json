@@ -2958,15 +2958,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "P/N",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 230,
     "widthM": 10,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6a0c46c8060442320cb22fc0"
+    ]
   },
   {
     "id": "adarsh-lane-road-h-e-2026-01-05",
@@ -5167,20 +5169,22 @@
   {
     "id": "balu-changu-patil-marg-2-b-2026-10-01",
     "roadName": "Balu Changu Patil Marg-2",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 112,
     "widthM": 7.55,
     "status": "Completed",
     "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-674473fca81d603548baf662"
+    ]
   },
   {
     "id": "balu-changu-patil-marg-3-b-2025-10-01",
@@ -15564,15 +15568,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "P/N",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 750,
     "widthM": 7,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6a0c6e783ed7f4236895e0c5"
+    ]
   },
   {
     "id": "internal-ganesh-kirti-mandal-m-e-2025-12-01",
@@ -17285,14 +17291,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 230,
     "widthM": 5.69,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf86c-1sattt3"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-11-09",
+        "plannedEnd": "2027-02-14"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-30",
+        "plannedEnd": "2027-01-25"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-20",
+        "plannedEnd": "2027-04-02"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "jaywant-sawant-road-from-below-sudhir-phadke-bridge-to-ranchhoddas-road-junction-dahisar-west-r-n-2025-10-05",
@@ -20035,14 +20057,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 130,
     "widthM": 13,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf96a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-01-01"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2025-12-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-22",
+        "plannedEnd": "2026-01-14"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "l-j-cross-road-no-2-g-n-2025-11-07",
@@ -20794,15 +20832,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "P/N",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 300,
     "widthM": 10.5,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6a0c45f4060442320cb22fa6"
+    ]
   },
   {
     "id": "liberty-garden-road-no-4-malad-w-p-n-2025-11-01",
@@ -20812,15 +20852,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "P/N",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 400,
     "widthM": 10,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6a0c465e060442320cb22fb3"
+    ]
   },
   {
     "id": "lig-colony-road-building-no-13-vinoba-bhave-nagar-road-to-principal-tasduk-hussain-marg-l-2024-01-10",
@@ -23293,14 +23335,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 400,
     "widthM": 12,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf974"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-15",
+        "plannedEnd": "2027-05-15"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-05-01"
+      },
+      "concreting": {
+        "plannedStart": "2026-10-23",
+        "plannedEnd": "2027-05-28"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mathuradas-road-no-1-kandivali-w-r-s-2024-01-15",
@@ -24102,15 +24160,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "P/N",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 400,
     "widthM": 7.8,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6a0c6ee53ed7f4236895e0d2"
+    ]
   },
   {
     "id": "minor-road-from-ramnagar-to-hanuman-galli-bhandup-east-s-2025-01-08",
@@ -28202,20 +28262,22 @@
   {
     "id": "p-d-mello-road-side-strip-b-2025-10-10",
     "roadName": "P D'mello Road ( Side Strip )",
-    "workCode": null,
+    "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
     "ward": "B",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 805,
     "widthM": 5,
     "status": "Completed",
     "startDate": "2025-10-10",
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67406e123e48051fa810d2d6"
+    ]
   },
   {
     "id": "p-godrej-marg-junction-to-sai-enclave-building-vikhroli-east-s-2026-03-15",
@@ -33004,7 +33066,7 @@
     "imagePath": "LocationCompletedRoads/Vishnu Nagar_completed_1753779279474.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6740882f3e48051fa810f81d-116kvhf"
+      "road-6740882f3e48051fa810f81d"
     ]
   },
   {
@@ -33778,20 +33840,22 @@
   {
     "id": "road-from-kumkum-society-to-pratiksha-nagar-f-n-2025-10-14",
     "roadName": "Road from Kumkum Society to Pratiksha Nagar",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "F/N",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 200,
     "widthM": 9,
     "status": "Completed",
     "startDate": "2025-10-14",
     "endDate": "2027-05-30",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744735ba81d603548baf457"
+    ]
   },
   {
     "id": "road-from-link-road-to-kishorilal-ramuka-d-mart-goregaon-w-p-s-2023-11-01",
@@ -44961,20 +45025,22 @@
   {
     "id": "sundar-vihar-road-pratiksha-nagar-f-n-2026-10-13",
     "roadName": "Sundar Vihar Road Pratiksha Nagar",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "F/N",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 1380,
     "widthM": 8.5,
     "status": "Completed",
     "startDate": "2026-10-13",
     "endDate": "2027-05-29",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744756ea81d603548bafa7f"
+    ]
   },
   {
     "id": "sunder-lane-p-n-2024-10-01",
@@ -46452,15 +46518,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "P/N",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 600,
     "widthM": 8,
     "status": "Completed",
     "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6a0c6e103ed7f4236895e0b8"
+    ]
   },
   {
     "id": "tps-1st-rd-r-m-bhattad-road-side-strip-r-c-2023-10-26",
@@ -46573,15 +46641,31 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 200,
     "widthM": 13.6,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf96b-1km8g9f",
       "road-67447527a81d603548baf96b-o82b31"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-11-15",
+        "plannedEnd": "2027-03-15"
+      },
+      "ducting": {
+        "plannedStart": "2026-12-15",
+        "plannedEnd": "2027-03-22"
+      },
+      "concreting": {
+        "plannedStart": "2026-12-22",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "trikoni-maidan-road-goregaon-west-p-s-2024-10-01",

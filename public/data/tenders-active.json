@@ -1,7 +1,21 @@
 {
-  "scrapedAt": "2026-11-19T03:33:22.803Z",
+  "scrapedAt": "2026-11-20T03:33:25.555Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
+    {
+      "refNo": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in Z-VI ES",
+      "tenderId": "2026_MCGM_1350565_1",
+      "title": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in N, S and T ward of Zone-VI in Eastern Suburbs Division.",
+      "workDescription": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in N, S and T ward of Zone-VI in Eastern Suburbs Division.",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 8658179762,
+      "emdRupees": 86581800,
+      "ePublishedDate": "07-Nov-2026 09:03 AM",
+      "closingDate": "27-Nov-2026 09:03 AM",
+      "openingDate": "30-Nov-2026 04:10 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
+      "wardHint": "N/S/T"
+    },
     {
       "refNo": "E-335 Improvement of various Roads in C.C., C.C. passage and sides strips in CC passage in Z-V ES",
       "tenderId": "2026_MCGM_1350534_1",
@@ -15,20 +29,6 @@
       "openingDate": "30-Nov-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
       "wardHint": "M/W"
-    },
-    {
-      "refNo": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in Z-VI ES",
-      "tenderId": "2026_MCGM_1350565_1",
-      "title": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in N, S and T ward of Zone-VI in Eastern Suburbs Division.",
-      "workDescription": "E-336 Improvement of various Roads in C.C. C.C. passage and sides strips in CC passage in N, S and T ward of Zone-VI in Eastern Suburbs Division.",
-      "category": "Civil Works - Roads",
-      "estValueRupees": 8658179762,
-      "emdRupees": 86581800,
-      "ePublishedDate": "07-Nov-2026 11:00 AM",
-      "closingDate": "27-Nov-2026 04:00 PM",
-      "openingDate": "30-Nov-2026 04:10 PM",
-      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
-      "wardHint": "N/S/T"
     },
     {
       "refNo": "C-334 Strengthening Imp of various Rds side broken panels in Zone II",

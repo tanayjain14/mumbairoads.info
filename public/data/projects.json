@@ -1084,20 +1084,22 @@
   {
     "id": "23th-road-h-w-2026-02-06",
     "roadName": "23th Road",
-    "workCode": null,
+    "workCode": "W-445",
     "contractor": "M/s AIC Infrastructures Pvt Ltd",
     "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
     "ward": "H/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 150,
     "widthM": 12.2,
     "status": "Completed",
     "startDate": "2026-02-06",
     "endDate": "2026-12-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-696491d04839c35facc7497d"
+    ]
   },
   {
     "id": "24th-road-st-theresa-road-h-w-x",
@@ -1650,20 +1652,22 @@
   {
     "id": "3rd-road-almeda-park-h-w-2026-02-01",
     "roadName": "3rd Road (Almeda Park)",
-    "workCode": null,
+    "workCode": "W-445",
     "contractor": "M/s AIC Infrastructures Pvt Ltd",
     "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
     "ward": "H/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 210,
     "widthM": 10.5,
     "status": "Completed",
     "startDate": "2026-02-01",
     "endDate": "2026-12-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-696491fd4839c35facc74997"
+    ]
   },
   {
     "id": "3rd-road-khar-west-3-wise-monkey-hotel-road-h-w-2024-10-16",
@@ -5758,7 +5762,7 @@
     "status": "Completed",
     "startDate": null,
     "endDate": null,
-    "imagePath": "LocationCompletedRoads/Bhai bhagat_completed_1751363977171.jpg",
+    "imagePath": "LocationCompletedRoads/WhatsApp Image 2026-11-18 at 09.48.15 (2)_completed_1795071618951.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2da28aa9071cf82aa088"
@@ -11933,7 +11937,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1d5-645yh3"
+      "road-67406dbc3e48051fa810d1d5"
     ]
   },
   {
@@ -12672,14 +12676,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 60,
     "widthM": 6.8,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf76f-19yp2bw"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-04-04"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-04-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-25",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "garodia-nagar-plot-no-73-74-to-plot-no-95-n-2024-11-11",
@@ -13733,20 +13753,22 @@
   {
     "id": "gurudwara-road-h-w-h-w-2025-12-15",
     "roadName": "Gurudwara Road, H/W",
-    "workCode": null,
+    "workCode": "W-445",
     "contractor": "M/s AIC Infrastructures Pvt Ltd",
     "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
     "ward": "H/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 170,
     "widthM": 13,
     "status": "Completed",
     "startDate": "2025-12-15",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6964997c4839c35facc79cd7"
+    ]
   },
   {
     "id": "gurudwara-road-p-north-p-n-2024-12-01",
@@ -15227,20 +15249,22 @@
   {
     "id": "indra-narayan-road-h-w-2026-02-05",
     "roadName": "Indra Narayan Road",
-    "workCode": null,
+    "workCode": "W-445",
     "contractor": "M/s AIC Infrastructures Pvt Ltd",
     "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
     "ward": "H/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 140,
     "widthM": 10,
     "status": "Completed",
     "startDate": "2026-02-05",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-696491e04839c35facc7498a"
+    ]
   },
   {
     "id": "indradarshan-road-k-w-2024-10-01",
@@ -20948,15 +20972,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 2220,
     "widthM": 36.6,
     "status": "Completed",
     "startDate": "2023-10-25",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 3.28.51 PM_completed_1753789491012.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da58aa9071cf82aa0b4"
+    ]
   },
   {
     "id": "link-road-shimpoli-to-mahaveer-nagar-borivali-west-r-c-2023-12-13",
@@ -26263,7 +26289,7 @@
     "imagePath": "LocationCompletedRoads/Nathalal Parikh Marg_completed_1753089388902.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1da-9lcmqp"
+      "road-67406dbc3e48051fa810d1da"
     ]
   },
   {
@@ -27451,14 +27477,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 190,
     "widthM": 7.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446fdea81d603548baee5d-1ciz9dd"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-20",
+        "plannedEnd": "2025-04-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-25",
+        "plannedEnd": "2025-04-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-28",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nowroji-hill-road-no-4-b-2024-11-21",
@@ -32060,22 +32102,20 @@
   {
     "id": "ramabai-colony-road-no-1-n-x",
     "roadName": "Ramabai Colony Road No. 1",
-    "workCode": "E-322",
+    "workCode": null,
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "N",
     "zone": "ES",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 350,
     "widthM": 18.3,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-67408ba73e48051fa8110090"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "ramanath-parkar-marg-h-e-2023-10-01",
@@ -38501,15 +38541,17 @@
     "contractorRaw": "M/s Megha Engineering and Infrastructures Ltd. W-414",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Road",
     "lengthM": 650,
     "widthM": 18.3,
     "status": "Completed",
     "startDate": "2023-12-10",
     "endDate": "2024-05-24",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-22 at 3.55.58 PM_completed_1753180761868.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-65df2da68aa9071cf82aa0c0"
+    ]
   },
   {
     "id": "sachhidanand-marg-f-s-2025-02-21",
@@ -43914,20 +43956,22 @@
   {
     "id": "sports-complex-road-h-w-2026-01-10",
     "roadName": "Sports Complex Road",
-    "workCode": null,
+    "workCode": "W-445",
     "contractor": "M/s AIC Infrastructures Pvt Ltd",
     "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
     "ward": "H/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 185,
     "widthM": 10.4,
     "status": "Completed",
     "startDate": "2026-01-10",
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-696492334839c35facc749a4"
+    ]
   },
   {
     "id": "srinagar-colony-road-goregaon-west-p-s-2024-10-10",
@@ -45771,14 +45815,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 124,
     "widthM": 6.87,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf76b-ewqbd2"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-06",
+        "plannedEnd": "2026-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-05-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-12",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "tank-garden-road-e-x",
@@ -45869,14 +45929,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 298,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446c9da81d603548bae947-1i3y1j0"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-04",
+        "plannedEnd": "2026-05-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-06",
+        "plannedEnd": "2026-05-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-12",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "tarun-bharat-road-k-e-2024-10-02",
@@ -49035,20 +49111,22 @@
   {
     "id": "yamuna-nagar-road-2-k-w-2024-10-01",
     "roadName": "Yamuna Nagar Road-2",
-    "workCode": null,
+    "workCode": "W-446",
     "contractor": "M/s RPS Infraprojects Pvt Ltd",
     "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
     "ward": "K/W",
     "zone": "WS",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 231,
     "widthM": 9.3,
     "status": "Completed",
     "startDate": "2024-10-01",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/Yamuna Nagar Road no 2_completed_1751370396087.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6740767e3e48051fa810db6a"
+    ]
   },
   {
     "id": "yashodham-school-road-goregaon-east-p-s-2025-10-01",

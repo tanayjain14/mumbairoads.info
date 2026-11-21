@@ -867,8 +867,7 @@
     "imagePath": "LocationCompletedRoads/1st Pasta Road_completed_1753089265376.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1d7-1599o1r",
-      "road-67406dbc3e48051fa810d1d7-1ep9olc"
+      "road-67406dbc3e48051fa810d1d7"
     ]
   },
   {
@@ -2430,7 +2429,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446afaa81d603548bae848-of65bq"
+      "road-67446afaa81d603548bae848"
     ]
   },
   {
@@ -4610,20 +4609,22 @@
   {
     "id": "babubhai-chinoy-marg-a-2025-10-01",
     "roadName": "Babubhai Chinoy Marg",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 200,
     "widthM": 16.5,
     "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-30",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6744739ca81d603548baf568"
+    ]
   },
   {
     "id": "babula-tank-x-road-b-2024-11-05",
@@ -6713,20 +6714,22 @@
   {
     "id": "bylane-between-venus-jupiter-a-2024-11-23",
     "roadName": "Bylane between Venus & Jupiter",
-    "workCode": null,
+    "workCode": "C-320",
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 139.5,
     "widthM": 6,
     "status": "Completed",
     "startDate": "2024-11-23",
     "endDate": "2025-03-31",
     "imagePath": "LocationCompletedRoads/Picture3_completed_1752720383147.jpg",
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67446fdea81d603548baee4b"
+    ]
   },
   {
     "id": "byramji-gamadia-marg-d-x",
@@ -7212,7 +7215,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446afaa81d603548bae842-1k1hjas"
+      "road-67446afaa81d603548bae842"
     ]
   },
   {
@@ -9062,7 +9065,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446afaa81d603548bae845-5dkt0p"
+      "road-67446afaa81d603548bae845"
     ]
   },
   {
@@ -12143,7 +12146,7 @@
     "imagePath": "LocationCompletedRoads/Picture4_completed_1752720506901.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-6744739ca81d603548baf55a-1srvad9"
+      "road-6744739ca81d603548baf55a"
     ]
   },
   {
@@ -13477,7 +13480,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446afaa81d603548bae84d-1at62f2"
+      "road-67446afaa81d603548bae84d"
     ]
   },
   {
@@ -15733,7 +15736,7 @@
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
-      "road-67446afaa81d603548bae844-11gbtx6"
+      "road-67446afaa81d603548bae844"
     ]
   },
   {
@@ -49007,7 +49010,7 @@
     "imagePath": "LocationCompletedRoads/Windy Hall Lane_completed_1753089327496.jpg",
     "hasGeometry": true,
     "geometryIds": [
-      "road-67406dbc3e48051fa810d1db-18qs51g"
+      "road-67406dbc3e48051fa810d1db"
     ]
   },
   {

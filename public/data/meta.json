@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-11-23T03:33:23.819Z",
+  "scrapedAt": "2026-11-24T03:33:28.648Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
@@ -23,5 +23,5 @@
       "Output byte sizes: roads.geojson=570635, projects.json=1464751."
     ]
   },
-  "roadLayerLastEditedAt": "2026-11-21T10:25:36.104Z"
+  "roadLayerLastEditedAt": "2026-11-23T11:48:10.998Z"
 }

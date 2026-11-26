@@ -27131,14 +27131,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 85,
     "widthM": 8.45,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447480a81d603548baf763-1ohqp9d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-04-10"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-04-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-25",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nitu-mandke-road-m-e-2024-10-01",
@@ -41165,14 +41181,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 495,
     "widthM": 9.9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406dbc3e48051fa810d1dc-t0fgtk"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-08",
+        "plannedEnd": "2026-05-27"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-05-25"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sherly-rajan-road-h-w-2024-10-18",

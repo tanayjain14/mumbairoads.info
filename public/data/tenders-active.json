@@ -1,7 +1,21 @@
 {
-  "scrapedAt": "2026-11-25T03:33:30.275Z",
+  "scrapedAt": "2026-11-26T03:33:30.183Z",
   "source": "https://mahatenders.gov.in",
   "tenders": [
+    {
+      "refNo": "Providinf fixing traffic amenities on EEH and Freeway",
+      "tenderId": "2026_MCGM_1358497_1",
+      "title": "Providing fixing maintaining all the traffic related amenities on EEH and Freeway",
+      "workDescription": "Providing and fixing maintaining all the traffic related amenities on Eastern Express Highway and Freeway",
+      "category": "Civil Works - Roads",
+      "estValueRupees": 251594065,
+      "emdRupees": 2516000,
+      "ePublishedDate": "25-Nov-2026 12:30 PM",
+      "closingDate": "09-Dec-2026 04:00 PM",
+      "openingDate": "10-Dec-2026 04:00 PM",
+      "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Planning",
+      "wardHint": null
+    },
     {
       "refNo": "E-335 Improvement of various Roads in C.C., C.C. passage and sides strips in CC passage in Z-V ES",
       "tenderId": "2026_MCGM_1350534_1",
@@ -11,8 +25,8 @@
       "estValueRupees": 9789782767,
       "emdRupees": 97897900,
       "ePublishedDate": "07-Nov-2026 11:00 AM",
-      "closingDate": "27-Nov-2026 04:00 PM",
-      "openingDate": "30-Nov-2026 04:10 PM",
+      "closingDate": "18-Dec-2026 04:00 PM",
+      "openingDate": "21-Dec-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
       "wardHint": "M/W"
     },
@@ -25,8 +39,8 @@
       "estValueRupees": 8658179762,
       "emdRupees": 86581800,
       "ePublishedDate": "07-Nov-2026 11:00 AM",
-      "closingDate": "27-Nov-2026 04:00 PM",
-      "openingDate": "30-Nov-2026 04:10 PM",
+      "closingDate": "18-Dec-2026 04:00 PM",
+      "openingDate": "21-Dec-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Eastern Suburbs",
       "wardHint": "N/S/T"
     },
@@ -39,8 +53,8 @@
       "estValueRupees": 9207664912,
       "emdRupees": 92076650,
       "ePublishedDate": "07-Nov-2026 11:00 AM",
-      "closingDate": "27-Nov-2026 04:00 PM",
-      "openingDate": "30-Nov-2026 04:10 PM",
+      "closingDate": "18-Dec-2026 04:00 PM",
+      "openingDate": "21-Dec-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
       "wardHint": "F/N"
     },
@@ -53,8 +67,8 @@
       "estValueRupees": 11143994214,
       "emdRupees": 111439950,
       "ePublishedDate": "07-Nov-2026 11:00 AM",
-      "closingDate": "27-Nov-2026 04:00 PM",
-      "openingDate": "30-Nov-2026 04:10 PM",
+      "closingDate": "18-Dec-2026 04:00 PM",
+      "openingDate": "21-Dec-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) City",
       "wardHint": "A/B/C/D/E"
     },
@@ -67,8 +81,8 @@
       "estValueRupees": 12730579341,
       "emdRupees": 127305800,
       "ePublishedDate": "07-Nov-2026 11:00 AM",
-      "closingDate": "27-Nov-2026 04:00 PM",
-      "openingDate": "30-Nov-2026 04:10 PM",
+      "closingDate": "18-Dec-2026 04:00 PM",
+      "openingDate": "21-Dec-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Western Suburbs",
       "wardHint": "K/E"
     },
@@ -81,8 +95,8 @@
       "estValueRupees": 22122174396,
       "emdRupees": 221221800,
       "ePublishedDate": "07-Nov-2026 11:00 AM",
-      "closingDate": "27-Nov-2026 04:00 PM",
-      "openingDate": "30-Nov-2026 04:10 PM",
+      "closingDate": "18-Dec-2026 04:00 PM",
+      "openingDate": "21-Dec-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Western Suburbs",
       "wardHint": "P/N"
     },
@@ -95,8 +109,8 @@
       "estValueRupees": 12493180639,
       "emdRupees": 124932000,
       "ePublishedDate": "07-Nov-2026 11:00 AM",
-      "closingDate": "27-Nov-2026 04:00 PM",
-      "openingDate": "30-Nov-2026 04:10 PM",
+      "closingDate": "18-Dec-2026 04:00 PM",
+      "openingDate": "21-Dec-2026 04:10 PM",
       "orgChain": "Municipal Corporation of Greater Mumbai||Roads and Traffic Department||Deputy Chief Engineer (Roads) Western Suburbs",
       "wardHint": "R/N"
     }

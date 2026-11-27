@@ -2372,7 +2372,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-04-30"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 48.98,
       "pqcCompletedOn": null
     }
   },
@@ -7580,7 +7580,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-05-10"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 18.99,
       "pqcCompletedOn": null
     }
   },
@@ -8901,14 +8901,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 300,
     "widthM": 6.2,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e523e48051fa810d3ea"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2024-10-07",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2024-10-10",
+        "plannedEnd": "2025-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2024-11-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "cottage-lane-santacruz-west-h-w-2024-10-18",
@@ -9199,14 +9215,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 310,
     "widthM": 8.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446e37a81d603548baeb59-1nhiesj"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-07",
+        "plannedEnd": "2027-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-10",
+        "plannedEnd": "2027-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2026-11-01",
+        "plannedEnd": "2027-04-30"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "d-monte-p-n-2023-10-26",
@@ -10856,14 +10888,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 83.9,
     "widthM": 6.8,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-01-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446cf5a81d603548baea52"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-07",
+        "plannedEnd": "2026-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-02-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-05-10"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dhumman-galli-f-n-2025-11-24",
@@ -17987,7 +18035,7 @@
         "plannedStart": "2024-11-01",
         "plannedEnd": "2026-11-30"
       },
-      "pqcPercentProgress": 58.33,
+      "pqcPercentProgress": 68.75,
       "pqcCompletedOn": null
     }
   },
@@ -18918,14 +18966,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 123,
     "widthM": 6.1,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf767-10zqh3n"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-05-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "khadan-gully-goregaon-west-p-s-2024-10-01",
@@ -19758,14 +19822,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 50,
     "widthM": 6.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674473fca81d603548baf670-181jofr"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-05-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-05-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kondivita-internal-road-k-e-2024-11-22",
@@ -21179,8 +21259,8 @@
     "roadType": null,
     "lengthM": 350,
     "widthM": 14.69,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -46097,7 +46177,7 @@
         "plannedStart": "2024-11-23",
         "plannedEnd": "2025-10-16"
       },
-      "pqcPercentProgress": 85.71,
+      "pqcPercentProgress": 91.43,
       "pqcCompletedOn": null
     }
   },

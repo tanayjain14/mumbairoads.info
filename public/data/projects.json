@@ -6066,14 +6066,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 100,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-12-15",
     "endDate": "2027-05-01",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf873"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2027-01-08",
+        "plannedEnd": "2027-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2026-12-29",
+        "plannedEnd": "2027-03-26"
+      },
+      "concreting": {
+        "plannedStart": "2026-04-21",
+        "plannedEnd": "2027-05-01"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bhavani-lane-ghatkopar-east-n-x",
@@ -10615,14 +10631,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 250,
     "widthM": 8.3,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-04-30",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674470aca81d603548baf056"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2025-04-07"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-10",
+        "plannedEnd": "2025-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-02-20",
+        "plannedEnd": "2025-04-15"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dev-nagar-derasar-marg-r-c-2024-10-10",
@@ -11306,14 +11338,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 170,
     "widthM": 14.9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447527a81d603548baf96e"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2027-03-01",
+        "plannedEnd": "2027-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2027-03-08",
+        "plannedEnd": "2027-04-22"
+      },
+      "concreting": {
+        "plannedStart": "2027-03-15",
+        "plannedEnd": "2027-04-30"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "dr-peter-dias-road-h-w-2023-10-01",
@@ -29917,14 +29965,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 160,
     "widthM": 8,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-01",
     "endDate": "2026-05-15",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6744728ba81d603548baf152"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2026-02-01",
+        "plannedEnd": "2026-04-22"
+      },
+      "concreting": {
+        "plannedStart": "2026-02-08",
+        "plannedEnd": "2026-05-15"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pawan-baug-road-goregaon-west-p-s-2024-10-10",
@@ -38897,14 +38961,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 400,
     "widthM": 6.2,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-15",
     "endDate": "2026-05-14",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-696095a145db553e48d604ed"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-05-14"
+      },
+      "ducting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "concreting": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-05-14"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sai-mandir-to-ambedakar-chowk-p-n-2023-11-20",
@@ -42443,14 +42523,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 340,
     "widthM": 16.3,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-04-30",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e123e48051fa810d2e3"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-20",
+        "plannedEnd": "2025-11-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-20",
+        "plannedEnd": "2025-11-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-20",
+        "plannedEnd": "2025-12-25"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shweta-sheltar-to-sidhivinayak-roase-building-road-p-n-2024-05-25",
@@ -43330,7 +43426,7 @@
         "plannedStart": "2024-10-12",
         "plannedEnd": "2026-01-13"
       },
-      "pqcPercentProgress": 98.33,
+      "pqcPercentProgress": 98.61,
       "pqcCompletedOn": null
     }
   },
@@ -46210,14 +46306,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 300,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-04-30",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e523e48051fa810d3de"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-03-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-25",
+        "plannedEnd": "2026-03-30"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-15",
+        "plannedEnd": "2026-04-30"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "tawa-lane-b-x",

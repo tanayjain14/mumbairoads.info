@@ -1454,7 +1454,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 79.41,
+      "pqcPercentProgress": 83.82,
       "pqcCompletedOn": null
     }
   },
@@ -7631,7 +7631,7 @@
     "roadType": null,
     "lengthM": 403,
     "widthM": 6,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -26935,7 +26935,7 @@
         "plannedStart": "2025-12-10",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 95.07,
+      "pqcPercentProgress": 96.48,
       "pqcCompletedOn": null
     }
   },
@@ -29036,7 +29036,7 @@
         "plannedStart": "2025-02-11",
         "plannedEnd": "2025-05-16"
       },
-      "pqcPercentProgress": 65.22,
+      "pqcPercentProgress": 72.46,
       "pqcCompletedOn": null
     }
   },
@@ -38222,7 +38222,7 @@
         "plannedStart": "2026-01-15",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 52.57,
+      "pqcPercentProgress": 55.43,
       "pqcCompletedOn": null
     }
   },
@@ -38504,7 +38504,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 50.43,
+      "pqcPercentProgress": 51.3,
       "pqcCompletedOn": null
     }
   },
@@ -40154,7 +40154,7 @@
         "plannedStart": "2025-10-24",
         "plannedEnd": "2026-02-08"
       },
-      "pqcPercentProgress": 30.19,
+      "pqcPercentProgress": 43.4,
       "pqcCompletedOn": null
     }
   },
@@ -43330,7 +43330,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 98.7,
+      "pqcPercentProgress": 99.35,
       "pqcCompletedOn": null
     }
   },
@@ -49214,16 +49214,16 @@
     ],
     "timeline": {
       "excavation": {
-        "plannedStart": "2025-04-01",
-        "plannedEnd": "2025-12-20"
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
       },
       "ducting": {
-        "plannedStart": "2025-04-02",
-        "plannedEnd": "2025-12-25"
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
       },
       "concreting": {
-        "plannedStart": "2025-04-07",
-        "plannedEnd": "2025-12-31"
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
       },
       "pqcPercentProgress": 0,
       "pqcCompletedOn": null

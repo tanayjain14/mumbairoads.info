@@ -14588,7 +14588,7 @@
     "roadType": null,
     "lengthM": 185,
     "widthM": 0,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -14796,14 +14796,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 132,
     "widthM": 20.64,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446afaa81d603548bae847-1vsc0vh"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "hormosji-street-a-2025-02-14",
@@ -20676,7 +20692,7 @@
     "roadType": null,
     "lengthM": 285,
     "widthM": 9,
-    "status": "Not Started",
+    "status": "On Hold",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
@@ -23608,7 +23624,7 @@
     "roadType": null,
     "lengthM": 237,
     "widthM": 8.5,
-    "status": "Not Started",
+    "status": "On Hold",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
@@ -41970,7 +41986,7 @@
         "plannedStart": "2026-10-08",
         "plannedEnd": "2027-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 16.67,
       "pqcCompletedOn": null
     }
   },

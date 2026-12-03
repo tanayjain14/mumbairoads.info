@@ -26852,18 +26852,18 @@
     ],
     "timeline": {
       "excavation": {
-        "plannedStart": "2024-10-07",
-        "plannedEnd": "2026-11-30"
+        "plannedStart": "2026-12-15",
+        "plannedEnd": "2027-01-10"
       },
       "ducting": {
-        "plannedStart": "2024-10-10",
-        "plannedEnd": "2026-11-30"
+        "plannedStart": "2026-12-15",
+        "plannedEnd": "2027-01-10"
       },
       "concreting": {
-        "plannedStart": "2024-11-01",
-        "plannedEnd": "2026-11-30"
+        "plannedStart": "2026-12-15",
+        "plannedEnd": "2027-01-10"
       },
-      "pqcPercentProgress": 37.5,
+      "pqcPercentProgress": 71.25,
       "pqcCompletedOn": null
     }
   },

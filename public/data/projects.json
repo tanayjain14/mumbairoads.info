@@ -4449,7 +4449,7 @@
         "plannedStart": "2025-04-01",
         "plannedEnd": "2026-01-31"
       },
-      "pqcPercentProgress": 77.78,
+      "pqcPercentProgress": 92.59,
       "pqcCompletedOn": null
     }
   },
@@ -4841,22 +4841,20 @@
   {
     "id": "bajiprabhu-deshpande-marg-from-ahilyabai-holkar-road-to-shivaji-nagar-road-no-10-m-e-x",
     "roadName": "Bajiprabhu Deshpande Marg (From Ahilyabai Holkar road to Shivaji Nagar road No 10)",
-    "workCode": "E-322",
+    "workCode": null,
     "contractor": "M/s Gawar Construction Ltd",
     "contractorRaw": "M/s. Gawar Construction Ltd.",
     "ward": "M/E",
     "zone": "ES",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 770,
     "widthM": 18.4,
-    "status": "On Hold",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2027-03-20",
     "imagePath": "LocationCompletedRoads/baji prabhu_completed_1753780717962.jpg",
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-67408ac63e48051fa810fe74-1utkv8o"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "bajiprabhu-deshpande-marg-to-ramdev-mourya-marg-road-between-plot-no-45-44-shivaji-nagar-m-e-2024-10-01",
@@ -11736,14 +11734,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 250,
     "widthM": 7.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-01",
     "endDate": "2027-02-28",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67408b0a3e48051fa810ff72"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-16",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ekta-nagar-road-no-2-m-e-x",
@@ -11756,14 +11770,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 270,
     "widthM": 6.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-01",
     "endDate": "2027-04-30",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67408b0a3e48051fa810ff74"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-16",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ekta-nagar-road-no-3-m-e-2025-10-01",
@@ -16680,14 +16710,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 260,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67408ac63e48051fa810fe81"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-11-10",
+        "plannedEnd": "2026-01-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-11-15",
+        "plannedEnd": "2026-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-12-15",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "janjikar-street-m-ali-road-to-abdul-rehman-street-b-2025-11-15",
@@ -20493,7 +20539,7 @@
         "plannedStart": "2025-02-20",
         "plannedEnd": "2025-11-30"
       },
-      "pqcPercentProgress": 22.22,
+      "pqcPercentProgress": 26.67,
       "pqcCompletedOn": null
     }
   },
@@ -27154,7 +27200,7 @@
         "plannedStart": "2025-12-15",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 21.43,
+      "pqcPercentProgress": 27.14,
       "pqcCompletedOn": null
     }
   },
@@ -28592,7 +28638,7 @@
         "plannedStart": "2025-04-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 82.65,
+      "pqcPercentProgress": 84.9,
       "pqcCompletedOn": null
     }
   },
@@ -34517,7 +34563,7 @@
     "roadType": "Mega CC Road",
     "lengthM": 190,
     "widthM": 9,
-    "status": "Not Started",
+    "status": "On Hold",
     "startDate": null,
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/rathod medical to gaiwala road_completed_1754029525349.jpg",
@@ -40648,7 +40694,7 @@
     "roadType": "Mega CC Road",
     "lengthM": 325,
     "widthM": 5.5,
-    "status": "Not Started",
+    "status": "On Hold",
     "startDate": null,
     "endDate": "2026-05-31",
     "imagePath": null,
@@ -41745,14 +41791,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 595,
     "widthM": 9.3,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2027-05-05",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674088ca3e48051fa810f92a-1mfm6z8"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-15",
+        "plannedEnd": "2026-02-28"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-15",
+        "plannedEnd": "2026-01-03"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-27",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shivaji-nagar-road-no-1-malad-east-p-n-2023-10-31",

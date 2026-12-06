@@ -127,7 +127,7 @@
         "plannedStart": "2025-12-22",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 97.62,
+      "pqcPercentProgress": 98.81,
       "pqcCompletedOn": null
     }
   },
@@ -551,7 +551,7 @@
         "plannedStart": "2026-02-28",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 63.23,
+      "pqcPercentProgress": 67.1,
       "pqcCompletedOn": null
     }
   },
@@ -942,7 +942,7 @@
         "plannedStart": "2025-12-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 46.39,
+      "pqcPercentProgress": 52.84,
       "pqcCompletedOn": null
     }
   },
@@ -1454,7 +1454,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 83.82,
+      "pqcPercentProgress": 91.18,
       "pqcCompletedOn": null
     }
   },
@@ -2137,14 +2137,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 360,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-03",
     "endDate": "2027-02-16",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-675ac595d15fe12184fd22e7"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "9-th-khetwadi-lane-d-2024-12-12",
@@ -3512,7 +3528,7 @@
         "plannedStart": "2025-02-22",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 86.67,
+      "pqcPercentProgress": 89.33,
       "pqcCompletedOn": null
     }
   },
@@ -8835,14 +8851,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 277,
     "widthM": 7,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-21",
     "endDate": "2027-03-18",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67407fb43e48051fa810ec56-1ti6ew1"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-03-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "convent-road-h-w-2025-01-09",
@@ -18416,7 +18448,7 @@
     "roadType": null,
     "lengthM": 550,
     "widthM": 13.5,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -19201,7 +19233,7 @@
         "plannedStart": "2025-01-14",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 33.06,
+      "pqcPercentProgress": 55.56,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -21689,14 +21721,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 443,
     "widthM": 18.3,
-    "status": "On Hold",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-01",
     "endDate": "2027-04-30",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674089a43e48051fa810fb21"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2026-05-16"
+      },
+      "ducting": {
+        "plannedStart": "2025-04-15",
+        "plannedEnd": "2026-05-21"
+      },
+      "concreting": {
+        "plannedStart": "2025-05-02",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 6.77,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "m-g-road-side-strip-k-e-2025-10-30",
@@ -24286,30 +24334,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 156,
     "widthM": 6.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-01-10",
     "endDate": "2025-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-08-29 at 4.43.38 PM_completed_1756466091109.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-674087973e48051fa810f72b"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-12-25",
-        "plannedEnd": "2025-04-14"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-01",
-        "plannedEnd": "2025-05-07"
-      },
-      "concreting": {
-        "plannedStart": "2025-01-15",
-        "plannedEnd": "2025-05-24"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "milind-nagar-kurla-carshade-road-l-2025-10-10",
@@ -27506,7 +27538,7 @@
         "plannedStart": "2025-02-08",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 86.11,
+      "pqcPercentProgress": 88.89,
       "pqcCompletedOn": null
     }
   },
@@ -31022,7 +31054,7 @@
         "plannedStart": "2024-12-23",
         "plannedEnd": "2025-11-30"
       },
-      "pqcPercentProgress": 53.38,
+      "pqcPercentProgress": 65.66,
       "pqcCompletedOn": "2026-01-16"
     }
   },
@@ -38348,7 +38380,7 @@
         "plannedStart": "2026-01-15",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 55.43,
+      "pqcPercentProgress": 56.38,
       "pqcCompletedOn": null
     }
   },
@@ -38630,7 +38662,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 51.3,
+      "pqcPercentProgress": 56.52,
       "pqcCompletedOn": null
     }
   },
@@ -40280,7 +40312,7 @@
         "plannedStart": "2025-10-24",
         "plannedEnd": "2026-02-08"
       },
-      "pqcPercentProgress": 43.4,
+      "pqcPercentProgress": 52.83,
       "pqcCompletedOn": null
     }
   },
@@ -44520,7 +44552,7 @@
     "roadType": null,
     "lengthM": 380,
     "widthM": 3,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,

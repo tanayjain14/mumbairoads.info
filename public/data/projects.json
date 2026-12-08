@@ -4465,7 +4465,7 @@
         "plannedStart": "2025-04-01",
         "plannedEnd": "2026-01-31"
       },
-      "pqcPercentProgress": 92.59,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -8076,7 +8076,7 @@
         "plannedStart": "2025-02-07",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 47.87,
+      "pqcPercentProgress": 49.16,
       "pqcCompletedOn": null
     }
   },
@@ -8720,7 +8720,7 @@
         "plannedStart": "2024-12-21",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 66,
+      "pqcPercentProgress": 84.89,
       "pqcCompletedOn": null
     }
   },
@@ -14911,7 +14911,7 @@
         "plannedStart": "2025-10-01",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 22.73,
       "pqcCompletedOn": null
     }
   },
@@ -18040,6 +18040,24 @@
     "geometryIds": [
       "road-65df2ca58aa9071cf82a9db6"
     ]
+  },
+  {
+    "id": "jvlr-sleep-road-k-e-x",
+    "roadName": "JVLR Sleep Road",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "K/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 345,
+    "widthM": 9,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2026-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "jvlr-to-hira-panna-market-powai-s-x",
@@ -21626,7 +21644,7 @@
         "plannedStart": "2026-03-25",
         "plannedEnd": "2027-05-15"
       },
-      "pqcPercentProgress": 47.37,
+      "pqcPercentProgress": 63.16,
       "pqcCompletedOn": null
     }
   },
@@ -22291,7 +22309,7 @@
         "plannedStart": "2025-04-07",
         "plannedEnd": "2026-01-31"
       },
-      "pqcPercentProgress": 43.88,
+      "pqcPercentProgress": 44.48,
       "pqcCompletedOn": null
     }
   },
@@ -27355,6 +27373,24 @@
     ]
   },
   {
+    "id": "nirmalatai-raginvar-road-k-e-x",
+    "roadName": "Nirmalatai Raginvar Road",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "K/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 400,
+    "widthM": 6,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "nisarag-road-bldg-mahavir-nagar-r-c-2024-10-01",
     "roadName": "Nisarag Road Bldg ,Mahavir Nagar",
     "workCode": "W-447",
@@ -27462,7 +27498,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 86.67,
+      "pqcPercentProgress": 96.67,
       "pqcCompletedOn": null
     }
   },
@@ -27896,6 +27932,24 @@
     "geometryIds": [
       "road-674084263e48051fa810f2e3"
     ]
+  },
+  {
+    "id": "off-mahakali-caves-road-k-e-x",
+    "roadName": "Off Mahakali Caves Road",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "K/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 200,
+    "widthM": 9.15,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2026-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "off-military-road-k-e-2025-01-01",
@@ -28802,7 +28856,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-28"
       },
-      "pqcPercentProgress": 54,
+      "pqcPercentProgress": 58,
       "pqcCompletedOn": null
     }
   },
@@ -29086,7 +29140,7 @@
         "plannedStart": "2025-02-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 79.17,
+      "pqcPercentProgress": 91.67,
       "pqcCompletedOn": null
     }
   },
@@ -29938,7 +29992,7 @@
         "plannedStart": "2026-04-05",
         "plannedEnd": "2026-12-25"
       },
-      "pqcPercentProgress": 86.11,
+      "pqcPercentProgress": 94.44,
       "pqcCompletedOn": null
     }
   },
@@ -30246,7 +30300,7 @@
         "plannedStart": null,
         "plannedEnd": null
       },
-      "pqcPercentProgress": 51.16,
+      "pqcPercentProgress": 81.4,
       "pqcCompletedOn": null
     }
   },
@@ -31402,7 +31456,7 @@
         "plannedStart": "2025-02-21",
         "plannedEnd": "2027-01-21"
       },
-      "pqcPercentProgress": 10,
+      "pqcPercentProgress": 10.83,
       "pqcCompletedOn": "2027-01-21"
     }
   },
@@ -31730,7 +31784,7 @@
         "plannedStart": "2025-01-25",
         "plannedEnd": "2025-05-24"
       },
-      "pqcPercentProgress": 58.14,
+      "pqcPercentProgress": 65.12,
       "pqcCompletedOn": null
     }
   },
@@ -33964,7 +34018,7 @@
         "plannedStart": "2025-02-17",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 73.68,
+      "pqcPercentProgress": 82.46,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -35472,14 +35526,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 338,
     "widthM": 10.15,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-10",
     "endDate": "2027-01-04",
     "imagePath": "LocationCompletedRoads/rd 12_completed_1752916789515.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-67447885a81d603548bafd86-1lmpgkl"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-11",
+        "plannedEnd": "2026-02-11"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-18",
+        "plannedEnd": "2025-12-26"
+      },
+      "concreting": {
+        "plannedStart": "2025-04-01",
+        "plannedEnd": "2026-03-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": "2025-12-31"
+    }
   },
   {
     "id": "road-no-13-m-w-2026-10-06",
@@ -38416,7 +38486,7 @@
         "plannedStart": "2024-12-06",
         "plannedEnd": "2025-12-25"
       },
-      "pqcPercentProgress": 41.03,
+      "pqcPercentProgress": 46.15,
       "pqcCompletedOn": null
     }
   },
@@ -39505,6 +39575,24 @@
     ]
   },
   {
+    "id": "salsingkar-road-sidestrips-k-e-x",
+    "roadName": "Salsingkar Road (sidestrips)",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "K/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 200,
+    "widthM": 18.3,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
     "id": "samaj-mandir-road-h-e-2024-01-03",
     "roadName": "Samaj Mandir Road",
     "workCode": "W-421",
@@ -39866,7 +39954,7 @@
         "plannedStart": "2025-02-14",
         "plannedEnd": "2025-05-15"
       },
-      "pqcPercentProgress": 73.33,
+      "pqcPercentProgress": 80,
       "pqcCompletedOn": null
     }
   },
@@ -45265,7 +45353,7 @@
         "plannedStart": "2024-12-07",
         "plannedEnd": "2026-01-04"
       },
-      "pqcPercentProgress": 83.33,
+      "pqcPercentProgress": 85.19,
       "pqcCompletedOn": null
     }
   },
@@ -46560,6 +46648,42 @@
     "geometryIds": [
       "road-674470aca81d603548baf046-1k7elop"
     ]
+  },
+  {
+    "id": "tejpal-road-no-04-k-e-x",
+    "roadName": "Tejpal Road no 04",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "K/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 240,
+    "widthM": 9.15,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
+    "id": "tejpal-road-no-05-k-e-x",
+    "roadName": "Tejpal Road no 05",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "K/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 300,
+    "widthM": 9.15,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "tejpal-scheme-road-no-2-k-e-2023-11-14",
@@ -48754,6 +48878,24 @@
       "pqcPercentProgress": 36.67,
       "pqcCompletedOn": null
     }
+  },
+  {
+    "id": "vijay-raut-road-k-e-x",
+    "roadName": "Vijay Raut Road",
+    "workCode": null,
+    "contractor": "M/s AIC Infrastructures Pvt Ltd",
+    "contractorRaw": "M/s. AIC Infrastructures Pvt. Ltd.",
+    "ward": "K/E",
+    "zone": "WS",
+    "roadType": null,
+    "lengthM": 133,
+    "widthM": 18.3,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "vijaykumar-walimbe-road-f-s-x",

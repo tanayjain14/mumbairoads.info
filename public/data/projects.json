@@ -6330,8 +6330,8 @@
     "roadType": null,
     "lengthM": 50,
     "widthM": 6.15,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -19251,7 +19251,7 @@
         "plannedStart": "2025-01-14",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 55.56,
+      "pqcPercentProgress": 69.44,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -20589,7 +20589,7 @@
         "plannedStart": "2025-02-20",
         "plannedEnd": "2025-11-30"
       },
-      "pqcPercentProgress": 26.67,
+      "pqcPercentProgress": 28.89,
       "pqcCompletedOn": null
     }
   },
@@ -21795,7 +21795,7 @@
     "roadType": null,
     "lengthM": 520,
     "widthM": 11.5,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -24892,14 +24892,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 160,
     "widthM": 13.4,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5983c9892f2d7c2c578a"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-04-01",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "mother-dairy-bad-patch-l-2023-11-01",
@@ -25994,14 +26010,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 141,
     "widthM": 8.2,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf769-9a5r2p"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-08",
+        "plannedEnd": "2026-04-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-03-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nakoda-street-c-2025-11-01",
@@ -27690,14 +27722,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 25,
     "widthM": 7.6,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-15",
     "endDate": "2026-05-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6744702ca81d603548baef55-1csqfe5"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-04",
+        "plannedEnd": "2025-05-27"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-07",
+        "plannedEnd": "2025-05-28"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-10",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "nowroji-hill-road-no-11e-b-2025-12-01",
@@ -32415,7 +32463,7 @@
     "ward": "K/E",
     "zone": "WS",
     "roadType": "Mega CC Road",
-    "lengthM": 220,
+    "lengthM": 300,
     "widthM": 9.15,
     "status": "In Progress",
     "startDate": null,
@@ -32427,15 +32475,15 @@
     ],
     "timeline": {
       "excavation": {
-        "plannedStart": "2026-04-01",
+        "plannedStart": "2026-10-01",
         "plannedEnd": "2026-12-31"
       },
       "ducting": {
-        "plannedStart": "2026-04-01",
+        "plannedStart": "2026-10-01",
         "plannedEnd": "2026-12-31"
       },
       "concreting": {
-        "plannedStart": "2026-04-01",
+        "plannedStart": "2026-10-01",
         "plannedEnd": "2026-12-31"
       },
       "pqcPercentProgress": 0,
@@ -32675,16 +32723,16 @@
     ],
     "timeline": {
       "excavation": {
-        "plannedStart": "2026-04-01",
-        "plannedEnd": "2026-11-20"
+        "plannedStart": "2026-12-01",
+        "plannedEnd": "2026-12-31"
       },
       "ducting": {
-        "plannedStart": "2026-04-01",
-        "plannedEnd": "2026-11-20"
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2026-12-31"
       },
       "concreting": {
-        "plannedStart": "2026-04-01",
-        "plannedEnd": "2026-11-20"
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2026-12-31"
       },
       "pqcPercentProgress": 0,
       "pqcCompletedOn": null
@@ -38486,7 +38534,7 @@
         "plannedStart": "2024-12-06",
         "plannedEnd": "2025-12-25"
       },
-      "pqcPercentProgress": 46.15,
+      "pqcPercentProgress": 51.28,
       "pqcCompletedOn": null
     }
   },
@@ -40515,14 +40563,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 315,
     "widthM": 7.6,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf766-u57lwr"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-04-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-04-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sarogini-naidu-road-kandivali-w-r-s-2024-10-01",
@@ -40772,7 +40836,7 @@
     "ward": "R/N",
     "zone": "WS",
     "roadType": "Mega CC Phase 2",
-    "lengthM": 443,
+    "lengthM": 150,
     "widthM": 13.8,
     "status": "Completed",
     "startDate": "2025-02-21",
@@ -46020,8 +46084,8 @@
     "roadType": null,
     "lengthM": 410,
     "widthM": 5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -46660,8 +46724,8 @@
     "roadType": null,
     "lengthM": 240,
     "widthM": 9.15,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -47551,14 +47615,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 115,
     "widthM": 7.2,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf76c-1sfnt2d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-04-25"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-04-12"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-25",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "umeda-aashram-marg-r-c-2024-10-01",

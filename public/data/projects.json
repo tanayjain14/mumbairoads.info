@@ -551,7 +551,7 @@
         "plannedStart": "2026-02-28",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 67.1,
+      "pqcPercentProgress": 67.74,
       "pqcCompletedOn": null
     }
   },
@@ -1454,7 +1454,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 91.18,
+      "pqcPercentProgress": 91.91,
       "pqcCompletedOn": null
     }
   },
@@ -2676,7 +2676,7 @@
         "plannedStart": "2024-10-07",
         "plannedEnd": "2025-05-12"
       },
-      "pqcPercentProgress": 86.21,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -3664,7 +3664,7 @@
         "plannedStart": "2025-02-03",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 33.33,
+      "pqcPercentProgress": 44.44,
       "pqcCompletedOn": null
     }
   },
@@ -5982,14 +5982,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 300,
     "widthM": 8.2,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-02-01",
     "endDate": "2026-06-23",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6960926645db553e48d60485"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-01",
+        "plannedEnd": "2026-06-23"
+      },
+      "ducting": {
+        "plannedStart": null,
+        "plannedEnd": null
+      },
+      "concreting": {
+        "plannedStart": "2026-02-01",
+        "plannedEnd": "2026-06-23"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bharat-nagar-road-mankhurd-station-m-e-2024-12-01",
@@ -14759,7 +14775,7 @@
         "plannedStart": "2025-04-05",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 4.29,
       "pqcCompletedOn": null
     }
   },
@@ -17461,7 +17477,7 @@
         "plannedStart": "2025-02-05",
         "plannedEnd": "2025-05-11"
       },
-      "pqcPercentProgress": 81.25,
+      "pqcPercentProgress": 93.75,
       "pqcCompletedOn": null
     }
   },
@@ -17709,7 +17725,7 @@
         "plannedStart": "2024-05-03",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 83.93,
+      "pqcPercentProgress": 89.29,
       "pqcCompletedOn": null
     }
   },
@@ -17863,7 +17879,7 @@
         "plannedStart": "2025-02-14",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 77.27,
+      "pqcPercentProgress": 86.36,
       "pqcCompletedOn": null
     }
   },
@@ -19266,8 +19282,8 @@
     "roadType": null,
     "lengthM": 200,
     "widthM": 9.3,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -23234,7 +23250,7 @@
         "plannedStart": "2025-02-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 53.1,
+      "pqcPercentProgress": 70.8,
       "pqcCompletedOn": null
     }
   },
@@ -27606,7 +27622,7 @@
         "plannedStart": "2025-02-08",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 88.89,
+      "pqcPercentProgress": 89.44,
       "pqcCompletedOn": null
     }
   },
@@ -38498,7 +38514,7 @@
         "plannedStart": "2026-01-15",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 56.38,
+      "pqcPercentProgress": 58.1,
       "pqcCompletedOn": null
     }
   },
@@ -38780,7 +38796,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 56.52,
+      "pqcPercentProgress": 58.26,
       "pqcCompletedOn": null
     }
   },
@@ -40392,7 +40408,7 @@
         "plannedStart": "2025-03-17",
         "plannedEnd": "2026-05-27"
       },
-      "pqcPercentProgress": 75.64,
+      "pqcPercentProgress": 79.49,
       "pqcCompletedOn": null
     }
   },
@@ -43332,7 +43348,7 @@
         "plannedStart": "2025-01-14",
         "plannedEnd": "2026-05-20"
       },
-      "pqcPercentProgress": 84.77,
+      "pqcPercentProgress": 85.43,
       "pqcCompletedOn": null
     }
   },
@@ -48955,7 +48971,7 @@
         "plannedStart": "2025-04-18",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 36.67,
+      "pqcPercentProgress": 66.67,
       "pqcCompletedOn": null
     }
   },

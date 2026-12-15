@@ -20574,6 +20574,42 @@
     ]
   },
   {
+    "id": "lagoon-road-side-strip-p-n-2026-01-13",
+    "roadName": "Lagoon road side strip",
+    "workCode": "W-446",
+    "contractor": "M/s RPS Infraprojects Pvt Ltd",
+    "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
+    "ward": "P/N",
+    "zone": "WS",
+    "roadType": "Mega CC Phase 2",
+    "lengthM": 820,
+    "widthM": 5.5,
+    "status": "In Progress",
+    "startDate": "2026-01-13",
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6b2117a93ef28544640e9e29"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-13",
+        "plannedEnd": "2027-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-13",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-13",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 97.56,
+      "pqcCompletedOn": null
+    }
+  },
+  {
     "id": "lahuji-ustad-road-l-2025-10-01",
     "roadName": "Lahuji Ustad Road",
     "workCode": "E-289",
@@ -23209,14 +23245,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 114,
     "widthM": 15.29,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446afaa81d603548bae841-10x6cdx"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "marol-maroshi-road-k-e-2025-10-01",
@@ -29631,6 +29683,42 @@
     "geometryIds": [
       "road-65df31888aa9071cf82aa786"
     ]
+  },
+  {
+    "id": "pannalal-ghosh-marg-p-n-2026-01-13",
+    "roadName": "Pannalal Ghosh Marg",
+    "workCode": "W-446",
+    "contractor": "M/s RPS Infraprojects Pvt Ltd",
+    "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
+    "ward": "P/N",
+    "zone": "WS",
+    "roadType": "Mega CC Phase 2",
+    "lengthM": 250,
+    "widthM": 13.4,
+    "status": "In Progress",
+    "startDate": "2026-01-13",
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6b211bd63ef28544640e9e37"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-13",
+        "plannedEnd": "2027-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-13",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-01-13",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 90,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pannalal-ghosh-road-somwar-bazar-marg-malad-west-p-n-2023-10-20",
@@ -38478,7 +38566,7 @@
         "plannedStart": "2025-10-01",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 14.1,
       "pqcCompletedOn": null
     }
   },
@@ -41247,6 +41335,26 @@
       "pqcPercentProgress": 0,
       "pqcCompletedOn": null
     }
+  },
+  {
+    "id": "shankar-lane-side-strip-p-n-2025-10-29",
+    "roadName": "Shankar lane side strip",
+    "workCode": "W-446",
+    "contractor": "M/s RPS Infraprojects Pvt Ltd",
+    "contractorRaw": "M/s. RPS Infraprojects Pvt. Ltd.",
+    "ward": "P/N",
+    "zone": "WS",
+    "roadType": "Mega CC Phase 2",
+    "lengthM": 780,
+    "widthM": 18.3,
+    "status": "Completed",
+    "startDate": "2025-10-29",
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-6b2114993ef28544640e2452"
+    ]
   },
   {
     "id": "shankar-mattham-road-f-n-2024-12-23",

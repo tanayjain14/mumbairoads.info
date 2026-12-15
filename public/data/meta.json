@@ -1,27 +1,27 @@
 {
-  "scrapedAt": "2026-12-15T03:33:22.563Z",
+  "scrapedAt": "2026-12-15T22:02:05.021Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
   },
   "counts": {
-    "projects": 2281,
-    "features": 2024,
-    "matchedFeatures": 2023,
+    "projects": 2284,
+    "features": 2027,
+    "matchedFeatures": 2026,
     "unmatchedFeatures": 1,
-    "projectsWithGeometry": 1996,
+    "projectsWithGeometry": 1999,
     "deletedProjects": 100
   },
   "validation": {
-    "joinMatchRate": 0.9995059288537549,
+    "joinMatchRate": 0.9995066600888012,
     "ambiguousJoins": 0,
     "notes": [
-      "Join tiers: tier1=1921, tier2=102, ambiguous=0, unmatched=1.",
-      "Dropped 377 of 2401 BMC road features that repeat identical geometry for the same project.",
+      "Join tiers: tier1=1925, tier2=101, ambiguous=0, unmatched=1.",
+      "Dropped 377 of 2404 BMC road features that repeat identical geometry for the same project.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
       "Excluded 3 malformed BMC date(s) from calculations: Madh market Road , Malad (West) endDate=0001-01-01; Mamletdarwadi Road no.1 Malad (W). endDate=0001-01-01; SS of Saraswati Road startDate=0206-03-28.",
-      "Output byte sizes: roads.geojson=570359, projects.json=1481294."
+      "Output byte sizes: roads.geojson=572370, projects.json=1484132."
     ]
   },
-  "roadLayerLastEditedAt": "2026-12-12T07:49:58.022Z"
+  "roadLayerLastEditedAt": "2026-12-15T11:12:04.496Z"
 }

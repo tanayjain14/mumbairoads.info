@@ -4444,30 +4444,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 270,
     "widthM": 6.8,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2027-02-20",
     "imagePath": "LocationCompletedRoads/b block_completed_1753875087620.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-674088ca3e48051fa810f92b"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-02-15",
-        "plannedEnd": "2025-12-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-02-20",
-        "plannedEnd": "2025-12-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-04-01",
-        "plannedEnd": "2026-01-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "b-g-kher-marg-d-x",
@@ -12890,7 +12874,7 @@
         "plannedStart": "2025-10-25",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -15375,7 +15359,7 @@
         "plannedStart": "2025-10-25",
         "plannedEnd": "2027-03-31"
       },
-      "pqcPercentProgress": 32.07,
+      "pqcPercentProgress": 40.82,
       "pqcCompletedOn": null
     }
   },
@@ -19119,7 +19103,7 @@
         "plannedStart": "2025-10-25",
         "plannedEnd": "2027-03-31"
       },
-      "pqcPercentProgress": 25,
+      "pqcPercentProgress": 35.23,
       "pqcCompletedOn": null
     }
   },
@@ -20067,7 +20051,7 @@
         "plannedStart": "2025-10-20",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -27907,7 +27891,7 @@
         "plannedStart": "2025-02-28",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 28.95,
       "pqcCompletedOn": null
     }
   },
@@ -47133,7 +47117,7 @@
         "plannedStart": "2025-01-22",
         "plannedEnd": "2027-03-31"
       },
-      "pqcPercentProgress": 38.31,
+      "pqcPercentProgress": 47.8,
       "pqcCompletedOn": null
     }
   },

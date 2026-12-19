@@ -20,7 +20,6 @@ export default function SidePanelShell({
   children,
 }: SidePanelShellProps) {
   const expanded = !collapsed;
-  const inertProps = collapsed ? ({ inert: "" } as Record<"inert", string>) : {};
 
   return (
     <>
@@ -32,7 +31,7 @@ export default function SidePanelShell({
         <div
           id={panelId}
           aria-hidden={collapsed}
-          {...inertProps}
+          inert={collapsed}
           className="side-panel-collapsible-content pointer-events-auto flex h-full w-full flex-col"
         >
           <div className="flex shrink-0 items-center justify-end border-l-2 border-b border-border bg-surface px-3 py-1">

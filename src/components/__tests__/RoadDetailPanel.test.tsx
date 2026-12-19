@@ -39,6 +39,14 @@ function renderPanel(
 }
 
 describe("RoadDetailPanel", () => {
+  it("explains the missing map location only for a project without a matched road", () => {
+    const { unmount } = renderPanel({ ...baseProject, hasGeometry: false, geometryIds: [] });
+    expect(screen.getByText(/No map location/)).toBeInTheDocument();
+    unmount();
+    renderPanel(baseProject);
+    expect(screen.queryByText(/No map location/)).not.toBeInTheDocument();
+  });
+
   it("renders the verified ward office mailto link for a known ward", () => {
     renderPanel(baseProject);
 

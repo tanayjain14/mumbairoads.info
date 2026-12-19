@@ -45,10 +45,12 @@ describe("SidePanelShell", () => {
     expect(showButton).toHaveClass("map-control-card");
     expect(panel).not.toContainElement(showButton);
     expect(shell).toHaveClass("translate-x-full");
+    expect(panel).toHaveAttribute("inert");
 
     fireEvent.click(showButton);
 
     expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
+    expect(panel).not.toHaveAttribute("inert");
     expect(screen.getByRole("button", { name: "Hide test panel" })).toHaveAttribute("aria-expanded", "true");
     expect(shell).toHaveClass("translate-x-0");
   });

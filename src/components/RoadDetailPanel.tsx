@@ -105,6 +105,11 @@ function RoadDetailHeader({
         {project.zone && (
           <div className="text-text-muted text-xs mt-1">{project.zone}</div>
         )}
+        {!project.hasGeometry && (
+          <p className="mt-2 text-xs font-semibold text-text-secondary">
+            No map location. We couldn&apos;t match this project to a road on the map.
+          </p>
+        )}
         {notInFilterView && (
           <div className="mt-2 inline-flex items-center gap-1.5 border border-border-muted bg-paper px-2 py-1 text-[11px] font-medium text-text-muted">
             Not in current filter view

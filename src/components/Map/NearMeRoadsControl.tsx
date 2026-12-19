@@ -292,11 +292,11 @@ function NearbyRoadsPanel({
   const panelRef = useLeafletInteractionContainment<HTMLElement>();
 
   return (
-    <div className="near-roads-overlay pointer-events-none absolute inset-x-3 bottom-3 z-1100 md:inset-auto md:bottom-16 md:right-3 md:w-80">
+    <div className="near-roads-overlay pointer-events-none absolute inset-3 z-1100 flex flex-col justify-end md:bottom-16 md:left-auto md:w-80">
       <section
         ref={panelRef}
         aria-label="Nearest road works"
-        className="map-control-card pointer-events-auto flex max-h-[44dvh] flex-col overflow-hidden overscroll-contain bg-surface"
+        className="map-control-card pointer-events-auto flex min-h-0 max-h-[44dvh] flex-col overflow-y-auto overscroll-contain bg-surface"
       >
         <div className="flex items-start justify-between gap-3 border-b border-border px-3 py-2.5">
           <div className="min-w-0">

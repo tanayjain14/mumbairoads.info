@@ -181,7 +181,15 @@ function RoadsLayer({
     for (const { layer, project } of entriesRef.current) {
       if (project?.id === selectedProjectId) bounds.extend(layer.getBounds());
     }
-    if (bounds.isValid()) map.fitBounds(bounds, { padding: [48, 48], maxZoom: 16 });
+    if (!bounds.isValid()) return;
+    // Selection opens the detail panel over the map. Its desktop copy has zero width on phones.
+    const panelWidth = document.getElementById("desktop-road-detail-panel")?.offsetWidth ?? 0;
+    const controlSpace = Math.min(96, map.getContainer().clientHeight / 4);
+    map.fitBounds(bounds, {
+      paddingTopLeft: [48, controlSpace],
+      paddingBottomRight: [48 + panelWidth, controlSpace],
+      maxZoom: 16,
+    });
   }, [map, segments, selectedProjectId]);
 
   return (

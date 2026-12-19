@@ -73,6 +73,7 @@ describe("RoadDetailPanel", () => {
     renderPanel({ ...baseProject, status: "Completed", endDate: "2025-03-31" }, "completed");
 
     expect(screen.queryByText(/2035/)).not.toBeInTheDocument();
+    expect(screen.getByText(/does not publish the actual completion date/)).toHaveTextContent(/finished on time/);
     expect(screen.getByText(/cannot establish when the contractor guarantee expires/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "How road work happens in Mumbai →" })).toHaveAttribute(
       "href",
@@ -110,6 +111,16 @@ describe("RoadDetailPanel", () => {
     expect(screen.queryByText(/lists no deadline/)).toBeNull();
   });
 
+  it("explains a passed deadline on a paused project only after the due day", () => {
+    const project = { ...baseProject, status: "On Hold" } as const;
+    const { unmount } = renderPanel({ ...project, endDate: "2026-07-11" }, "on_hold");
+    expect(screen.queryByText(/deadline has passed/)).toBeNull();
+    unmount();
+    renderPanel({ ...project, endDate: "2026-07-10" }, "on_hold");
+    expect(screen.getByText(/deadline has passed/)).toHaveTextContent(/On Hold.*overdue/);
+    expect(screen.queryByText(/\d+d overdue/)).toBeNull();
+  });
+
   it("flags reversed phases and future concrete dates before a project's deadline", () => {
     renderPanel({ ...baseProject, timeline: {
       excavation: { plannedStart: "2026-04-06", plannedEnd: "2026-02-26" },
@@ -121,6 +132,38 @@ describe("RoadDetailPanel", () => {
     expect(screen.getByText(/BMC-listed dates are inconsistent/)).toBeInTheDocument();
     expect(screen.getByText("21 Jan 2027").parentElement).toHaveTextContent(/in the future/);
     expect(screen.getByText("12.5%")).toBeInTheDocument();
+  });
+
+  it("shows the reported surface date without inferring a project finish date", () => {
+    renderPanel({ ...baseProject, endDate: null, timeline: {
+      excavation: { plannedStart: null, plannedEnd: null },
+      ducting: { plannedStart: null, plannedEnd: null },
+      concreting: { plannedStart: null, plannedEnd: null },
+      pqcPercentProgress: 95.83,
+      pqcCompletedOn: "2026-07-09",
+    } });
+    expect(screen.getByText("9 Jul 2026").parentElement).toHaveTextContent(/does not confirm the whole project/);
+    expect(screen.getByText("95.83%")).toBeInTheDocument();
+    expect(screen.getByText(/cannot tell whether it is late/)).toBeInTheDocument();
+  });
+
+  it.each([
+    [0, /0% for the concrete surface/],
+    [99.99, null],
+    [100, /does not confirm the whole project is finished/],
+  ] as const)("keeps the reported %s%% distinct from missing progress and overall status", (progress, caveat) => {
+    renderPanel({ ...baseProject, timeline: {
+      excavation: { plannedStart: null, plannedEnd: null },
+      ducting: { plannedStart: null, plannedEnd: null },
+      concreting: { plannedStart: null, plannedEnd: null },
+      pqcPercentProgress: progress,
+      pqcCompletedOn: null,
+    } });
+    expect(screen.getByText(`${progress}%`)).toBeInTheDocument();
+    expect(screen.getByText("In Progress")).toBeInTheDocument();
+    expect(screen.queryByText(/does not mean zero progress/)).toBeNull();
+    if (caveat) expect(screen.getByText(caveat)).toBeInTheDocument();
+    else expect(screen.queryByText(/whole project is finished|0% for the concrete surface/)).toBeNull();
   });
 
   it("explains PQC progress from the timeline block", () => {

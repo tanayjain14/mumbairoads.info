@@ -10,20 +10,8 @@ const sources = [
     href: "https://theprint.in/india/governance/bmcs-road-concretisation-project-has-turned-mumbai-into-a-maze-of-rubble-why-its-going-south/2495926/",
   },
   {
-    label: "Swarajya — fresh ₹6,079 cr concretisation tenders; 20% bank guarantee released over 10 years:",
-    href: "https://swarajyamag.com/news-brief/mumbai-bmc-invites-fresh-tenders-worth-rs-6079-cr-to-concretise-400-km-of-city-roads",
-  },
-  {
     label: "Mumbai Live — contractor responsibility for potholes within guarantee periods:",
     href: "https://www.mumbailive.com/en/civic/contractor-responsible-for-road-pit-44791",
-  },
-  {
-    label: "Free Press Journal — Sajag Nagrik Manch on defect-liability norms vs the 2017 PWD resolution:",
-    href: "https://www.freepressjournal.in/mumbai/maharashtra-roads-sajag-nagrik-manch-alleges-civic-bodies-ignoring-defect-liability-norms-for-infrastructure-projects",
-  },
-  {
-    label: "Bombay High Court pothole-death compensation reporting:",
-    href: "https://news.courtpractice.com/2025/10/bombay-high-court-fixes-6-lakh.html",
   },
   {
     label: "BMC public roads dashboard (this site's data source):",
@@ -98,10 +86,7 @@ export default function HowRoadWorkHappensPage() {
           </h2>
           <div className="mt-4 space-y-4 text-sm leading-6 text-text-secondary md:text-base md:leading-7">
             <p>
-              The concretisation programme uses{" "}
-              <strong className="font-extrabold text-text-primary">M40-grade cement concrete</strong> — a deliberately
-              heavy specification chosen because concrete rarely develops potholes, unlike asphalt which fails every
-              monsoon. Concrete, however, takes longer to lay and cure.
+              BMC uses cement concrete to reduce potholes. Concrete takes longer to lay and cure than asphalt.
             </p>
             <p>
               Everything runs on the <strong className="font-extrabold text-text-primary">monsoon rhythm</strong>:
@@ -124,49 +109,34 @@ export default function HowRoadWorkHappensPage() {
             Is &quot;pothole-free&quot; actually measured?
           </h2>
           <p className="mt-4 text-sm leading-6 text-text-secondary md:text-base md:leading-7">
-            Publicly, no. BMC&apos;s public dashboard (this site&apos;s data source) tracks{" "}
-            <strong className="font-extrabold text-text-primary">delivery</strong> — each project&apos;s status, dates,
-            and a progress photo — and stops there. Whether a completed road <em>stays</em> pothole-free is not
-            publicly tracked: pothole complaints live inside BMC&apos;s mobile app with no public feed, and the
-            promised public pothole dashboard has been marked &quot;under maintenance.&quot; The programme&apos;s core
-            promise — the outcome, not just the output — currently has no public measurement.
+            BMC&apos;s road project records show status, dates and sometimes a progress photo. They don&apos;t say
+            whether a completed road has potholes or whether traffic can use it today.
           </p>
         </section>
 
         <section className="mt-8 border-t border-border pt-6" aria-labelledby="contractor-guarantee">
           <h2 id="contractor-guarantee" className="text-2xl font-extrabold tracking-tight text-text-primary">
-            The contractor guarantee most people don&apos;t know about
+            Who pays to repair defects?
           </h2>
           <div className="mt-4 space-y-4 text-sm leading-6 text-text-secondary md:text-base md:leading-7">
             <p>
-              Road contracts in Mumbai carry a{" "}
-              <strong className="font-extrabold text-text-primary">defect-liability period</strong>: a window after
-              completion during which the contractor repairs road defects at its own cost.
+              During the <strong className="font-extrabold text-text-primary">defect-liability period</strong>,
+              the contractor must fix covered defects at its own cost. The period depends on the work. Two BMC
+              bids from 2024 show why:
             </p>
             <ul className="list-disc space-y-2 pl-5">
               <li>
-                For the concretisation programme, BMC withholds a{" "}
-                <strong className="font-extrabold text-text-primary">20% bank guarantee for 10 years</strong>, released
-                at 2% per year. Potholes appearing in that window are the contractor&apos;s to repair at their own cost.
+                C-320 specified 10 years for concrete thicker than 200 mm and 5 years for thinner concrete,
+                including 200 mm (ETH_8000061508_200224.pdf, p. 173).
               </li>
               <li>
-                More generally, concrete roads in the city carry roughly 5–10-year guarantee periods and asphalt roads
-                about 3 years; a contractor whose road fails in-period faces withheld deposits and frozen work.
-              </li>
-              <li>
-                Critics argue these windows are too short: a 2017 Maharashtra PWD resolution envisages concrete roads
-                built to a 30-year standard, and some groups have asked for matching defect-liability periods.
-              </li>
-              <li>
-                The courts add pressure of their own: the Bombay High Court has fixed compensation of ₹6 lakh for
-                pothole deaths and held both civic bodies and contractors liable.
+                E-322 specified 10 years for concrete at least 280 mm thick, 5 years for footpaths and drains,
+                and 2 years for bituminous concrete or mastic asphalt resurfacing (ETH_8000061452_200224.pdf, p. 175).
               </li>
             </ul>
             <p>
-              The honest caveat: the guarantee exists on paper, but whether it is invoked is itself not publicly
-              tracked — there is no public register of roads under guarantee or of enforcement actions. That is why this
-              dashboard marks completed roads with their estimated guarantee window: the entitlement is real, and
-              knowing about it is the first step to using it.
+              To check a specific road, ask BMC for the signed contract and completion record using the road name,
+              ward and work code. A bid and an expected end date cannot tell you whether coverage is still in force.
             </p>
           </div>
         </section>

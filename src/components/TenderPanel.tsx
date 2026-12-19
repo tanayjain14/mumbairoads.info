@@ -31,18 +31,13 @@ export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelPr
   const unknownDeadline = current && items.some((item) => item.status === "unknown");
   const open = current ? items.filter((item) => item.status !== "closed") : [];
   const archived = current ? items.filter((item) => item.status === "closed") : items;
-  const nextClosing = open
-    .filter((item) => item.closingMs !== null)
-    .sort((a, b) => a.closingMs! - b.closingMs!)[0];
   const scrapedAtLabel = formatDateIST(scrapedAt);
 
   return (
     <section className="flex h-full flex-col" aria-labelledby="open-tenders-heading">
       <TenderSummary
-        openCount={current && !unknownDeadline ? open.length : null}
+        open={current && !unknownDeadline ? open : null}
         unknownDeadline={unknownDeadline}
-        openValue={open.reduce((sum, item) => sum + (item.tender.estValueRupees ?? 0), 0)}
-        nextClose={nextClosing?.tender.closingDate ?? null}
         scrapedAtLabel={scrapedAtLabel}
       />
 
@@ -110,7 +105,7 @@ function TenderCard({ tender, status }: { tender: ActiveTender; status: TenderCl
         <div className="grid grid-cols-[6rem_1fr] gap-2">
           <span className="font-semibold uppercase tracking-[0.12em]">Closing</span>
           <span className="flex flex-wrap items-center gap-2 font-semibold text-text-secondary">
-            {formatClosingDate(tender.closingDate)}
+            {tender.closingDate || "-"}
             {status === "unknown" && <span className="text-accent-orange">Deadline unknown</span>}
             {status === "closed" && (
               <span className="border border-border-muted bg-paper px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-text-muted">
@@ -142,18 +137,18 @@ function TenderCard({ tender, status }: { tender: ActiveTender; status: TenderCl
 }
 
 function TenderSummary({
-  openCount,
+  open,
   unknownDeadline,
-  openValue,
-  nextClose,
   scrapedAtLabel,
 }: {
-  openCount: number | null;
+  open: TenderItem[] | null;
   unknownDeadline: boolean;
-  openValue: number;
-  nextClose: string | null;
   scrapedAtLabel: string | null;
 }) {
+  const openCount = open?.length ?? null;
+  const values = open?.map(({ tender }) => tender.estValueRupees).filter((value) => value !== null) ?? [];
+  const nextClose = open?.length ? open.reduce((a, b) => a.closingMs! <= b.closingMs! ? a : b) : null;
+
   return (
     <div className="border-b border-border bg-surface px-3 py-3">
       <div className="flex items-start justify-between gap-3 border border-border bg-surface-elevated p-3 shadow-ledger">
@@ -189,16 +184,18 @@ function TenderSummary({
         )}
       </div>
 
-      {openCount !== null && openCount > 0 && (
+      {nextClose && (
         <div className="mt-2 grid grid-cols-2 divide-x divide-border border border-border bg-paper text-center shadow-ledger">
           <div className="p-2">
             <div className="font-mono text-sm font-semibold text-accent-green">
-              {openValue > 0 ? formatCurrency(openValue) : "-"}
+              {values.length ? formatCurrency(values.reduce((sum, value) => sum + value, 0)) : "Unknown"}
             </div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Listed value</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
+              Listed value{values.length !== openCount && ` (${values.length} of ${openCount})`}
+            </div>
           </div>
           <div className="p-2">
-            <div className="font-mono text-sm font-semibold text-text-secondary">{formatClosingDate(nextClose)}</div>
+            <div className="font-mono text-sm font-semibold text-text-secondary">{nextClose.tender.closingDate}</div>
             <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Next close</div>
           </div>
         </div>
@@ -207,11 +204,11 @@ function TenderSummary({
   );
 }
 
-function TenderMeta({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
+function TenderMeta({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid grid-cols-[6rem_1fr] gap-2">
       <span className="font-semibold uppercase tracking-[0.12em]">{label}</span>
-      <span className={strong ? "font-semibold text-text-secondary" : "text-text-secondary"}>{value}</span>
+      <span className="text-text-secondary">{value}</span>
     </div>
   );
 }
@@ -224,11 +221,6 @@ function departmentLabel(orgChain: string): string {
     .at(-1);
 
   return leaf ?? "\u2014";
-}
-
-function formatClosingDate(value: string | null): string {
-  if (!value) return "-";
-  return value;
 }
 
 type TenderClosingStatus = "open" | "closed" | "unknown";

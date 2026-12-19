@@ -257,6 +257,8 @@ than "none".
 stale tab reported zero openings even though new notices could have appeared. After 36 hours,
 keep the dated notices for reference, link to the official listing and withhold current counts,
 totals and next close. Only a fresh list can establish that no tenders are open.
+For a partial sum, show how many open notices supplied an estimate. No estimates means
+unknown, distinct from a listed value of zero.
 
 A partial page can contain hundreds of valid rows and omit every Roads tender. Require consecutive
 rows matching the organisation page's MCGM count and a matching detail page for each Roads tender.

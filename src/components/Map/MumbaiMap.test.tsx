@@ -20,6 +20,7 @@ const leaflet = vi.hoisted(() => {
   return {
     groupLayers,
     created,
+    fitBounds: vi.fn(),
     polyline: vi.fn((latLngs: unknown) => {
       const layer: FakeLayer = {
         latLngs,
@@ -67,7 +68,11 @@ vi.mock("leaflet", () => {
 });
 
 vi.mock("react-leaflet", () => {
-  const map = { fitBounds: vi.fn(), flyTo: vi.fn(), invalidateSize: vi.fn(), getContainer: () => document.body };
+  const map = {
+    fitBounds: leaflet.fitBounds, flyTo: vi.fn(), invalidateSize: vi.fn(), getContainer: () => document.body,
+    on: vi.fn(), off: vi.fn(), getZoom: () => 11, getSize: () => ({ x: 900, y: 600 }),
+    getBounds: () => ({ contains: () => true }), latLngToContainerPoint: () => ({ x: 450, y: 300 }),
+  };
   return {
     MapContainer: ({ children }: { children: ReactNode }) => <div data-testid="map-container">{children}</div>,
     TileLayer: () => null,
@@ -132,6 +137,8 @@ function mapProps(overrides: Partial<MumbaiMapProps> = {}): MumbaiMapProps {
     projectById,
     visibleProjectIds: new Set(projectById.keys()),
     hasActiveFilters: false,
+    ward: null,
+    onSelectWard: vi.fn(),
     currentTodayIST: "2026-07-04",
     selectedProjectId: null,
     onProjectSelect: vi.fn(),
@@ -149,6 +156,7 @@ beforeEach(() => {
   leaflet.groupLayers.clear();
   leaflet.created.length = 0;
   leaflet.polyline.mockClear();
+  leaflet.fitBounds.mockClear();
   globalThis.fetch = vi.fn(() => respondWith(roads)) as typeof fetch;
 });
 
@@ -159,6 +167,17 @@ afterEach(() => {
 });
 
 describe("MumbaiMap", () => {
+  it("selects a ward without zooming until explicitly asked", async () => {
+    const props = mapProps();
+    const { rerender } = render(<MumbaiMap {...props} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Mulund, Ward T" }));
+    expect(props.onSelectWard).toHaveBeenCalledWith("T");
+    rerender(<MumbaiMap {...props} ward="A" />);
+    expect(leaflet.fitBounds).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Zoom to Ward A" }));
+    expect(leaflet.fitBounds).toHaveBeenCalledOnce();
+  });
+
   it("loads geometry from the versioned URL and draws one polyline per feature", async () => {
     render(<MumbaiMap {...mapProps()} />);
 

@@ -1,11 +1,11 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 interface SidePanelShellProps {
   panelId: string;
   label: string;
-  reopenLabel?: string;
+  reopenLabel?: string | null;
   collapsed: boolean;
   onCollapsedChange: (collapsed: boolean) => void;
   children: ReactNode;
@@ -20,6 +20,15 @@ export default function SidePanelShell({
   children,
 }: SidePanelShellProps) {
   const expanded = !collapsed;
+  const hideRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!expanded || !hideRef.current?.offsetWidth) return;
+    const previous = document.activeElement;
+    hideRef.current.focus({ preventScroll: true });
+    return () => {
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+    };
+  }, [expanded]);
 
   return (
     <>
@@ -32,10 +41,14 @@ export default function SidePanelShell({
           id={panelId}
           aria-hidden={collapsed}
           inert={collapsed}
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && !e.defaultPrevented) onCollapsedChange(true);
+          }}
           className="side-panel-collapsible-content pointer-events-auto flex h-full w-full flex-col"
         >
           <div className="flex shrink-0 items-center justify-end border-l-2 border-b border-border bg-surface px-3 py-1">
             <button
+              ref={hideRef}
               type="button"
               aria-controls={panelId}
               aria-expanded={expanded}
@@ -43,7 +56,7 @@ export default function SidePanelShell({
               onClick={() => onCollapsedChange(true)}
               className="pressable inline-flex items-center gap-1.5 border border-border bg-surface-elevated px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
             >
-              <span>Hide</span>
+              <span>Hide panel</span>
               <svg className="h-3.5 w-3.5 text-civic" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
@@ -56,8 +69,8 @@ export default function SidePanelShell({
         </div>
       </div>
 
-      {collapsed && (
-        <div className="pointer-events-none absolute right-3 top-20 z-1100 hidden md:block">
+      {collapsed && reopenLabel && (
+        <div className="pointer-events-none absolute left-3 top-28 z-1100 hidden md:block">
           <button
             type="button"
             aria-controls={panelId}

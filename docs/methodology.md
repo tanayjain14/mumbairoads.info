@@ -53,10 +53,22 @@ projects means zero kilometres. These totals cannot measure how much of a street
 or closed. **Near me** uses the distance to mapped lines for these two statuses, regardless
 of the filters you selected.
 
+**Mumbai trend** shows citywide totals every seven days back from the latest download.
+We apply the same rules to each day's saved BMC records, using that date in IST. Four-week
+changes compare the latest totals with exactly 28 days earlier. We subtract lengths before
+rounding. We leave gaps for missing dates or incomplete length totals. A change is net:
+projects can enter or leave the list, and a deadline can pass without BMC editing a record.
+
+Filters narrow the cards and the road list. The trend stays citywide. We show changes on
+the cards only with no filters and on the day of the download. **Most overdue projects**
+ranks wards or contractors by the number of overdue projects, not the length of the delay.
+Neighbourhood names on the map select whole municipal wards, which can include other areas.
+
 ## Contractor dossiers
 
 We group contractor names after removing work codes at the end, full stops, and extra
-spaces. The dashboard counts distinct contractors in the filtered list. Ward and contractor
+spaces. The dashboard counts distinct named contractors in the filtered list. A blank name
+means the assignment is unknown. Ward and contractor
 filters narrow each dossier. Status and monsoon filters leave its figures unchanged so you
 can compare a contractor's backlog with its completed work.
 

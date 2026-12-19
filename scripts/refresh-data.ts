@@ -6,6 +6,7 @@ import {
 } from "../src/lib/data/ledger";
 import type { DataSnapshot } from "../src/lib/data/pipeline";
 import { loadStaticLedger } from "../src/lib/data/static-load";
+import { recordSnapshot } from "../src/lib/data/trend";
 import type { Meta } from "../src/lib/data/types";
 import { assertSafeReplacement } from "../src/lib/data/validation";
 import {
@@ -32,6 +33,7 @@ async function main(): Promise<void> {
   );
   applyPublicIds(snapshot.projects, snapshot.roads, publicIds);
   if (previous && meta) assertSafeReplacement(snapshot, previous, meta);
+  snapshot.meta.trend = recordSnapshot(meta?.trend ?? [], snapshot.projects, snapshot.meta.scrapedAt);
   const serialized = serializeDataSnapshot(snapshot);
   await writeDataFiles("public/data", { "ledger.json": serializeLedger(ledger), ...serialized.files });
   printSummary(snapshot, serialized.sizes);

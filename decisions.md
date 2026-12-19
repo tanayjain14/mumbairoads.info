@@ -343,3 +343,19 @@ known project lengths as partial when measurements are missing, or unknown if no
 available. An empty selection still totals zero. Flag a latest citywide layer edit outside
 the same 36-hour window as the download separately: even a recent edit cannot date a
 particular project's status.
+
+## D-29 · Put the map first and compare observed city totals (2026-12-19)
+
+Keep the map and the report side by side on desktop. Dossiers and road details take the
+report's place so they never cover a selected street. On phones the map precedes the
+report. Use the light map by default and honour saved theme choices. Neighbourhood buttons
+select the entire BMC ward without moving the map. Zoom is optional and ignores outlying
+lines flagged in D-28 when choosing the frame. It does not change counts or delete lines.
+
+Keep the last eight weeks of daily city totals in `meta.json`. Compute each observation
+using its own download date in IST, including days when a deadline passed without an edit.
+Use exact seven-day intervals and a 28-day baseline, never the nearest available date. A
+filtered count or a count recomputed on a later day cannot carry a city snapshot delta.
+The ledger alone cannot reconstruct all historical concrete progress, so a counting rule
+change needs a replay of saved project files (`npx tsx scripts/backfill-trend.ts` in a full
+checkout). The daily refresh needs no Git history.

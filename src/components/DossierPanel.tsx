@@ -21,6 +21,7 @@ export interface DossierPanelProps {
   onShowAllContractorsChange: (show: boolean) => void;
   activeTenders: ActiveTender[];
   activeTendersScrapedAt: string | null;
+  roads?: React.ReactNode;
 }
 
 export default function DossierPanel({

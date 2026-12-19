@@ -90,9 +90,18 @@ export interface RoadsGeoJson {
   features: RoadFeature[];
 }
 
+export interface CitySnapshot {
+  date: string; // Day checked in IST
+  projects: number;
+  completed: number;
+  overdue: number;
+  km: number | null; // Incomplete lengths aren't comparable.
+}
+
 /** Data refresh writes dataset provenance and counts; diagnostics and headers consume it. */
 export interface Meta {
   scrapedAt: string; // ISO timestamp
+  trend?: CitySnapshot[];
   /**
    * Latest edit BMC itself recorded on its road layer (geometry, phase timelines, PQC progress),
    * from the records' modifiedOn fields. Absent in snapshots written before 2026-10-01.

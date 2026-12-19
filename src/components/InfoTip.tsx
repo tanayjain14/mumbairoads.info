@@ -211,7 +211,7 @@ export default function InfoTip({ term, children, content, hitArea = "default" }
             >
               {tooltipContent}
             </div>,
-            document.body,
+            document.querySelector("dialog:modal") ?? document.body,
           )
         : null}
     </>

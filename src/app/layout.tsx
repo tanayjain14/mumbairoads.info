@@ -10,13 +10,12 @@ const preferencesInitScript = `
   var root = document.documentElement;
   try {
     var storedTheme = window.localStorage.getItem("theme");
-    if (storedTheme === "light") {
+    if (storedTheme !== "dark") {
       root.classList.add("light");
       root.style.colorScheme = "light";
     } else {
       root.classList.remove("light");
       root.style.colorScheme = "dark";
-      if (storedTheme && storedTheme !== "dark") window.localStorage.removeItem("theme");
     }
 
     var panelCollapsed = window.localStorage.getItem("${SIDE_PANEL_COLLAPSED_KEY}");
@@ -28,9 +27,9 @@ const preferencesInitScript = `
 
     root.classList.toggle("${TOP_BARS_COLLAPSED_CLASS}", window.localStorage.getItem("${TOP_BARS_COLLAPSED_KEY}") === "true");
   } catch (_) {
-    root.classList.remove("light", "${TOP_BARS_COLLAPSED_CLASS}");
-    root.classList.add("${SIDE_PANEL_COLLAPSED_CLASS}");
-    root.style.colorScheme = "dark";
+    root.classList.remove("${TOP_BARS_COLLAPSED_CLASS}");
+    root.classList.add("light", "${SIDE_PANEL_COLLAPSED_CLASS}");
+    root.style.colorScheme = "light";
   }
 })();
 `;

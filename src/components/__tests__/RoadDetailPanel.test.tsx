@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitForElementToBeRemoved } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import RoadDetailPanel from "../RoadDetailPanel";
 import type { DisruptionStatus, Project } from "@/lib/data/types";
@@ -211,6 +211,20 @@ describe("RoadDetailPanel", () => {
     expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
     expect(screen.getByText(/PQC 100%/)).toHaveTextContent(/does not confirm the whole project is finished/);
     expect(screen.getByText(/counted separately from overdue roads/)).toBeInTheDocument();
+  });
+
+  it("lets residents retry a failed BMC photo without leaving the road", async () => {
+    renderPanel({ ...baseProject, imagePath: "LocationCompletedRoads/test-road.jpg" });
+    const photo = screen.getByRole("img", { name: "BMC progress photo for Test Road" });
+    fireEvent.error(photo);
+    expect(screen.getByText("M/s Test Contractor W-001")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Retry photo" }));
+    const retried = screen.getByRole("img", { name: "BMC progress photo for Test Road" });
+    expect(retried).toHaveAttribute("src", photo.getAttribute("src"));
+    const loading = screen.getByText(/Loading photo/);
+    fireEvent.load(retried);
+    await waitForElementToBeRemoved(loading);
+    expect(screen.queryByRole("button", { name: "Retry photo" })).not.toBeInTheDocument();
   });
 
   it("renders malformed BMC dates as N/A with the raw value in the title", () => {

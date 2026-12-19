@@ -54,8 +54,21 @@ describe("data normalization", () => {
   it("parses PQC progress only inside 0-100 bounds", () => {
     expect(toPercentProgress(55.26)).toBe(55.26);
     expect(toPercentProgress("100")).toBe(100);
+    expect(toPercentProgress(" 0 ")).toBe(0);
+    expect(toPercentProgress("   ")).toBeNull();
+    expect(toPercentProgress(false)).toBeNull();
+    expect(toPercentProgress([100])).toBeNull();
     expect(toPercentProgress(-1)).toBeNull();
     expect(toPercentProgress(100.01)).toBeNull();
     expect(toPercentProgress("not a number")).toBeNull();
+  });
+
+  it("rejects rolled and ambiguous dates and preserves the Mumbai calendar day", () => {
+    expect(toIsoDate("2026-02-29T00:00:00Z")).toBeNull();
+    expect(toIsoDate("2024-02-29")).toBe("2024-02-29");
+    expect(toIsoDate("2026-04-31")).toBeNull();
+    expect(toIsoDate("03/04/2026")).toBeNull();
+    expect(toIsoDate("2026-05-31T00:00:00+05:30")).toBe("2026-05-31");
+    expect(toIsoDate("2026-05-30T18:30:00Z")).toBe("2026-05-31");
   });
 });

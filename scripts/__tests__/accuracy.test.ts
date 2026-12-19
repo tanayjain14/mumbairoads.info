@@ -23,6 +23,20 @@ describe("paired street benchmark", () => {
     });
   });
 
+  it("does not award a street gain for correcting a false mapped flag", () => {
+    const earlier = structuredClone(baseline);
+    earlier.roads.features[0].geometry.coordinates = [[points[0], points[0]]];
+    const corrected = structuredClone(earlier);
+    corrected.roads.features = [];
+    corrected.projects[0].geometryIds = [];
+    corrected.projects[0].hasGeometry = false;
+    expect(compare(earlier, corrected, streets)).toMatchObject({
+      total: { references: 1, gained: [], before: { falseMapClaims: 1 }, after: { falseMapClaims: 0, missing: 1 } },
+      regressions: [],
+    });
+    expect(compare(corrected, earlier, streets).regressions.length).toBeGreaterThan(0);
+  });
+
   it("checks the entire trace including an off-street bend between correct endpoints", () => {
     const candidate = structuredClone(baseline);
     candidate.roads.features[0].geometry.coordinates[0].splice(1, 0, [72.835, 19.001]);

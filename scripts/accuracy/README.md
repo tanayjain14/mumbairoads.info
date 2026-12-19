@@ -48,11 +48,88 @@ pedestrian and track, whose halfway point by planar length lies in the legacy wa
 one connected corridor after buffering each way by 0.00025°. Ward selector:
 [DataMeet Pune, 19 Aug 2016](https://github.com/datameet/Municipal_Spatial_Data/blob/c0e247f8e2ea3222965c445154122ab06ff49857/Mumbai/BMC_Wards.geojson)
 ([CC BY-SA 2.5 India](https://creativecommons.org/licenses/by-sa/2.5/in/)). These legacy wards
-are for matching BMC's labels only. Neither the map extract date nor the latest edit on one
+are for matching and screening only. Neither the map extract date nor the latest edit on one
 BMC shape measures the age of individual road observations.
 
 `scopes.tsv` is code, serial number, ward and road, in PDF order (line wraps joined,
-F/South written F/S). Verify against BMC's [E-322, 1 Feb 2024, pp. 65–71](https://www.mcgm.gov.in/irj/go/km/docs/documents/Tenders/ETH/ETH_8000061452_200224.pdf#page=65)
-and [C-322, 14 Mar 2024, pp. 67–73](https://www.mcgm.gov.in/irj/go/km/docs/documents/Tenders/ETH/ETH_8000064294_Draft%20Tender.pdf#page=67).
+F/South written F/S). BMC bid files: `ETH_8000061452_200224.pdf` (E-322, 1 Feb 2024,
+pp. 65–71) and `ETH_8000064294_Draft Tender.pdf` (C-322, 14 Mar 2024, pp. 67–73).
 E-322 p. 175 distinguishes 10 years for concrete at least 280 mm thick from 5 for side
 strips and 2 for some resurfacing. No project-level guarantee dates follow from a scheduled end.
+
+## Run the same comparison after the next refresh
+
+Use Node 24 and `npm ci`. Fetch the pinned baseline commit if the checkout is shallow.
+The first command replays the current geometry cleanup on the original normalized files
+without writing data. The second compares an explicit candidate directory, which must
+contain `projects.json`, `roads.geojson` and `meta.json` from that very same scrape.
+
+```sh
+npx tsx scripts/accuracy/compare.ts
+npx tsx scripts/accuracy/compare.ts public/data
+npx vitest run scripts/__tests__/accuracy.test.ts src/lib/data/__tests__
+```
+
+Pass `--development` to withhold the eight wards from street scoring. The coverage and
+public document checks still use the full snapshot. The command emits JSON, including
+unresolved ids and maximum sampled offsets, and exits nonzero for regressions. The six
+disruption filters must partition the listed ids citywide and within every ward. Only
+date-conflicted Completed projects can explain differences between listings and counts.
+The raw BMC feeds were not archived. The replay cannot reconstruct discarded candidates,
+retime source instants or score the new join vetoes. The pipeline tests exercise those cases
+separately. No test fixture counts as a field observation.
+
+For a new source, compare the same input with and without it. Keep this round immutable.
+If the new source supplies the answer, it cannot also validate it. For another date, freeze
+both feeds and independent, dated references first. Pin new hashes, keep new wards or a
+later round unseen, and review changed ids, codes, status and scope before accepting gains.
+These held-out results are now public. Do not treat this set as blind again.
+
+## No measurable street improvement on 19 December
+
+Two runs against the corrected files and an in-memory replay yielded identical results.
+No drawable line moved. No project gained or lost a pass. The 10× target would require
+reducing 67 non-passes to at most 6 overall and 36 to at most 3 on the held-out wards.
+
+| Cohort | Before | After | 95% Wilson, both | Disagree | No line |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development | 60/91 | 60/91 | 55.7–74.8% | 29 | 2 |
+| Held out | 50/86 | 50/86 | 47.6–68.0% | 25 | 11 |
+| All named references | 110/177 | 110/177 | 54.8–69.0% | 54 | 13 |
+
+References cover 20/24 wards. The other 2,007 listed projects have no independent named
+reference, including every On Hold road. Alignment by listed status: Completed 73/110,
+In Progress 22/42, Not Started 15/25. Disagreement can mean a namesake, a partial OSM
+name or a BMC error. Recheck the exact line, name and ward before citing a discrepancy.
+Neither source establishes the precise endpoints of works.
+
+The secondary screen checks all 2,023 drawable linked lines across 1,996 projects in 24
+wards, including 18/21 On Hold projects. Eight lines lie entirely over 1 km outside the
+listed legacy ward in **both** versions. For example, a Garden Road line is about 7 km
+outside K/W and Jain Derasar Road about 4 km outside F/N. Treat these as review leads.
+This exploratory screen is separate from the frozen street score. Use the raw DataMeet
+file linked above, Python 3 and Shapely 2.2.0; the script checks the file hash:
+
+```sh
+python scripts/accuracy/wards.py BMC_Wards.geojson public/data
+```
+
+## Coverage and evidence limits
+
+* Mapped claims fell from 1,999 to 1,996 of 2,184. Drawable coverage stayed at 1,996.
+  Three point-only features and 154 repeated vertices disappeared. The panel flags 24 length
+  discrepancies and 7 widely separated traces. Neither warnings nor removals are street gains.
+* 2,182 projects count. Two of 1,650 Completed records have inverted schedules. In Progress:
+  253 active (36 lack a deadline), 130 past deadline without sufficient completion evidence
+  (19 lack PQC progress), 13 awaiting closeout. Separately, 31/117 Not Started and 8/21 On
+  Hold are past deadline. These are administrative labels. No current physical stage is proven.
+* 96 deadlines and 232 starts are unusable, including one invalid start. 143 work codes are
+  absent. 316/396 In Progress projects have a PQC percentage. Of 11 recorded surface dates,
+  2 are future and 8 others have progress below 95%. One of 943 phase windows is inverted.
+  The newest layer edit was 18 Dec 2026 11:13 UTC. The status list has no per-road edit time.
+* Of seven [dated reports and orders](observations.json), one supports corridor activity
+  (P. Y. Thorat Marg, 15 Dec). Two of three orders overlap scheduled windows and one lacks a
+  start to compare. No actual start, handover or completion date was independently established.
+* 368/496 bid rows agree on code, 107 remain unpaired, 20 lack a code and one conflicts:
+  Trolly Line Road, S ward, C-322 on the dashboard versus E-322 p. 70 row 192. Preserve the
+  discrepancy. Neither an award nor the applicable guarantee follows from this comparison.

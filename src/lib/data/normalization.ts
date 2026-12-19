@@ -1,3 +1,4 @@
+import { istDateOfInstant } from "./derive";
 import type { BmcStatus } from "./types";
 
 export const BMC_STATUSES: readonly BmcStatus[] = [
@@ -126,20 +127,19 @@ export function canonicalizeZone(value: unknown): string | null {
 
 export function toIsoDate(value: unknown): string | null {
   if (value instanceof Date) {
-    return Number.isNaN(value.getTime()) ? null : value.toISOString().slice(0, 10);
+    if (Number.isNaN(value.getTime())) return null;
+    value = value.toISOString();
   }
-
-  if (typeof value !== "string" && typeof value !== "number") {
-    return null;
-  }
-
-  const text = String(value).trim();
-  if (!text) {
-    return null;
-  }
-
-  const parsed = new Date(text);
-  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString().slice(0, 10);
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  const match = /^(\d{4}-\d{2}-\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/.exec(text);
+  if (!match) return null;
+  // Date.parse silently rolls e.g. 31 April into May. Check the source day before converting an instant.
+  const [, day, offset] = match;
+  const midnight = new Date(day);
+  if (Number.isNaN(midnight.getTime()) || midnight.toISOString().slice(0, 10) !== day) return null;
+  if (!offset || Number(day.slice(0, 4)) < EARLIEST_PLAUSIBLE_BMC_YEAR) return day;
+  return Number.isNaN(Date.parse(text)) ? null : istDateOfInstant(text);
 }
 
 /**
@@ -171,10 +171,8 @@ export function isPlausibleBmcYear(year: number, referenceYear: number): boolean
 }
 
 export function toFiniteNumber(value: unknown): number | null {
-  if (value === null || value === undefined || value === "") {
-    return null;
-  }
-
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value !== "string" || !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value.trim())) return null;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
 }

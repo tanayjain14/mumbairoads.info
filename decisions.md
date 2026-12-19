@@ -21,8 +21,10 @@ issues, and makes every snapshot reviewable in git history.
 Road geometry joins to projects on normalized road name + ward + start date. When that fails,
 a tier-2 fallback matches on name + ward only, and only if the match is unique; ambiguity is
 refused rather than guessed. Tier counts are recorded in `meta.json` notes.
-*Known gap (2026-07-11 review, finding A5): tier-2 drops the date silently from the user-facing
-story; README describes only the full composite key. Surfacing tier-2 counts is on the fix list.*
+**Revision (2026-12-19):** two missing dates cannot distinguish namesakes. They now take the
+unique-only fallback. In either tier, conflicting explicit work codes veto a join, including
+the transfer of a location's progress. Compare against the project feed, never a code copied
+from another line earlier in the loop. The README and methodology explain the fallback.
 
 ## D-3 · Disruption-first product focus — active (2026-06)
 
@@ -303,3 +305,26 @@ Show a reviewed police order only for its permanent road id, exact name and ward
 stated dates in IST. Keep the review date and restrictions separate from the BMC status: the
 culvert order on Nanepada Road concerns a different job from the completed paving project.
 Neither source establishes current traffic conditions. A missing order does not mean a road is open.
+
+## D-28 · Report shape and schedule uncertainty without inventing corrections (2026-12-19)
+
+Extend D-17 to repeated vertices, reversed copies and repeated parts of a feature within one
+project. Three projects on 19 December had only a point after rounding. Keep the reports and
+their progress, but count only drawable lines as mapped. Keep separate unmatched features
+separate. Flag length ratios outside 1:3 to 3:1 and parts far apart relative to the listed
+length (over three times it and over 1 km). These are review thresholds, not verified errors:
+the drawn street may be longer than the contract. The independent comparison and limitations
+are in `scripts/accuracy/README.md`. Its reference streets never supply production geometry.
+
+Extend D-22 to invalid calendar days, with explicit instants interpreted in IST. Never infer
+zero progress from a blank or boolean. The D-11 closeout rule concerns the surface only. The
+E-322 bid (1 February 2024, file 8000061452, p. 175) gives different defect periods for
+different work. A scheduled end plus ten years cannot establish a guarantee expiry. Row 192
+on p. 70 conflicts with Trolly Line Road's C-322 code. Show both claims without applying
+terms or overriding the dashboard: a bid list is not a final award.
+
+Count missing coverage across the filtered list before D-14 exclusions. Label sums of
+known project lengths as partial when measurements are missing, or unknown if none are
+available. An empty selection still totals zero. Flag a latest citywide layer edit outside
+the same 36-hour window as the download separately: even a recent edit cannot date a
+particular project's status.

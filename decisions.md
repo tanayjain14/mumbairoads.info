@@ -80,6 +80,11 @@ A separate Action checks production road and tender timestamps every six hours w
 The shared `CLOUD_REFRESH_TOKEN` is fail-closed and exists only in Vercel production and GitHub
 Actions secrets. Local `npm run refresh-data` remains a development fallback, never the scheduler.
 
+**2026-12-19:** Since 29 November, GitHub's daily tender fetch has failed at the mahatenders
+organisation listing. Use the same Mumbai region for a separate authenticated tender request.
+If the portal is unreachable or its page format changes, fail the refresh and retain the last
+good tender file. Never publish a new timestamp for an unsuccessful read.
+
 ## D-9 · Overdue is measured against BMC's own endDate — active (2026-07)
 
 `endDate` is often a shared programme deadline (e.g. the pre-monsoon target) rather than an
@@ -176,9 +181,9 @@ From late August 2026 GitHub started the 08:07 IST `schedule` run around 13:00�
 Vercel Cron now calls `/api/cron/refresh` at 02:37 UTC (within that hour on the Hobby plan). The
 route checks `CRON_SECRET` and dispatches `refresh-data.yml` using `GITHUB_DISPATCH_TOKEN`, a
 fine-grained token limited to this repository's Actions. The GitHub schedule remains as a
-fallback. A guard job skips it when `main` already has a snapshot scraped on the current IST
-day, so a working cron yields one refresh per day, and a broken one still yields a late refresh
-rather than none.
+fallback. **Revised 2026-12-19:** Skip each source independently when `main` has its snapshot
+for the current IST day. Checking roads alone let the fallback report success while tenders
+were three weeks old. An explicit dispatch on `main` still refreshes both.
 
 ## D-19 · BMC's own last-edit date is shown beside our refresh time — active (2026-10-01)
 
@@ -238,9 +243,11 @@ totals and next close. Only a fresh list can establish that no tenders are open.
 
 ## D-24 · Disable install scripts and scope refresh secrets to their steps — active (2026-10-19)
 
-`npm ci --ignore-scripts`, the cloud-refresh token scoped to steps that use it, and no
-persisted checkout credential; the commit step supplies the push token itself. Tenders and the
-commit step run even when the BMC step fails, so the two sources stay independent (D-5).
+Use `npm ci --ignore-scripts` and no persisted checkout credential. **Revised 2026-12-19:**
+Only the two cloud fetch steps receive the refresh token. Only `main` runs can publish data,
+using a Git credential helper so the push token stays out of the remote URL. Only separate
+failure-reporting jobs can write issues. A failed source still fails the run, but the other
+source can refresh and publish independently (D-5).
 
 *2026-12-19:* Disable npm install scripts by default. Refresh commands use the installed `tsx`
 instead of letting `npx` download a missing tool. Code run by those commands can still see the

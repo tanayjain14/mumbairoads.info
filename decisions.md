@@ -208,6 +208,14 @@ are not logged as changes because the pipeline can take them from a joined road-
 Backfilled from git history by `scripts/backfill-ledger.ts`. Deleted roads stay out of all counts
 (D-10) but are listed on `/deleted`.
 
+**Revision (2026-12-19):** A truncated response with 48 projects missing passed the old size
+checks and recorded 48 false removals in replay. Across 66 snapshots from 20 Oct to 19 Dec,
+the largest drops were four listed projects and three map features. Stop if more than 1% of
+known projects disappear or listed, mapped, feature or populated field counts fall by more
+than 1%. Compare PQC progress only for work still in progress. Reject a layer whose latest edit
+disappears or goes backwards. Publish roads, ledger, geometry and metadata together. A complete
+retry recovers automatically. Review genuine large reductions against BMC before changing the limit.
+
 ## D-21 · "Not Started, deadline passed" is a flag, not overdue — active (2026-10-19)
 
 49 Not Started roads (11.0 km) are past their end date. They are flagged in the road panel,
@@ -240,6 +248,10 @@ than "none".
 stale tab reported zero openings even though new notices could have appeared. After 36 hours,
 keep the dated notices for reference, link to the official listing and withhold current counts,
 totals and next close. Only a fresh list can establish that no tenders are open.
+
+A partial page can contain hundreds of valid rows and omit every Roads tender. Require consecutive
+rows matching the organisation page's MCGM count and a matching detail page for each Roads tender.
+An incomplete listing, missing MCGM or a failed detail fetch keeps the last verified file and date.
 
 ## D-24 · Disable install scripts and scope refresh secrets to their steps — active (2026-10-19)
 

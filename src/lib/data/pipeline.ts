@@ -535,25 +535,28 @@ function layerJoinKey(location: NormalizedLayerLocation, includeDate: boolean): 
     : `${roadName}|${location.ward}`;
 }
 
+export function snapshotCounts(projects: Project[], roads: RoadsGeoJson): Meta["counts"] {
+  const unmatchedFeatures = roads.features.filter((feature) => feature.properties.projectId === null).length;
+  return {
+    projects: projects.length,
+    features: roads.features.length,
+    matchedFeatures: roads.features.length - unmatchedFeatures,
+    unmatchedFeatures,
+    projectsWithGeometry: projects.filter((project) => project.hasGeometry).length,
+    deletedProjects: projects.filter((project) => project.status === "Deleted").length,
+  };
+}
+
 function buildMeta(
   projects: Project[],
   roads: RoadsGeoJson,
   joinStats: JoinStats,
   options: Required<BuildSnapshotOptions>,
 ): Meta {
-  const unmatchedFeatures = roads.features.filter((feature) => feature.properties.projectId === null).length;
-
   return {
     scrapedAt: options.scrapedAt,
     sources: options.sources,
-    counts: {
-      projects: projects.length,
-      features: roads.features.length,
-      matchedFeatures: joinStats.matched,
-      unmatchedFeatures,
-      projectsWithGeometry: projects.filter((project) => project.hasGeometry).length,
-      deletedProjects: projects.filter((project) => project.status === "Deleted").length,
-    },
+    counts: snapshotCounts(projects, roads),
     validation: {
       joinMatchRate: roads.features.length === 0 ? 0 : joinStats.matched / roads.features.length,
       ambiguousJoins: joinStats.ambiguous,

@@ -21,18 +21,25 @@ function fixture(name: string): string {
 
 describe("refresh-tenders parser", () => {
   it("extracts the MCGM count link from the real organisation page", () => {
-    const href = parseOrganisationTenderLink(fixture("mahatenders-organisations.html"));
+    const { href, count } = parseOrganisationTenderLink(fixture("mahatenders-organisations.html"));
 
+    expect(count).toBe(516);
     expect(href).toContain("page=FrontEndTendersByOrganisation");
     expect(href).toContain("service=direct");
     expect(href).toContain("sp=");
+  });
+
+  it("rejects a successful organisation page without MCGM rather than publishing no tenders", () => {
+    const html = fixture("mahatenders-organisations.html")
+      .replaceAll("Municipal Corporation of Greater Mumbai", "Another Municipal Corporation");
+    expect(() => parseOrganisationTenderLink(html)).toThrow(/Could not find Municipal Corporation of Greater Mumbai/);
   });
 
   it("extracts Roads rows and excludes Traffic sub-department rows from the real MCGM listing page", () => {
     const listingHtml = fixture("mahatenders-mcgm-listing.html");
     expect(listingHtml).toContain("Deputy Chief Engineer (Traffic)");
 
-    const rows = parseRoadTenderListing(listingHtml);
+    const rows = parseRoadTenderListing(listingHtml, 516);
 
     expect(rows).toHaveLength(3);
     expect(rows.every((row) => row.orgChain.includes("Roads and Traffic Department"))).toBe(true);
@@ -47,6 +54,19 @@ describe("refresh-tenders parser", () => {
         }),
       ]),
     );
+  });
+
+  it("distinguishes a complete no-Roads day from a partial listing and department drift", () => {
+    const html = fixture("mahatenders-mcgm-listing.html");
+    const noRoads = html.replaceAll("(Roads)", "(Traffic)");
+    expect(parseRoadTenderListing(noRoads, 516)).toEqual([]);
+    expect(() => parseRoadTenderListing(noRoads, 517)).toThrow(/Incomplete/);
+    expect(() => parseRoadTenderListing(html.replaceAll("Roads and Traffic Department", "Road Division"), 516))
+      .toThrow(/Unrecognised/);
+    const variant = html.replaceAll("Roads and Traffic Department", "Roads &amp; Traffic Department").replace("S.No", "S. No.");
+    expect(parseRoadTenderListing(variant, 516).map((row) => row.tenderId)).toEqual([
+      "2026_MCGM_1313999_1", "2026_MCGM_1314001_1", "2026_MCGM_1299887_2",
+    ]);
   });
 
   it("extracts detail facts from the real AC-216 detail page", () => {
@@ -65,10 +85,11 @@ describe("refresh-tenders parser", () => {
   });
 
   it("merges listing and detail records into the served active tender shape", () => {
-    const listing = parseRoadTenderListing(fixture("mahatenders-mcgm-listing.html")).find(
+    const listing = parseRoadTenderListing(fixture("mahatenders-mcgm-listing.html"), 516).find(
       (row) => row.tenderId === "2026_MCGM_1314001_1",
     );
     expect(listing).toBeDefined();
+    expect(() => mergeActiveTender(listing!, parseTenderDetail("<html>Sign in</html>"))).toThrow(/detail page/);
 
     const tender = mergeActiveTender(listing!, parseTenderDetail(fixture("mahatenders-detail-ac216.html")));
 
@@ -90,7 +111,7 @@ describe("refresh-tenders parser", () => {
     expect(parseWardHint("City Division")).toBeNull();
   });
 
-  it("validates the active tenders file shape and refuses zero-row output", () => {
+  it("rejects repeated ids and impossible dates while allowing a verified empty list", () => {
     const valid: ActiveTendersFile = {
       scrapedAt: "2026-07-04T00:00:00.000Z",
       source: MAHATENDERS_SOURCE,
@@ -113,6 +134,11 @@ describe("refresh-tenders parser", () => {
     };
 
     expect(() => assertValidActiveTendersFile(valid)).not.toThrow();
+    const [row] = valid.tenders;
+    expect(() => assertValidActiveTendersFile({ ...valid, tenders: [row, row] })).toThrow(/duplicate/);
+    for (const closingDate of ["31-Jun-2026 04:00 PM", "07-Jul-2026 04:77 PM", "TBD"]) {
+      expect(() => assertValidActiveTendersFile({ ...valid, tenders: [{ ...row, closingDate }] })).toThrow(/closingDate/);
+    }
     // A day with no open Roads tenders is written as an empty list with its timestamp.
     expect(() => assertValidActiveTendersFile({ ...valid, tenders: [] })).not.toThrow();
   });

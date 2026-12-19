@@ -943,7 +943,7 @@
         "plannedStart": "2025-12-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 52.84,
+      "pqcPercentProgress": 70.88,
       "pqcCompletedOn": null
     }
   },
@@ -3530,7 +3530,7 @@
         "plannedStart": "2025-02-22",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 89.33,
+      "pqcPercentProgress": 95.33,
       "pqcCompletedOn": null
     }
   },
@@ -7542,7 +7542,7 @@
         "plannedStart": "2026-10-10",
         "plannedEnd": "2027-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 13.89,
       "pqcCompletedOn": null
     }
   },
@@ -17476,7 +17476,7 @@
         "plannedStart": "2025-02-05",
         "plannedEnd": "2025-05-11"
       },
-      "pqcPercentProgress": 93.75,
+      "pqcPercentProgress": 96.88,
       "pqcCompletedOn": null
     }
   },
@@ -17725,7 +17725,7 @@
         "plannedStart": "2024-05-03",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 89.29,
+      "pqcPercentProgress": 94.64,
       "pqcCompletedOn": null
     }
   },
@@ -21926,7 +21926,7 @@
         "plannedStart": "2025-01-27",
         "plannedEnd": "2025-11-30"
       },
-      "pqcPercentProgress": 78.67,
+      "pqcPercentProgress": 92,
       "pqcCompletedOn": null
     }
   },
@@ -23320,7 +23320,7 @@
         "plannedEnd": "2026-12-31"
       },
       "concreting": {
-        "plannedStart": "2025-02-01",
+        "plannedStart": "2025-02-02",
         "plannedEnd": "2026-12-31"
       },
       "pqcPercentProgress": 70.8,
@@ -24558,30 +24558,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 350,
     "widthM": 3,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-01-08",
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae709068894f1bc42d0be5"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-03-05",
-        "plannedEnd": "2026-11-15"
-      },
-      "ducting": {
-        "plannedStart": null,
-        "plannedEnd": null
-      },
-      "concreting": {
-        "plannedStart": "2026-04-15",
-        "plannedEnd": "2026-12-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "minor-road-from-sainagar-nalla-to-sateri-society-bhandup-e-s-2024-10-20",
@@ -24594,30 +24578,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 160,
     "widthM": 4,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-10-20",
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae704468894f1bc42d0bd0"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2026-02-20"
-      },
-      "ducting": {
-        "plannedStart": null,
-        "plannedEnd": null
-      },
-      "concreting": {
-        "plannedStart": "2025-04-01",
-        "plannedEnd": "2026-12-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "mirza-ali-street-b-x",
@@ -28218,14 +28186,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 120,
     "widthM": 9.15,
-    "status": "On Hold",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-25",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa2b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-03-13",
+        "plannedEnd": "2025-05-16"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-21",
+        "plannedEnd": "2025-05-24"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-28",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 69.17,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "off-rhb-road-t-2026-01-01",
@@ -36048,7 +36032,7 @@
     ],
     "timeline": {
       "excavation": {
-        "plannedStart": "2025-07-10",
+        "plannedStart": "2025-07-11",
         "plannedEnd": "2027-03-31"
       },
       "ducting": {
@@ -44012,7 +43996,7 @@
         "plannedStart": "2025-02-25",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 33.85,
+      "pqcPercentProgress": 43.08,
       "pqcCompletedOn": null
     }
   },
@@ -47592,7 +47576,7 @@
         "plannedStart": "2025-01-24",
         "plannedEnd": "2025-03-22"
       },
-      "pqcPercentProgress": 50,
+      "pqcPercentProgress": 75,
       "pqcCompletedOn": null
     }
   },

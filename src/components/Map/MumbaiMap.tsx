@@ -194,17 +194,18 @@ function RoadsLayer({
     });
   }, [map, segments, selectedProjectId]);
 
-  function zoomToWard() {
+  useEffect(() => {
+    if (!ward) return;
     const bounds = L.latLngBounds([] as L.LatLngExpression[]);
     entriesRef.current.forEach(({ layer, project }, i) => {
       if (project?.ward === ward && !segments[i].outsideWard) bounds.extend(layer.getBounds());
     });
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [36, 70], maxZoom: 15 });
-  }
+  }, [map, segments, ward]);
 
   return (
     <>
-      <WardShortcuts ward={ward} onSelectWard={onSelectWard} onZoom={zoomToWard} />
+      <WardShortcuts ward={ward} onSelectWard={onSelectWard} />
       <NearMeRoadsControl
         segments={segments}
         currentTodayIST={currentTodayIST}
@@ -236,11 +237,7 @@ const SHORTCUTS = [
   ["D", 18.962, 72.816, -1, 0.78],
 ] as const;
 
-function WardShortcuts({
-  ward,
-  onSelectWard,
-  onZoom,
-}: Pick<MumbaiMapProps, "ward" | "onSelectWard"> & { onZoom: () => void }) {
+function WardShortcuts({ ward, onSelectWard }: Pick<MumbaiMapProps, "ward" | "onSelectWard">) {
   const map = useMap();
   const ref = useLeafletInteractionContainment<HTMLDivElement>();
   const [overview, setOverview] = useState(true);
@@ -289,14 +286,18 @@ function WardShortcuts({
           ))}
         </>
       )}
-      <div className={`absolute inset-x-0 flex justify-center gap-1 ${overview ? "top-11" : "top-[72px]"}`}>
-        {ward && (
-          <button className="ward-zoom" onClick={onZoom}>
-            Zoom to Ward {ward}
+      {!overview && (
+        <div className="absolute inset-x-0 top-11 flex justify-center">
+          <button
+            onClick={() => {
+              if (ward) onSelectWard(null);
+              map.fitBounds(CITY_VIEW, { padding: [12, 36] });
+            }}
+          >
+            City view
           </button>
-        )}
-        {!overview && <button onClick={() => map.fitBounds(CITY_VIEW, { padding: [12, 36] })}>City view</button>}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

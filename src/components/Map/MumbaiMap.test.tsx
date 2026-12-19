@@ -55,7 +55,10 @@ vi.mock("leaflet", () => {
     default: {
       layerGroup: () => group,
       polyline: leaflet.polyline,
-      latLngBounds: () => ({ extend: noop, isValid: () => true }),
+      latLngBounds: () => {
+        const extend = vi.fn();
+        return { extend, isValid: () => extend.mock.calls.length > 0 };
+      },
       DomEvent: {
         disableClickPropagation: noop,
         disableScrollPropagation: noop,
@@ -167,14 +170,20 @@ afterEach(() => {
 });
 
 describe("MumbaiMap", () => {
-  it("selects a ward without zooming until explicitly asked", async () => {
-    const props = mapProps();
+  it("zooms on ward selection, excluding distant lines, without resetting the zoom on status changes", async () => {
+    const projects = new Map(projectById);
+    projects.set("overdue-road", { ...projects.get("overdue-road")!, distantGeometryIds: ["f-overdue"] });
+    const props = mapProps({ projectById: projects });
     const { rerender } = render(<MumbaiMap {...props} />);
-    fireEvent.click(await screen.findByRole("button", { name: "Mulund, Ward T" }));
-    expect(props.onSelectWard).toHaveBeenCalledWith("T");
-    rerender(<MumbaiMap {...props} ward="A" />);
+    fireEvent.click(await screen.findByRole("button", { name: "Colaba, Ward A" }));
+    expect(props.onSelectWard).toHaveBeenCalledWith("A");
     expect(leaflet.fitBounds).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Zoom to Ward A" }));
+    rerender(<MumbaiMap {...props} ward="A" />);
+    expect(leaflet.fitBounds).toHaveBeenCalledOnce();
+    expect(leaflet.fitBounds.mock.calls[0][0].extend).toHaveBeenCalledExactlyOnceWith(leaflet.created[0].latLngs);
+    expect(screen.queryByRole("button", { name: /Zoom to Ward/ })).not.toBeInTheDocument();
+    rerender(<MumbaiMap {...props} ward="A" visibleProjectIds={new Set(["overdue-road"])} />);
+    rerender(<MumbaiMap {...props} ward="T" />);
     expect(leaflet.fitBounds).toHaveBeenCalledOnce();
   });
 

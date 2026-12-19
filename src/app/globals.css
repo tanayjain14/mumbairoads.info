@@ -289,12 +289,16 @@ html.light {
   font-family: var(--font-family-sans);
 }
 
-/* Keyless OSM fallback tiles: neutral grey so road status colours read clearly. */
-.osm-basemap-light {
-  filter: grayscale(1) contrast(0.9) brightness(1.04);
+/* Keep both tile providers neutral, leaving Leaflet's road overlay in colour. */
+.leaflet-tile-pane > .leaflet-layer {
+  filter: grayscale(1);
 }
 
-.osm-basemap-dark {
+.leaflet-tile-pane > .osm-basemap-light {
+  filter: grayscale(1) contrast(0.8) brightness(1.1);
+}
+
+.leaflet-tile-pane > .osm-basemap-dark {
   filter: grayscale(1) invert(1) brightness(0.8) contrast(0.9);
 }
 
@@ -442,8 +446,7 @@ html.light:has(.dashboard) {
   box-shadow: 0 1px 5px rgb(22 42 45 / .15);
 }
 .ward-shortcuts .ward-pin { position: absolute; translate: -50% -50%; }
-.ward-shortcuts button:is(:hover,[aria-pressed=true],.ward-zoom) { background: var(--accent-civic); color: var(--surface); }
-.dashboard .osm-basemap-light { filter: saturate(.52) brightness(1.03); }
+.ward-shortcuts button:is(:hover,[aria-pressed=true]) { background: var(--accent-civic); color: var(--surface); }
 .dashboard .roads-loaded-control.leaflet-bottom { top: auto; bottom: 0; margin-bottom: 22px !important; }
 .dashboard .roads-loaded-control .leaflet-control { font: 500 11px var(--font-family-sans); padding: 4px 8px; }
 

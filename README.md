@@ -14,8 +14,8 @@ The map tracks BMC road projects. It cannot tell you whether a street is open to
   has no coloured line, search by name. BMC lists some projects without a usable map location.
   When a line falls well outside the listed ward on an older map, we show a warning and
   ignore that line when estimating your ward. The distance is to the line on the map.
-- Select a neighbourhood on the map to highlight its whole ward. Zoom in to see individual
-  streets. Open a project to find its BMC target, contractor and ward office. To report a
+- Select a neighbourhood to zoom to its ward’s streets. **City view** takes you back to
+  Mumbai. Open a project to find its BMC target, contractor and ward office. To report a
   problem to BMC, call 1916 and keep your complaint number.
 - Open **Contractors** to compare project totals and overdue work. Select a contractor to
   browse the roads it handles, including projects with no map location.

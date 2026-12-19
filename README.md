@@ -12,6 +12,8 @@ The map tracks BMC road projects. It cannot tell you whether a street is open to
   Check the stretch, then copy the address from your browser to share it.
 - Choose a place or use **Near me** to find nearby Active and Overdue projects. If a street
   has no coloured line, search by name. BMC lists some projects without a usable map location.
+  When a line falls well outside the listed ward on an older map, we show a warning and
+  ignore that line when estimating your ward. The distance is to the line on the map.
 - Choose a contractor in search to see its projects and compare completed work with its backlog.
 - Filter by ward, contractor, or status. Use **Export CSV** for the filtered list, including
   projects without a line on the map.

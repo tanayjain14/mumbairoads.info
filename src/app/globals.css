@@ -390,8 +390,10 @@ html.top-bars-collapsed .dashboard-top-bars {
 }
 
 .road-tooltip-body {
+  width: max-content;
   max-width: 280px;
   padding: 10px 12px;
+  white-space: normal;
   font-size: 12px;
   line-height: 1.45;
 }

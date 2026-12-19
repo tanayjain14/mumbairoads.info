@@ -84,7 +84,7 @@ export interface NearbyRoad {
   roadName: string;
   distanceMeters: number;
   disruption: "overdue" | "active";
-  uncertainLocation: boolean;
+  locationWarning: "ward" | "stretch" | null;
   overdueDays: number;
   firstCoordinate: LonLat;
 }
@@ -314,7 +314,7 @@ function NearbyRoadsPanel({
         </div>
 
         {inferredWard && (
-          <div className="truncate border-b border-border-muted px-3 py-2 text-xs font-medium text-text-secondary">
+          <div className="border-b border-border-muted px-3 py-2 text-xs font-medium text-text-secondary">
             You appear to be in{" "}
             <Link
               href={`/ward/${wardToSlug(inferredWard)}`}
@@ -354,7 +354,11 @@ function NearbyRoadRow({ road, onSelect }: { road: NearbyRoad; onSelect: () => v
       >
         <span className="min-w-0">
           <span className="block truncate text-sm font-bold text-text-primary">{road.roadName}</span>
-          {road.uncertainLocation && <span className="text-xs text-accent-orange">Mapped stretch uncertain</span>}
+          {road.locationWarning && (
+            <span className="block text-xs text-accent-orange">
+              {road.locationWarning === "ward" ? "Location uncertain: outside the listed ward on an older map." : "Mapped stretch uncertain"}
+            </span>
+          )}
           <span className={`mt-1 flex items-center gap-1.5 text-xs font-bold ${status.colorClass}`}>
             <span className={`h-2 w-2 ${status.dotClass}`} aria-hidden="true" />
             {status.label}
@@ -363,6 +367,7 @@ function NearbyRoadRow({ road, onSelect }: { road: NearbyRoad; onSelect: () => v
         </span>
         <span className="self-center whitespace-nowrap font-mono text-xs font-bold text-text-secondary">
           {formatDistance(road.distanceMeters)}
+          {road.locationWarning && <span className="block font-sans font-medium">to map line</span>}
         </span>
       </button>
     </li>
@@ -381,11 +386,11 @@ export function getNearestRoadResults({
   const wardCandidates: WardInferenceRoad[] = [];
   const nearestByProject = new Map<string, NearbyRoad>();
 
-  // Infer the ward from all mapped roads, even those outside the current filters or already finished.
-  for (const { project, coordinates } of segments) {
+  // Ignore disputed ward assignments, but include finished roads and those outside the filters.
+  for (const { project, coordinates, outsideWard } of segments) {
     if (!project) continue;
     const distanceMeters = pointToMultiLineStringDistanceMeters(point, coordinates);
-    wardCandidates.push({ distanceMeters, ward: project.ward });
+    if (!outsideWard) wardCandidates.push({ distanceMeters, ward: project.ward });
     if (!Number.isFinite(distanceMeters) || distanceMeters > SEARCH_RADIUS_METERS) continue;
 
     const disruption = deriveDisruption(project, currentTodayIST);
@@ -400,7 +405,7 @@ export function getNearestRoadResults({
     nearestByProject.set(project.id, {
       projectId: project.id,
       roadName: project.roadName,
-      uncertainLocation: Boolean(project.geometryWarning),
+      locationWarning: outsideWard ? "ward" : project.geometryWarning ? "stretch" : null,
       distanceMeters,
       disruption,
       overdueDays: daysOverdue(project, currentTodayIST),

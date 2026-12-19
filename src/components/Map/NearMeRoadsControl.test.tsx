@@ -3,6 +3,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
+import { linkRoadSegments } from "@/lib/data/dashboard";
 import type { Project, RoadSegment, RoadsGeoJson } from "@/lib/data/types";
 
 const leafletMocks = vi.hoisted(() => ({
@@ -105,6 +106,28 @@ describe("NearMeRoadsControl", () => {
     expect(screen.getByText("Bandra West")).toBeInTheDocument();
     expect(screen.getByLabelText("Bandra West")).toBeInTheDocument();
     expect(screen.getByText("project-k-west-1 Road")).toBeInTheDocument();
+  });
+
+  it("keeps a disputed line in nearby results but uses only the local line to infer the ward", async () => {
+    const project = { ...makeProject("test", "F/N"), distantGeometryIds: ["remote"] };
+    const segments = linkRoadSegments({
+      type: "FeatureCollection",
+      features: [
+        { type: "Feature", properties: { id: "remote", projectId: project.id },
+          geometry: { type: "MultiLineString", coordinates: [[[72.837, 19.08], [72.837, 19.081]]] } },
+        { type: "Feature", properties: { id: "local", projectId: project.id },
+          geometry: { type: "MultiLineString", coordinates: [[[72.856, 19.015], [72.857, 19.016]]] } },
+      ],
+    }, new Map([[project.id, project]]));
+    renderControl({ segments, placeTarget: { lat: 19.08, lng: 72.837, label: "Khar" } });
+    const result = await screen.findByRole("button", { name: /test Road/ });
+    expect(result).toHaveTextContent(/outside the listed ward/);
+    expect(result).toHaveTextContent(/0 m\s*to map line/);
+    expect(screen.queryByRole("link", { name: "Ward F/N" })).toBeNull();
+
+    const local = getNearestRoadResults({ point: [72.856, 19.015], segments, currentTodayIST: CURRENT_TODAY_IST });
+    expect(local.inferredWard).toBe("F/N");
+    expect(local.nearbyRoads[0].locationWarning).toBeNull();
   });
 
   it("dismisses placeTarget results and clears the marker when the panel closes", async () => {
@@ -255,6 +278,7 @@ function mockGeolocation() {
 function makeSegments(projects: Project[]): RoadSegment[] {
   return projects.map((project, index) => ({
     project,
+    outsideWard: false,
     coordinates: [[
       [USER_LNG + index * 0.0001, USER_LAT],
       [USER_LNG + index * 0.0001, USER_LAT + 0.001],

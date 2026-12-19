@@ -325,6 +325,12 @@ length (over three times it and over 1 km). These are review thresholds, not ver
 the drawn street may be longer than the contract. The independent comparison and limitations
 are in `scripts/accuracy/README.md`. Its reference streets never supply production geometry.
 
+Eight lines lie over 1 km outside their listed ward on two older maps. Six projects also
+have a local line. Flag individual features outside the buffered OpenCity ward rectangle
+and omit them only from visitor ward inference. A historic boundary cannot establish the
+work site, so preserve the original features, project ward, counts and frozen score. See
+`scripts/accuracy/locations.md` for the evidence and limits.
+
 Extend D-22 to invalid calendar days, with explicit instants interpreted in IST. Never infer
 zero progress from a blank or boolean. The D-11 closeout rule concerns the surface only. The
 E-322 bid (1 February 2024, file 8000061452, p. 175) gives different defect periods for

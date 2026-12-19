@@ -219,6 +219,26 @@ describe("data refresh pipeline", () => {
     expect(mapped([b]).geometryWarning).toBeUndefined();
   });
 
+  it("flags only the distant feature, even without a listed length, and keeps the whole project", () => {
+    const project = { ...projectsFixture[0], ward: "F/N", lengthM: null };
+    const makeFeature = (id: string, line: number[][]): RoadFeature => ({
+      type: "Feature", properties: { id, projectId: project.id },
+      geometry: { type: "MultiLineString", coordinates: [line] },
+    });
+    const distant = makeFeature("west", [[72.83638, 19.07845], [72.83698, 19.08134]]);
+    const local = makeFeature("local", [[72.85572, 19.01525], [72.85806, 19.01723]]);
+    const crossing = makeFeature("across", [[72.856, 18.99], [72.856, 19.07]]);
+    const nearBoundary = makeFeature("edge", [[72.856, 19.055], [72.857, 19.055]]);
+    const features = [local, distant, crossing, nearBoundary];
+    const snapshot = buildDataSnapshot(toRawProjectsPayload([project]), toRawRoadLayerPayload([project], features));
+    const [road] = snapshot.projects;
+    const west = snapshot.roads.features.find(f => f.geometry.coordinates[0][0][0] === 72.83638)!;
+    expect(road.geometryIds).toHaveLength(4);
+    expect(road.distantGeometryIds).toEqual([west.properties.id]);
+    expect(road.ward).toBe("F/N");
+    expect(road.hasGeometry).toBe(true);
+  });
+
   it("refuses blank coordinates rather than placing a road at zero longitude", () => {
     const [feature] = roadsFixture.features;
     const layer = toRawRoadLayerPayload([], [{ ...feature, geometry: {

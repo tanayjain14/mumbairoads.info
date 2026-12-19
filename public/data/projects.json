@@ -6360,6 +6360,9 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-6740767e3e48051fa810db5a-12i3kfb"
+    ],
+    "distantGeometryIds": [
+      "road-6740767e3e48051fa810db5a-12i3kfb"
     ]
   },
   {
@@ -12845,6 +12848,9 @@
       "road-674077503e48051fa810dc9b-6r5diw",
       "road-674077503e48051fa810dc9b-nt0a6e"
     ],
+    "distantGeometryIds": [
+      "road-674077503e48051fa810dc9b-6r5diw"
+    ],
     "geometryWarning": "separated"
   },
   {
@@ -16371,7 +16377,10 @@
       },
       "pqcPercentProgress": 0,
       "pqcCompletedOn": null
-    }
+    },
+    "distantGeometryIds": [
+      "road-67446eada81d603548baec53-18r64gl"
+    ]
   },
   {
     "id": "jain-hospital-cross-road-no-2-goregaon-west-p-s-2026-02-15",
@@ -21361,6 +21370,9 @@
     "geometryIds": [
       "road-67407cc93e48051fa810e973-1jjd7n",
       "road-67407cc93e48051fa810e973-dabx38"
+    ],
+    "distantGeometryIds": [
+      "road-67407cc93e48051fa810e973-1jjd7n"
     ],
     "geometryWarning": "separated"
   },
@@ -36413,6 +36425,9 @@
       "road-67407cc93e48051fa810e976-160a54k",
       "road-67407cc93e48051fa810e976-j14hzl"
     ],
+    "distantGeometryIds": [
+      "road-67407cc93e48051fa810e976-160a54k"
+    ],
     "geometryWarning": "separated"
   },
   {
@@ -40341,6 +40356,9 @@
       "road-67407cc93e48051fa810e970-5ucrxj",
       "road-67407cc93e48051fa810e970-mdzwp2"
     ],
+    "distantGeometryIds": [
+      "road-67407cc93e48051fa810e970-mdzwp2"
+    ],
     "geometryWarning": "separated"
   },
   {
@@ -40948,6 +40966,9 @@
       "road-674088c93e48051fa810f921-1mw3z6x",
       "road-674088c93e48051fa810f921-d6dvpq"
     ],
+    "distantGeometryIds": [
+      "road-674088c93e48051fa810f921-d6dvpq"
+    ],
     "geometryWarning": "separated"
   },
   {
@@ -41316,6 +41337,9 @@
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf86d-1dseomy",
+      "road-674474daa81d603548baf86d-kbi12a"
+    ],
+    "distantGeometryIds": [
       "road-674474daa81d603548baf86d-kbi12a"
     ],
     "geometryWarning": "separated"

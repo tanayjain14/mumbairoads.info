@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import StatsBar from "../StatsBar";
 
 const baseStats = {
+  coverage: "2,129 listed",
   totalProjects: 2129,
   overdueCount: 45,
   awaitingCloseoutCount: 12,

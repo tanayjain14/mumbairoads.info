@@ -27,6 +27,7 @@ const DISRUPTION_CHIPS = [
   { key: "neglected", label: "Not Started", color: "bg-accent-orange/20 border-accent-orange/50 text-accent-orange" },
   { key: "active", label: "Active", color: "bg-accent-green/20 border-accent-green/50 text-accent-green" },
   { key: "completed", label: "Completed", color: "bg-accent-cyan/20 border-accent-cyan/50 text-accent-cyan" },
+  { key: "on_hold", label: "On Hold", color: "bg-accent-yellow/20 border-accent-yellow/50 text-accent-yellow" },
 ] as const;
 
 export default function SearchFilterBar({
@@ -58,7 +59,7 @@ export default function SearchFilterBar({
 
   return (
     <section className="border-b border-border bg-paper px-3 py-2 md:px-6 md:py-3" aria-label="Road project filters">
-      <div className="grid gap-2 md:gap-3 lg:gap-2 lg:grid-cols-[minmax(180px,0.6fr)_auto_minmax(130px,0.45fr)_minmax(160px,0.6fr)_auto] lg:items-center">
+      <div className="grid gap-2 md:gap-3 xl:gap-2 xl:grid-cols-[minmax(180px,0.6fr)_auto_minmax(130px,0.45fr)_minmax(160px,0.6fr)_auto] xl:items-center">
         <SearchNavigator
           projects={projects}
           contractors={contractors}
@@ -68,7 +69,7 @@ export default function SearchFilterBar({
           onSelectPlace={onSelectPlace}
         />
 
-        <div className="-mx-3 overflow-x-auto px-3 lg:mx-0 lg:px-0">
+        <div className="-mx-3 overflow-x-auto px-3 xl:mx-0 xl:px-0">
           <div className="flex min-w-max items-center gap-1.5">
             {DISRUPTION_CHIPS.map((chip) => {
               const isActive = filters.disruptions.includes(chip.key);
@@ -115,7 +116,7 @@ export default function SearchFilterBar({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 md:gap-3 lg:contents">
+        <div className="grid grid-cols-2 gap-2 md:gap-3 xl:contents">
           <div className="flex min-w-0 items-center gap-1.5">
             <select
               aria-label="Filter by ward"

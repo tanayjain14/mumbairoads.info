@@ -3,6 +3,7 @@ import InfoTip from "@/components/InfoTip";
 import type { DisruptionStatus } from "@/lib/data/types";
 
 interface DisruptionStats {
+  coverage: string;
   totalProjects: number;
   overdueCount: number;
   awaitingCloseoutCount: number;
@@ -36,14 +37,14 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.totalProjects,
       color: "text-text-primary",
       description:
-        "Every BMC road project: one road stretch with a contractor, ward, and dates. Roads BMC has deleted are left out.",
+        "Projects in this view, including those without a map location. Excludes deleted projects and Completed records with conflicting dates. The CSV keeps those conflicting records.",
     },
     {
       label: "Overdue",
       value: stats.overdueCount,
       color: "text-accent-red",
       description:
-        "In Progress and past its expected end date, with no sign in BMC's records that the road is finished.",
+        "BMC lists the project In Progress and past its expected end date without enough concrete progress evidence for closeout. The road may be usable.",
       filterKey: "overdue",
       highlight: stats.overdueCount > 0,
     },
@@ -52,14 +53,14 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.awaitingCloseoutCount,
       color: "text-accent-blue",
       description:
-        "Past its end date and still marked In Progress, but BMC's own data says the road is finished: the final concrete layer (PQC) is at 100% or has a past completion date. Not counted as overdue. A progress photo alone does not count.",
+        "Past its deadline and still In Progress. The final concrete layer (PQC) is at 100% or has a past completion date with at least 95% progress or none reported. This doesn’t confirm the road is open. A progress photo alone does not count.",
       filterKey: "awaiting_closeout",
     },
     {
       label: "Not Started",
       value: stats.neglectedCount,
       color: "text-accent-orange",
-      description: `BMC lists these roads but has not started them. ${stats.notStartedPastDeadlineCount.toLocaleString("en-IN")} are already past their deadline. Flagged, not counted as overdue, because BMC's Not Started status is often out of date.`,
+      description: `BMC still lists these projects as Not Started. ${stats.notStartedPastDeadlineCount.toLocaleString("en-IN")} are past their deadline. We flag these separately because the status may be out of date.`,
       filterKey: "neglected",
     },
     {
@@ -67,7 +68,7 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.activeCount,
       color: "text-accent-green",
       description:
-        "In Progress and not yet past its deadline. Roads with no deadline count here too.",
+        "In Progress with a deadline today or later, or no usable deadline. Without a deadline we can’t tell whether the work is late.",
       filterKey: "active",
     },
     {
@@ -75,7 +76,7 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       value: stats.disruptedKm,
       color: "text-accent-yellow",
       description:
-        "Kilometres of road under work right now: active plus overdue roads.",
+        "Listed lengths of active and overdue projects. These are not observed traffic closures.",
     },
     {
       label: "Contractors",
@@ -127,6 +128,9 @@ function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBa
           })}
         </div>
       </div>
+      <p aria-label="Project coverage" className="mt-1.5 text-xs leading-4 text-text-secondary">
+        {stats.coverage}
+      </p>
     </section>
   );
 }

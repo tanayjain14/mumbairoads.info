@@ -74,12 +74,7 @@ export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelPr
 
 function TenderCard({ tender, status }: { tender: ActiveTender; status: TenderClosingStatus }) {
   return (
-    <article
-      role="listitem"
-      className={`border border-border bg-surface-elevated p-3 shadow-ledger ${
-        status === "closed" ? "opacity-60" : ""
-      }`}
-    >
+    <article role="listitem" className="wrap-anywhere border border-border bg-surface-elevated p-3 shadow-ledger">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="text-sm font-semibold leading-snug text-text-primary">
@@ -102,7 +97,7 @@ function TenderCard({ tender, status }: { tender: ActiveTender; status: TenderCl
       </div>
 
       <div className="mt-3 grid gap-2 border-t border-border-muted pt-3 text-xs text-text-muted">
-        <div className="grid grid-cols-[6rem_1fr] gap-2">
+        <div className="grid grid-cols-[7rem_1fr] gap-2">
           <span className="font-semibold uppercase tracking-[0.12em]">Closing</span>
           <span className="flex flex-wrap items-center gap-2 font-semibold text-text-secondary">
             {tender.closingDate || "-"}
@@ -206,7 +201,7 @@ function TenderSummary({
 
 function TenderMeta({ label, value }: { label: string; value: string }) {
   return (
-    <div className="grid grid-cols-[6rem_1fr] gap-2">
+    <div className="grid grid-cols-[7rem_1fr] gap-2">
       <span className="font-semibold uppercase tracking-[0.12em]">{label}</span>
       <span className="text-text-secondary">{value}</span>
     </div>

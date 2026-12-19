@@ -243,11 +243,11 @@ describe("TenderPanel", () => {
 
     const closedRow = screen.getByText("Closed tender").closest("article") as HTMLElement;
     expect(within(closedRow).getByText("Closed")).toBeInTheDocument();
-    expect(closedRow.className).toContain("opacity-60");
+    expect(closedRow.closest("details")).not.toBeNull();
 
     const openRow = screen.getByText("Open tender").closest("article") as HTMLElement;
     expect(within(openRow).queryByText("Closed")).not.toBeInTheDocument();
-    expect(openRow.className).not.toContain("opacity-60");
+    expect(openRow.closest("details")).toBeNull();
   });
 
   it("counts a tender whose closing date is still in the future as open", () => {
@@ -276,7 +276,7 @@ describe("TenderPanel", () => {
     const row = screen.getByText("Unparseable tender").closest("article") as HTMLElement;
     expect(within(row).getByText("Deadline unknown")).toBeInTheDocument();
     expect(within(row).queryByText("Closed")).not.toBeInTheDocument();
-    expect(row.className).not.toContain("opacity-60");
+    expect(row.closest("details")).toBeNull();
   });
 
   it("renders a scrapedAt caption formatted as an IST date", () => {

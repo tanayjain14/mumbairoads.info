@@ -19,11 +19,10 @@ Live site: https://mumbairoads.info
 
 ## Current State
 
-M0 through M3 are shipped. The app uses committed static data under `public/data`, excludes `Deleted` projects from every view, and tolerates a missing `tenders-active.json` because the tender scraper can fail independently of the BMC refresh.
-
-Current gate baseline: 282 passing tests, TypeScript clean, lint clean, and `npm run build` generating the dashboard, `/monsoon`, `/deleted`, `/methodology`, `/bmc-data-gaps`, `/how-road-work-happens`, ward report pages, link-preview image, robots/sitemap, and the authenticated cloud-refresh route. `.github/workflows/ci.yml` runs lint, typecheck, and tests on pushes to `main` and on PRs.
-
-The dashboard is server-rendered at build time (decisions.md D-16): `src/app/page.tsx` reads the snapshot and passes non-Deleted projects, meta, and open tenders to the client `Dashboard`. Only road geometry is fetched in the browser, from a content-hashed URL preloaded in the head. `useSearchParams` lives only in the small `RoadParamSync` component behind its own Suspense boundary; using it anywhere else in the dashboard would opt the whole page out of static rendering. Date formatting in `src/lib/format.ts` is hand-rolled rather than `Intl` so server and browser render identical text.
+- Run the Node 24 checks in `CONTRIBUTING.md`. CI runs lint, typecheck, tests and a production build on pushes to `main` and on PRs.
+- Keep the dashboard static (D-16). `src/app/page.tsx` passes compact project JSON and metadata to `Dashboard`. Only road geometry is fetched from the snapshot in the browser, from a content-hashed URL preloaded in the head.
+- Keep `useSearchParams` inside `RoadParamSync` behind its own Suspense boundary to avoid opting the dashboard out of static rendering. Use the date helpers in `src/lib/format.ts` so server and browser render identical text.
+- Exclude `Deleted` projects from current views. Match dated BMC bid evidence against the full eligible list before filtering (D-27). A bid describes proposed work, not a contract award or a guarantee expiry.
 
 Contractor dossier metrics use the "area filters scope, status filters don't" rule: ward and contractor filters narrow a dossier, but disruption-status and monsoon filters never change dossier numbers (a status-derived metric over a status-filtered subset would be circular).
 
@@ -31,7 +30,7 @@ Search is a navigator, not a filter. The search box shows a grouped typeahead (r
 
 The stats, filter, and data bars collapse together for a full-map view (`TopBarsToggle`, persisted via the `top-bars-collapsed` class on `<html>`, applied before paint like the side panel); `MapResizeSync` calls Leaflet's `invalidateSize` when the map grows. `.pressable:active` sets `translate`, so never centre a pressable control with a translate utility.
 
-The desktop side panel overlays the map's right edge, so right-anchored map overlays (Near me, nearest-roads panel, segment count, Leaflet attribution) shift left via `html:not(.side-panel-collapsed)` rules in `globals.css` while the panel is expanded.
+Keep the report beside the map on desktop and below it on phones (D-29). Road or contractor details replace the desktop report without covering the map. Ignore distant lines when framing a ward, but keep them visible with their location warning.
 
 ## Architecture V2: Static Data
 
@@ -39,13 +38,12 @@ Supabase is removed. The dashboard reads static files from `public/data`:
 
 - `projects.json`: normalized BMC road projects
 - `roads.geojson`: road geometry with stable feature ids and `projectId`; identical repeats are dropped (D-17)
-- `meta.json`: scrape provenance, counts, join quality, validation notes
-- `tenders-active.json`: BMC Roads & Traffic tenders scraped from mahatenders.gov.in; an empty list means none were open
+- `meta.json`: scrape provenance, counts, join quality, validation notes and dated city totals (D-29)
 - `ledger.json`: history of every project since 4 Jul 2026 — permanent public ids, dated changes, and pre-deletion records (D-20); one entry per line
 
 `src/lib/data/refresh-server.ts` fetches and validates BMC snapshots. `scripts/refresh-data.ts` merges the snapshot into the ledger, rewrites it to permanent ids, and writes everything via a temporary directory, failing rather than committing partial output. Project ids from the pipeline are only join keys; the ids users see come from the ledger, so never derive a public id from BMC fields elsewhere.
 
-Daily refresh is cloud-only. Vercel Cron dispatches the GitHub Actions job at 08:07 IST (GitHub's own schedule is a fallback that skips already-refreshed days, D-18), fetches the BMC snapshot through the authenticated `/api/cloud-refresh/bmc` Vercel Function in the `bom1` Mumbai region, refreshes active tenders, commits the generated files, and lets Vercel's Git integration deploy them. A second cloud workflow checks production freshness every six hours.
+Daily refresh is cloud-only. Vercel Cron dispatches the GitHub Actions job at 08:07 IST (GitHub's own schedule skips already-refreshed days, D-18). The job fetches the snapshot through `/api/cloud-refresh/bmc` in Mumbai and commits the validated files for Vercel to deploy. A second workflow checks production freshness every six hours.
 
 The app derives disruption status at render time from raw BMC status plus `todayIST`. It is never stored in the data files.
 
@@ -53,18 +51,17 @@ The app derives disruption status at render time from raw BMC status plus `today
 
 - `src/app/page.tsx`: static server entry; loads the snapshot and preloads road geometry
 - `src/components/Dashboard.tsx`: client dashboard: filters, road selection (`?road=`), dossier and side-panel state
-- `src/components/DossierPanel.tsx`: contractors/tenders tabs shared by the desktop panel and phone sheet
+- `src/components/CityTrend.tsx`: weekly citywide comparisons from dated snapshots
 - `src/app/monsoon/page.tsx`: static monsoon deadline report
 - `src/app/ward/[slug]/page.tsx`: static ward report cards with factual counts
 - `src/app/deleted/page.tsx`: static list of roads BMC deleted since tracking began, from the ledger
 - `src/app/methodology/page.tsx`, `src/app/bmc-data-gaps/page.tsx`: render `docs/methodology.md` and `docs/bmc-data-gaps.md` at build time (`MarkdownDoc`); edit the markdown, not the pages
 - `src/app/opengraph-image.tsx`: link-preview card with live headline numbers; `robots.ts`, `sitemap.ts`, `icon.svg`, `favicon.ico`
 - `src/app/how-road-work-happens/page.tsx`: static educational guide (tendering chain, monsoon rhythm, contractor guarantee), linked from the About panel's Further reading section
-- `src/components/StatsBar.tsx`: top dashboard KPI bar
+- `src/components/StatsBar.tsx`: summary cards for the filtered road list
 - `src/components/SearchFilterBar.tsx`: filter row (ward, contractor, disruption, monsoon) hosting the search navigator
 - `src/components/SearchNavigator.tsx`: grouped roads/contractors/places typeahead combobox
-- `src/components/ContractorPanel.tsx`: contractor dossier tab
-- `src/components/TenderPanel.tsx`: tender dossier tab
+- `src/components/ContractorPanel.tsx`: contractor comparisons and project lists
 - `src/components/RoadDetailPanel.tsx`: selected-road details, BMC progress photos, phase timeline
 - `src/components/DataProvenance.tsx`: scrape metadata display
 - `src/components/Map/MumbaiMap.tsx`: Leaflet map; road polylines built once and restyled in place
@@ -160,9 +157,6 @@ Road geometry:
 
 4. Leaflet over Mapbox.
    Leaflet with keyed CARTO tiles (OpenStreetMap fallback) is the current map implementation.
-
-5. Tender data is auxiliary.
-   A missing `public/data/tenders-active.json` must not prevent the dashboard from building or rendering.
 
 ## Archived: PDF Tender Pipeline
 

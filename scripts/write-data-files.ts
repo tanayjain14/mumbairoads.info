@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-/** Stage one source at a time. A failed install must leave no changes for the other job to pick up. */
+/** Restore the previous road snapshot if any file fails to install. */
 export async function writeDataFiles(data: string, files: Record<string, string>): Promise<void> {
   await fs.mkdir(data, { recursive: true });
   const stage = await fs.mkdtemp(path.join(path.dirname(data), ".refresh-"));

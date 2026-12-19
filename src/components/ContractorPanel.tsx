@@ -6,9 +6,7 @@ import type { ContractorDossier } from "@/lib/data/types";
 import { formatListedKm } from "@/lib/format";
 import { formatOverdueShare, overdueShareTone } from "@/lib/overdue-share";
 
-interface ContractorPanelProps {
-  panelId: string;
-  labelledBy: string;
+export interface ContractorPanelProps {
   sortedContractors: ContractorDossier[];
   selectedContractor: string | null;
   showAllContractors: boolean;
@@ -20,8 +18,6 @@ interface ContractorPanelProps {
 }
 
 export default function ContractorPanel({
-  panelId,
-  labelledBy,
   sortedContractors,
   selectedContractor,
   showAllContractors,
@@ -32,11 +28,9 @@ export default function ContractorPanel({
   roads,
 }: ContractorPanelProps) {
   return (
-    <div
-      role="tabpanel"
-      id={panelId}
-      aria-labelledby={labelledBy}
-      className="flex min-h-0 flex-1 flex-col overflow-hidden"
+    <aside
+      aria-label="Contractor dossiers"
+      className="flex h-full min-h-0 flex-1 flex-col overflow-hidden border-border bg-surface md:border-l-2"
     >
       <div className="border-b border-border bg-surface px-4 py-3">
         <div className="flex items-center justify-between gap-3">
@@ -199,7 +193,7 @@ export default function ContractorPanel({
           </button>
         )}
       </div>
-    </div>
+    </aside>
   );
 }
 

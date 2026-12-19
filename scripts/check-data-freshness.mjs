@@ -35,18 +35,10 @@ if (ageHours > maxAgeHours) {
   );
 }
 
-const pathname = new URL(url).pathname;
-if (pathname.endsWith("/tenders-active.json")) {
-  if (payload.source !== "https://mahatenders.gov.in" || !Array.isArray(payload.tenders) ||
-      !payload.tenders.every((row) => row?.tenderId && row.title && row.closingDate)) {
-    throw new Error(`${url} does not contain a tender listing`);
-  }
-} else if (pathname.endsWith("/meta.json")) {
-  const counts = payload.counts;
-  if (!(counts?.projects > 0 && counts.matchedFeatures > 0 &&
-        counts.matchedFeatures + counts.unmatchedFeatures === counts.features)) {
-    throw new Error(`${url} does not contain consistent road counts`);
-  }
+const counts = payload.counts;
+if (!(counts?.projects > 0 && counts.matchedFeatures > 0 &&
+      counts.matchedFeatures + counts.unmatchedFeatures === counts.features)) {
+  throw new Error(`${url} does not contain consistent road counts`);
 }
 
 console.log(`${url} is fresh: ${timestampField}=${timestamp}, age=${ageHours.toFixed(1)}h`);

@@ -22,10 +22,6 @@ jobs:
       - name: Check road-data freshness
         run: node scripts/check-data-freshness.mjs https://mumbairoads.info/data/meta.json scrapedAt 36
 
-      - name: Check active-tender freshness
-        if: ${{ !cancelled() }}
-        run: node scripts/check-data-freshness.mjs https://mumbairoads.info/data/tenders-active.json scrapedAt 36
-
   report-failure:
     needs: freshness
     if: failure() && github.ref == 'refs/heads/main'

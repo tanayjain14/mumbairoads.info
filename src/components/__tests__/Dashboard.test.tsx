@@ -168,8 +168,6 @@ async function renderDashboardAt(path: string) {
     <Dashboard
       projectsJson={dashboardProjectsJson(dashboardProjects)}
       meta={metaFixture}
-      activeTenders={[]}
-      activeTendersScrapedAt={null}
       renderedTodayIST="2026-07-04"
       roadsUrl="/data/roads.geojson?v=test"
     />,
@@ -456,8 +454,12 @@ describe("Dashboard server-rendered data", () => {
       { date: "2026-07-04", projects: 5, completed: 2, overdue: 2, km: 0.5 },
     ] };
     const { container } = render(
-      <Dashboard projectsJson={dashboardProjectsJson(dossierScopeProjects())} meta={meta} activeTenders={[]}
-        activeTendersScrapedAt={null} renderedTodayIST="2026-07-04" roadsUrl="/data/roads.geojson?v=test" />,
+      <Dashboard
+        projectsJson={dashboardProjectsJson(dossierScopeProjects())}
+        meta={meta}
+        renderedTodayIST="2026-07-04"
+        roadsUrl="/data/roads.geojson?v=test"
+      />,
     );
     expect(statsSummary()).toHaveTextContent("+0.3 km in 4 weeks");
     const trend = screen.getByLabelText("Mumbai trend");
@@ -478,8 +480,6 @@ describe("Dashboard server-rendered data", () => {
       <Dashboard
         projectsJson={dashboardProjectsJson(dossierScopeProjects())}
         meta={metaFixture}
-        activeTenders={[]}
-        activeTendersScrapedAt={null}
         renderedTodayIST="2026-07-04"
         roadsUrl="/data/roads.geojson?v=test"
       />,
@@ -495,8 +495,6 @@ describe("Dashboard server-rendered data", () => {
       <Dashboard
         projectsJson={dashboardProjectsJson([projectWith("due-yesterday", { status: "In Progress", endDate: "2026-07-03" })])}
         meta={metaFixture}
-        activeTenders={[]}
-        activeTendersScrapedAt={null}
         renderedTodayIST="2026-07-02"
         roadsUrl="/data/roads.geojson?v=test"
       />,

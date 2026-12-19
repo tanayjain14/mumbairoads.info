@@ -13,11 +13,9 @@
     "test": "vitest",
     "test:run": "vitest run",
     "screenshot": "tsx scripts/screenshot.ts",
-    "refresh-data": "tsx scripts/refresh-data.ts",
-    "refresh-tenders": "tsx scripts/refresh-tenders.ts"
+    "refresh-data": "tsx scripts/refresh-data.ts"
   },
   "dependencies": {
-    "cheerio": "1.2.0",
     "leaflet": "1.9.4",
     "marked": "18.1.1",
     "next": "16.4.6",
@@ -42,10 +40,5 @@
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "vitest": "5.0.5"
-  },
-  "overrides": {
-    "cheerio-select@2.1.0": {
-      "css-what": "8.1.0"
-    }
   }
 }

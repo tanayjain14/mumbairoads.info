@@ -6,9 +6,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import AboutPanel from "@/components/AboutPanel";
 import CityTrend from "@/components/CityTrend";
+import ContractorPanel, { type ContractorPanelProps } from "@/components/ContractorPanel";
 import { OverdueRanking, RoadList } from "@/components/RoadList";
 import DataProvenance from "@/components/DataProvenance";
-import DossierPanel, { type DossierPanelProps, type DossierTab } from "@/components/DossierPanel";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import type { MumbaiMapProps } from "@/components/Map/MumbaiMap";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
@@ -22,7 +22,7 @@ import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, isQuarantinedFromStats, istDateOfInstant, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
 import { weeklyTrend } from "@/lib/data/trend";
 import { applyFilters, isFilterActive, toggleDisruption } from "@/lib/data/filter";
-import type { ActiveTender, ContractorDossier, DashboardProject, DisruptionStatus, FilterState, Meta } from "@/lib/data/types";
+import type { ContractorDossier, DashboardProject, DisruptionStatus, FilterState, Meta } from "@/lib/data/types";
 import { formatCoverage, formatDisruptedKm, formatTimestampIST } from "@/lib/format";
 import type { PlaceResult, PlaceTarget } from "@/lib/search/geocode";
 import { SIDE_PANEL_COLLAPSED_CLASS, SIDE_PANEL_COLLAPSED_KEY } from "@/lib/side-panel";
@@ -41,8 +41,6 @@ export interface DashboardProps {
   projectsJson: string;
   roadsUrl: string;
   meta: Meta;
-  activeTenders: ActiveTender[];
-  activeTendersScrapedAt: string | null;
   /** IST date the server rendered with; the client moves to its own date after hydration. */
   renderedTodayIST: string;
   /** Ids a road was published under before, mapped to its permanent id (decisions.md D-20). */
@@ -63,7 +61,7 @@ const NO_ALIASES: Readonly<Record<string, string>> = {};
 const NO_IDS: readonly string[] = [];
 
 export default function Dashboard(props: DashboardProps) {
-  const { projectsJson, meta, activeTenders, activeTendersScrapedAt, renderedTodayIST, roadsUrl } = props;
+  const { projectsJson, meta, renderedTodayIST, roadsUrl } = props;
   const projects = useMemo(() => JSON.parse(projectsJson) as DashboardProject[], [projectsJson]);
   const { roadIdAliases = NO_ALIASES, deletedRoadIds = NO_IDS } = props;
   const currentTodayIST = useCurrentTodayIST(renderedTodayIST);
@@ -98,9 +96,8 @@ export default function Dashboard(props: DashboardProps) {
     downloadCsv(csv, `mumbai-road-projects-${currentTodayIST}.csv`);
   }, [model.filteredProjects, currentTodayIST]);
 
-  function openDossier(tab: DossierTab) {
+  function openContractors() {
     selectRoad(null);
-    dossier.panelProps.onActiveTabChange(tab);
     dossier.panelProps.onContractorSelect(null);
     panels.revealDossier(window.matchMedia("(max-width: 767px)").matches);
   }
@@ -118,7 +115,7 @@ export default function Dashboard(props: DashboardProps) {
         <RoadParamSync onRoadParam={handleRoadParam} />
       </Suspense>
 
-      <DashboardHeader scrapedAt={meta.scrapedAt} onExport={handleExport} onOpen={openDossier} />
+      <DashboardHeader scrapedAt={meta.scrapedAt} onExport={handleExport} onOpenContractors={openContractors} />
 
       <main className="flex min-h-0 flex-1 flex-col">
         <div id="dashboard-top-bars" className="dashboard-top-bars">
@@ -219,8 +216,6 @@ export default function Dashboard(props: DashboardProps) {
             <DossierPanels
               dossierProps={{
                 ...dossier.panelProps,
-                activeTenders,
-                activeTendersScrapedAt,
                 roads: dossier.panelProps.selectedContractor !== null && (
                   <RoadList
                     projects={model.areaProjects.filter(
@@ -395,14 +390,12 @@ function useRoadSelection(
 }
 
 function useDossierState(dossiers: ContractorDossier[]) {
-  const [activeTab, setActiveTab] = useState<DossierTab>("contractors");
   const [selectedContractor, setSelectedContractor] = useState<string | null>(null);
   const [showAllContractors, setShowAllContractors] = useState(false);
   const [contractorSort, setContractorSort] = useState<DossierSort>("overdue");
   const sortedContractors = useMemo(() => sortDossiers(dossiers, contractorSort), [dossiers, contractorSort]);
 
   const showContractor = useCallback((name: string) => {
-    setActiveTab("contractors");
     setSelectedContractor(name);
     setShowAllContractors(false);
   }, []);
@@ -410,8 +403,6 @@ function useDossierState(dossiers: ContractorDossier[]) {
   return {
     showContractor,
     panelProps: {
-      activeTab,
-      onActiveTabChange: setActiveTab,
       sortedContractors,
       selectedContractor,
       showAllContractors,
@@ -423,7 +414,6 @@ function useDossierState(dossiers: ContractorDossier[]) {
   };
 }
 
-/** Contractor and tender dossiers: a collapsible side panel on desktop, a bottom sheet on phones. */
 function DossierPanels({
   dossierProps,
   collapsed,
@@ -431,28 +421,26 @@ function DossierPanels({
   mobileOpen,
   onMobileOpenChange,
 }: {
-  dossierProps: Omit<DossierPanelProps, "idPrefix" | "className">;
+  dossierProps: ContractorPanelProps;
   collapsed: boolean;
   onCollapsedChange: (collapsed: boolean) => void;
   mobileOpen: boolean;
   onMobileOpenChange: (open: boolean) => void;
 }) {
+  const contractors = <ContractorPanel {...dossierProps} />;
   return (
     <>
       <SidePanelShell
         panelId="desktop-dossier-panel"
-        label="contractors and tenders panel"
+        label="contractors panel"
         reopenLabel={null}
         collapsed={collapsed}
         onCollapsedChange={onCollapsedChange}
       >
-        <DossierPanel idPrefix="desktop" className="flex h-full" {...dossierProps} />
+        {contractors}
       </SidePanelShell>
-      <MobileDossierSheet
-        open={mobileOpen}
-        onOpenChange={onMobileOpenChange}
-      >
-        <DossierPanel idPrefix="mobile" className="flex min-h-0 flex-1" {...dossierProps} />
+      <MobileDossierSheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
+        {contractors}
       </MobileDossierSheet>
     </>
   );
@@ -570,11 +558,11 @@ function useDashboardModel(projects: DashboardProject[], filters: FilterState, c
 function DashboardHeader({
   scrapedAt,
   onExport,
-  onOpen,
+  onOpenContractors,
 }: {
   scrapedAt: string;
   onExport: () => void;
-  onOpen: (tab: DossierTab) => void;
+  onOpenContractors: () => void;
 }) {
   const now = useFeedTime();
   const stale = now !== null && isTimestampStale(scrapedAt, now);
@@ -594,8 +582,7 @@ function DashboardHeader({
         </p>
       </div>
       <nav aria-label="Dashboard">
-        <button onClick={() => onOpen("contractors")}>Contractors</button>
-        <button onClick={() => onOpen("tenders")}>Tenders</button>
+        <button onClick={onOpenContractors}>Contractors</button>
         <AboutPanel />
         <Link href="/methodology">Methodology</Link>
       </nav>
@@ -664,14 +651,14 @@ function MobileDossierSheet({
 }) {
   if (!open) return null;
   return (
-    <PhoneSheet label="Contractors and tenders" onClose={() => onOpenChange(false)}>
+    <PhoneSheet label="Contractors" onClose={() => onOpenChange(false)}>
       <div
         id="mobile-dossier-panel"
         className="sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet h-[78dvh] border-t-2 border-border bg-surface md:hidden"
       >
         <div className="flex h-full flex-col">
           <div className="flex min-h-12 items-center justify-between border-b border-border px-4">
-            <div className="text-sm font-semibold">Contractors and tenders</div>
+            <div className="text-sm font-semibold">Contractors</div>
             <button
               type="button"
               onClick={() => onOpenChange(false)}

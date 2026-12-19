@@ -134,13 +134,13 @@ The [deleted projects page](https://mumbairoads.info/deleted) shows the last kno
 projects now marked Deleted or missing from BMC's list. We need a prior record to show a
 deletion. If a project returns, it leaves this list and its history stays in the ledger.
 
-## How fresh are the sources?
+## How fresh are the records?
 
-We try to download BMC's roads and Maharashtra's tender notices daily. Each source has its
-own last successful download time. The dashboard flags road downloads and the newest edit
-anywhere in BMC's map layer separately when either is more than 36 hours old. An edit to
-one road tells us nothing about progress on another. BMC's project list gives no edit date
-for each status.
+We check BMC's project list and road map daily. If the download fails or our checks flag
+an incomplete snapshot, we keep the previous records and their original download time.
+The dashboard flags the last successful download and BMC's newest map edit separately
+when either is more than 36 hours old. An edit to one road tells us nothing about progress
+on another. BMC's project list gives no edit date for each status.
 
 ## Bids and traffic orders
 
@@ -153,24 +153,5 @@ We match selected orders signed by the traffic police to a project ID, road name
 We show each order from its first through its last day in India. An order may concern other
 work on the same street. It does not change BMC's project status. The absence of an order
 does not mean the street is open.
-
-## Tenders
-
-On [Maharashtra's procurement portal](https://mahatenders.gov.in/nicgep/app?page=FrontEndTendersByOrganisation&service=page),
-we look under Municipal Corporation of Greater Mumbai for the Roads and Traffic Department.
-We exclude ward offices and the Traffic sub-department. A notice invites bids. It does not
-identify the winning contractor or what BMC paid.
-
-The [saved list](https://mumbairoads.info/data/tenders-active.json) can include notices that
-have since closed. The tab checks closing times in India and groups expired notices separately.
-If only some open notices give an estimated value, we show their subtotal and how many
-notices it covers. If none give an estimate, the value is unknown.
-We show no open count if a deadline is unclear, the list is missing, or the download time
-is invalid, in the future, or more than 36 hours ago. **Unknown does not mean zero.** Check
-the portal before relying on a deadline.
-
-Our automated requests identify the site and read only public listings and notice details.
-We wait half a second between detail requests. The portal's `robots.txt` disallows crawling.
-We do not bypass a login or CAPTCHA and will stop if the portal asks.
 
 See [Gaps in BMC's road data](bmc-data-gaps.md) for examples from the records.

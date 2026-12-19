@@ -78,12 +78,6 @@ export function formatDateIST(timestamp: string | null | undefined): string | nu
   return date ? formatCalendarDate(istParts(date)) : null;
 }
 
-export function formatCurrency(amount: number): string {
-  if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(1)} Cr`;
-  if (amount >= 100000) return `₹${(amount / 100000).toFixed(1)} L`;
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
-
 export const MALFORMED_BMC_DATE_LABEL = "N/A (malformed source date)";
 export const INCONSISTENT_BMC_DATE_RANGE_LABEL = "BMC-listed dates are inconsistent for this record.";
 

@@ -70,8 +70,6 @@ describe("ContractorPanel", () => {
     ({ sort, overrides, value, sublabel }) => {
       render(
         <ContractorPanel
-          panelId="contractors"
-          labelledBy="contractors-tab"
           sortedContractors={[dossierWith("M/s Metric Builder", overrides)]}
           selectedContractor={null}
           showAllContractors={false}
@@ -96,8 +94,6 @@ describe("ContractorPanel", () => {
   it("renders an em dash and explanation when no due work exists for overdue share", () => {
     render(
       <ContractorPanel
-        panelId="contractors"
-        labelledBy="contractors-tab"
         sortedContractors={[dossierWith("M/s Not Yet Due Builder")]}
         selectedContractor={null}
         showAllContractors={false}

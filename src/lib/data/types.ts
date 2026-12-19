@@ -51,6 +51,7 @@ export interface Project {
   imagePath: string | null;
   hasGeometry: boolean;
   geometryIds: string[]; // feature ids in roads.geojson
+  geometryWarning?: "length" | "separated";
   timeline?: ProjectTimeline; // only emitted for matched In Progress projects with BMC phase data
 }
 

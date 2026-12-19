@@ -6,6 +6,7 @@ import type {
   RoadFeatureGeometry,
   RoadsGeoJson,
 } from "./types";
+import { reconcileGeometry } from "./road-geometry";
 import {
   canonicalizeContractor,
   canonicalizeWard,
@@ -66,6 +67,7 @@ export interface JoinStats {
   matched: number;
   /** Source features dropped because BMC repeats identical geometry for the same project. */
   duplicates: number;
+  collapsed?: number;
   /** Source features before duplicates were dropped. */
   total: number;
 }
@@ -322,13 +324,10 @@ export function joinFeaturesToProjects(
   roads: RoadsGeoJson;
   stats: JoinStats;
 } {
-  const projects = inputProjects.map((project) => ({
-    ...project,
-    geometryIds: [...project.geometryIds],
-  }));
+  const projects = inputProjects.map(project => ({ ...project }));
   const projectById = new Map(projects.map((project) => [project.id, project]));
-  const tier1Index = buildProjectIndex(projects, true);
-  const tier2Index = buildProjectIndex(projects, false);
+  const tier1Index = buildProjectIndex(inputProjects, true);
+  const tier2Index = buildProjectIndex(inputProjects, false);
   const stats: JoinStats = {
     tier1: 0,
     tier2: 0,
@@ -338,26 +337,14 @@ export function joinFeaturesToProjects(
     duplicates: 0,
     total: layerFeatures.length,
   };
-  const seenGeometries = new Set<string>();
+  const outcomes = new Map<string, JoinOutcome>();
   const roadFeatures: RoadFeature[] = [];
 
   for (const layerFeature of layerFeatures) {
     const { project, outcome } = matchLayerFeature(layerFeature.location, tier1Index, tier2Index);
 
-    // Features arrive sorted by id, so the lowest id of each duplicate group is the one kept.
-    const geometryKey = `${project?.id ?? ""}|${JSON.stringify(layerFeature.geometry.coordinates)}`;
-    if (seenGeometries.has(geometryKey)) {
-      stats.duplicates += 1;
-      continue;
-    }
-    seenGeometries.add(geometryKey);
-    stats[outcome] += 1;
-
-    const mutableProject = project ? projectById.get(project.id) : undefined;
-    if (mutableProject) {
-      stats.matched += 1;
-      attachFeatureToProject(mutableProject, layerFeature);
-    }
+    outcomes.set(layerFeature.id, outcome);
+    if (project) attachFeatureToProject(projectById.get(project.id)!, layerFeature);
 
     roadFeatures.push({
       type: "Feature",
@@ -365,20 +352,23 @@ export function joinFeaturesToProjects(
         id: layerFeature.id,
         projectId: project?.id ?? null,
       },
-      geometry: layerFeature.geometry,
+      geometry: { ...layerFeature.geometry },
     });
   }
 
-  for (const project of projects) {
-    project.geometryIds = Array.from(new Set(project.geometryIds)).sort();
+  const roads: RoadsGeoJson = {
+    type: "FeatureCollection",
+    features: roadFeatures.sort((a, b) => a.properties.id.localeCompare(b.properties.id)),
+  };
+  Object.assign(stats, reconcileGeometry(projects, roads));
+  for (const { properties } of roads.features) {
+    stats[outcomes.get(properties.id)!]++;
+    if (properties.projectId) stats.matched++;
   }
 
   return {
     projects: projects.sort((a, b) => a.id.localeCompare(b.id)),
-    roads: {
-      type: "FeatureCollection",
-      features: roadFeatures.sort((a, b) => a.properties.id.localeCompare(b.properties.id)),
-    },
+    roads,
     stats,
   };
 }
@@ -388,21 +378,18 @@ function matchLayerFeature(
   tier1Index: Map<string, Project[]>,
   tier2Index: Map<string, Project[]>,
 ): { project: Project | null; outcome: JoinOutcome } {
-  const tier1Key = layerJoinKey(location, true);
-  const tier1Matches = tier1Key ? tier1Index.get(tier1Key) ?? [] : [];
-  if (tier1Matches.length === 1) return { project: tier1Matches[0] ?? null, outcome: "tier1" };
-  if (tier1Matches.length > 1) return { project: null, outcome: "ambiguous" };
-
-  const tier2Key = layerJoinKey(location, false);
-  const tier2Matches = tier2Key ? tier2Index.get(tier2Key) ?? [] : [];
-  if (tier2Matches.length === 1) return { project: tier2Matches[0] ?? null, outcome: "tier2" };
-  return { project: null, outcome: tier2Matches.length > 1 ? "ambiguous" : "unmatched" };
+  const dated = tier1Index.get(joinKey(location, true) ?? "");
+  const matches = dated ?? tier2Index.get(joinKey(location, false) ?? "") ?? [];
+  if (matches.length > 1) return { project: null, outcome: "ambiguous" };
+  const [project] = matches;
+  if (!project || (project.workCode && location.workCode && project.workCode !== location.workCode)) {
+    return { project: null, outcome: "unmatched" };
+  }
+  return { project, outcome: dated ? "tier1" : "tier2" };
 }
 
 function attachFeatureToProject(project: Project, layerFeature: NormalizedLayerFeature): void {
   const { location } = layerFeature;
-  project.hasGeometry = true;
-  project.geometryIds.push(layerFeature.id);
   project.workCode = project.workCode ?? location.workCode;
   project.zone = project.zone ?? location.zone;
   project.roadType = project.roadType ?? location.roadType;
@@ -432,9 +419,9 @@ function normalizeMultiLineStringGeometry(value: unknown, featureIndex: number):
           );
         }
 
-        const lng = Number(point[0]);
-        const lat = Number(point[1]);
-        if (!Number.isFinite(lng) || !Number.isFinite(lat)) {
+        const lng = toFiniteNumber(point[0]);
+        const lat = toFiniteNumber(point[1]);
+        if (lng === null || lat === null) {
           throw new Error(
             `Road layer feature ${featureIndex} line ${lineIndex} point ${pointIndex} is not numeric`,
           );
@@ -500,7 +487,7 @@ function buildProjectIndex(projects: Project[], includeDate: boolean): Map<strin
   const index = new Map<string, Project[]>();
 
   for (const project of projects) {
-    const key = projectJoinKey(project, includeDate);
+    const key = joinKey(project, includeDate);
     if (!key) {
       continue;
     }
@@ -513,26 +500,10 @@ function buildProjectIndex(projects: Project[], includeDate: boolean): Map<strin
   return index;
 }
 
-function projectJoinKey(project: Project, includeDate: boolean): string | null {
-  const roadName = normalizeNameForJoin(project.roadName);
-  if (!roadName || !project.ward) {
-    return null;
-  }
-
-  return includeDate
-    ? `${roadName}|${project.ward}|${project.startDate ?? "x"}`
-    : `${roadName}|${project.ward}`;
-}
-
-function layerJoinKey(location: NormalizedLayerLocation, includeDate: boolean): string | null {
-  const roadName = normalizeNameForJoin(location.roadName);
-  if (!roadName || !location.ward) {
-    return null;
-  }
-
-  return includeDate
-    ? `${roadName}|${location.ward}|${location.startDate ?? "x"}`
-    : `${roadName}|${location.ward}`;
+function joinKey({ roadName, ward, startDate }: Pick<Project, "roadName" | "ward" | "startDate">, includeDate: boolean): string | null {
+  const name = normalizeNameForJoin(roadName);
+  if (!name || !ward || (includeDate && !startDate)) return null;
+  return includeDate ? `${name}|${ward}|${startDate}` : `${name}|${ward}`;
 }
 
 export function snapshotCounts(projects: Project[], roads: RoadsGeoJson): Meta["counts"] {
@@ -563,6 +534,7 @@ function buildMeta(
       notes: [
         `Join tiers: tier1=${joinStats.tier1}, tier2=${joinStats.tier2}, ambiguous=${joinStats.ambiguous}, unmatched=${joinStats.unmatched}.`,
         `Dropped ${joinStats.duplicates} of ${joinStats.total} BMC road features that repeat identical geometry for the same project.`,
+        ...(joinStats.collapsed ? [`Set aside ${joinStats.collapsed} BMC features with no drawable line after rounding.`] : []),
         "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
         ...malformedDateNotes(projects),
       ],

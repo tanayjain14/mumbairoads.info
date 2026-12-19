@@ -31,7 +31,8 @@ describe("data refresh pipeline", () => {
     );
 
     expect(validateSnapshot(snapshot, { minProjects: 1, minFeatures: 1, minJoinRate: 0, minProjectGeometryCoverage: 0 })).toEqual([]);
-    expect(snapshot.joinStats.tier2).toBe(1);
+    // Post Office Road has different dates, Subhash Road has no start date in either feed.
+    expect(snapshot.joinStats.tier2).toBe(2);
 
     const postOfficeProjectIds = snapshot.roads.features
       .map((feature) => feature.properties.projectId)
@@ -141,6 +142,83 @@ describe("data refresh pipeline", () => {
     expect(snapshot.meta.validation.notes).toContain(
       "Dropped 2 of 4 BMC road features that repeat identical geometry for the same project.",
     );
+  });
+
+  it("keeps distinct stretches but not reverse duplicates, repeated vertices or points", () => {
+    const [project] = projectsFixture;
+    const a = [72.83, 19], b = [72.84, 19], c = [72.85, 19];
+    const features = [[[a, a, b]], [[b, a], [b, c]], [[c, b]], [[a, a]]].map((coordinates, i): RoadFeature => ({
+      type: "Feature", properties: { id: String(i), projectId: project.id },
+      geometry: { type: "MultiLineString", coordinates },
+    }));
+    const snapshot = buildDataSnapshot(toRawProjectsPayload([project]), toRawRoadLayerPayload([project], features));
+    const lines = snapshot.roads.features.flatMap(f => f.geometry.coordinates);
+    expect(lines.map(line => [...line].sort()).sort()).toEqual([[a, b], [b, c]]);
+    expect(snapshot.projects[0].geometryIds).toEqual(snapshot.roads.features.map(f => f.properties.id));
+    expect(snapshot.meta.counts.matchedFeatures).toBe(snapshot.roads.features.length);
+  });
+
+  it("preserves BMC progress and provenance even when the only trace collapses after rounding", () => {
+    const project = projectsFixture.find(p => p.timeline)!;
+    const feature: RoadFeature = {
+      type: "Feature", properties: { id: "dot", projectId: project.id },
+      geometry: { type: "MultiLineString", coordinates: [[[72.83, 19], [72.830001, 19]]] },
+    };
+    const snapshot = buildDataSnapshot(toRawProjectsPayload([project]), toRawRoadLayerPayload([project], [feature]));
+    expect(snapshot.projects[0]).toMatchObject({ hasGeometry: false, geometryIds: [], timeline: project.timeline });
+    expect(snapshot.roads.features).toHaveLength(0);
+    expect(snapshot.meta.validation.notes.join(" ")).toContain("no drawable");
+  });
+
+  it("does not treat two missing dates as proof of identity among namesakes", () => {
+    const [project] = projectsFixture;
+    const undated = { ...project, startDate: null };
+    const layer = toRawRoadLayerPayload([undated], [roadsFixture.features[0]]);
+    const snapshot = buildDataSnapshot(toRawProjectsPayload([project, undated]), layer);
+    expect(snapshot.roads.features[0].properties.projectId).toBeNull();
+    expect(snapshot.joinStats.ambiguous).toBe(1);
+  });
+
+  it.each(["2025-01-01", "2025-03-14"])("does not attach a stale shape and its progress across conflicting work codes on %s", (date) => {
+    const project = projectsFixture[0];
+    const [feature] = roadsFixture.features;
+    const layer = toRawRoadLayerPayload([project], [feature], { [feature.properties.id]: date }, {
+      [feature.properties.id]: { workCode: "W-999", pqcPercentProgress: 100 },
+    });
+    const snapshot = buildDataSnapshot(toRawProjectsPayload([{ ...project, status: "In Progress" }]), layer);
+    expect(snapshot.roads.features[0].properties.projectId).toBeNull();
+    expect(snapshot.projects[0].timeline).toBeUndefined();
+  });
+
+  it("keeps but warns on disconnected and implausibly short traces, regardless of drawing order", () => {
+    const [project] = projectsFixture;
+    const [feature] = roadsFixture.features;
+    const a = [[72.83, 19], [72.831, 19]];
+    const b = [[72.9, 19], [72.902, 19]];
+    function mapped(coordinates: number[][][]) {
+      const layer = toRawRoadLayerPayload([project], [{ ...feature, geometry: { ...feature.geometry, coordinates } }]);
+      return buildDataSnapshot(toRawProjectsPayload([project]), layer).projects[0];
+    }
+    expect(mapped([a, b])).toMatchObject({ hasGeometry: true, geometryWarning: "separated" });
+    expect(mapped([b, a]).geometryWarning).toBe("separated");
+    expect(mapped([a]).geometryWarning).toBe("length");
+    expect(mapped([b]).geometryWarning).toBeUndefined();
+  });
+
+  it("refuses blank coordinates rather than placing a road at zero longitude", () => {
+    const [feature] = roadsFixture.features;
+    const layer = toRawRoadLayerPayload([], [{ ...feature, geometry: {
+      type: "MultiLineString", coordinates: [[[72.8, 19], [72.81, 19]]],
+    } }]);
+    const geometry = layer.features[0].geometry as { coordinates: unknown[][][] };
+    geometry.coordinates[0][0][0] = " ";
+    expect(() => buildDataSnapshot([], layer)).toThrow(/not numeric/);
+  });
+
+  it("does not pool unrelated unjoined locations just because they share a shape", () => {
+    const [feature] = roadsFixture.features;
+    const layer = toRawRoadLayerPayload([], [feature, { ...feature, properties: { id: "other", projectId: null } }]);
+    expect(buildDataSnapshot([], layer).joinStats.unmatched).toBe(2);
   });
 
   it("refuses ambiguous tier-2 matches", () => {

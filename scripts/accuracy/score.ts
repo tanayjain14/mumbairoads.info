@@ -86,7 +86,7 @@ export function compare(before: Snapshot, after: Snapshot, streets: Street[], de
       for (const key of ["status", "ward", "roadName", "contractor", "startDate", "endDate", "lengthM"] as const) {
         if (candidate[key] !== original[key]) regressions.push(`${key}: ${id}`);
       }
-      if (original.workCode && !candidate.workCode) regressions.push(`lost code: ${id}`);
+      if (original.workCode && original.workCode !== candidate.workCode) regressions.push(`changed code: ${id}`);
       if (JSON.stringify(original.timeline) !== JSON.stringify(candidate.timeline)) regressions.push(`timeline: ${id}`);
     }
     if (status === "Deleted") continue;
@@ -96,6 +96,7 @@ export function compare(before: Snapshot, after: Snapshot, streets: Street[], de
     if (b.metres < a.metres * 0.9) regressions.push(`trace loss: ${id}`);
     if (reference && a.aligned && !b.aligned) regressions.push(`lost pass: ${id}`);
     if (b.metres && !candidate?.hasGeometry) regressions.push(`hidden geometry: ${id}`);
+    if (!b.metres && candidate?.hasGeometry && (!original.hasGeometry || a.metres)) regressions.push(`false map claim: ${id}`);
     rows.push({ id, ward, status, group, reference, a, b });
   }
 
@@ -104,8 +105,10 @@ export function compare(before: Snapshot, after: Snapshot, streets: Street[], de
     function arm(key: "a" | "b") {
       const aligned = labeled.filter(r => r[key].aligned).length;
       const missing = labeled.filter(r => !r[key].metres).length;
+      const projects = key === "a" ? old.byId : next.byId;
       return {
         drawable: set.filter(r => r[key].metres > 0).length,
+        falseMapClaims: set.filter(r => !r[key].metres && projects.get(r.id)?.hasGeometry).length,
         aligned, missing, disagree: labeled.length - aligned - missing, interval95Pct: wilson(aligned, labeled.length),
       };
     }

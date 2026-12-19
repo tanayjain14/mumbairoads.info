@@ -20,7 +20,7 @@ export function formatCoverage(stats: DisruptionStats): string {
     stats.missing_deadline_count && `${stats.missing_deadline_count} without a deadline`,
     stats.active_without_deadline && `Active without a deadline: ${stats.active_without_deadline} of ${stats.active_count}`,
     stats.missing_pqc_count && `${stats.missing_pqc_count} in progress with no PQC percentage`,
-    stats.disrupted_without_length && `${stats.disrupted_without_length} missing lengths in disrupted km`,
+    stats.disrupted_without_length && `Missing lengths in disrupted km: ${stats.disrupted_without_length}`,
   ].filter(Boolean).join(" · ");
 }
 

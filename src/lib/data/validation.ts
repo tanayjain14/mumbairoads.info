@@ -135,7 +135,7 @@ export function validateSnapshot(
     stats.tier1 + stats.tier2 !== stats.matched ||
     stats.ambiguous + stats.unmatched !== counts.unmatchedFeatures ||
     stats.ambiguous !== snapshot.meta.validation.ambiguousJoins ||
-    stats.total - stats.duplicates !== counts.features
+    stats.total - stats.duplicates - (stats.collapsed ?? 0) !== counts.features
   ) {
     errors.push("Join statistics do not match road features");
   }

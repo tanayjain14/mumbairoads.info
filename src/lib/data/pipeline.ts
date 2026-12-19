@@ -401,15 +401,15 @@ function attachFeatureToProject(project: Project, layerFeature: NormalizedLayerF
 }
 
 function normalizeMultiLineStringGeometry(value: unknown, featureIndex: number): RoadFeatureGeometry {
-  if (!isRecord(value) || value.type !== "MultiLineString" || !Array.isArray(value.coordinates)) {
+  if (!isRecord(value) || value.type !== "MultiLineString" || !Array.isArray(value.coordinates) || !value.coordinates.length) {
     throw new Error(`Road layer feature ${featureIndex} is not a MultiLineString`);
   }
 
   return {
     type: "MultiLineString",
     coordinates: value.coordinates.map((line, lineIndex) => {
-      if (!Array.isArray(line)) {
-        throw new Error(`Road layer feature ${featureIndex} line ${lineIndex} is not an array`);
+      if (!Array.isArray(line) || line.length < 2) {
+        throw new Error(`Road layer feature ${featureIndex} line ${lineIndex} has fewer than two points`);
       }
 
       return line.map((point, pointIndex) => {

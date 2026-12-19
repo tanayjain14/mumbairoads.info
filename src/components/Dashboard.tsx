@@ -144,6 +144,7 @@ export default function Dashboard(props: DashboardProps) {
           {selectedProject ? (
             <RoadDetailPanels
               project={selectedProject}
+              meta={meta}
               currentTodayIST={currentTodayIST}
               notInFilterView={!model.visibleProjectIds.has(selectedProject.id)}
               onClose={() => selectRoad(null)}
@@ -375,6 +376,7 @@ function DossierPanels({
 /** The same details render as a bottom sheet on phones and in the collapsible side panel on desktop. */
 function RoadDetailPanels({
   project,
+  meta,
   currentTodayIST,
   notInFilterView,
   onClose,
@@ -382,6 +384,7 @@ function RoadDetailPanels({
   onCollapsedChange,
 }: {
   project: Project;
+  meta: Meta;
   currentTodayIST: string;
   notInFilterView: boolean;
   onClose: () => void;
@@ -391,6 +394,7 @@ function RoadDetailPanels({
   const detail = (
     <RoadDetailPanel
       project={project}
+      meta={meta}
       disruptionStatus={deriveDisruption(project, currentTodayIST)}
       daysOverdue={daysOverdue(project, currentTodayIST)}
       currentTodayIST={currentTodayIST}

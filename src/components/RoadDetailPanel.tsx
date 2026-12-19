@@ -12,17 +12,20 @@ import {
   DAYS_OVERDUE_CAVEAT,
 } from "@/lib/data/derive";
 import { wardOffice } from "@/lib/data/ward-offices";
+import { roadEvidence, TRAFFIC_REVIEWED_ON } from "@/lib/data/road-sources";
 import { wardToSlug } from "@/lib/data/ward-slug";
-import type { DisruptionStatus, PhaseWindow, Project, ProjectTimeline } from "@/lib/data/types";
+import type { DisruptionStatus, Meta, PhaseWindow, Project, ProjectTimeline } from "@/lib/data/types";
 import {
   bmcImageUrl,
   formatBmcDate,
+  formatDateIST,
   hasInconsistentBmcDateRange,
   INCONSISTENT_BMC_DATE_RANGE_LABEL,
 } from "@/lib/format";
 
 interface RoadDetailPanelProps {
   project: Project;
+  meta?: Meta;
   disruptionStatus: DisruptionStatus;
   daysOverdue: number;
   currentTodayIST: string;
@@ -55,12 +58,14 @@ const PHASES: { key: keyof Pick<ProjectTimeline, "excavation" | "ducting" | "con
 
 export default function RoadDetailPanel({
   project,
+  meta,
   disruptionStatus,
   daysOverdue,
   currentTodayIST,
   onClose,
   notInFilterView = false,
 }: RoadDetailPanelProps) {
+  const { tender, order } = roadEvidence(project, currentTodayIST);
   return (
     <aside
       aria-label="Selected road details"
@@ -69,8 +74,22 @@ export default function RoadDetailPanel({
       <RoadDetailHeader project={project} notInFilterView={notInFilterView} onClose={onClose} />
 
       <div className="flex-1 space-y-5 overflow-y-auto bg-paper p-4">
+        {order && (
+          <PanelSection title={`Traffic police order ${order.number}`} bodyClassName="space-y-2 text-xs leading-5">
+            <p className="font-semibold">{formatDateIST(order.from)} to {formatDateIST(order.through)}</p>
+            <p>{order.restriction} {order.alternative}</p>
+            <p className="text-text-secondary">
+              Issued {formatDateIST(order.issuedOn)}. Reviewed {formatDateIST(TRAFFIC_REVIEWED_ON)}.
+              Check signs for changes. This is not a live traffic report.
+            </p>
+            <a className="font-semibold text-civic underline underline-offset-4" href={order.url} target="_blank" rel="noopener noreferrer">
+              Signed order (PDF, Marathi p. 1, English p. 3)
+            </a>
+          </PanelSection>
+        )}
         <StatusSection
           project={project}
+          meta={meta}
           disruptionStatus={disruptionStatus}
           daysOverdue={daysOverdue}
           currentTodayIST={currentTodayIST}
@@ -78,6 +97,18 @@ export default function RoadDetailPanel({
         <ProgressPhoto key={project.imagePath ?? project.id} project={project} />
         {project.timeline && <TimelineBlock timeline={project.timeline} />}
         <ContractorSection project={project} />
+        {tender && (
+          <PanelSection title={tender.kind === "water-tender" ? "Proposed water main" : "Road bid"} bodyClassName="space-y-2 text-xs leading-5">
+            <p className="font-semibold">BMC {tender.reference} · Bid sale started {formatDateIST(tender.issuedOn)}</p>
+            <p className="wrap-anywhere">{tender.document}, p. {tender.page}, row {tender.row}</p>
+            {tender.terms && <p>{tender.terms.summary} (p. {tender.terms.page})</p>}
+            <p className="text-text-secondary">
+              {tender.kind === "water-tender"
+                ? "The proposal lists this road. It does not confirm a water main was installed."
+                : "The bid lists this road. It does not confirm the final contract or a current guarantee."}
+            </p>
+          </PanelSection>
+        )}
         <RoadFactsSection project={project} />
       </div>
     </aside>
@@ -141,10 +172,11 @@ function PanelSection({ title, bodyClassName, children }: { title: string; bodyC
 
 function StatusSection({
   project,
+  meta,
   disruptionStatus,
   daysOverdue,
   currentTodayIST,
-}: Pick<RoadDetailPanelProps, "project" | "disruptionStatus" | "daysOverdue" | "currentTodayIST">) {
+}: Pick<RoadDetailPanelProps, "project" | "meta" | "disruptionStatus" | "daysOverdue" | "currentTodayIST">) {
   const badge = getDisruptionBadge(disruptionStatus);
   const hasInconsistentDates = hasInconsistentBmcDateRange(project.startDate, project.endDate);
   const completionEvidence = bmcCompletionEvidenceLabels(project, currentTodayIST);
@@ -165,6 +197,12 @@ function StatusSection({
         )}
       </div>
       <DetailRow label="BMC Status" value={project.status} />
+      {meta && (
+        <p className="text-xs leading-5 text-text-muted">
+          BMC list checked {formatDateIST(meta.scrapedAt)}. BMC gives no status update date for this road.
+          {project.timeline && meta.roadLayerLastEditedAt && ` Latest edit anywhere in the progress data: ${formatDateIST(meta.roadLayerLastEditedAt)}.`}
+        </p>
+      )}
       <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />
       <DetailRow
         label="Start Date"

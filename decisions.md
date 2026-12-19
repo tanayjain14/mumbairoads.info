@@ -290,3 +290,16 @@ any workflow running with a write-scoped `GITHUB_TOKEN` can push to `main`. So c
 from forks, whose pull-request workflows get read-only tokens, rather than with write access. If
 write collaborators are ever added, move the push to a deploy key held in a `main`-only
 environment and make that key the bypass actor instead.
+
+## D-27 · Separate road records from bid terms and traffic orders (2026-12-19)
+
+Only show a bid citation for a unique work code, ward and full road name on both sides of
+the match. Resolve before user filters. Keep the lookup on the server. To rebuild it, run
+`uv run scripts/sources/import-bids.py <five authorised BMC PDFs>` using the editions named
+in `road-sources.ts`. Cite files, pages and serials as text. BMC requires permission to link
+or cache documents. These proposed works establish neither an award nor a warranty end date.
+
+Show a reviewed police order only for its permanent road id, exact name and ward during its
+stated dates in IST. Keep the review date and restrictions separate from the BMC status: the
+culvert order on Nanepada Road concerns a different job from the completed paving project.
+Neither source establishes current traffic conditions. A missing order does not mean a road is open.

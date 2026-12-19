@@ -348,9 +348,10 @@ particular project's status.
 
 Keep the map and the report side by side on desktop. Dossiers and road details take the
 report's place so they never cover a selected street. On phones the map precedes the
-report. Use the light map by default and honour saved theme choices. Neighbourhood buttons
-select the entire BMC ward without moving the map. Zoom is optional and ignores outlying
-lines flagged in D-28 when choosing the frame. It does not change counts or delete lines.
+report. Use the light map by default and honour saved theme choices. Selecting a ward
+zooms to its mapped streets in one step. Ignore outlying lines flagged in D-28 only when
+choosing the frame. Changing status filters keeps the current zoom. City view clears the
+ward and keeps other filters.
 
 Keep the last eight weeks of daily city totals in `meta.json`. Compute each observation
 using its own download date in IST, including days when a deadline passed without an edit.

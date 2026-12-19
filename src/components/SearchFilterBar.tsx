@@ -59,7 +59,7 @@ export default function SearchFilterBar({
 
   return (
     <section className="border-b border-border bg-paper px-3 py-2 md:px-6 md:py-3" aria-label="Road project filters">
-      <div className="grid gap-2 md:gap-3 xl:gap-2 xl:grid-cols-[minmax(180px,0.6fr)_auto_minmax(130px,0.45fr)_minmax(160px,0.6fr)_auto] xl:items-center">
+      <div className="grid gap-2 md:gap-3 lg:grid-cols-[1fr_0.45fr_0.75fr_auto] lg:items-center min-[108rem]:grid-cols-[minmax(19rem,1fr)_auto_minmax(9.5rem,0.45fr)_minmax(11rem,0.75fr)_auto]">
         <SearchNavigator
           projects={projects}
           contractors={contractors}
@@ -69,7 +69,7 @@ export default function SearchFilterBar({
           onSelectPlace={onSelectPlace}
         />
 
-        <div className="-mx-3 overflow-x-auto px-3 xl:mx-0 xl:px-0">
+        <div className="-mx-3 overflow-x-auto px-3 lg:mx-0 lg:px-0 lg:max-[108rem]:col-span-full lg:max-[108rem]:row-start-2">
           <div className="flex min-w-max items-center gap-1.5">
             {DISRUPTION_CHIPS.map((chip) => {
               const isActive = filters.disruptions.includes(chip.key);
@@ -116,7 +116,7 @@ export default function SearchFilterBar({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 md:gap-3 xl:contents">
+        <div className="grid grid-cols-2 gap-2 md:gap-3 lg:contents">
           <div className="flex min-w-0 items-center gap-1.5">
             <select
               aria-label="Filter by ward"

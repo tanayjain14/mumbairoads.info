@@ -15,6 +15,7 @@ import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "./statusLabels";
 import { basemapFor } from "./basemap";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 import { useRoadsGeoJson } from "./useRoadsGeoJson";
+import { wardNames } from "../wardNames";
 
 const escapeHtml = (str: string): string =>
   str
@@ -24,9 +25,9 @@ const escapeHtml = (str: string): string =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 
-const MUMBAI_CENTER: [number, number] = [19.076, 72.8777]; // Leaflet uses [lat, lng]
+const CITY_VIEW: L.LatLngBoundsExpression = [[18.91, 72.77], [19.28, 72.99]];
 const MUMBAI_BOUNDS: [[number, number], [number, number]] = [
-  [18.8, 72.7],
+  [18.8, 72.56],
   [19.4, 73.2],
 ];
 
@@ -57,6 +58,8 @@ export interface MumbaiMapProps {
   projectById: ReadonlyMap<string, DashboardProject>;
   visibleProjectIds: ReadonlySet<string>;
   hasActiveFilters: boolean;
+  ward: string | null;
+  onSelectWard: (ward: string | null) => void;
   currentTodayIST: string;
   selectedProjectId: string | null;
   onProjectSelect: (projectId: string | null) => void;
@@ -95,6 +98,8 @@ function RoadsLayer({
   projectById,
   visibleProjectIds,
   hasActiveFilters,
+  ward,
+  onSelectWard,
   currentTodayIST,
   selectedProjectId,
   onProjectSelect,
@@ -182,18 +187,24 @@ function RoadsLayer({
       if (project?.id === selectedProjectId) bounds.extend(layer.getBounds());
     }
     if (!bounds.isValid()) return;
-    // Selection opens the detail panel over the map. Its desktop copy has zero width on phones.
-    const panelWidth = document.getElementById("desktop-road-detail-panel")?.offsetWidth ?? 0;
     const controlSpace = Math.min(96, map.getContainer().clientHeight / 4);
     map.fitBounds(bounds, {
-      paddingTopLeft: [48, controlSpace],
-      paddingBottomRight: [48 + panelWidth, controlSpace],
+      padding: [48, controlSpace],
       maxZoom: 16,
     });
   }, [map, segments, selectedProjectId]);
 
+  function zoomToWard() {
+    const bounds = L.latLngBounds([] as L.LatLngExpression[]);
+    entriesRef.current.forEach(({ layer, project }, i) => {
+      if (project?.ward === ward && !segments[i].outsideWard) bounds.extend(layer.getBounds());
+    });
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [36, 70], maxZoom: 15 });
+  }
+
   return (
     <>
+      <WardShortcuts ward={ward} onSelectWard={onSelectWard} onZoom={zoomToWard} />
       <NearMeRoadsControl
         segments={segments}
         currentTodayIST={currentTodayIST}
@@ -210,12 +221,92 @@ function RoadsLayer({
   );
 }
 
+// Approximate label anchors only. Membership always comes from BMC’s project ward.
+const SHORTCUTS = [
+  ["T", 19.172, 72.953, 1, 0.22],
+  ["S", 19.147, 72.937, 1, 0.35],
+  ["N", 19.089, 72.907, 1, 0.48],
+  ["M/W", 19.052, 72.896, 1, 0.61],
+  ["G/N", 19.018, 72.842, 1, 0.74],
+  ["A", 18.93, 72.832, 1, 0.86],
+  ["R/C", 19.23, 72.853, -1, 0.13],
+  ["P/N", 19.186, 72.843, -1, 0.27],
+  ["K/W", 19.127, 72.83, -1, 0.41],
+  ["H/W", 19.062, 72.83, -1, 0.55],
+  ["D", 18.962, 72.816, -1, 0.78],
+] as const;
+
+function WardShortcuts({
+  ward,
+  onSelectWard,
+  onZoom,
+}: Pick<MumbaiMapProps, "ward" | "onSelectWard"> & { onZoom: () => void }) {
+  const map = useMap();
+  const ref = useLeafletInteractionContainment<HTMLDivElement>();
+  const [overview, setOverview] = useState(true);
+  const [pins, setPins] = useState<{ code: string; x: number; y: number; left: number; top: number }[]>([]);
+
+  useEffect(() => {
+    function position() {
+      const { x: width, y: height } = map.getSize();
+      const offset = Math.min(width / 2 - 47, height * 0.42);
+      setOverview(map.getBounds().contains(CITY_VIEW));
+      setPins(
+        SHORTCUTS.flatMap(([code, lat, lng, side, fraction]) => {
+          const { x, y } = map.latLngToContainerPoint([lat, lng]);
+          if (x < 0 || y < 0 || x > width || y > height || (width < 600 && (code === "A" || code === "R/C"))) return [];
+          return [{ code, x, y, left: width / 2 + side * offset, top: height * fraction }];
+        }),
+      );
+    }
+    position();
+    map.on("moveend resize", position);
+    return () => {
+      map.off("moveend resize", position);
+    };
+  }, [map]);
+
+  return (
+    <div ref={ref} className="ward-shortcuts pointer-events-none absolute inset-0 z-[650]">
+      {overview && (
+        <>
+          <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
+            {pins.map(({ code, x, y, left, top }) => (
+              <line key={code} x1={x} y1={y} x2={left} y2={top} stroke="currentColor" opacity="0.4" />
+            ))}
+          </svg>
+          {pins.map(({ code, left, top }) => (
+            <button
+              key={code}
+              className="ward-pin"
+              style={{ left, top }}
+              aria-label={`${wardNames[code]}, Ward ${code}`}
+              aria-pressed={code === ward}
+              onClick={() => onSelectWard(code === ward ? null : code)}
+            >
+              {wardNames[code].replace(" West", " W")}
+            </button>
+          ))}
+        </>
+      )}
+      <div className={`absolute inset-x-0 flex justify-center gap-1 ${overview ? "top-11" : "top-[72px]"}`}>
+        {ward && (
+          <button className="ward-zoom" onClick={onZoom}>
+            Zoom to Ward {ward}
+          </button>
+        )}
+        {!overview && <button onClick={() => map.fitBounds(CITY_VIEW, { padding: [12, 36] })}>City view</button>}
+      </div>
+    </div>
+  );
+}
+
 function roadDisplayVisual(
   project: DashboardProject | null,
   isSelected: boolean,
   currentTodayIST: string,
   roadVisuals: RoadVisuals,
-  theme: Theme
+  theme: Theme,
 ): RoadVisual {
   const visual = project ? roadVisuals[deriveDisruption(project, currentTodayIST)] : roadVisuals.unmatched;
   if (!isSelected) return visual;
@@ -260,8 +351,9 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
   return (
     <div className="relative h-full w-full">
       <MapContainer
-        center={MUMBAI_CENTER}
-        zoom={11}
+        bounds={CITY_VIEW}
+        boundsOptions={{ padding: [12, 36] }}
+        zoomSnap={0.25}
         maxBounds={MUMBAI_BOUNDS}
         preferCanvas
         style={{ height: "100%", width: "100%", background: "var(--map-background)" }}
@@ -275,11 +367,6 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
 
       {/* Starts below the dashboard's top-bars toggle, which hangs from the map's top edge. */}
       <div className="pointer-events-none absolute inset-x-3 top-11 z-map flex flex-col items-center gap-2">
-        {layerProps.hasActiveFilters && (
-          <div className="border border-border bg-surface px-3 py-1.5 shadow-ledger">
-            <span className="text-xs font-semibold text-civic">Filtered view</span>
-          </div>
-        )}
         {roadsState.status === "loading" && (
           <div role="status" className="border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary shadow-ledger">
             Loading road geometry…
@@ -304,11 +391,12 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
           <button
             type="button"
             aria-expanded={legendOpen}
+            aria-label="Disruption status legend"
             onClick={() => setLegendOpen((open) => !open)}
-            className="flex min-h-11 w-full items-center justify-between gap-4 px-3 py-2 text-left text-xs font-semibold uppercase tracking-[0.12em] text-text-secondary"
+            className="flex min-h-10 w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold text-text-secondary"
           >
-            <span>Disruption status</span>
-            <span className="text-civic">{legendOpen ? "Hide" : "Show"}</span>
+            <span>{legendOpen ? "Hide legend" : "Map legend"}</span>
+            <span className="text-civic" aria-hidden="true">{legendOpen ? "−" : "+"}</span>
           </button>
           {legendOpen && (
             <div className="space-y-2 border-t border-border-muted px-3 py-3">

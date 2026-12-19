@@ -450,6 +450,29 @@ describe("Dashboard server-rendered data", () => {
     document.documentElement.className = "";
   });
 
+  it("keeps dated city comparisons off filtered totals and leaves missing weeks blank", () => {
+    const meta = { ...metaFixture, scrapedAt: "2026-07-04T00:00:00Z", trend: [
+      { date: "2026-06-06", projects: 4, completed: 1, overdue: 1, km: 0.2 },
+      { date: "2026-07-04", projects: 5, completed: 2, overdue: 2, km: 0.5 },
+    ] };
+    const { container } = render(
+      <Dashboard projectsJson={dashboardProjectsJson(dossierScopeProjects())} meta={meta} activeTenders={[]}
+        activeTendersScrapedAt={null} renderedTodayIST="2026-07-04" roadsUrl="/data/roads.geojson?v=test" />,
+    );
+    expect(statsSummary()).toHaveTextContent("+0.3 km in 4 weeks");
+    const trend = screen.getByLabelText("Mumbai trend");
+    expect(trend).toHaveTextContent("+1 in 4 weeks");
+    expect(container.querySelectorAll(".weekly-chart line")).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: /Colaba \(A\)/ }));
+    expect(statValue("Overdue")).toBe("1");
+    expect(statsSummary()).not.toHaveTextContent("in 4 weeks");
+    expect(trend).toHaveTextContent("+1 in 4 weeks");
+    const road = screen.getByRole("button", { name: /fixture-monsoon-overdue/ });
+    expect(road).toHaveTextContent(fixtureContractor);
+    fireEvent.click(road);
+    expect(currentUrl()).toBe("/?road=fixture-monsoon-overdue");
+  });
+
   it("renders statistics and contractor dossiers on the first pass, without a loading state", () => {
     render(
       <Dashboard

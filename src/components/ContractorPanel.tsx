@@ -16,6 +16,7 @@ interface ContractorPanelProps {
   onContractorSortChange: (sort: DossierSort) => void;
   onContractorSelect: (name: string | null) => void;
   onShowAllContractorsChange: (show: boolean) => void;
+  roads?: React.ReactNode;
 }
 
 export default function ContractorPanel({
@@ -28,9 +29,15 @@ export default function ContractorPanel({
   onContractorSortChange,
   onContractorSelect,
   onShowAllContractorsChange,
+  roads,
 }: ContractorPanelProps) {
   return (
-    <div role="tabpanel" id={panelId} aria-labelledby={labelledBy} className="flex min-h-0 flex-1 flex-col overflow-hidden">
+    <div
+      role="tabpanel"
+      id={panelId}
+      aria-labelledby={labelledBy}
+      className="flex min-h-0 flex-1 flex-col overflow-hidden"
+    >
       <div className="border-b border-border bg-surface px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-base font-extrabold tracking-tight">Contractor dossiers</h2>
@@ -47,7 +54,8 @@ export default function ContractorPanel({
           </select>
         </div>
         <p className="mt-1 text-xs text-text-muted">
-          {sortedContractors.length} contractors. Click to expand details.
+          {sortedContractors.filter((c) => c.name).length} contractors. Ward and contractor filters apply. Status
+          filters don’t.
         </p>
       </div>
       <div className="flex-1 space-y-3 overflow-y-auto bg-paper p-4">
@@ -56,64 +64,76 @@ export default function ContractorPanel({
           const deliveryFragments: string[] = [];
 
           if (contractor.completed_projects > 0) {
-            const completed = formatListedKm(contractor.delivered_km, contractor.completed_projects, contractor.completed_missing_lengths);
+            const completed = formatListedKm(
+              contractor.delivered_km,
+              contractor.completed_projects,
+              contractor.completed_missing_lengths,
+            );
             deliveryFragments.push(`BMC-listed completed length: ${completed}`);
           }
           if (contractor.overdue_projects > 0 && contractor.avg_days_overdue > 0) {
             deliveryFragments.push(
               `${contractor.overdue_projects} project${
                 contractor.overdue_projects !== 1 ? "s" : ""
-              } overdue by avg ${contractor.avg_days_overdue} days`
+              } overdue by avg ${contractor.avg_days_overdue} days`,
             );
           }
 
           return (
-            <div
-              key={contractor.name}
-              role="button"
-              tabIndex={0}
-              aria-expanded={selectedContractor === contractor.name}
-              className={`pressable cursor-pointer border bg-surface-elevated p-4 shadow-ledger transition-colors hover:border-civic ${
-                contractor.overdue_projects > 0 ? "border-accent-red/30" : "border-border"
-              }`}
-              onClick={() =>
-                onContractorSelect(contractor.name === selectedContractor ? null : contractor.name)
-              }
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  onContractorSelect(contractor.name === selectedContractor ? null : contractor.name);
-                }
-              }}
-            >
-              <div className="flex items-start justify-between">
-                <div className="pr-2 text-sm font-semibold leading-tight">{contractor.name}</div>
-                <div className="shrink-0 text-right">
-                  <div className={`font-mono text-lg font-semibold ${headlineMetric.tone}`}>
-                    {headlineMetric.value}
+            <div key={contractor.name} className="rounded-lg border border-border bg-surface-elevated">
+              <div
+                role="button"
+                tabIndex={0}
+                aria-expanded={selectedContractor === contractor.name}
+                className="pressable cursor-pointer p-3 transition-colors hover:text-civic"
+                onClick={() => onContractorSelect(contractor.name === selectedContractor ? null : contractor.name)}
+                onKeyDown={(event) => {
+                  if (event.target !== event.currentTarget) return;
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onContractorSelect(contractor.name === selectedContractor ? null : contractor.name);
+                  }
+                }}
+              >
+                <div className="flex items-start justify-between">
+                  <div className="pr-2 text-sm font-semibold leading-tight">
+                    {contractor.name || "Contractor unknown"}
+                    <p className="mt-1 text-xs font-normal text-text-muted">
+                      {contractorSort !== "projects" && `${contractor.total_projects} projects`}
+                      {contractorSort !== "projects" && contractorSort !== "overdue" && " · "}
+                      {contractorSort !== "overdue" && `${contractor.overdue_projects} overdue`}
+                    </p>
                   </div>
-                  <div className="flex items-center justify-end gap-1 text-xs text-text-muted">
-                    <span>{headlineMetric.sublabel}</span>
-                    {headlineMetric.showInfoTip && (
-                      <InfoTip term="Overdue share">
-                        Of this contractor&apos;s roads that were due (completed + overdue), the share currently past
-                        BMC&apos;s end date without being reported complete. BMC publishes no completion dates, so this
-                        measures today&apos;s backlog, not whether finished roads were delivered on time. Roads not yet
-                        due, not started, or awaiting closeout are not counted.
-                        Status filters on the dashboard don&apos;t change these figures; ward and contractor filters do.
-                      </InfoTip>
-                    )}
+                  <div className="shrink-0 text-right">
+                    <div className={`font-mono text-lg font-semibold ${headlineMetric.tone}`}>
+                      {headlineMetric.value}
+                    </div>
+                    <div className="flex items-center justify-end gap-1 text-xs text-text-muted">
+                      <span>{headlineMetric.sublabel}</span>
+                      {headlineMetric.showInfoTip && (
+                        <InfoTip term="Overdue share">
+                          Of this contractor&apos;s roads that were due (completed + overdue), the share currently past
+                          BMC&apos;s end date without being reported complete. BMC publishes no completion dates, so
+                          this measures today&apos;s backlog, not whether finished roads were delivered on time. Roads
+                          not yet due, not started, or awaiting closeout are not counted. Status filters on the
+                          dashboard don&apos;t change these figures; ward and contractor filters do.
+                        </InfoTip>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-
               {selectedContractor === contractor.name && (
-                <div className="mt-3 space-y-2 border-t border-border-muted pt-3">
+                <div className="space-y-2 border-t border-border-muted p-3">
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div>
                       <span className="text-text-muted">Volume:</span>{" "}
                       <span className="text-text-secondary">
-                        {formatListedKm(contractor.total_length_km, contractor.total_projects, contractor.missing_lengths)}
+                        {formatListedKm(
+                          contractor.total_length_km,
+                          contractor.total_projects,
+                          contractor.missing_lengths,
+                        )}
                       </span>
                     </div>
                     <div>
@@ -137,21 +157,15 @@ export default function ContractorPanel({
                     )}
                     {contractor.overdue_projects > 0 && (
                       <div className="col-span-2">
-                        <span className="font-semibold text-accent-red">
-                          {contractor.overdue_projects} OVERDUE
-                        </span>
+                        <span className="font-semibold text-accent-red">{contractor.overdue_projects} OVERDUE</span>
                         {contractor.avg_days_overdue > 0 && (
-                          <span className="ml-1 text-text-muted">
-                            (avg {contractor.avg_days_overdue} days overdue)
-                          </span>
+                          <span className="ml-1 text-text-muted">(avg {contractor.avg_days_overdue} days overdue)</span>
                         )}
                       </div>
                     )}
                     {contractor.not_started_projects > 0 && (
                       <div className="col-span-2">
-                        <span className="text-accent-orange">
-                          Not Started: {contractor.not_started_projects}
-                        </span>
+                        <span className="text-accent-orange">Not Started: {contractor.not_started_projects}</span>
                         {contractor.not_started_past_deadline_projects > 0 && (
                           <span className="ml-1 text-text-muted">
                             ({contractor.not_started_past_deadline_projects} past BMC&apos;s deadline)
@@ -167,11 +181,10 @@ export default function ContractorPanel({
                   {deliveryFragments.length > 0 && (
                     <div className="border-t border-border-muted pt-2">
                       <div className="text-xs font-semibold text-text-secondary">Delivery</div>
-                      <div className="mt-1 text-xs text-text-muted">
-                        {deliveryFragments.join(" \u00b7 ")}
-                      </div>
+                      <div className="mt-1 text-xs text-text-muted">{deliveryFragments.join(" \u00b7 ")}</div>
                     </div>
                   )}
+                  {roads}
                 </div>
               )}
             </div>
@@ -222,7 +235,8 @@ function getHeadlineMetric(contractor: ContractorDossier, contractorSort: Dossie
       };
     case "volume":
       return {
-        value: contractor.missing_lengths === contractor.total_projects ? "Unknown" : contractor.total_length_km.toFixed(1),
+        value:
+          contractor.missing_lengths === contractor.total_projects ? "Unknown" : contractor.total_length_km.toFixed(1),
         sublabel: contractor.missing_lengths ? `km listed · ${contractor.missing_lengths} missing` : "km listed",
         tone: "text-civic",
         showInfoTip: false,

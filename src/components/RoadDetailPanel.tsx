@@ -30,6 +30,7 @@ interface RoadDetailPanelProps {
   daysOverdue: number;
   currentTodayIST: string;
   onClose: () => void;
+  onSelectContractor?: (name: string) => void;
   notInFilterView?: boolean;
 }
 
@@ -63,6 +64,7 @@ export default function RoadDetailPanel({
   daysOverdue,
   currentTodayIST,
   onClose,
+  onSelectContractor,
   notInFilterView = false,
 }: RoadDetailPanelProps) {
   const { tender, order } = roadEvidence(project, currentTodayIST);
@@ -94,9 +96,9 @@ export default function RoadDetailPanel({
           daysOverdue={daysOverdue}
           currentTodayIST={currentTodayIST}
         />
+        <ContractorSection project={project} onSelectContractor={onSelectContractor} />
         <ProgressPhoto key={project.imagePath ?? project.id} project={project} />
         {project.timeline && <TimelineBlock timeline={project.timeline} />}
-        <ContractorSection project={project} />
         {tender && (
           <PanelSection title={tender.kind === "water-tender" ? "Proposed water main" : "Road bid"} bodyClassName="space-y-2 text-xs leading-5">
             <p className="font-semibold">BMC {tender.reference} · Bid sale started {formatDateIST(tender.issuedOn)}</p>
@@ -188,7 +190,7 @@ function StatusSection({
 
   return (
     <PanelSection title="Project Status" bodyClassName="space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className={`border px-2 py-1 text-xs font-bold ${badge.cls}`}>
           {badge.label}
         </span>
@@ -323,17 +325,22 @@ function StatusSection({
   );
 }
 
-function ContractorSection({ project }: { project: DashboardProject }) {
+function ContractorSection({ project, onSelectContractor }: Pick<RoadDetailPanelProps, "project" | "onSelectContractor">) {
   const office = wardOffice(project.ward);
 
   return (
     <PanelSection title="Contractor and ward office" bodyClassName="space-y-3">
-      <div className="font-medium">{project.contractorRaw || project.contractor}</div>
-      {project.contractorRaw !== project.contractor && (
+      <div className="font-medium">{project.contractorRaw || project.contractor || "Contractor unknown"}</div>
+      {project.contractor && project.contractorRaw !== project.contractor && (
         <div className="text-xs text-text-muted mt-1">
           Standardised name: {project.contractor}
         </div>
       )}
+      {project.contractor && onSelectContractor && (
+        <button className="text-sm font-semibold text-civic hover:underline" onClick={() => onSelectContractor(project.contractor)}>View contractor and roads →</button>
+      )}
+      <p className="text-xs text-text-muted">Street cost: not in BMC’s road data.</p>
+      <p className="text-sm">Report a problem to BMC on <a className="text-civic underline" href="tel:1916">1916</a>. Give the road name and ward, and keep your complaint number.</p>
       {project.status === "Completed" && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
           <p>

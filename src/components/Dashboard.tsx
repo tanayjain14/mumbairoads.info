@@ -1,10 +1,12 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import AboutPanel from "@/components/AboutPanel";
+import CityTrend from "@/components/CityTrend";
+import { OverdueRanking, RoadList } from "@/components/RoadList";
 import DataProvenance from "@/components/DataProvenance";
 import DossierPanel, { type DossierPanelProps, type DossierTab } from "@/components/DossierPanel";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -14,9 +16,11 @@ import SearchFilterBar from "@/components/SearchFilterBar";
 import SidePanelShell from "@/components/SidePanelShell";
 import StatsBar from "@/components/StatsBar";
 import ThemeToggle from "@/components/ThemeToggle";
+import { isTimestampStale, useFeedTime } from "./useFeedTime";
 import { computeDossiers, computeStats, sortDossiers, type DossierSort } from "@/lib/data/aggregate";
 import { projectsToCsv } from "@/lib/data/csv";
-import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
+import { daysOverdue, deriveDisruption, isQuarantinedFromStats, istDateOfInstant, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
+import { weeklyTrend } from "@/lib/data/trend";
 import { applyFilters, isFilterActive, toggleDisruption } from "@/lib/data/filter";
 import type { ActiveTender, ContractorDossier, DashboardProject, DisruptionStatus, FilterState, Meta } from "@/lib/data/types";
 import { formatCoverage, formatDisruptedKm, formatTimestampIST } from "@/lib/format";
@@ -67,6 +71,9 @@ export default function Dashboard(props: DashboardProps) {
   const panels = usePanelVisibility();
   const topBars = useTopBarsCollapsed();
   const model = useDashboardModel(projects, filters, currentTodayIST);
+  const snapshotDate = istDateOfInstant(meta.scrapedAt);
+  const weeks = useMemo(() => weeklyTrend(meta.trend ?? [], snapshotDate), [meta.trend, snapshotDate]);
+  const filtered = isFilterActive(filters);
   const dossier = useDossierState(model.dossiers);
   const { selectedProject, selectRoad, handleRoadParam } = useRoadSelection(
     model.projectById,
@@ -91,22 +98,30 @@ export default function Dashboard(props: DashboardProps) {
     downloadCsv(csv, `mumbai-road-projects-${currentTodayIST}.csv`);
   }, [model.filteredProjects, currentTodayIST]);
 
+  function openDossier(tab: DossierTab) {
+    selectRoad(null);
+    dossier.panelProps.onActiveTabChange(tab);
+    dossier.panelProps.onContractorSelect(null);
+    panels.revealDossier(window.matchMedia("(max-width: 767px)").matches);
+  }
+
+  function selectWard(ward: string | null) {
+    search.clearPlaceTarget();
+    setFilters((prev) => ({ ...prev, ward }));
+    document.querySelector(".city-report")?.scrollTo(0, 0);
+    document.querySelector(".dashboard-map-section")?.scrollIntoView({ block: "nearest" });
+  }
+
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-background text-text-primary md:h-dvh md:overflow-y-auto">
+    <div className="dashboard flex min-h-dvh flex-col overflow-x-hidden bg-background text-text-primary md:h-dvh md:overflow-y-auto">
       <Suspense fallback={null}>
         <RoadParamSync onRoadParam={handleRoadParam} />
       </Suspense>
 
-      <DashboardHeader scrapedAt={meta.scrapedAt} onExport={handleExport} />
+      <DashboardHeader scrapedAt={meta.scrapedAt} onExport={handleExport} onOpen={openDossier} />
 
       <main className="flex min-h-0 flex-1 flex-col">
         <div id="dashboard-top-bars" className="dashboard-top-bars">
-          <StatsBar
-            stats={model.statsBarPayload}
-            activeDisruptions={filters.disruptions}
-            onDisruptionToggle={handleDisruptionToggle}
-          />
-
           <SearchFilterBar
             projects={projects}
             wards={model.wardList}
@@ -119,31 +134,72 @@ export default function Dashboard(props: DashboardProps) {
             onSelectPlace={search.onSelectPlace}
             monsoonMissedCount={model.monsoonMissedCount}
           />
-
-          <DataProvenance
-            meta={meta}
-            projectGeometryCoverage={model.projectGeometryCoverage}
-            className="border-b border-border-muted bg-surface"
-          />
         </div>
 
-        <div className="relative flex min-h-0 flex-1 flex-col md:min-h-[360px] md:flex-row md:overflow-hidden">
-          <TopBarsToggle
-            collapsed={topBars.collapsed}
-            onToggle={topBars.toggle}
-            summary={`${model.statsBarPayload.overdueCount} overdue · ${model.statsBarPayload.disruptedKm} disrupted`}
-          />
-          <MapSection
-            roadsUrl={roadsUrl}
-            projectById={model.projectById}
-            visibleProjectIds={model.visibleProjectIds}
-            hasActiveFilters={isFilterActive(filters)}
-            currentTodayIST={currentTodayIST}
-            selectedProjectId={selectedProject?.id ?? null}
-            onProjectSelect={selectRoad}
-            placeTarget={search.placeTarget}
-            onPlaceTargetDismiss={search.clearPlaceTarget}
-          />
+        <div className="relative flex flex-1 flex-col md:min-h-[440px] md:flex-row md:overflow-hidden">
+          <div className="relative min-w-0 md:flex md:flex-1">
+            <TopBarsToggle
+              collapsed={topBars.collapsed}
+              onToggle={() => {
+                if (!topBars.collapsed) panels.setSidePanelCollapsed(true);
+                topBars.toggle();
+              }}
+              summary={`${model.statsBarPayload.overdueCount} overdue · ${model.statsBarPayload.disruptedKm} disrupted`}
+            />
+            <MapSection
+              roadsUrl={roadsUrl}
+              projectById={model.projectById}
+              visibleProjectIds={model.visibleProjectIds}
+              hasActiveFilters={filtered}
+              ward={filters.ward}
+              onSelectWard={selectWard}
+              currentTodayIST={currentTodayIST}
+              selectedProjectId={selectedProject?.id ?? null}
+              onProjectSelect={selectRoad}
+              placeTarget={search.placeTarget}
+              onPlaceTargetDismiss={search.clearPlaceTarget}
+            />
+          </div>
+
+          <aside className="dashboard-top-bars city-report" aria-label="Roadwork report">
+            <StatsBar
+              stats={model.statsBarPayload}
+              filtered={filtered}
+              weeks={!filtered && snapshotDate === currentTodayIST ? weeks : undefined}
+              activeDisruptions={filters.disruptions}
+              onDisruptionToggle={handleDisruptionToggle}
+            />
+            {filtered && (
+              <section className="report-card">
+                <div className="flex items-center justify-between gap-2">
+                  <h2>
+                    {filters.ward ? `Ward ${filters.ward}` : "Matching roads"} · {model.filteredProjects.length} listed
+                  </h2>
+                  <button className="text-xs font-semibold text-civic" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                    Reset filters
+                  </button>
+                </div>
+                <RoadList
+                  projects={model.filteredProjects}
+                  today={currentTodayIST}
+                  onSelect={search.onSelectRoad}
+                  showContractor
+                />
+              </section>
+            )}
+            <CityTrend weeks={weeks} />
+            {!filtered && (
+              <OverdueRanking
+                projects={projects}
+                today={currentTodayIST}
+                onWard={selectWard}
+                onContractor={search.onSelectContractor}
+              />
+            )}
+            <p aria-label="Project coverage" className="text-xs leading-4 text-text-muted">
+              {model.statsBarPayload.coverage}
+            </p>
+          </aside>
 
           {selectedProject ? (
             <RoadDetailPanels
@@ -151,19 +207,45 @@ export default function Dashboard(props: DashboardProps) {
               meta={meta}
               currentTodayIST={currentTodayIST}
               notInFilterView={!model.visibleProjectIds.has(selectedProject.id)}
-              onClose={() => selectRoad(null)}
+              onSelectContractor={search.onSelectContractor}
+              onClose={() => {
+                selectRoad(null);
+                panels.setSidePanelCollapsed(true);
+              }}
               collapsed={panels.sidePanelCollapsed}
               onCollapsedChange={panels.setSidePanelCollapsed}
             />
           ) : (
             <DossierPanels
-              dossierProps={{ ...dossier.panelProps, activeTenders, activeTendersScrapedAt }}
+              dossierProps={{
+                ...dossier.panelProps,
+                activeTenders,
+                activeTendersScrapedAt,
+                roads: dossier.panelProps.selectedContractor !== null && (
+                  <RoadList
+                    projects={model.areaProjects.filter(
+                      (p) =>
+                        p.contractor === dossier.panelProps.selectedContractor &&
+                        !isQuarantinedFromStats(p, currentTodayIST),
+                    )}
+                    today={currentTodayIST}
+                    onSelect={search.onSelectRoad}
+                  />
+                ),
+              }}
               collapsed={panels.sidePanelCollapsed}
               onCollapsedChange={panels.setSidePanelCollapsed}
               mobileOpen={panels.isMobileDossierOpen}
               onMobileOpenChange={panels.setIsMobileDossierOpen}
             />
           )}
+        </div>
+        <div className="dashboard-top-bars">
+          <DataProvenance
+            meta={meta}
+            projectGeometryCoverage={model.projectGeometryCoverage}
+            className="border-t border-border-muted bg-surface"
+          />
         </div>
       </main>
     </div>
@@ -248,7 +330,7 @@ function TopBarsToggle({ collapsed, onToggle, summary }: { collapsed: boolean; o
 function MapSection(props: MumbaiMapProps) {
   return (
     <section
-      className="dashboard-map-section relative h-[360px] flex-none border-b-2 border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0"
+      className="dashboard-map-section relative h-[clamp(400px,50dvh,540px)] flex-none border-b border-border md:h-auto md:min-h-0 md:flex-1 md:border-b-0"
       aria-label="Mumbai road disruption map"
     >
       <ErrorBoundary fallback={(retry) => <MapPlaceholder label="The map failed to load" onRetry={retry} />}>
@@ -360,7 +442,7 @@ function DossierPanels({
       <SidePanelShell
         panelId="desktop-dossier-panel"
         label="contractors and tenders panel"
-        reopenLabel="Contractors & tenders"
+        reopenLabel={null}
         collapsed={collapsed}
         onCollapsedChange={onCollapsedChange}
       >
@@ -369,7 +451,6 @@ function DossierPanels({
       <MobileDossierSheet
         open={mobileOpen}
         onOpenChange={onMobileOpenChange}
-        contractorCount={dossierProps.sortedContractors.length}
       >
         <DossierPanel idPrefix="mobile" className="flex min-h-0 flex-1" {...dossierProps} />
       </MobileDossierSheet>
@@ -383,6 +464,7 @@ function RoadDetailPanels({
   meta,
   currentTodayIST,
   notInFilterView,
+  onSelectContractor,
   onClose,
   collapsed,
   onCollapsedChange,
@@ -391,6 +473,7 @@ function RoadDetailPanels({
   meta: Meta;
   currentTodayIST: string;
   notInFilterView: boolean;
+  onSelectContractor: (name: string) => void;
   onClose: () => void;
   collapsed: boolean;
   onCollapsedChange: (collapsed: boolean) => void;
@@ -403,13 +486,14 @@ function RoadDetailPanels({
       daysOverdue={daysOverdue(project, currentTodayIST)}
       currentTodayIST={currentTodayIST}
       onClose={onClose}
+      onSelectContractor={onSelectContractor}
       notInFilterView={notInFilterView}
     />
   );
 
   return (
     <>
-      <div className="md:hidden">{detail}</div>
+      <PhoneSheet label="Road details" onClose={onClose}>{detail}</PhoneSheet>
       <SidePanelShell
         panelId="desktop-road-detail-panel"
         label="road details panel"
@@ -426,15 +510,16 @@ function RoadDetailPanels({
 function useDashboardModel(projects: DashboardProject[], filters: FilterState, currentTodayIST: string) {
   const filteredProjects = useMemo(
     () => applyFilters(projects, filters, currentTodayIST),
-    [projects, filters, currentTodayIST]
+    [projects, filters, currentTodayIST],
   );
 
   // Dossiers follow "area filters scope, status filters don't" (decisions.md D-7).
   const { ward, contractor } = filters;
-  const dossiers = useMemo(() => {
-    const areaFilters: FilterState = { ...DEFAULT_FILTERS, ward, contractor };
-    return computeDossiers(applyFilters(projects, areaFilters, currentTodayIST), currentTodayIST);
-  }, [projects, ward, contractor, currentTodayIST]);
+  const areaProjects = useMemo(
+    () => applyFilters(projects, { ...DEFAULT_FILTERS, ward, contractor }, currentTodayIST),
+    [projects, ward, contractor, currentTodayIST],
+  );
+  const dossiers = useMemo(() => computeDossiers(areaProjects, currentTodayIST), [areaProjects, currentTodayIST]);
 
   const statsBarPayload = useMemo(() => {
     const stats = computeStats(filteredProjects, currentTodayIST);
@@ -449,7 +534,7 @@ function useDashboardModel(projects: DashboardProject[], filters: FilterState, c
       completedCount: stats.completed_count,
       disruptedKm: formatDisruptedKm(stats),
       // "Contractors currently in view" counts the fully filtered set, unlike the dossier list.
-      contractors: new Set(filteredProjects.map((project) => project.contractor)).size,
+      contractors: new Set(filteredProjects.map((project) => project.contractor).filter(Boolean)).size,
     };
   }, [filteredProjects, currentTodayIST]);
 
@@ -461,130 +546,144 @@ function useDashboardModel(projects: DashboardProject[], filters: FilterState, c
       projectGeometryCoverage:
         projects.length === 0 ? null : projects.filter((project) => project.hasGeometry).length / projects.length,
     }),
-    [projects]
+    [projects],
   );
 
   const monsoonMissedCount = useMemo(
     () => projects.filter((project) => missedMonsoonDeadline(project, currentTodayIST)).length,
-    [projects, currentTodayIST]
+    [projects, currentTodayIST],
   );
 
-  const visibleProjectIds = useMemo(
-    () => new Set(filteredProjects.map((project) => project.id)),
-    [filteredProjects]
-  );
+  const visibleProjectIds = useMemo(() => new Set(filteredProjects.map((project) => project.id)), [filteredProjects]);
 
-  return { filteredProjects, dossiers, statsBarPayload, monsoonMissedCount, visibleProjectIds, ...derivedLists };
+  return {
+    filteredProjects,
+    areaProjects,
+    dossiers,
+    statsBarPayload,
+    monsoonMissedCount,
+    visibleProjectIds,
+    ...derivedLists,
+  };
 }
 
-function DashboardHeader({ scrapedAt, onExport }: { scrapedAt: string; onExport: () => void }) {
+function DashboardHeader({
+  scrapedAt,
+  onExport,
+  onOpen,
+}: {
+  scrapedAt: string;
+  onExport: () => void;
+  onOpen: (tab: DossierTab) => void;
+}) {
+  const now = useFeedTime();
+  const stale = now !== null && isTimestampStale(scrapedAt, now);
   return (
-    <header className="border-b-2 border-border bg-surface px-3 py-2 md:px-6 md:py-3">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="hidden text-[11px] font-semibold uppercase tracking-[0.16em] text-civic sm:block">
-            Tracking BMC road works, mainly the ₹17,000-crore concretisation programme
-          </div>
-          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:mt-1">
-            <h1 className="min-w-0 text-xl font-extrabold leading-none tracking-tight md:text-3xl md:leading-9">
-              Mumbai Roads Monitor
-            </h1>
-            <AboutPanel />
-            <Link
-              href="/methodology"
-              className="pressable inline-flex min-h-11 shrink-0 items-center border border-border bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary transition-colors hover:border-civic hover:text-civic"
-            >
-              Methodology
-            </Link>
-          </div>
-        </div>
-        <div className="flex shrink-0 items-center gap-2 text-sm text-text-muted sm:gap-3">
-          <span className="hidden xl:inline">
-            Last refreshed <span className="font-medium text-text-secondary">{formatTimestampIST(scrapedAt)}</span>
-          </span>
-          <a
-            href="https://github.com/tanayjain14/mumbairoads.info"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View source on GitHub"
-            title="View source on GitHub"
-            className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-secondary transition-colors hover:border-civic hover:text-civic"
-          >
-            <GitHubIcon />
-          </a>
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={onExport}
-            className="pressable min-h-11 border border-border bg-surface-elevated px-3 py-2 text-sm font-semibold text-text-primary shadow-ledger transition-colors hover:bg-paper sm:px-4"
-          >
-            <span className="sm:hidden">CSV</span>
-            <span className="hidden sm:inline">Export CSV</span>
-          </button>
-        </div>
+    <header className="dashboard-header border-b border-border bg-surface px-3 py-2 md:px-5">
+      <div>
+        <h1 className="flex items-center gap-2 text-lg font-extrabold leading-tight tracking-tight md:text-xl">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="currentColor" className="text-civic" />
+            <path d="M6 22 11 6M22 22 17 6M14 7v3m0 3v4" stroke="var(--surface)" strokeWidth="1.8" />
+          </svg>
+          Mumbai Roads Monitor
+        </h1>
+        <p className="mt-1 text-[11px] text-text-muted sm:text-xs">
+          Last refreshed <b className="font-medium text-text-secondary">{formatTimestampIST(scrapedAt)}</b>
+          {stale && <strong className="text-accent-red"> · Refresh delayed</strong>}
+        </p>
+      </div>
+      <nav aria-label="Dashboard">
+        <button onClick={() => onOpen("contractors")}>Contractors</button>
+        <button onClick={() => onOpen("tenders")}>Tenders</button>
+        <AboutPanel />
+        <Link href="/methodology">Methodology</Link>
+      </nav>
+      <div className="dashboard-tools">
+        <a
+          href="https://github.com/tanayjain14/mumbairoads.info"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View source on GitHub"
+          title="View source on GitHub"
+          className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-secondary transition-colors hover:border-civic hover:text-civic"
+        >
+          <GitHubIcon />
+        </a>
+        <ThemeToggle />
+        <button
+          type="button"
+          onClick={onExport}
+          className="pressable min-h-11 border border-border bg-surface-elevated px-3 py-2 text-sm font-semibold text-text-primary shadow-ledger transition-colors hover:bg-paper sm:px-4"
+        >
+          <span className="sm:hidden">CSV</span>
+          <span className="hidden sm:inline">Export CSV</span>
+        </button>
       </div>
     </header>
+  );
+}
+
+function PhoneSheet({ label, onClose, children }: { label: string; onClose: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    const phone = window.matchMedia("(max-width: 767px)");
+    const sync = () => (phone.matches ? dialog.showModal() : dialog.close());
+    sync();
+    phone.addEventListener("change", sync);
+    return () => {
+      phone.removeEventListener("change", sync);
+      dialog.close();
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={label}
+      className="bg-transparent text-text-primary backdrop:bg-black/25 md:hidden"
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      {children}
+    </dialog>
   );
 }
 
 function MobileDossierSheet({
   open,
   onOpenChange,
-  contractorCount,
   children,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  contractorCount: number;
   children: React.ReactNode;
 }) {
+  if (!open) return null;
   return (
-    <>
-      <div className="border-t border-border bg-surface px-4 py-3 md:hidden">
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-dossier-panel"
-          onClick={() => onOpenChange(true)}
-          className="pressable flex min-h-11 w-full items-center justify-between border border-border bg-surface-elevated px-4 py-2 text-sm font-semibold text-text-primary shadow-ledger"
-        >
-          <span>Contractors and tenders</span>
-          <span className="text-civic">{contractorCount.toLocaleString("en-IN")}</span>
-        </button>
-      </div>
-
-      {open && (
-        <>
-          <button
-            type="button"
-            aria-label="Close dossier panel"
-            className="fixed inset-0 z-backdrop bg-text-primary/25 md:hidden"
-            onClick={() => onOpenChange(false)}
-          />
-          <div
-            id="mobile-dossier-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Contractors and tenders"
-            className="sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet h-[78dvh] border-t-2 border-border bg-surface md:hidden"
-          >
-            <div className="flex h-full flex-col">
-              <div className="flex min-h-12 items-center justify-between border-b border-border px-4">
-                <div className="text-sm font-semibold">Contractors and tenders</div>
-                <button
-                  type="button"
-                  onClick={() => onOpenChange(false)}
-                  className="min-h-11 px-3 text-sm font-semibold text-civic"
-                >
-                  Close
-                </button>
-              </div>
-              {children}
-            </div>
+    <PhoneSheet label="Contractors and tenders" onClose={() => onOpenChange(false)}>
+      <div
+        id="mobile-dossier-panel"
+        className="sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet h-[78dvh] border-t-2 border-border bg-surface md:hidden"
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex min-h-12 items-center justify-between border-b border-border px-4">
+            <div className="text-sm font-semibold">Contractors and tenders</div>
+            <button
+              type="button"
+              onClick={() => onOpenChange(false)}
+              className="min-h-11 px-3 text-sm font-semibold text-civic"
+            >
+              Close
+            </button>
           </div>
-        </>
-      )}
-    </>
+          {children}
+        </div>
+      </div>
+    </PhoneSheet>
   );
 }
 

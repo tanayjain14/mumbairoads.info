@@ -17,6 +17,7 @@ const baseStats = {
 
 const metricLabels = [
   "Road Projects",
+  "Completed",
   "Overdue",
   "Awaiting closeout",
   "Not Started",
@@ -30,11 +31,13 @@ function getStatCardButtons(container: HTMLElement) {
 }
 
 describe("StatsBar", () => {
-  it("renders all 7 stat cards with correct values", () => {
+  it("renders the project, completion and disruption totals", () => {
     render(<StatsBar stats={baseStats} />);
 
     expect(screen.getByText("2129")).toBeInTheDocument();
     expect(screen.getByText("Road Projects")).toBeInTheDocument();
+    expect(screen.getByText("1000")).toBeInTheDocument();
+    expect(screen.getByText("Completed")).toBeInTheDocument();
 
     expect(screen.getByText("45")).toBeInTheDocument();
     expect(screen.getByText("Overdue")).toBeInTheDocument();

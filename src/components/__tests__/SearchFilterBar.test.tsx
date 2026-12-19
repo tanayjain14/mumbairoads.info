@@ -56,7 +56,7 @@ describe("SearchFilterBar", () => {
 
     expect(screen.getByText("All Wards")).toBeInTheDocument();
     wards.forEach((ward) => {
-      expect(screen.getByRole("option", { name: ward })).toBeInTheDocument();
+      expect(screen.getByRole("option", { name: new RegExp(`^${ward} · `) })).toHaveValue(ward);
     });
 
     expect(screen.getByText("All Contractors")).toBeInTheDocument();

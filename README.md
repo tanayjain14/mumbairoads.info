@@ -14,9 +14,17 @@ The map tracks BMC road projects. It cannot tell you whether a street is open to
   has no coloured line, search by name. BMC lists some projects without a usable map location.
   When a line falls well outside the listed ward on an older map, we show a warning and
   ignore that line when estimating your ward. The distance is to the line on the map.
-- Choose a contractor in search to see its projects and compare completed work with its backlog.
+- Select a neighbourhood on the map to highlight its whole ward. Zoom in to see individual
+  streets. Open a project to find its BMC target, contractor and ward office. To report a
+  problem to BMC, call 1916 and keep your complaint number.
+- Open **Contractors** to compare project totals and overdue work. Select a contractor to
+  browse the roads it handles, including projects with no map location.
 - Filter by ward, contractor, or status. Use **Export CSV** for the filtered list, including
   projects without a line on the map.
+
+**Mumbai trend** compares weekly citywide records. Changes on the cards compare the latest
+download with exactly four weeks earlier. Projects can enter or leave BMC's list, and a
+deadline can pass without an update. [How we count](docs/methodology.md#numbers-on-the-dashboard).
 
 ## What the colours mean
 
@@ -44,7 +52,7 @@ breach. See the [monsoon report](https://mumbairoads.info/monsoon) and
 The site tries to refresh both sources daily. Either check can fail while the other succeeds.
 
 - BMC's public roads dashboard supplies the projects, map lines, and progress reports.
-  The dates above the map and in the [road data summary](https://mumbairoads.info/data/meta.json)
+  The dates on the dashboard and in the [road data summary](https://mumbairoads.info/data/meta.json)
   show when we downloaded the records and when BMC last edited the map layer anywhere in Mumbai.
   Neither date tells you when BMC updated progress on your road.
 - Maharashtra's procurement portal supplies the [saved tender notices](https://mumbairoads.info/data/tenders-active.json).

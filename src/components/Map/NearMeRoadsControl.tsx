@@ -126,7 +126,7 @@ export default function NearMeRoadsControl(props: NearMeRoadsControlProps) {
             className="map-control-card pressable flex min-h-11 min-w-11 items-center justify-center gap-2 bg-surface px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-text-secondary transition-colors hover:text-civic disabled:cursor-wait disabled:text-text-muted"
           >
             {isLocating ? <Spinner /> : <LocateIcon />}
-            <span className="hidden sm:inline">Near me</span>
+            <span className="hidden lg:inline">Near me</span>
           </button>
         </div>
         {errorMessage && (

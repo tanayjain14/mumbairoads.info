@@ -1,9 +1,10 @@
 import { memo, type ReactNode } from "react";
 import InfoTip from "@/components/InfoTip";
+import { TrendLine } from "@/components/CityTrend";
+import { formatChange, type Metric, type Week } from "@/lib/data/trend";
 import type { DisruptionStatus } from "@/lib/data/types";
 
 interface DisruptionStats {
-  coverage: string;
   totalProjects: number;
   overdueCount: number;
   awaitingCloseoutCount: number;
@@ -17,6 +18,8 @@ interface DisruptionStats {
 
 interface StatsBarProps {
   stats: DisruptionStats;
+  weeks?: Week[];
+  filtered?: boolean;
   activeDisruptions?: DisruptionStatus[];
   onDisruptionToggle?: (disruption: DisruptionStatus) => void;
 }
@@ -26,6 +29,7 @@ interface StatItem {
   value: number | string;
   color: string;
   description: ReactNode;
+  metric?: Metric;
   filterKey?: DisruptionStatus;
   highlight?: boolean;
 }
@@ -34,19 +38,36 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
   return [
     {
       label: "Road Projects",
+      metric: "projects",
       value: stats.totalProjects,
       color: "text-text-primary",
       description:
         "Projects in this view, including those without a map location. Excludes deleted projects and Completed records with conflicting dates. The CSV keeps those conflicting records.",
     },
     {
+      label: "Completed",
+      metric: "completed",
+      value: stats.completedCount,
+      color: "text-text-primary",
+      description:
+        "BMC marks these projects Completed. This doesn’t establish when they finished or whether the road is open.",
+    },
+    {
       label: "Overdue",
+      metric: "overdue",
       value: stats.overdueCount,
       color: "text-accent-red",
       description:
         "BMC lists the project In Progress and past its expected end date without enough concrete progress evidence for closeout. The road may be usable.",
       filterKey: "overdue",
       highlight: stats.overdueCount > 0,
+    },
+    {
+      label: "Disrupted",
+      metric: "km",
+      value: stats.disruptedKm,
+      color: "text-text-primary",
+      description: "Listed lengths of active and overdue projects. These are not observed traffic closures.",
     },
     {
       label: "Awaiting closeout",
@@ -72,13 +93,6 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
       filterKey: "active",
     },
     {
-      label: "Disrupted",
-      value: stats.disruptedKm,
-      color: "text-accent-yellow",
-      description:
-        "Listed lengths of active and overdue projects. These are not observed traffic closures.",
-    },
-    {
       label: "Contractors",
       value: stats.contractors,
       color: "text-civic",
@@ -88,49 +102,65 @@ function buildStatItems(stats: DisruptionStats): StatItem[] {
   ];
 }
 
-function StatsBar({ stats, activeDisruptions = [], onDisruptionToggle }: StatsBarProps) {
+function StatsBar({ stats, weeks, filtered, activeDisruptions = [], onDisruptionToggle }: StatsBarProps) {
   const statItems = buildStatItems(stats);
 
   return (
-    <section className="border-b-2 border-border bg-surface px-3 py-1.5 md:px-6 md:py-2" aria-label="Road disruption summary">
-      <div className="-mx-3 overflow-x-auto px-3 md:mx-0 md:px-0 xl:overflow-visible">
-        <div className="grid min-w-[1040px] grid-cols-7 border border-border bg-surface-elevated shadow-ledger md:min-w-[1100px] xl:min-w-0">
-          {statItems.map((item) => {
-            const isFilterActive = item.filterKey && activeDisruptions.includes(item.filterKey);
-            const isClickable = !!item.filterKey && !!onDisruptionToggle;
+    <section aria-label="Road disruption summary">
+      {filtered && (
+        <p className="mb-2 text-xs font-semibold text-civic">Filtered totals · Mumbai trend stays citywide</p>
+      )}
+      <div className="summary-grid">
+        {statItems.map((item) => {
+          const isFilterActive = item.filterKey && activeDisruptions.includes(item.filterKey);
+          const isClickable = !!item.filterKey && !!onDisruptionToggle;
+          const delta = item.metric && weeks ? formatChange(weeks, item.metric) : null;
 
-            return (
-              <div
-                key={item.label}
-                role={isClickable ? "button" : undefined}
-                tabIndex={isClickable ? 0 : undefined}
-                aria-pressed={isClickable ? !!isFilterActive : undefined}
-                onClick={isClickable ? () => onDisruptionToggle(item.filterKey!) : undefined}
-                onKeyDown={isClickable ? (e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onDisruptionToggle(item.filterKey!);
-                  }
-                } : undefined}
-                className={`stat-card min-h-14 border-l border-border bg-surface-elevated px-2.5 py-2 text-left first:border-l-0 md:min-h-[72px] md:px-3 md:py-3 ${
-                  isFilterActive ? "stat-filter-active" : item.highlight ? "bg-accent-red/10" : ""
-                } ${isClickable ? "cursor-pointer pressable hover:bg-paper" : ""}`}
-              >
-                <div className={`font-mono text-xl font-semibold leading-none md:text-[1.7rem] ${item.color}`}>
-                  {item.value}
-                </div>
-                <div className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-text-muted md:mt-2 md:text-[11px]">
-                  <span>{item.label}</span>
-                  <InfoTip term={item.label} hitArea="compact">{item.description}</InfoTip>
-                </div>
+          return (
+            <div
+              key={item.label}
+              role={isClickable ? "button" : undefined}
+              tabIndex={isClickable ? 0 : undefined}
+              aria-pressed={isClickable ? !!isFilterActive : undefined}
+              onClick={isClickable ? () => onDisruptionToggle(item.filterKey!) : undefined}
+              onKeyDown={
+                isClickable
+                  ? (e) => {
+                      if (e.target !== e.currentTarget) return;
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onDisruptionToggle(item.filterKey!);
+                      }
+                    }
+                  : undefined
+              }
+              className={`stat-card ${item.metric ? "headline" : ""} ${
+                isFilterActive ? "stat-filter-active" : item.highlight ? "bg-accent-red/10" : ""
+              } ${isClickable ? "cursor-pointer pressable hover:bg-paper" : ""}`}
+            >
+              <div className={`font-mono ${item.color}`}>
+                {item.value}
+                {item.metric && weeks && (
+                  <span className={`spark ${item.metric === "overdue" ? "text-accent-red" : "text-civic"}`}>
+                    <TrendLine weeks={weeks} metric={item.metric} compact />
+                  </span>
+                )}
               </div>
-            );
-          })}
-        </div>
+              <div className="flex items-center gap-1.5 text-xs font-medium text-text-secondary">
+                <span>{item.label}</span>
+                <InfoTip term={item.label} hitArea="compact">
+                  {item.description}
+                </InfoTip>
+              </div>
+              {item.metric && weeks && (
+                <span className="text-[11px] text-text-muted">
+                  {delta === null ? "Change unavailable" : `${delta} in 4 weeks`}
+                </span>
+              )}
+            </div>
+          );
+        })}
       </div>
-      <p aria-label="Project coverage" className="mt-1.5 text-xs leading-4 text-text-secondary">
-        {stats.coverage}
-      </p>
     </section>
   );
 }

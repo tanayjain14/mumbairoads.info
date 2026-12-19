@@ -97,7 +97,7 @@ export default function DataProvenance({
 
   return (
     <section className={`text-xs text-text-muted ${className}`} aria-label="Data provenance">
-      <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-2 md:gap-3 md:px-6">
+      <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-1 md:gap-3 md:px-5">
         <span className="min-w-0">
           <span className={`md:hidden ${isStale ? "font-semibold text-accent-red" : ""}`}>
             {isStale ? `Data refresh delayed · last ${refreshedAt}` : `BMC checked ${formatDateIST(meta?.scrapedAt) ?? "date unknown"}`}
@@ -106,9 +106,7 @@ export default function DataProvenance({
             Data: <BmcDashboardLink /> ·{" "}
             <span className={isStale ? "font-semibold text-accent-red" : undefined}>
               {isStale ? "refresh delayed" : "refreshed daily"}
-            </span>{" "}
-            · last refreshed{" "}
-            <span className="font-medium text-text-secondary">{refreshedAt}</span>
+            </span>
           </span>
           <span className={oldProgress ? "font-semibold text-accent-red" : undefined}>
             {" · "}{bmcEditedOn ? `Newest progress edit citywide: ${bmcEditedOn}` : "Progress edit date unknown"}

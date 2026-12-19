@@ -3372,7 +3372,7 @@
         "plannedStart": "2025-04-20",
         "plannedEnd": "2026-04-20"
       },
-      "pqcPercentProgress": 19.77,
+      "pqcPercentProgress": 24.42,
       "pqcCompletedOn": null
     }
   },
@@ -3664,7 +3664,7 @@
         "plannedStart": "2025-02-03",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 44.44,
+      "pqcPercentProgress": 72.22,
       "pqcCompletedOn": null
     }
   },
@@ -4678,7 +4678,7 @@
         "plannedStart": "2025-11-05",
         "plannedEnd": "2026-02-08"
       },
-      "pqcPercentProgress": 59.39,
+      "pqcPercentProgress": 71.52,
       "pqcCompletedOn": null
     }
   },
@@ -5915,7 +5915,7 @@
         "plannedStart": "2024-12-30",
         "plannedEnd": "2025-12-30"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 37.5,
       "pqcCompletedOn": null
     }
   },
@@ -18931,7 +18931,7 @@
         "plannedStart": "2025-03-15",
         "plannedEnd": "2025-05-20"
       },
-      "pqcPercentProgress": 58.42,
+      "pqcPercentProgress": 63.68,
       "pqcCompletedOn": null
     }
   },
@@ -20625,7 +20625,7 @@
         "plannedStart": "2025-02-20",
         "plannedEnd": "2025-11-30"
       },
-      "pqcPercentProgress": 28.89,
+      "pqcPercentProgress": 55.56,
       "pqcCompletedOn": null
     }
   },
@@ -21755,14 +21755,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 280,
     "widthM": 13.7,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-21",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca58aa9071cf82a9db5"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-10-01",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "m-g-road-n-2026-01-01",
@@ -27298,7 +27314,7 @@
         "plannedStart": "2025-12-22",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 10,
       "pqcCompletedOn": null
     }
   },
@@ -27334,7 +27350,7 @@
         "plannedStart": "2025-12-15",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 27.14,
+      "pqcPercentProgress": 30,
       "pqcCompletedOn": null
     }
   },
@@ -29240,7 +29256,7 @@
         "plannedStart": "2025-02-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 91.67,
+      "pqcPercentProgress": 95.83,
       "pqcCompletedOn": null
     }
   },
@@ -30128,7 +30144,7 @@
         "plannedStart": "2026-04-05",
         "plannedEnd": "2026-12-25"
       },
-      "pqcPercentProgress": 94.44,
+      "pqcPercentProgress": 97.22,
       "pqcCompletedOn": null
     }
   },
@@ -30552,7 +30568,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-03-08"
       },
-      "pqcPercentProgress": 18.18,
+      "pqcPercentProgress": 22.73,
       "pqcCompletedOn": null
     }
   },
@@ -31592,7 +31608,7 @@
         "plannedStart": "2025-02-21",
         "plannedEnd": "2027-01-21"
       },
-      "pqcPercentProgress": 10.83,
+      "pqcPercentProgress": 12.5,
       "pqcCompletedOn": "2027-01-21"
     }
   },
@@ -34154,7 +34170,7 @@
         "plannedStart": "2025-02-17",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 82.46,
+      "pqcPercentProgress": 91.23,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -38622,7 +38638,7 @@
         "plannedStart": "2024-12-06",
         "plannedEnd": "2025-12-25"
       },
-      "pqcPercentProgress": 62.5,
+      "pqcPercentProgress": null,
       "pqcCompletedOn": null
     }
   },
@@ -44701,7 +44717,7 @@
     "roadType": null,
     "lengthM": 225,
     "widthM": 8,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
@@ -45525,7 +45541,7 @@
         "plannedStart": "2024-12-07",
         "plannedEnd": "2026-01-04"
       },
-      "pqcPercentProgress": 85.19,
+      "pqcPercentProgress": 87.04,
       "pqcCompletedOn": null
     }
   },

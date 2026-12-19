@@ -9,7 +9,7 @@ import { DAYS_OVERDUE_CAVEAT, daysOverdue, deriveDisruption, istDateOfInstant } 
 import { loadStaticRoadData } from "@/lib/data/static-load";
 import type { ContractorDossier, DisruptionStats, Meta, Project } from "@/lib/data/types";
 import { slugToWard, wardToSlug } from "@/lib/data/ward-slug";
-import { formatTimestampIST } from "@/lib/format";
+import { formatCoverage, formatDisruptedKm, formatTimestampIST } from "@/lib/format";
 import { formatOverdueShare, overdueShareTone } from "@/lib/overdue-share";
 import { SITE_PREVIEW_IMAGE, SITE_URL } from "@/lib/site";
 
@@ -32,7 +32,6 @@ interface WardReportContext {
   zoneLabel: string;
   meta: Meta;
   stats: DisruptionStats;
-  onHoldCount: number;
   lateProjects: LateProject[];
   contractors: ContractorDossier[];
 }
@@ -135,7 +134,7 @@ export default async function WardReportPage({ params }: WardPageProps) {
               },
               {
                 label: "On Hold",
-                value: context.onHoldCount.toLocaleString("en-IN"),
+                value: context.stats.on_hold_count.toLocaleString("en-IN"),
                 tone: "text-accent-yellow",
               },
               {
@@ -145,10 +144,11 @@ export default async function WardReportPage({ params }: WardPageProps) {
               },
               {
                 label: "Disrupted km",
-                value: context.stats.total_disrupted_km.toFixed(1),
+                value: formatDisruptedKm(context.stats),
               },
             ]}
           />
+          <p className="mt-3 text-sm leading-6 text-text-secondary">{formatCoverage(context.stats)}</p>
         </section>
 
         <section className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.8fr)]">
@@ -269,9 +269,6 @@ function getWardReportContext(slug: string): WardReportContext {
   const currentTodayIST = istDateOfInstant(meta.scrapedAt);
   const wardProjects = projects.filter((project) => project.ward === ward && project.status !== "Deleted");
   const stats = computeStats(wardProjects, currentTodayIST);
-  const onHoldCount = wardProjects.filter(
-    (project) => deriveDisruption(project, currentTodayIST) === "on_hold"
-  ).length;
   const lateProjects = wardProjects
     .filter((project) => deriveDisruption(project, currentTodayIST) === "overdue")
     .map((project) => ({
@@ -292,7 +289,6 @@ function getWardReportContext(slug: string): WardReportContext {
     zoneLabel: formatZoneLabel(wardProjects),
     meta,
     stats,
-    onHoldCount,
     lateProjects,
     contractors,
   };

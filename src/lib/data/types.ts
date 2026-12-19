@@ -136,6 +136,13 @@ export interface FilterState {
 
 /** Client-side aggregation produces this summary; dashboard stat cards consume it. */
 export interface DisruptionStats {
+  listed_count: number;
+  unmapped_count: number;
+  missing_deadline_count: number;
+  missing_pqc_count: number;
+  active_without_deadline: number;
+  disrupted_without_length: number;
+  on_hold_count: number;
   total_projects: number;
   overdue_count: number;
   awaiting_closeout_count: number;
@@ -158,8 +165,10 @@ export interface ContractorDossier {
   overdue_projects: number;
   awaiting_closeout_projects: number;
   total_length_km: number;
+  missing_lengths: number;
+  completed_missing_lengths: number;
   delivered_km: number;
-  in_progress_km: number;
+  in_progress_km: number | null;
   overdue_share: number | null;
   wards: string[];
   avg_days_overdue: number;

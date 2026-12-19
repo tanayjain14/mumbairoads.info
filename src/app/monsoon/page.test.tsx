@@ -72,13 +72,28 @@ describe("MonsoonReportPage", () => {
     expect(screen.getByText(/BMC's records do not yet show completion evidence/)).toBeInTheDocument();
     expect(screen.getByText(/final concrete \(PQC\) at 100%/)).toBeInTheDocument();
     expect(screen.getByText(/no longer exempts a road/)).toBeInTheDocument();
-    expect(screen.getByText(/This is a live count/)).toHaveTextContent(
+    expect(screen.getByText(/This count reflects the dated snapshot/)).toHaveTextContent(
       "It is not a historical tally of every road that missed the deadline."
     );
     expect(screen.getByText("Past deadline").parentElement).toHaveTextContent("2");
     expect(screen.getByRole("heading", { name: "Roads BMC lists In Progress" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Missed Road" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Photo-only Closeout Road" })).toBeInTheDocument();
+  });
+
+  it("distinguishes incomplete totals, contractors with no lengths and projects with no deadline", () => {
+    vi.mocked(loadStaticRoadData).mockReturnValue({
+      meta: metaFixture,
+      projects: [
+        projectWith("known", { lengthM: 730 }),
+        projectWith("unknown", { lengthM: null, contractor: "Other" }),
+        projectWith("undated", { endDate: null }),
+      ],
+    });
+    render(<MonsoonReportPage />);
+    expect(screen.getByText("BMC-listed km").parentElement).toHaveTextContent("0.7 km (partial)");
+    expect(screen.getByRole("row", { name: /^Other 1/ })).toHaveTextContent("Unknown");
+    expect(screen.getByText(/1 In Progress with no usable deadline/)).toBeInTheDocument();
   });
 
   it("uses BMC-listed wording in metadata", () => {

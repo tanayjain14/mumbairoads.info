@@ -19,7 +19,7 @@ import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
 import { applyFilters, isFilterActive, toggleDisruption } from "@/lib/data/filter";
 import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project } from "@/lib/data/types";
-import { formatTimestampIST } from "@/lib/format";
+import { formatCoverage, formatDisruptedKm, formatTimestampIST } from "@/lib/format";
 import type { PlaceResult, PlaceTarget } from "@/lib/search/geocode";
 import { SIDE_PANEL_COLLAPSED_CLASS, SIDE_PANEL_COLLAPSED_KEY } from "@/lib/side-panel";
 import { TOP_BARS_COLLAPSED_CLASS, TOP_BARS_COLLAPSED_KEY } from "@/lib/top-bars";
@@ -434,20 +434,8 @@ function useDashboardModel(projects: Project[], filters: FilterState, currentTod
 
   const statsBarPayload = useMemo(() => {
     const stats = computeStats(filteredProjects, currentTodayIST);
-    const missingMap = filteredProjects.filter((project) => !project.hasGeometry).length;
-    const missingDeadline = filteredProjects.filter((project) => !project.endDate).length;
-    const excluded = filteredProjects.length - stats.total_projects;
-    const missingProgress = filteredProjects.filter(
-      (project) => project.status === "In Progress" && project.timeline?.pqcPercentProgress == null,
-    ).length;
     return {
-      coverage: [
-        `${filteredProjects.length.toLocaleString("en-IN")} listed`,
-        excluded && `${excluded} excluded from totals (conflicting dates)`,
-        missingMap && `${missingMap} without a map location`,
-        missingDeadline && `${missingDeadline} without a deadline`,
-        missingProgress && `${missingProgress} in progress without a concrete %`,
-      ].filter(Boolean).join(" · "),
+      coverage: formatCoverage(stats),
       totalProjects: stats.total_projects,
       overdueCount: stats.overdue_count,
       awaitingCloseoutCount: stats.awaiting_closeout_count,
@@ -455,7 +443,7 @@ function useDashboardModel(projects: Project[], filters: FilterState, currentTod
       notStartedPastDeadlineCount: stats.not_started_past_deadline_count,
       activeCount: stats.active_count,
       completedCount: stats.completed_count,
-      disruptedKm: `${stats.total_disrupted_km.toFixed(1)} km`,
+      disruptedKm: formatDisruptedKm(stats),
       // "Contractors currently in view" counts the fully filtered set, unlike the dossier list.
       contractors: new Set(filteredProjects.map((project) => project.contractor)).size,
     };

@@ -14,7 +14,7 @@ import {
 } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
 import type { Meta, Project } from "@/lib/data/types";
-import { formatTimestampIST } from "@/lib/format";
+import { formatListedKm, formatTimestampIST } from "@/lib/format";
 import { SITE_PREVIEW_IMAGE, SITE_URL } from "@/lib/site";
 
 const CONTRACTOR_LIMIT = 10;
@@ -29,6 +29,7 @@ interface ContractorDeadlineRow {
   name: string;
   count: number;
   totalKm: number;
+  missingLengths: number;
   avgDaysOverdue: number;
 }
 
@@ -39,7 +40,8 @@ interface MonsoonReportContext {
   summary: string;
   roads: MonsoonProject[];
   contractors: ContractorDeadlineRow[];
-  totalKm: number;
+  listedLength: string;
+  undated: number;
   wardsAffected: number;
 }
 
@@ -97,9 +99,8 @@ export default function MonsoonReportPage() {
             </h1>
             <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
               Roads whose BMC records report the final concrete (PQC) at 100%, or a past recorded PQC completion date
-              consistent with near-complete progress, are not counted. A BMC progress photo alone no longer exempts a
-              road — BMC bulk-uploads photos onto unfinished roads too. This is a live count — roads leave it
-              as BMC records completion. It is not a historical tally of every road that missed the deadline.
+              with at least 95% progress or no percentage reported, are not counted. A BMC progress photo alone no longer exempts a
+              road. This count reflects the dated snapshot below. It is not a historical tally of every road that missed the deadline.
             </p>
             <p className="mt-4 max-w-3xl text-sm leading-6 text-text-secondary">{context.summary}</p>
           </div>
@@ -124,7 +125,7 @@ export default function MonsoonReportPage() {
             },
             {
               label: "BMC-listed km",
-              value: context.totalKm.toFixed(1),
+              value: context.listedLength,
             },
             {
               label: "Wards listed",
@@ -133,6 +134,11 @@ export default function MonsoonReportPage() {
             },
           ]}
         />
+        {context.undated > 0 && (
+          <p className="mt-3 text-sm text-text-secondary">
+            Outside this count: {context.undated} In Progress with no usable deadline. We cannot tell whether they were due.
+          </p>
+        )}
         <p className="mt-3 text-xs leading-5 text-text-muted">{DAYS_OVERDUE_CAVEAT}</p>
 
         <section className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
@@ -161,9 +167,9 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
         <div className="wide-table-scroll overflow-x-auto">
           <table className="w-full min-w-[480px] table-fixed text-left text-sm">
             <colgroup>
-              <col className="w-[39%]" />
+              <col className="w-[32%]" />
               <col className="w-[13%]" />
-              <col className="w-[13%]" />
+              <col className="w-[20%]" />
               <col className="w-[35%]" />
             </colgroup>
             <thead className="border-b border-border bg-paper text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
@@ -179,7 +185,9 @@ function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[]
                 <tr key={contractor.name} className="align-top">
                   <td className="wrap-break-word px-3 py-3 font-medium text-text-primary">{contractor.name}</td>
                   <td className="px-3 py-3 text-right font-mono font-semibold text-civic">{contractor.count}</td>
-                  <td className="px-3 py-3 text-right font-mono text-text-secondary">{contractor.totalKm.toFixed(1)}</td>
+                  <td className="px-3 py-3 text-right font-mono text-text-secondary">
+                    {formatListedKm(contractor.totalKm, contractor.count, contractor.missingLengths)}
+                  </td>
                   <td className="px-3 py-3 text-right font-mono font-semibold text-accent-red">
                     {contractor.avgDaysOverdue}
                   </td>
@@ -221,14 +229,18 @@ function getMonsoonReportContext(): MonsoonReportContext {
     ? `BMC lists these In Progress roads with end dates on or before ${deadlineLabel}, and BMC's records do not yet show completion evidence.`
     : `The ${deadlineLabel} deadline has not passed in the scraped data yet; this page shows roads BMC lists as In Progress and due before the monsoon, excluding roads whose records already show completion.`;
 
+  const contractors = getContractorPerformance(roads);
+  const totalKm = contractors.reduce((sum, row) => sum + row.totalKm, 0);
+  const missing = contractors.reduce((sum, row) => sum + row.missingLengths, 0);
   return {
     meta,
     hasMonsoonArrived,
     headline,
     summary,
     roads,
-    contractors: getContractorPerformance(roads),
-    totalKm: sumKm(roads),
+    contractors,
+    listedLength: formatListedKm(totalKm, roads.length, missing),
+    undated: projects.filter((project) => project.status === "In Progress" && !project.endDate).length,
     wardsAffected: new Set(roads.map((road) => road.ward).filter(Boolean)).size,
   };
 }
@@ -247,12 +259,13 @@ function isDueBeforeMonsoon(
 }
 
 function getContractorPerformance(roads: readonly MonsoonProject[]): ContractorDeadlineRow[] {
-  const rows = new Map<string, { totalM: number; totalDaysOverdue: number; count: number }>();
+  const rows = new Map<string, { totalM: number; missingLengths: number; totalDaysOverdue: number; count: number }>();
 
   for (const road of roads) {
-    const current = rows.get(road.contractor) ?? { totalM: 0, totalDaysOverdue: 0, count: 0 };
+    const current = rows.get(road.contractor) ?? { totalM: 0, missingLengths: 0, totalDaysOverdue: 0, count: 0 };
     current.count += 1;
-    current.totalM += road.lengthM ?? 0;
+    if (road.lengthM === null) current.missingLengths++;
+    else current.totalM += road.lengthM;
     current.totalDaysOverdue += road.overdueDays;
     rows.set(road.contractor, current);
   }
@@ -262,7 +275,8 @@ function getContractorPerformance(roads: readonly MonsoonProject[]): ContractorD
       name,
       count: row.count,
       totalKm: row.totalM / 1000,
-      avgDaysOverdue: row.count > 0 ? Math.round(row.totalDaysOverdue / row.count) : 0,
+      missingLengths: row.missingLengths,
+      avgDaysOverdue: Math.round(row.totalDaysOverdue / row.count),
     }))
     .sort(
       (a, b) =>
@@ -271,8 +285,4 @@ function getContractorPerformance(roads: readonly MonsoonProject[]): ContractorD
         b.avgDaysOverdue - a.avgDaysOverdue ||
         a.name.localeCompare(b.name)
     );
-}
-
-function sumKm(projects: readonly Project[]): number {
-  return projects.reduce((sum, project) => sum + (project.lengthM ?? 0), 0) / 1000;
 }

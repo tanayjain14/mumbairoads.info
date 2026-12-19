@@ -88,6 +88,25 @@ describe("WardReportPage", () => {
     });
   });
 
+  it.each([[null, "Unknown"], [280, "0.3 km (partial)"]] as const)(
+    "discloses missing lengths, exclusions and undated work with second length %s", async (lengthM, expected) => {
+      vi.mocked(loadStaticRoadData).mockReturnValue({
+        meta: metaFixture,
+        projects: [
+          projectWith("undated", { lengthM: null, endDate: null }),
+          projectWith("late", { lengthM, endDate: "2026-07-01" }),
+          projectWith("conflict", { status: "Completed", startDate: "2027-01-01" }),
+          projectWith("elsewhere", { ward: "B" }),
+        ],
+      });
+      render(await WardReportPage({ params: Promise.resolve({ slug: "a" }) }));
+      expect(statCell("Total road projects")).toHaveTextContent("2");
+      expect(statCell("Disrupted km")).toHaveTextContent(expected);
+      expect(screen.getByText(/3 listed/)).toHaveTextContent("1 excluded from totals (conflicting dates)");
+      expect(screen.getByText(/3 listed/)).toHaveTextContent("Active without a deadline: 1 of 1");
+    },
+  );
+
   it("renders factual ward counts and no verdict panel", async () => {
     render(await WardReportPage({ params: Promise.resolve({ slug: "a" }) }));
 

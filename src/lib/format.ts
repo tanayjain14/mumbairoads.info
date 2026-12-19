@@ -1,4 +1,28 @@
 import { isPlausibleBmcYear } from "@/lib/data/normalization";
+import type { DisruptionStats } from "@/lib/data/types";
+
+export function formatListedKm(km: number, count: number, missing: number): string {
+  if (missing && missing === count) return "Unknown";
+  const value = km > 0 && km < 0.05 ? "<0.1" : km.toFixed(1);
+  return `${value} km${missing ? " (partial)" : ""}`;
+}
+
+export function formatDisruptedKm(stats: DisruptionStats): string {
+  return formatListedKm(stats.total_disrupted_km, stats.active_count + stats.overdue_count, stats.disrupted_without_length);
+}
+
+export function formatCoverage(stats: DisruptionStats): string {
+  const excluded = stats.listed_count - stats.total_projects;
+  return [
+    `${stats.listed_count.toLocaleString("en-IN")} listed`,
+    excluded && `${excluded} excluded from totals (conflicting dates)`,
+    stats.unmapped_count && `${stats.unmapped_count} without a map location`,
+    stats.missing_deadline_count && `${stats.missing_deadline_count} without a deadline`,
+    stats.active_without_deadline && `Active without a deadline: ${stats.active_without_deadline} of ${stats.active_count}`,
+    stats.missing_pqc_count && `${stats.missing_pqc_count} in progress with no PQC percentage`,
+    stats.disrupted_without_length && `${stats.disrupted_without_length} missing lengths in disrupted km`,
+  ].filter(Boolean).join(" · ");
+}
 
 // Dates are formatted by hand rather than with Intl.DateTimeFormat: ICU data differs between
 // Node and browsers (e.g. "Sep" vs "Sept"), and server-rendered text must match hydration.

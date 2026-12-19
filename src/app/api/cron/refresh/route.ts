@@ -21,10 +21,10 @@ export async function GET(request: Request): Promise<Response> {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  let response: Response;
   try {
-    response = await fetch(WORKFLOW_DISPATCH_URL, {
+    const response = await fetch(WORKFLOW_DISPATCH_URL, {
       method: "POST",
+      redirect: "error",
       headers: {
         Accept: "application/vnd.github+json",
         Authorization: `Bearer ${dispatchToken}`,
@@ -34,15 +34,13 @@ export async function GET(request: Request): Promise<Response> {
       body: JSON.stringify({ ref: "main" }),
       signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
     });
-  } catch (error) {
-    console.error("Could not reach GitHub to dispatch refresh-data", error);
-    return Response.json({ error: "GitHub unreachable" }, { status: 502 });
+    if (response.status === 204) return Response.json({ dispatched: true });
+
+    console.error(`GitHub rejected the refresh-data dispatch: HTTP ${response.status}`);
+    await response.body?.cancel();
+  } catch {
+    console.error("Could not dispatch refresh-data to GitHub");
   }
 
-  if (response.status !== 204) {
-    console.error(`GitHub rejected the refresh-data dispatch: HTTP ${response.status}`, await response.text());
-    return Response.json({ error: `GitHub returned HTTP ${response.status}` }, { status: 502 });
-  }
-
-  return Response.json({ dispatched: true });
+  return Response.json({ error: "Refresh dispatch failed" }, { status: 502 });
 }

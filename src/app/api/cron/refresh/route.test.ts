@@ -32,6 +32,7 @@ describe("cron refresh trigger", () => {
       "https://api.github.com/repos/tanayjain14/mumbairoads.info/actions/workflows/refresh-data.yml/dispatches",
       expect.objectContaining({
         method: "POST",
+        redirect: "error",
         body: JSON.stringify({ ref: "main" }),
         headers: expect.objectContaining({ Authorization: "Bearer github-token" }),
       }),
@@ -54,22 +55,26 @@ describe("cron refresh trigger", () => {
     expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
-  it("reports a GitHub rejection as a failure", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
-    globalThis.fetch = vi.fn().mockResolvedValue(new Response("Bad credentials", { status: 401 })) as typeof fetch;
+  it("logs the rejected dispatch status without disclosing the GitHub response body", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.mocked(fetch).mockResolvedValue(new Response("private details", { status: 401 }));
 
     const response = await GET(cronRequest("Bearer cron-secret"));
 
     expect(response.status).toBe(502);
-    expect(console.error).toHaveBeenCalledWith(expect.stringContaining("HTTP 401"), "Bad credentials");
+    expect(log).toHaveBeenCalledWith(expect.stringContaining("HTTP 401"));
+    expect(log.mock.calls.flat().join(" ")).not.toContain("private details");
+    expect(await response.text()).not.toContain("private details");
   });
 
-  it("reports an unreachable GitHub as a failure", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
-    globalThis.fetch = vi.fn().mockRejectedValue(new TypeError("fetch failed")) as typeof fetch;
+  it("keeps transport error details out of the logs and response", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.mocked(fetch).mockRejectedValue(new TypeError("private details"));
 
     const response = await GET(cronRequest("Bearer cron-secret"));
 
     expect(response.status).toBe(502);
+    expect(log.mock.calls.flat().join(" ")).not.toContain("private details");
+    expect(await response.text()).not.toContain("private details");
   });
 });

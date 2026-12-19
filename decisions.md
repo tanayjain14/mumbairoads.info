@@ -157,6 +157,10 @@ hydration and rechecks every minute. Rationale for build time over ISR: every da
 already rebuilds the site, and client re-derivation covers the hours between IST midnight and
 the next deploy without runtime function invocations.
 
+*2026-12-19:* Keep inline script blocks for static Next.js hydration and pre-paint preferences.
+Per-request nonces would require dynamic rendering. Block inline event handlers, forms, frames
+and base URL changes separately. Treat feed values as data, never as trusted HTML.
+
 ## D-17 · Duplicate road geometry is dropped in the pipeline — active (2026-10-01)
 
 BMC's road layer repeats identical geometry for the same location (456 of 2,405 features on
@@ -232,11 +236,20 @@ stale tab reported zero openings even though new notices could have appeared. Af
 keep the dated notices for reference, link to the official listing and withhold current counts,
 totals and next close. Only a fresh list can establish that no tenders are open.
 
-## D-24 · The refresh job runs no dependency code with secrets present — active (2026-10-19)
+## D-24 · Disable install scripts and scope refresh secrets to their steps — active (2026-10-19)
 
-`npm ci --ignore-scripts`, the cloud-refresh token scoped to the one step that uses it, and no
+`npm ci --ignore-scripts`, the cloud-refresh token scoped to steps that use it, and no
 persisted checkout credential; the commit step supplies the push token itself. Tenders and the
 commit step run even when the BMC step fails, so the two sources stay independent (D-5).
+
+*2026-12-19:* Disable npm install scripts by default. Refresh commands use the installed `tsx`
+instead of letting `npx` download a missing tool. Code run by those commands can still see the
+step's environment. Keep upstream bodies and exception text out of API logs and reject redirects
+when dispatching to GitHub.
+
+`cheerio-select@2.1.0` requires `css-what` 6, which has no patched release. Override that subtree
+to 8.1.0 rather than downgrade Cheerio. All three tender fixtures parsed identically on Node 24.
+Remove the override when the selector dependency accepts a patched release.
 
 ## D-25 · The contractors/tenders side panel starts collapsed — active (2026-10-30)
 

@@ -20,8 +20,8 @@ export async function GET(request: Request): Promise<Response> {
         "Cache-Control": "private, no-store",
       },
     });
-  } catch (error) {
-    console.error("Mumbai-region BMC refresh failed", error);
+  } catch {
+    console.error("Mumbai-region BMC refresh failed");
     return Response.json({ error: "BMC refresh failed" }, { status: 502 });
   }
 }

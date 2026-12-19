@@ -1,4 +1,6 @@
-import type { Project } from "@/lib/data/types";
+import type { DashboardProject } from "@/lib/data/types";
+
+const byName = new Intl.Collator("en-IN", { sensitivity: "base" });
 
 interface RankedMatch<T> {
   item: T;
@@ -14,11 +16,11 @@ export function normalizeSearchText(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-export function searchRoads(projects: readonly Project[], query: string, limit: number): Project[] {
+export function searchRoads(projects: readonly DashboardProject[], query: string, limit: number): DashboardProject[] {
   const normalizedQuery = normalizeSearchText(query);
   if (!normalizedQuery || limit <= 0) return [];
 
-  const matches: RankedMatch<Project>[] = [];
+  const matches: RankedMatch<DashboardProject>[] = [];
 
   for (const project of projects) {
     if (project.status === "Deleted") continue;
@@ -62,7 +64,7 @@ export function searchContractors(names: readonly string[], query: string, limit
 
 function sortAndLimit<T>(matches: RankedMatch<T>[], limit: number): T[] {
   return matches
-    .sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label, "en-IN", { sensitivity: "base" }))
+    .sort((a, b) => a.rank - b.rank || byName.compare(a.label, b.label))
     .slice(0, limit)
     .map((match) => match.item);
 }

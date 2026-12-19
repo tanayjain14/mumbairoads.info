@@ -2,13 +2,13 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
-import type { DisruptionStatus, Project } from "@/lib/data/types";
+import type { DashboardProject, DisruptionStatus } from "@/lib/data/types";
 import { geocodeMumbai, type PlaceResult } from "@/lib/search/geocode";
 import { searchContractors, searchRoads } from "@/lib/search/match";
 import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "@/components/Map/statusLabels";
 
 interface SearchNavigatorProps {
-  projects: readonly Project[];
+  projects: readonly DashboardProject[];
   contractors: readonly string[];
   currentTodayIST: string;
   onSelectRoad: (projectId: string) => void;
@@ -22,7 +22,7 @@ interface OptionBase {
   label: string;
 }
 
-type RoadOption = OptionBase & { kind: "road"; project: Project };
+type RoadOption = OptionBase & { kind: "road"; project: DashboardProject };
 type ContractorOption = OptionBase & { kind: "contractor"; name: string };
 type PlaceOption = OptionBase & { kind: "place"; place: PlaceResult };
 type SearchOption = RoadOption | ContractorOption | PlaceOption;
@@ -327,7 +327,7 @@ function useOutsidePointerDown(rootRef: RefObject<HTMLElement | null>, active: b
 
 function useSearchOptions(
   listboxId: string,
-  projects: readonly Project[],
+  projects: readonly DashboardProject[],
   contractors: readonly string[],
   query: string,
   places: readonly PlaceResult[]
@@ -343,7 +343,7 @@ function useSearchOptions(
 /** Options are indexed in display order (roads, contractors, places) for keyboard navigation. */
 function buildOptionGroups(
   listboxId: string,
-  roads: readonly Project[],
+  roads: readonly DashboardProject[],
   contractorNames: readonly string[],
   places: readonly PlaceResult[]
 ): OptionGroups {
@@ -533,7 +533,6 @@ function RoadRow({
   const project = option.project;
   const disruption = deriveDisruption(project, currentTodayIST);
   const statusLabel = getNavigatorStatusLabel(disruption, daysOverdue(project, currentTodayIST));
-  const hasGeometry = project.hasGeometry && project.geometryIds.length > 0;
 
   return (
     <button
@@ -553,7 +552,7 @@ function RoadRow({
           <span className={`h-2 w-2 ${STATUS_DOT_CLASS[disruption]}`} aria-hidden="true" />
           {statusLabel}
         </span>
-        {!hasGeometry && <span className="text-text-muted">not on map</span>}
+        {!project.hasGeometry && <span className="text-text-muted">not on map</span>}
       </span>
     </button>
   );

@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import fixture from "./fixtures/projects.fixture.json";
-import { bidReferences } from "./road-evidence";
+import { dashboardProjectsJson } from "./road-evidence";
 import { roadEvidence, type RoadEvidence } from "./road-sources";
-import type { Project } from "./types";
+import type { DashboardProject, Project } from "./types";
 
 function roadEvidenceByProject(projects: Project[], day: string) {
-  const refs = bidReferences(projects);
+  const rows: DashboardProject[] = JSON.parse(dashboardProjectsJson(projects));
   const results = new Map<string, RoadEvidence>();
-  for (const project of projects) {
-    const item = roadEvidence({ ...project, bidRef: refs.get(project.id) }, day);
+  for (const project of rows) {
+    const item = roadEvidence(project, day);
     if (item.order || item.tender) results.set(project.id, item);
   }
   return results;

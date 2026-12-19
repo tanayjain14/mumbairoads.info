@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Dashboard from "../Dashboard";
+import { dashboardProjectsJson } from "@/lib/data/road-evidence";
 import metaFixtureJson from "@/lib/data/fixtures/meta.fixture.json";
 import projectsFixtureJson from "@/lib/data/fixtures/projects.fixture.json";
 import type { ContractorDossier, Meta, Project } from "@/lib/data/types";
@@ -165,7 +166,7 @@ async function renderDashboardAt(path: string) {
   window.history.replaceState(null, "", path);
   render(
     <Dashboard
-      projects={dashboardProjects}
+      projectsJson={dashboardProjectsJson(dashboardProjects)}
       meta={metaFixture}
       activeTenders={[]}
       activeTendersScrapedAt={null}
@@ -452,7 +453,7 @@ describe("Dashboard server-rendered data", () => {
   it("renders statistics and contractor dossiers on the first pass, without a loading state", () => {
     render(
       <Dashboard
-        projects={dossierScopeProjects()}
+        projectsJson={dashboardProjectsJson(dossierScopeProjects())}
         meta={metaFixture}
         activeTenders={[]}
         activeTendersScrapedAt={null}
@@ -469,7 +470,7 @@ describe("Dashboard server-rendered data", () => {
   it("moves from the server-rendered date to the viewer's IST date after hydration", async () => {
     render(
       <Dashboard
-        projects={[projectWith("due-yesterday", { status: "In Progress", endDate: "2026-07-03" })]}
+        projectsJson={dashboardProjectsJson([projectWith("due-yesterday", { status: "In Progress", endDate: "2026-07-03" })])}
         meta={metaFixture}
         activeTenders={[]}
         activeTendersScrapedAt={null}

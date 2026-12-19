@@ -3,7 +3,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
-import type { Project, RoadsGeoJson } from "@/lib/data/types";
+import type { Project, RoadSegment, RoadsGeoJson } from "@/lib/data/types";
 
 const leafletMocks = vi.hoisted(() => ({
   disableClickPropagation: vi.fn(),
@@ -59,25 +59,16 @@ afterEach(() => {
 
 describe("NearMeRoadsControl", () => {
   it("uses the shared point-results helper for a place-target point", () => {
-    const roadsData = makeRoadsGeoJson([
-      { id: "feature-k-west-1", projectId: "project-k-west-1" },
-      { id: "feature-h-east", projectId: "project-h-east" },
-    ]);
-    const projectById = new Map([
-      ["project-k-west-1", makeProject("project-k-west-1", "K/W")],
-      ["project-h-east", makeProject("project-h-east", "H/E")],
-    ]);
+    const segments = makeSegments([makeProject("project-k-west-1", "K/W"), makeProject("project-h-east", "H/E")]);
 
     const geolocationResults = getNearestRoadResults({
       point: [USER_LNG, USER_LAT],
-      roadsData,
-      projectById,
+      segments,
       currentTodayIST: CURRENT_TODAY_IST,
     });
     const placeResults = getNearestRoadResults({
       point: [USER_LNG, USER_LAT],
-      roadsData,
-      projectById,
+      segments,
       currentTodayIST: CURRENT_TODAY_IST,
     });
 
@@ -88,10 +79,21 @@ describe("NearMeRoadsControl", () => {
     ]);
   });
 
+  it("uses completed roads for ward inference and shows only the nearest segment per disrupted project", () => {
+    const finished = { ...makeProject("finished", "H/E"), status: "Completed" as const };
+    const active = makeProject("active", "K/W");
+    const results = getNearestRoadResults({
+      point: [USER_LNG, USER_LAT],
+      segments: makeSegments([finished, finished, finished, active, active]).reverse(),
+      currentTodayIST: CURRENT_TODAY_IST,
+    });
+    expect(results.inferredWard).toBe("H/E");
+    expect(results.nearbyRoads).toMatchObject([{ projectId: "active", firstCoordinate: [USER_LNG + 0.0003, USER_LAT] }]);
+  });
+
   it("opens nearest roads for placeTarget with the place label", async () => {
     renderControl({
-      roadsData: makeRoadsGeoJson([{ id: "feature-k-west-1", projectId: "project-k-west-1" }]),
-      projectById: new Map([["project-k-west-1", makeProject("project-k-west-1", "K/W")]]),
+      segments: makeSegments([makeProject("project-k-west-1", "K/W")]),
       placeTarget: {
         lat: USER_LAT,
         lng: USER_LNG,
@@ -108,8 +110,7 @@ describe("NearMeRoadsControl", () => {
   it("dismisses placeTarget results and clears the marker when the panel closes", async () => {
     const onPlaceTargetDismiss = vi.fn();
     renderControl({
-      roadsData: makeRoadsGeoJson([{ id: "feature-k-west-1", projectId: "project-k-west-1" }]),
-      projectById: new Map([["project-k-west-1", makeProject("project-k-west-1", "K/W")]]),
+      segments: makeSegments([makeProject("project-k-west-1", "K/W")]),
       placeTarget: {
         lat: USER_LAT,
         lng: USER_LNG,
@@ -130,15 +131,10 @@ describe("NearMeRoadsControl", () => {
     mockGeolocation();
 
     renderControl({
-      roadsData: makeRoadsGeoJson([
-        { id: "feature-k-west-1", projectId: "project-k-west-1" },
-        { id: "feature-h-east", projectId: "project-h-east" },
-        { id: "feature-k-west-2", projectId: "project-k-west-2" },
-      ]),
-      projectById: new Map([
-        ["project-k-west-1", makeProject("project-k-west-1", "K/W")],
-        ["project-h-east", makeProject("project-h-east", "H/E")],
-        ["project-k-west-2", makeProject("project-k-west-2", "K/W")],
+      segments: makeSegments([
+        makeProject("project-k-west-1", "K/W"),
+        makeProject("project-h-east", "H/E"),
+        makeProject("project-k-west-2", "K/W"),
       ]),
     });
 
@@ -154,8 +150,7 @@ describe("NearMeRoadsControl", () => {
     mockGeolocation();
 
     renderControl({
-      roadsData: makeRoadsGeoJson([{ id: "feature-no-ward", projectId: "project-no-ward" }]),
-      projectById: new Map([["project-no-ward", makeProject("project-no-ward", null)]]),
+      segments: makeSegments([makeProject("project-no-ward", null)]),
     });
 
     fireEvent.click(screen.getByRole("button", { name: "Find road works near me" }));
@@ -212,20 +207,17 @@ describe("isInsideGreaterMumbai", () => {
 });
 
 function renderControl({
-  roadsData,
-  projectById,
+  segments,
   placeTarget = null,
   onPlaceTargetDismiss = vi.fn(),
 }: {
-  roadsData: RoadsGeoJson;
-  projectById: Map<string, Project>;
+  segments: RoadSegment[];
   placeTarget?: ComponentProps<typeof NearMeRoadsControl>["placeTarget"];
   onPlaceTargetDismiss?: () => void;
 }) {
   return render(
     <NearMeRoadsControl
-      roadsData={roadsData}
-      projectById={projectById}
+      segments={segments}
       currentTodayIST={CURRENT_TODAY_IST}
       onProjectSelect={vi.fn()}
       placeTarget={placeTarget}
@@ -260,26 +252,14 @@ function mockGeolocation() {
   return getCurrentPosition;
 }
 
-function makeRoadsGeoJson(features: { id: string; projectId: string }[]): RoadsGeoJson {
-  return {
-    type: "FeatureCollection",
-    features: features.map((feature, index) => ({
-      type: "Feature",
-      properties: {
-        id: feature.id,
-        projectId: feature.projectId,
-      },
-      geometry: {
-        type: "MultiLineString",
-        coordinates: [
-          [
-            [USER_LNG + index * 0.0001, USER_LAT],
-            [USER_LNG + index * 0.0001, USER_LAT + 0.001],
-          ],
-        ],
-      },
-    })),
-  };
+function makeSegments(projects: Project[]): RoadSegment[] {
+  return projects.map((project, index) => ({
+    project,
+    coordinates: [[
+      [USER_LNG + index * 0.0001, USER_LAT],
+      [USER_LNG + index * 0.0001, USER_LAT + 0.001],
+    ]],
+  }));
 }
 
 function makeProject(id: string, ward: string | null): Project {

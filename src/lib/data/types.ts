@@ -55,6 +55,14 @@ export interface Project {
   timeline?: ProjectTimeline; // only emitted for matched In Progress projects with BMC phase data
 }
 
+/** Dashboard segments link directly to their project. Feature ids stay in the public files. */
+export type DashboardProject = Omit<Project, "geometryIds"> & { bidRef?: [page: number, row: number] };
+
+export interface RoadSegment {
+  project: DashboardProject | null;
+  coordinates: RoadFeatureGeometry["coordinates"];
+}
+
 /** Data refresh writes this on each GeoJSON feature; map and joins consume it. */
 export interface RoadFeatureProps {
   id: string; // stable feature id

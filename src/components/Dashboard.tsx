@@ -18,26 +18,29 @@ import { computeDossiers, computeStats, sortDossiers, type DossierSort } from "@
 import { projectsToCsv } from "@/lib/data/csv";
 import { daysOverdue, deriveDisruption, missedMonsoonDeadline, todayIST } from "@/lib/data/derive";
 import { applyFilters, isFilterActive, toggleDisruption } from "@/lib/data/filter";
-import type { ActiveTender, ContractorDossier, DisruptionStatus, FilterState, Meta, Project } from "@/lib/data/types";
+import type { ActiveTender, ContractorDossier, DashboardProject, DisruptionStatus, FilterState, Meta } from "@/lib/data/types";
 import { formatCoverage, formatDisruptedKm, formatTimestampIST } from "@/lib/format";
 import type { PlaceResult, PlaceTarget } from "@/lib/search/geocode";
 import { SIDE_PANEL_COLLAPSED_CLASS, SIDE_PANEL_COLLAPSED_KEY } from "@/lib/side-panel";
 import { TOP_BARS_COLLAPSED_CLASS, TOP_BARS_COLLAPSED_KEY } from "@/lib/top-bars";
 
-const MumbaiMap = dynamic(() => import("@/components/Map/MumbaiMap"), {
+// Start fetching Leaflet before hydration. The map boundary handles load failures at render time.
+const loadMap = () => import("@/components/Map/MumbaiMap");
+if (typeof window !== "undefined") void loadMap().catch(() => undefined);
+
+const MumbaiMap = dynamic(loadMap, {
   ssr: false,
   loading: () => <MapPlaceholder label="Loading map" />,
 });
 
 export interface DashboardProps {
-  /** Non-Deleted projects; the server drops Deleted rows before rendering. */
-  projects: Project[];
+  projectsJson: string;
+  roadsUrl: string;
   meta: Meta;
   activeTenders: ActiveTender[];
   activeTendersScrapedAt: string | null;
   /** IST date the server rendered with; the client moves to its own date after hydration. */
   renderedTodayIST: string;
-  roadsUrl: string;
   /** Ids a road was published under before, mapped to its permanent id (decisions.md D-20). */
   roadIdAliases?: Readonly<Record<string, string>>;
   /** Roads BMC deleted after tracking began; their links open the deleted-roads record. */
@@ -56,7 +59,8 @@ const NO_ALIASES: Readonly<Record<string, string>> = {};
 const NO_IDS: readonly string[] = [];
 
 export default function Dashboard(props: DashboardProps) {
-  const { projects, meta, activeTenders, activeTendersScrapedAt, renderedTodayIST, roadsUrl } = props;
+  const { projectsJson, meta, activeTenders, activeTendersScrapedAt, renderedTodayIST, roadsUrl } = props;
+  const projects = useMemo(() => JSON.parse(projectsJson) as DashboardProject[], [projectsJson]);
   const { roadIdAliases = NO_ALIASES, deletedRoadIds = NO_IDS } = props;
   const currentTodayIST = useCurrentTodayIST(renderedTodayIST);
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
@@ -261,7 +265,7 @@ function MapSection(props: MumbaiMapProps) {
 
 /** One road selection, backed by ?road= so it can be shared and survives reloads. */
 function useRoadSelection(
-  projectById: Map<string, Project>,
+  projectById: Map<string, DashboardProject>,
   onRoadSelected: () => void,
   roadIdAliases: Readonly<Record<string, string>>,
   deletedRoadIds: readonly string[]
@@ -383,7 +387,7 @@ function RoadDetailPanels({
   collapsed,
   onCollapsedChange,
 }: {
-  project: Project;
+  project: DashboardProject;
   meta: Meta;
   currentTodayIST: string;
   notInFilterView: boolean;
@@ -419,7 +423,7 @@ function RoadDetailPanels({
   );
 }
 
-function useDashboardModel(projects: Project[], filters: FilterState, currentTodayIST: string) {
+function useDashboardModel(projects: DashboardProject[], filters: FilterState, currentTodayIST: string) {
   const filteredProjects = useMemo(
     () => applyFilters(projects, filters, currentTodayIST),
     [projects, filters, currentTodayIST]
@@ -449,23 +453,20 @@ function useDashboardModel(projects: Project[], filters: FilterState, currentTod
     };
   }, [filteredProjects, currentTodayIST]);
 
-  const listed = useMemo(() => projects.filter((project) => project.status !== "Deleted"), [projects]);
-
   const derivedLists = useMemo(
     () => ({
-      // Every selection path resolves through this map, so Deleted ids never open a panel.
-      projectById: new Map(listed.map((project) => [project.id, project])),
-      wardList: uniqueSorted(listed.map((project) => project.ward)),
-      contractorNames: uniqueSorted(listed.map((project) => project.contractor)),
+      projectById: new Map(projects.map((project) => [project.id, project])),
+      wardList: uniqueSorted(projects.map((project) => project.ward)),
+      contractorNames: uniqueSorted(projects.map((project) => project.contractor)),
       projectGeometryCoverage:
-        listed.length === 0 ? null : listed.filter((project) => project.hasGeometry).length / listed.length,
+        projects.length === 0 ? null : projects.filter((project) => project.hasGeometry).length / projects.length,
     }),
-    [listed]
+    [projects]
   );
 
   const monsoonMissedCount = useMemo(
-    () => listed.filter((project) => missedMonsoonDeadline(project, currentTodayIST)).length,
-    [listed, currentTodayIST]
+    () => projects.filter((project) => missedMonsoonDeadline(project, currentTodayIST)).length,
+    [projects, currentTodayIST]
   );
 
   const visibleProjectIds = useMemo(

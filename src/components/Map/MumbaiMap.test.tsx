@@ -8,6 +8,7 @@ interface FakeLayer {
   style: Record<string, unknown>;
   setStyle: (style: Record<string, unknown>) => FakeLayer;
   bindTooltip: () => FakeLayer;
+  getBounds: () => unknown;
   on: () => FakeLayer;
   bringToFront: ReturnType<typeof vi.fn>;
 }
@@ -28,6 +29,7 @@ const leaflet = vi.hoisted(() => {
           return layer;
         },
         bindTooltip: () => layer,
+        getBounds: () => latLngs,
         on: () => layer,
         bringToFront: vi.fn(),
       };
@@ -167,16 +169,27 @@ describe("MumbaiMap", () => {
     expect(leaflet.created[0]?.latLngs).toEqual([[[19.0, 72.8], [19.01, 72.81]]]);
   });
 
+  it("keeps unmatched segments but never draws a removed project as unmatched", async () => {
+    const features = [feature("f-deleted", "removed-road"), feature("f-unmatched", null)];
+    globalThis.fetch = vi.fn(() => respondWith({ ...roads, features })) as typeof fetch;
+    render(<MumbaiMap {...mapProps()} />);
+
+    expect(await screen.findByText("1 road segments shown")).toBeInTheDocument();
+    expect(leaflet.created[0]?.style.weight).toBe(1.25);
+  });
+
   it("restyles and hides layers in place when filters change, without rebuilding them", async () => {
     const { rerender } = render(<MumbaiMap {...mapProps()} />);
     await screen.findByText("3 road segments shown");
     const [activeLayer, overdueLayer, unmatchedLayer] = leaflet.created;
     expect(overdueLayer?.style.weight).toBe(6);
+    const restyle = vi.spyOn(overdueLayer, "setStyle");
 
     rerender(<MumbaiMap {...mapProps({ visibleProjectIds: new Set(["overdue-road"]), hasActiveFilters: true })} />);
 
     expect(await screen.findByText("1 road segments shown")).toBeInTheDocument();
     expect(leaflet.polyline).toHaveBeenCalledTimes(3);
+    expect(restyle).not.toHaveBeenCalled();
     expect(leaflet.groupLayers.has(overdueLayer)).toBe(true);
     expect(leaflet.groupLayers.has(activeLayer)).toBe(false);
     expect(leaflet.groupLayers.has(unmatchedLayer)).toBe(false);

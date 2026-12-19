@@ -1,5 +1,5 @@
 import { daysOverdue, deriveDisruption, isNotStartedPastDeadline } from "./derive";
-import type { DisruptionStatus, Project } from "./types";
+import type { DashboardProject, DisruptionStatus } from "./types";
 
 const BOM = "\uFEFF";
 
@@ -19,7 +19,7 @@ const CSV_COLUMNS = [
 
 const FORMULA_PREFIX_CHARS = /^[=+\-@\t\r]/;
 
-export function projectsToCsv(projects: readonly Project[], currentTodayIST: string): string {
+export function projectsToCsv(projects: readonly DashboardProject[], currentTodayIST: string): string {
   const header = CSV_COLUMNS.join(",");
   const rows = projects
     .filter((project) => project.status !== "Deleted")

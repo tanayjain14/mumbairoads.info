@@ -1,71 +1,45 @@
 # Gaps in BMC's road data
 
-What BMC's public roads dashboard does not tell the public, in plain terms. Each point is
-measured from BMC's own records (snapshot of 19 October 2026, with daily history since 4 July
-2026). How the site works around each gap is in [`methodology.md`](methodology.md).
+A recent download tells you when Mumbai Roads Monitor read the Brihanmumbai Municipal
+Corporation's records. BMC gives no date for its last inspection of your street. Its
+project list and its map layer can change at different times.
 
-## Reporting
+## When did work start or finish?
 
-1. **BMC never defines "late".** A road has a status and an end date, and nothing else: no
-   revised deadline, no reason for delay, no extension on record. Whether a road is late is left
-   for the reader to work out.
+On 6 December 2026, we first saw [8th Road in Santacruz West](https://mumbairoads.info/?road=8th-road-santacruz-west-sv-rd-to-linking-rd-h-w-x)
+change from Not Started to In Progress. The same record gained a start date of 3 October
+2025. Neither date tells us when the crew arrived.
 
-2. **"Completed" has no date.** BMC flips a road to Completed but never says when the work
-   finished, so no one can tell a road delivered on time from one delivered a year late. Of 37
-   roads BMC marked Completed between July and October 2026, 26 were flipped 76 to 566 days after
-   their deadline, and 6 were flipped while BMC's own progress figure was below 90%.
+BMC can report 100% progress on the concrete surface while the project remains In Progress.
+That percentage says nothing about drains or footpaths. Even when BMC marks the project
+Completed, the record has no handover date. We cannot tell whether the contractor finished
+on time or when a guarantee expires.
 
-3. **Deadlines are season targets, not contract dates.** 44% of end dates fall on 30 or 31 May,
-   the pre-monsoon cut-off. Roads in the same contract share a deadline while being at very
-   different stages: one batch of 15 roads with the same contractor, contract, and deadline
-   ranges from 0% to 98% of its final concrete laid.
+## Why is a project late or on hold?
 
-4. **Start dates are rewritten, not recorded.** BMC fills in a start date, usually backdated,
-   when a road moves to In Progress or Completed, and clears it when a road goes On Hold or is
-   Deleted. Every one of the 29 start-date changes we have seen came with a status change. The
-   field says nothing about when work actually began.
+Roads at different stages can share one end date. The public record gives no reason for
+a delay or a pause, and no history of approved extensions. A missed date alone cannot
+tell you who caused a delay.
 
-5. **Statuses contradict BMC's own progress data.**
-   - Roads stay "In Progress" after BMC's progress figure says the concrete is fully laid
-     (10 today).
-   - 10 of the 11 recorded "PQC completion dates" sit on roads whose progress figure is below
-     95%, and 3 of those dates are in the future.
-   - "Completion" photos were uploaded in bulk and appear on unfinished roads, including 67
-     active roads and a road still listed as Not Started.
-   - Some Completed roads have start dates in the future or after their own end date.
+## Why is my street missing or in the wrong place?
 
-6. **Roads are deleted without notice or reason.** 34 roads were deleted between July and
-   October 2026, including one that was overdue and 52% complete. Five deleted roads later came
-   back as Completed. Nothing on BMC's dashboard records that a road was ever there.
+BMC may list a project without a map line we can match. The two sources can disagree on
+the scheduled start or use different names. Even a matched line can cover more of a
+street than the work does. Search by road name and check the ward and endpoints.
+An empty map does not rule out construction nearby.
 
-7. **"Not Started" roads sit past their deadline with no explanation.** 49 roads are listed as
-   Not Started although their deadline has passed; none of them has changed since at least July.
-   BMC publishes no reason, such as a pending permission or utility work.
+## Did a deleted project get cancelled?
 
-## Data quality
+The [history ledger](../public/data/ledger.json) shows why deletion alone cannot answer
+that question. On 18 October 2026, we saw BMC mark the side strip on P D'Mello Road in
+ward B as Deleted. On 20 October it was In Progress again. On 22 October it read Completed.
+BMC gave no reason for those changes.
 
-8. **Data-entry errors are published as-is.** Dates in the year 0206 and 0001,
-   road shapes that are a single point (3), listed lengths that differ from the drawn road by more
-   than three times (27 roads), work codes from the wrong contract, and road names containing
-   line breaks or doubled spaces (18).
+## What did the work cost, and did it last?
 
-9. **Two BMC datasets disagree.** The project list and the map layer carry different start dates
-   for the same road, so 168 road shapes can only be matched by name and ward. 9% of listed
-   roads (191) have no shape on BMC's map at all, and 145 carry no work code.
+The road records give no price or payment history. A tender estimate cannot tell you what
+BMC paid for one stretch. The records also lack pothole complaints and follow-up inspections,
+so a Completed label tells you nothing about the condition of the road today.
 
-10. **Records have no stable public identity.** BMC renames roads and corrects wards without a
-    change log, and publishes no permanent record number, so a link to "this road" breaks when
-    BMC edits it. The API is undocumented and unversioned.
-
-## Missing altogether
-
-11. **No money.** Road records carry no contract value, cost, or payment. Tenders are on a
-    separate state portal, with documents behind a CAPTCHA and nothing linking a tender to the
-    roads it pays for.
-
-12. **No outcomes.** Nothing public shows whether a finished road stays pothole-free: complaints
-    live in BMC's app with no public feed.
-
-13. **No history.** BMC's dashboard shows only the current state. Every earlier status, date,
-    and deletion is gone unless someone saves it, which is why this site keeps its own
-    [history ledger](../public/data/ledger.json).
+See [how we match map lines](methodology.md#map-shapes) and
+[which projects count as overdue](methodology.md#road-statuses).

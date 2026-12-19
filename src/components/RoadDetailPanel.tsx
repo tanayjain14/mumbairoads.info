@@ -400,10 +400,22 @@ function RoadFactsSection({ project }: { project: DashboardProject }) {
 }
 
 function ProgressPhoto({ project }: { project: DashboardProject }) {
-  const [failed, setFailed] = useState(false);
+  const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
 
-  if (!project.imagePath || failed) {
-    return null;
+  if (!project.imagePath) return null;
+  if (state === "failed") {
+    return (
+      <div className="flex items-center justify-between gap-3 border border-border bg-surface px-3 text-xs text-text-secondary">
+        <span role="status">BMC photo unavailable.</span>
+        <button
+          type="button"
+          className="pressable min-h-11 shrink-0 font-semibold text-civic underline underline-offset-4"
+          onClick={() => setState("loading")}
+        >
+          Retry photo
+        </button>
+      </div>
+    );
   }
 
   return (
@@ -411,7 +423,10 @@ function ProgressPhoto({ project }: { project: DashboardProject }) {
       <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
         Progress photo (BMC)
       </h3>
-      <div className="overflow-hidden border border-border bg-surface-elevated shadow-ledger">
+      <div className="relative overflow-hidden border border-border bg-surface-elevated shadow-ledger">
+        {state === "loading" && (
+          <span className="absolute inset-0 grid place-items-center text-xs text-text-muted">Loading photo…</span>
+        )}
         <Image
           src={bmcImageUrl(project.imagePath)}
           alt={`BMC progress photo for ${project.roadName}`}
@@ -420,7 +435,8 @@ function ProgressPhoto({ project }: { project: DashboardProject }) {
           loading="lazy"
           unoptimized
           className="block aspect-4/3 w-full object-cover"
-          onError={() => setFailed(true)}
+          onLoad={() => setState("ready")}
+          onError={() => setState("failed")}
         />
       </div>
     </div>

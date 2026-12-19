@@ -1,10 +1,14 @@
-# Output of the archived PDF tender pipeline (archive/tender-pdf-pipeline); active tender data is served.
+# Archived tender PDF pipeline
 /public/data/tenders.json
-!/public/data/tenders-active.json
 /archive/
 /data/
+
+# Local tools and output
 /.agents/
+/.amp/
 /.claude/
+/screenshots/
+
 # /methodology and /bmc-data-gaps render these two at build time.
 /docs/*
 !/docs/methodology.md

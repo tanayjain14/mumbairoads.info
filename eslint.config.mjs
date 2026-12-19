@@ -9,5 +9,5 @@ export default defineConfig([
       "react-hooks/set-state-in-effect": "off",
     },
   },
-  globalIgnores([".next/**", "coverage/**", "next-env.d.ts", "archive/**"]),
+  globalIgnores(["coverage/**", "archive/**", ".agents/**", ".amp/**", ".claude/**"]),
 ]);

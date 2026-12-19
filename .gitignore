@@ -4,8 +4,9 @@
 .pnp.js
 .yarn/install-state.gz
 
-# Testing
+# Test output
 /coverage
+/screenshots/
 
 # Next.js
 /.next/
@@ -24,8 +25,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # Local env files
-.env*.local
-.env
+.env*
+!/.env.example
 
 # Vercel
 .vercel
@@ -38,20 +39,16 @@ next-env.d.ts
 .idea
 .vscode
 
-# Data files (large PDFs)
+# Archived tender PDF pipeline inputs and output
 /data/tenders/*.pdf
-.env*
+/public/data/tenders.json
 
-# Local tooling (agent skills, Claude Code local state); Amp orb lifecycle scripts are committed
+# Local tools and scratch files
 .agents/*
 !.agents/setup
 !.agents/resume
+/.amp/in/
+/.amp/out/
+/.amp/portals/
 .claude/
 skills-lock.json
-
-# Amp orb portals
-.amp/portals/*
-
-# Output of the archived PDF tender pipeline (archive/tender-pdf-pipeline); active tender data is served.
-public/data/tenders.json
-!public/data/tenders-active.json

@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
-/** Check stale feeds and tender deadlines after hydration and while the tab stays open. */
+/** Keep server and hydration output identical, then check before the newly opened tab paints. */
 export function useFeedTime() {
   const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const sync = () => setNow(Date.now());
     sync();
     const timer = window.setInterval(sync, 60_000);

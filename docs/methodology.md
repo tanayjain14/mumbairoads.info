@@ -144,6 +144,8 @@ identify the winning contractor or what BMC paid.
 
 The [saved list](https://mumbairoads.info/data/tenders-active.json) can include notices that
 have since closed. The tab checks closing times in India and groups expired notices separately.
+If only some open notices give an estimated value, we show their subtotal and how many
+notices it covers. If none give an estimate, the value is unknown.
 We show no open count if a deadline is unclear, the list is missing, or the download time
 is invalid, in the future, or more than 36 hours ago. **Unknown does not mean zero.** Check
 the portal before relying on a deadline.

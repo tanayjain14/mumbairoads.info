@@ -93,6 +93,17 @@ describe("TenderPanel", () => {
     expect(screen.queryByText("Open")).not.toBeInTheDocument();
   });
 
+  it("rechecks the deadline on focus without waiting for another timer tick", () => {
+    const tender = makeTender({ closingDate: "01-Jul-2026 04:01 AM" });
+    render(<TenderPanel tenders={[tender]} scrapedAt={SCRAPED_AT} />);
+    expect(screen.getByText("Open").parentElement).toHaveTextContent("1");
+
+    vi.mocked(Date.now).mockReturnValue(NOW_MS + 60000);
+    act(() => { window.dispatchEvent(new Event("focus")); });
+    expect(screen.getByText(/No open BMC Roads/)).toBeInTheDocument();
+    expect(screen.getByText("Closed since last check (1)")).toBeInTheDocument();
+  });
+
   it("says there are no open tenders when the scrape found none", () => {
     render(<TenderPanel tenders={[]} scrapedAt={SCRAPED_AT} />);
 
@@ -178,12 +189,23 @@ describe("TenderPanel", () => {
     expect(rows[2]).toHaveTextContent("AC-215");
   });
 
-  it("renders count, total listed value, and next close", () => {
+  it("shows how many open notices contribute to a partial listed value", () => {
     render(<TenderPanel tenders={mockTenders} scrapedAt={SCRAPED_AT} />);
 
     expect(screen.getByText("3")).toBeInTheDocument();
     expect(screen.getByText("₹4.8 Cr")).toBeInTheDocument();
+    expect(screen.getByText("Listed value (2 of 3)")).toBeInTheDocument();
     expect(screen.getAllByText("06-Jul-2026 04:00 PM").length).toBeGreaterThan(0);
+  });
+
+  it("distinguishes a missing estimate from an explicit zero", () => {
+    const { rerender } = render(<TenderPanel tenders={[makeTender({ estValueRupees: null })]} scrapedAt={SCRAPED_AT} />);
+    expect(screen.getByText("Unknown")).toBeInTheDocument();
+    expect(screen.queryByText("₹0")).not.toBeInTheDocument();
+
+    rerender(<TenderPanel tenders={[makeTender({ estValueRupees: 0 })]} scrapedAt={SCRAPED_AT} />);
+    expect(screen.getAllByText("₹0")).toHaveLength(2);
+    expect(screen.queryByText("Unknown")).not.toBeInTheDocument();
   });
 
   it("renders value, department, ward hint, category, ref, and tender id", () => {

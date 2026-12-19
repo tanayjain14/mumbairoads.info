@@ -157,8 +157,8 @@ would enable a true on-time metric for roads completing after tracking begins.
 
 The dashboard used to be a client-only page: empty HTML, then ~220 KB of JS, then fetches of
 projects, meta, and tenders. On a throttled phone, stats appeared at ~3.2 s. The page is now
-prerendered with the snapshot: stats, filters, and dossiers are in the HTML (about 111 KB
-brotli), and road geometry is the only browser fetch (content-hashed URL, preloaded). The
+prerendered with the snapshot: stats, filters, and dossiers are in the HTML, and road geometry
+is the only snapshot file the browser fetches (content-hashed URL, preloaded). The
 build-time IST date seeds the first render; the client switches to its own IST date after
 hydration and rechecks every minute. Rationale for build time over ISR: every data commit
 already rebuilds the site, and client re-derivation covers the hours between IST midnight and
@@ -167,6 +167,13 @@ the next deploy without runtime function invocations.
 *2026-12-19:* Keep inline script blocks for static Next.js hydration and pre-paint preferences.
 Per-request nonces would require dynamic rendering. Block inline event handlers, forms, frames
 and base URL changes separately. Treat feed values as data, never as trusted HTML.
+
+**2026-12-19:** Send the dashboard projects as one JSON string so the browser can parse them
+without React reconstructing each field. Omit the reverse list of geometry ids from that string:
+the map and Near me share a join by `projectId` when the GeoJSON arrives. Keeping geometry
+separate preserves independent caching and retries while residents use search and the lists.
+The public files retain their ids. Production builds now use Next's default Turbopack bundler
+instead of forcing webpack; both prerender the same reports and dashboard.
 
 ## D-17 · Duplicate road geometry is dropped in the pipeline — active (2026-10-01)
 

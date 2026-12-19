@@ -1,5 +1,5 @@
 import { deriveDisruption, missedMonsoonDeadline, todayIST as getTodayIST } from "./derive";
-import type { DisruptionStatus, FilterState, Project } from "./types";
+import type { DashboardProject, DisruptionStatus, FilterState } from "./types";
 
 export function isFilterActive(filters: FilterState): boolean {
   return (
@@ -11,10 +11,10 @@ export function isFilterActive(filters: FilterState): boolean {
 }
 
 export function applyFilters(
-  projects: readonly Project[],
+  projects: readonly DashboardProject[],
   filters: FilterState,
   currentTodayIST = getTodayIST()
-): Project[] {
+): DashboardProject[] {
   const disruptionFilter = new Set(filters.disruptions);
 
   return projects.filter((project) => {

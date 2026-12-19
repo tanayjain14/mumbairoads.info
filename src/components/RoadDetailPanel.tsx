@@ -14,7 +14,7 @@ import {
 import { wardOffice } from "@/lib/data/ward-offices";
 import { roadEvidence, TRAFFIC_REVIEWED_ON } from "@/lib/data/road-sources";
 import { wardToSlug } from "@/lib/data/ward-slug";
-import type { DisruptionStatus, Meta, PhaseWindow, Project, ProjectTimeline } from "@/lib/data/types";
+import type { DashboardProject, DisruptionStatus, Meta, PhaseWindow, ProjectTimeline } from "@/lib/data/types";
 import {
   bmcImageUrl,
   formatBmcDate,
@@ -24,7 +24,7 @@ import {
 } from "@/lib/format";
 
 interface RoadDetailPanelProps {
-  project: Project;
+  project: DashboardProject;
   meta?: Meta;
   disruptionStatus: DisruptionStatus;
   daysOverdue: number;
@@ -120,7 +120,7 @@ function RoadDetailHeader({
   notInFilterView,
   onClose,
 }: {
-  project: Project;
+  project: DashboardProject;
   notInFilterView: boolean;
   onClose: () => void;
 }) {
@@ -303,7 +303,7 @@ function StatusSection({
   );
 }
 
-function ContractorSection({ project }: { project: Project }) {
+function ContractorSection({ project }: { project: DashboardProject }) {
   const office = wardOffice(project.ward);
 
   return (
@@ -349,7 +349,7 @@ function ContractorSection({ project }: { project: Project }) {
   );
 }
 
-function RoadFactsSection({ project }: { project: Project }) {
+function RoadFactsSection({ project }: { project: DashboardProject }) {
   const wardValue = project.ward ? (
     <Link
       href={`/ward/${wardToSlug(project.ward)}`}
@@ -372,7 +372,7 @@ function RoadFactsSection({ project }: { project: Project }) {
   );
 }
 
-function ProgressPhoto({ project }: { project: Project }) {
+function ProgressPhoto({ project }: { project: DashboardProject }) {
   const [failed, setFailed] = useState(false);
 
   if (!project.imagePath || failed) {

@@ -1,4 +1,4 @@
-import type { Project } from "./types";
+import type { DashboardProject } from "./types";
 
 export interface TenderCitation {
   kind: "road-tender" | "water-tender";
@@ -127,7 +127,7 @@ const reviewedOrders: Record<string, { ward: string; road: string; order: Traffi
 };
 
 export function roadEvidence(
-  project: Pick<Project, "id" | "ward" | "roadName" | "workCode" | "status"> & { bidRef?: [number, number] },
+  project: DashboardProject,
   todayIST: string,
 ): RoadEvidence {
   const evidence: RoadEvidence = {};

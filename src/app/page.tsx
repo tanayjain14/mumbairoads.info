@@ -2,7 +2,7 @@ import { preload } from "react-dom";
 import Dashboard from "@/components/Dashboard";
 import { todayIST } from "@/lib/data/derive";
 import { deletedRoads, ledgerAliases } from "@/lib/data/ledger";
-import { bidReferences } from "@/lib/data/road-evidence";
+import { dashboardProjectsJson } from "@/lib/data/road-evidence";
 import {
   loadStaticActiveTenders,
   loadStaticLedger,
@@ -19,16 +19,13 @@ export default function DashboardPage() {
   const activeTenders = loadStaticActiveTenders();
   const ledger = loadStaticLedger();
   const roadsUrl = roadsGeoJsonUrl();
-  const refs = bidReferences(projects);
 
   // Start the geometry download alongside the JS bundle instead of after hydration.
   preload(roadsUrl, { as: "fetch", crossOrigin: "anonymous" });
 
   return (
     <Dashboard
-      projects={projects.filter((project) => project.status !== "Deleted").map((project) => ({
-        ...project, bidRef: refs.get(project.id),
-      }))}
+      projectsJson={dashboardProjectsJson(projects)}
       meta={meta}
       activeTenders={activeTenders.tenders}
       activeTendersScrapedAt={activeTenders.scrapedAt}

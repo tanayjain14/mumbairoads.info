@@ -6,10 +6,10 @@ import InfoTip from "@/components/InfoTip";
 import SearchNavigator from "@/components/SearchNavigator";
 import { isFilterActive, toggleDisruption } from "@/lib/data/filter";
 import type { PlaceResult } from "@/lib/search/geocode";
-import type { DisruptionStatus, FilterState, Project } from "@/lib/data/types";
+import type { DashboardProject, DisruptionStatus, FilterState } from "@/lib/data/types";
 
 interface SearchFilterBarProps {
-  projects: Project[];
+  projects: DashboardProject[];
   wards: string[];
   contractors: string[];
   filters: FilterState;

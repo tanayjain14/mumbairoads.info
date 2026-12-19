@@ -5,7 +5,7 @@ import Link from "next/link";
 import L from "leaflet";
 import { Marker, useMap } from "react-leaflet";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
-import type { DisruptionStatus, Project, RoadsGeoJson } from "@/lib/data/types";
+import type { RoadSegment } from "@/lib/data/types";
 import { wardToSlug } from "@/lib/data/ward-slug";
 import { photonExtentToLeafletBounds, type PlaceTarget } from "@/lib/search/geocode";
 import {
@@ -45,8 +45,6 @@ const GREATER_MUMBAI_POLYGON: LonLat[] = [
   [72.9, 18.88],
 ];
 
-const DISRUPTED_STATUSES = new Set<DisruptionStatus>(["overdue", "active"]);
-
 const STATUS_META: Record<
   "overdue" | "active",
   { label: string; colorClass: string; dotClass: string }
@@ -63,8 +61,7 @@ const youAreHereIcon = L.divIcon({
 });
 
 interface NearMeRoadsControlProps {
-  roadsData: RoadsGeoJson;
-  projectById: Map<string, Project>;
+  segments: RoadSegment[];
   currentTodayIST: string;
   onProjectSelect: (projectId: string | null) => void;
   placeTarget?: PlaceTarget | null;
@@ -154,7 +151,7 @@ export default function NearMeRoadsControl(props: NearMeRoadsControlProps) {
 /** Nearest-road results for the user's location or a searched place, and the locate action. */
 function useNearbyRoads(
   map: L.Map,
-  { roadsData, projectById, currentTodayIST, placeTarget = null, onPlaceTargetDismiss }: NearMeRoadsControlProps
+  { segments, currentTodayIST, placeTarget = null, onPlaceTargetDismiss }: NearMeRoadsControlProps
 ) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [activePoint, setActivePoint] = useState<ActivePoint | null>(null);
@@ -171,7 +168,7 @@ function useNearbyRoads(
 
   const showResultsForPoint = useCallback(
     ({ lat, lng, label, markerLabel, source, extent, zoom }: ActivePoint & { extent?: PlaceTarget["extent"]; zoom: number }) => {
-      const results = getNearestRoadResults({ point: [lng, lat], roadsData, projectById, currentTodayIST });
+      const results = getNearestRoadResults({ point: [lng, lat], segments, currentTodayIST });
 
       setActivePoint({ lat, lng, label, markerLabel, source });
       setNearbyRoads(results.nearbyRoads);
@@ -185,7 +182,7 @@ function useNearbyRoads(
         map.flyTo([lat, lng], zoom, { duration: 0.8 });
       }
     },
-    [currentTodayIST, map, projectById, roadsData]
+    [currentTodayIST, map, segments]
   );
 
   useEffect(() => {
@@ -370,106 +367,34 @@ function NearbyRoadRow({ road, onSelect }: { road: NearbyRoad; onSelect: () => v
 
 export function getNearestRoadResults({
   point,
-  roadsData,
-  projectById,
+  segments,
   currentTodayIST,
 }: {
   point: LonLat;
-  roadsData: RoadsGeoJson;
-  projectById: Map<string, Project>;
+  segments: RoadSegment[];
   currentTodayIST: string;
 }): NearbyPointResults {
-  return {
-    nearbyRoads: findNearestDisruptedRoads({
-      point,
-      roadsData,
-      projectById,
-      currentTodayIST,
-    }),
-    inferredWard: inferWardFromNearestRoads(
-      getWardInferenceRoads({
-        point,
-        roadsData,
-        projectById,
-      })
-    ),
-  };
-}
-
-function getWardInferenceRoads({
-  point,
-  roadsData,
-  projectById,
-}: {
-  point: LonLat;
-  roadsData: RoadsGeoJson;
-  projectById: Map<string, Project>;
-}): WardInferenceRoad[] {
-  const roads: WardInferenceRoad[] = [];
-
-  for (const feature of roadsData.features) {
-    const projectId = feature.properties.projectId;
-    if (!projectId) continue;
-
-    const project = projectById.get(projectId);
-    if (!project || project.status === "Deleted") continue;
-
-    const distanceMeters = pointToMultiLineStringDistanceMeters(
-      point,
-      feature.geometry.coordinates
-    );
-
-    if (!Number.isFinite(distanceMeters)) continue;
-
-    roads.push({
-      distanceMeters,
-      ward: project.ward,
-    });
-  }
-
-  return roads;
-}
-
-function findNearestDisruptedRoads({
-  point,
-  roadsData,
-  projectById,
-  currentTodayIST,
-}: {
-  point: LonLat;
-  roadsData: RoadsGeoJson;
-  projectById: Map<string, Project>;
-  currentTodayIST: string;
-}): NearbyRoad[] {
+  const wardCandidates: WardInferenceRoad[] = [];
   const nearestByProject = new Map<string, NearbyRoad>();
 
-  // Use the full project/road set here, not the active filtered GeoJSON layer:
-  // someone asking what road work is nearby needs the answer for their location.
-  for (const feature of roadsData.features) {
-    const projectId = feature.properties.projectId;
-    if (!projectId) continue;
-
-    const project = projectById.get(projectId);
-    if (!project || project.status === "Deleted") continue;
-
-    const disruption = deriveDisruption(project, currentTodayIST);
-    if (!isDisruptedStatus(disruption)) continue;
-
-    const firstCoordinate = getFirstCoordinate(feature.geometry.coordinates);
-    if (!firstCoordinate) continue;
-
-    const distanceMeters = pointToMultiLineStringDistanceMeters(
-      point,
-      feature.geometry.coordinates
-    );
-
+  // Infer the ward from all mapped roads, even those outside the current filters or already finished.
+  for (const { project, coordinates } of segments) {
+    if (!project) continue;
+    const distanceMeters = pointToMultiLineStringDistanceMeters(point, coordinates);
+    wardCandidates.push({ distanceMeters, ward: project.ward });
     if (!Number.isFinite(distanceMeters) || distanceMeters > SEARCH_RADIUS_METERS) continue;
 
-    const previous = nearestByProject.get(projectId);
+    const disruption = deriveDisruption(project, currentTodayIST);
+    if (disruption !== "overdue" && disruption !== "active") continue;
+
+    const firstCoordinate = getFirstCoordinate(coordinates);
+    if (!firstCoordinate) continue;
+
+    const previous = nearestByProject.get(project.id);
     if (previous && previous.distanceMeters <= distanceMeters) continue;
 
-    nearestByProject.set(projectId, {
-      projectId,
+    nearestByProject.set(project.id, {
+      projectId: project.id,
       roadName: project.roadName,
       distanceMeters,
       disruption,
@@ -478,13 +403,12 @@ function findNearestDisruptedRoads({
     });
   }
 
-  return Array.from(nearestByProject.values())
-    .sort((a, b) => a.distanceMeters - b.distanceMeters)
-    .slice(0, RESULT_LIMIT);
-}
-
-function isDisruptedStatus(disruption: DisruptionStatus): disruption is "overdue" | "active" {
-  return DISRUPTED_STATUSES.has(disruption);
+  return {
+    nearbyRoads: Array.from(nearestByProject.values())
+      .sort((a, b) => a.distanceMeters - b.distanceMeters)
+      .slice(0, RESULT_LIMIT),
+    inferredWard: inferWardFromNearestRoads(wardCandidates),
+  };
 }
 
 function getFirstCoordinate(coordinates: number[][][]): LonLat | null {

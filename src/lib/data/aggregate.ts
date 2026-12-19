@@ -1,7 +1,7 @@
 import { daysOverdue, deriveDisruption, isNotStartedPastDeadline, isQuarantinedFromStats } from "./derive";
-import type { ContractorDossier, DisruptionStats, Project } from "./types";
+import type { ContractorDossier, DashboardProject, DisruptionStats } from "./types";
 
-export function computeStats(projects: readonly Project[], currentTodayIST: string): DisruptionStats {
+export function computeStats(projects: readonly DashboardProject[], currentTodayIST: string): DisruptionStats {
   const stats: DisruptionStats = {
     listed_count: 0,
     unmapped_count: 0,
@@ -63,7 +63,7 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
 }
 
 export function computeDossiers(
-  projects: readonly Project[],
+  projects: readonly DashboardProject[],
   currentTodayIST: string
 ): ContractorDossier[] {
   const dossierMap = new Map<
@@ -127,10 +127,9 @@ export function computeDossiers(
     if (isNotStartedPastDeadline(project, currentTodayIST)) current.notStartedPastDeadlineProjects++;
 
     const disruption = deriveDisruption(project, currentTodayIST);
-    const overdueDays = daysOverdue(project, currentTodayIST);
     if (disruption === "overdue") {
       current.overdueProjects++;
-      current.totalDaysOverdue += overdueDays;
+      current.totalDaysOverdue += daysOverdue(project, currentTodayIST);
     }
     if (disruption === "awaiting_closeout") current.awaitingCloseoutProjects++;
 

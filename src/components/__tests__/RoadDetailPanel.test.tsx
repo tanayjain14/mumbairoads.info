@@ -188,7 +188,7 @@ describe("RoadDetailPanel", () => {
   it("explains the days-overdue caveat from the overdue badge", () => {
     renderPanel({ ...baseProject, endDate: "2026-05-31" }, "overdue", 34);
 
-    expect(screen.getByText("34d past deadline")).toBeInTheDocument();
+    expect(screen.getByText("34d overdue by BMC dates")).toBeInTheDocument();
     expect(screen.getByText(/records do not confirm completion/)).toBeInTheDocument();
     fireEvent.focus(screen.getByRole("button", { name: "About Days overdue" }));
 

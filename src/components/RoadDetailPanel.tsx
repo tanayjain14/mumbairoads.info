@@ -194,7 +194,7 @@ function StatusSection({
         </span>
         {daysOverdue > 0 && (
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-red">
-            <span>{daysOverdue}d past deadline</span>
+            <span>{daysOverdue}d overdue by BMC dates</span>
             <InfoTip term="Days overdue">{DAYS_OVERDUE_CAVEAT}</InfoTip>
           </span>
         )}
@@ -203,7 +203,7 @@ function StatusSection({
       {meta && (
         <p className="text-xs leading-5 text-text-muted">
           BMC list checked {formatDateIST(meta.scrapedAt)}. BMC gives no status update date for this road.
-          {project.timeline && meta.roadLayerLastEditedAt && ` Latest edit anywhere in the progress data: ${formatDateIST(meta.roadLayerLastEditedAt)}.`}
+          {project.timeline && ` Newest road layer edit citywide: ${formatDateIST(meta.roadLayerLastEditedAt) ?? "unknown"}.`}
         </p>
       )}
       <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />

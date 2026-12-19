@@ -62,6 +62,7 @@ export async function fetchCloudTenders(): Promise<ActiveTendersFile> {
     cache: "no-store",
     signal: AbortSignal.timeout(300_000),
   });
+  console.log(`Mumbai tender proxy returned HTTP ${response.status}`);
   const body = await readBoundedResponseText(response, "tender refresh proxy", MAX_RESPONSE_BYTES);
   const payload: ActiveTendersFile = JSON.parse(body);
   assertValidActiveTendersFile(payload);

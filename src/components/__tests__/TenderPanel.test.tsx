@@ -1,11 +1,12 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import TenderPanel, { activeTenderClosingStatus, parseIstClosingTimestamp } from "../TenderPanel";
+import TenderPanel, { activeTenderClosingStatus } from "../TenderPanel";
+import { parseIstClosingTimestamp } from "@/lib/data/mahatenders-date";
 import type { ActiveTender } from "@/lib/data/types";
 
 // Pinned to a moment before every mockTenders closing date so the shared fixtures
 // all read as open; individual tests override the fixtures to exercise closed rows.
-const NOW_MS = Date.parse("2026-07-01T00:00:00+05:30");
+const NOW_MS = Date.parse("2026-07-01T04:00:00+05:30");
 const SCRAPED_AT = "2026-06-30T22:00:00.000Z";
 
 const mockTenders: ActiveTender[] = [
@@ -78,6 +79,18 @@ describe("TenderPanel", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  it("withholds totals for a future check and when an open tab crosses the freshness limit", () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    const { rerender } = render(<TenderPanel tenders={[]} scrapedAt={new Date(NOW_MS + 3600000).toISOString()} />);
+    expect(screen.queryByText("Open")).not.toBeInTheDocument();
+    rerender(<TenderPanel tenders={[]} scrapedAt={new Date(NOW_MS - 36 * 3600000).toISOString()} />);
+    expect(screen.getByText("Open")).toBeInTheDocument();
+    vi.mocked(Date.now).mockReturnValue(NOW_MS + 60000);
+    act(() => vi.advanceTimersByTime(60000));
+    expect(screen.queryByText("Open")).not.toBeInTheDocument();
   });
 
   it("says there are no open tenders when the scrape found none", () => {
@@ -228,7 +241,7 @@ describe("TenderPanel", () => {
     expect(screen.queryByText("Closed")).not.toBeInTheDocument();
   });
 
-  it("tolerates an unparseable closing date, keeping the tender open and unlabeled", () => {
+  it("keeps an unparseable notice visible without claiming a known number of openings", () => {
     render(
       <TenderPanel
         scrapedAt={SCRAPED_AT}
@@ -236,15 +249,16 @@ describe("TenderPanel", () => {
       />,
     );
 
-    const openBox = screen.getByText("Open").parentElement;
-    expect(within(openBox as HTMLElement).getByText("1")).toBeInTheDocument();
-
+    expect(screen.queryByText("Open")).not.toBeInTheDocument();
+    expect(screen.queryByText(/No open BMC Roads/)).not.toBeInTheDocument();
     const row = screen.getByText("Unparseable tender").closest("article") as HTMLElement;
+    expect(within(row).getByText("Deadline unknown")).toBeInTheDocument();
     expect(within(row).queryByText("Closed")).not.toBeInTheDocument();
     expect(row.className).not.toContain("opacity-60");
   });
 
   it("renders a scrapedAt caption formatted as an IST date", () => {
+    vi.mocked(Date.now).mockReturnValue(Date.parse("2026-07-06T08:00:00Z"));
     render(<TenderPanel tenders={mockTenders} scrapedAt="2026-07-06T07:41:54.298Z" />);
 
     expect(screen.getByText("Tender list as of 6 Jul 2026")).toBeInTheDocument();
@@ -271,6 +285,7 @@ describe("parseIstClosingTimestamp", () => {
   it("returns null for unrecognized formats and month names", () => {
     expect(parseIstClosingTimestamp("To be announced")).toBeNull();
     expect(parseIstClosingTimestamp("06-Xyz-2026 04:00 PM")).toBeNull();
+    expect(parseIstClosingTimestamp("31-Feb-2026 04:00 PM")).toBeNull();
     expect(parseIstClosingTimestamp("2026-07-06 16:00")).toBeNull();
   });
 });
@@ -278,8 +293,9 @@ describe("parseIstClosingTimestamp", () => {
 describe("activeTenderClosingStatus", () => {
   it("classifies open, closed, and unknown closing dates", () => {
     const now = Date.parse("2026-07-11T12:00:00+05:30");
-    expect(activeTenderClosingStatus("20-Aug-2026 04:00 PM", now)).toBe("open");
-    expect(activeTenderClosingStatus("06-Jul-2026 04:00 PM", now)).toBe("closed");
-    expect(activeTenderClosingStatus("To be announced", now)).toBe("unknown");
+    expect(activeTenderClosingStatus(parseIstClosingTimestamp("20-Aug-2026 04:00 PM"), now)).toBe("open");
+    expect(activeTenderClosingStatus(parseIstClosingTimestamp("06-Jul-2026 04:00 PM"), now)).toBe("closed");
+    expect(activeTenderClosingStatus(parseIstClosingTimestamp("To be announced"), now)).toBe("unknown");
+    expect(activeTenderClosingStatus(now, now)).toBe("closed");
   });
 });

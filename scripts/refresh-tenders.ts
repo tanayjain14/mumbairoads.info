@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
 import { load, type CheerioAPI } from "cheerio";
-import { parseMahatendersClosingMs } from "../src/lib/data/mahatenders-date";
+import { parseIstClosingTimestamp } from "../src/lib/data/mahatenders-date";
 import { assertCurrentScrape, isTransientFailure, readBoundedResponseText } from "../src/lib/data/refresh-http.mjs";
 import type { ActiveTender, ActiveTendersFile } from "../src/lib/data/types";
 import { writeDataFiles } from "./write-data-files";
@@ -368,7 +368,7 @@ export function assertValidActiveTendersFile(payload: ActiveTendersFile): void {
     assertNonEmptyString(tender.title, `tenders[${index}].title`);
     assertNonEmptyString(tender.workDescription, `tenders[${index}].workDescription`);
     for (const field of ["ePublishedDate", "closingDate", "openingDate"] as const) {
-      if (parseMahatendersClosingMs(tender[field]) === Number.MAX_SAFE_INTEGER) {
+      if (parseIstClosingTimestamp(tender[field]) === null) {
         throw new Error(`Invalid ${field} on tender ${tender.tenderId}`);
       }
     }
@@ -434,8 +434,8 @@ function combineCategory(productCategory: string | null, subCategory: string | n
 
 function sortByClosingDate(tenders: ActiveTender[]): ActiveTender[] {
   return [...tenders].sort((a, b) => {
-    const aTime = parseMahatendersClosingMs(a.closingDate);
-    const bTime = parseMahatendersClosingMs(b.closingDate);
+    const aTime = parseIstClosingTimestamp(a.closingDate) ?? Infinity;
+    const bTime = parseIstClosingTimestamp(b.closingDate) ?? Infinity;
     return aTime - bTime || a.tenderId.localeCompare(b.tenderId);
   });
 }

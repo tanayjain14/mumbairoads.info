@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { isTimestampStale } from "@/components/DataProvenance";
+import { isTimestampStale, useFeedTime } from "./useFeedTime";
+import { parseIstClosingTimestamp } from "@/lib/data/mahatenders-date";
 import type { ActiveTender } from "@/lib/data/types";
 import { formatCurrency, formatDateIST } from "@/lib/format";
 
@@ -21,12 +21,14 @@ interface TenderItem {
 }
 
 export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelProps) {
-  const [nowMs] = useState(Date.now);
+  const nowMs = useFeedTime();
+  if (nowMs === null) return null;
   const current = !isTimestampStale(scrapedAt, nowMs);
   const items: TenderItem[] = tenders.map((tender) => {
     const closingMs = parseIstClosingTimestamp(tender.closingDate);
-    return { tender, closingMs, status: activeTenderClosingStatus(tender.closingDate, nowMs) };
+    return { tender, closingMs, status: activeTenderClosingStatus(closingMs, nowMs) };
   });
+  const unknownDeadline = current && items.some((item) => item.status === "unknown");
   const open = current ? items.filter((item) => item.status !== "closed") : [];
   const archived = current ? items.filter((item) => item.status === "closed") : items;
   const nextClosing = open
@@ -37,7 +39,8 @@ export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelPr
   return (
     <section className="flex h-full flex-col" aria-labelledby="open-tenders-heading">
       <TenderSummary
-        openCount={current ? open.length : null}
+        openCount={current && !unknownDeadline ? open.length : null}
+        unknownDeadline={unknownDeadline}
         openValue={open.reduce((sum, item) => sum + (item.tender.estValueRupees ?? 0), 0)}
         nextClose={nextClosing?.tender.closingDate ?? null}
         scrapedAtLabel={scrapedAtLabel}
@@ -108,6 +111,7 @@ function TenderCard({ tender, status }: { tender: ActiveTender; status: TenderCl
           <span className="font-semibold uppercase tracking-[0.12em]">Closing</span>
           <span className="flex flex-wrap items-center gap-2 font-semibold text-text-secondary">
             {formatClosingDate(tender.closingDate)}
+            {status === "unknown" && <span className="text-accent-orange">Deadline unknown</span>}
             {status === "closed" && (
               <span className="border border-border-muted bg-paper px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-text-muted">
                 Closed
@@ -139,11 +143,13 @@ function TenderCard({ tender, status }: { tender: ActiveTender; status: TenderCl
 
 function TenderSummary({
   openCount,
+  unknownDeadline,
   openValue,
   nextClose,
   scrapedAtLabel,
 }: {
   openCount: number | null;
+  unknownDeadline: boolean;
   openValue: number;
   nextClose: string | null;
   scrapedAtLabel: string | null;
@@ -161,7 +167,9 @@ function TenderSummary({
           {openCount === null ? (
             <div className="mt-2 text-sm leading-5">
               <p className="font-semibold text-accent-orange">
-                {scrapedAtLabel
+                {unknownDeadline
+                  ? `The ${scrapedAtLabel} list has an unclear deadline. We can’t confirm the open count.`
+                  : scrapedAtLabel
                   ? `Current openings are unknown. The list from ${scrapedAtLabel} may be out of date.`
                   : "Tender data is unavailable right now."}
               </p>
@@ -223,54 +231,9 @@ function formatClosingDate(value: string | null): string {
   return value;
 }
 
-const MONTH_ABBREVIATIONS: Record<string, number> = {
-  jan: 0,
-  feb: 1,
-  mar: 2,
-  apr: 3,
-  may: 4,
-  jun: 5,
-  jul: 6,
-  aug: 7,
-  sep: 8,
-  oct: 9,
-  nov: 10,
-  dec: 11,
-};
+type TenderClosingStatus = "open" | "closed" | "unknown";
 
-const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
-const CLOSING_DATE_PATTERN = /^(\d{1,2})-([A-Za-z]{3})-(\d{4})\s+(\d{1,2}):(\d{2})\s*(AM|PM)$/i;
-
-export type TenderClosingStatus = "open" | "closed" | "unknown";
-
-/**
- * Parses a mahatenders closing date such as "06-Jul-2026 04:00 PM" (IST civil time)
- * into epoch milliseconds. Uses an explicit month-abbreviation map rather than
- * locale-dependent Date parsing. Returns null for unrecognized formats.
- */
-export function parseIstClosingTimestamp(closingDate: string): number | null {
-  const match = CLOSING_DATE_PATTERN.exec(closingDate.trim());
-  if (!match) return null;
-
-  const [, rawDay, rawMonth, rawYear, rawHour, rawMinute, meridiem] = match;
-  const monthIndex = MONTH_ABBREVIATIONS[rawMonth.toLowerCase()];
-  if (monthIndex === undefined) return null;
-
-  const day = Number(rawDay);
-  const year = Number(rawYear);
-  const minute = Number(rawMinute);
-  let hour = Number(rawHour);
-  if (day < 1 || day > 31 || hour < 1 || hour > 12 || minute > 59) return null;
-
-  if (meridiem.toUpperCase() === "PM" && hour !== 12) hour += 12;
-  if (meridiem.toUpperCase() === "AM" && hour === 12) hour = 0;
-
-  return Date.UTC(year, monthIndex, day, hour, minute) - IST_OFFSET_MS;
-}
-
-/** Open unless the closing instant has passed; unparseable dates stay treated as open. */
-export function activeTenderClosingStatus(closingDate: string, nowMs: number): TenderClosingStatus {
-  const closingMs = parseIstClosingTimestamp(closingDate);
+export function activeTenderClosingStatus(closingMs: number | null, nowMs: number): TenderClosingStatus {
   if (closingMs === null) return "unknown";
   return closingMs > nowMs ? "open" : "closed";
 }

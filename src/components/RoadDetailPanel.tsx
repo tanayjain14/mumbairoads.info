@@ -242,6 +242,18 @@ function StatusSection({
           The line may show a different stretch of road.
         </p>
       )}
+      {project.status === "Completed" && (
+        <p className="border-t border-border-muted pt-3 text-xs leading-5 text-text-secondary">
+          BMC’s dashboard marks this project Completed but does not publish the actual completion date.
+          We cannot tell whether it finished on time.
+        </p>
+      )}
+      {project.status === "On Hold" && project.endDate && project.endDate < currentTodayIST && (
+        <p className="border-t border-border-muted pt-3 text-xs leading-5 text-text-secondary">
+          The deadline has passed. BMC lists this project as On Hold. Only projects listed as
+          In Progress can count as overdue.
+        </p>
+      )}
       {isNotStartedPastDeadline(project, currentTodayIST) && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
           BMC&apos;s deadline for this road has passed and BMC still lists it Not Started. It is flagged, not counted
@@ -263,14 +275,21 @@ function StatusSection({
       )}
       {project.status === "In Progress" && project.timeline?.pqcPercentProgress == null && (
         <p className="text-xs leading-5 text-text-muted">
-          No concrete surface percentage is available. That does not mean zero progress.
+          Concrete surface progress (PQC) is unknown. That does not mean zero progress.
         </p>
       )}
-      {disruptionStatus === "awaiting_closeout" && (
+      {project.status === "In Progress" && project.timeline?.pqcPercentProgress === 0 && (
+        <p className="text-xs leading-5 text-text-secondary">
+          BMC reports 0% for the concrete surface (PQC). Earlier work such as excavation may
+          already be underway.
+        </p>
+      )}
+      {project.status === "In Progress" && completionEvidence.length > 0 && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
-          BMC still lists this project as In Progress past its deadline. The concrete surface record
-          ({formatEvidenceList(completionEvidence)}) does not confirm the whole project is finished.
-          It is counted separately from overdue roads.
+          BMC still lists this project as In Progress. The concrete surface record
+          ({completionEvidence.join("; ")}{pqcDate && pqcDate <= currentTodayIST && <>, <BmcDateText date={pqcDate} /></>})
+          does not confirm the whole project is finished.
+          {disruptionStatus === "awaiting_closeout" && " The deadline has passed. This project is counted separately from overdue roads."}
         </div>
       )}
       {pqcDate && (pqcDate > currentTodayIST || completionEvidence.length === 0) && (
@@ -509,10 +528,6 @@ function BmcDateText({ date }: { date: string | null }) {
 
 function BmcDateRangeFlag() {
   return <span className="text-[11px] leading-4 text-text-muted">{INCONSISTENT_BMC_DATE_RANGE_LABEL}</span>;
-}
-
-function formatEvidenceList(labels: string[]): string {
-  return labels.length > 0 ? labels.join("; ") : "completion evidence";
 }
 
 function DetailRow({ label, value }: { label: string; value: ReactNode }) {

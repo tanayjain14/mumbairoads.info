@@ -84,6 +84,7 @@ export interface NearbyRoad {
   roadName: string;
   distanceMeters: number;
   disruption: "overdue" | "active";
+  uncertainLocation: boolean;
   overdueDays: number;
   firstCoordinate: LonLat;
 }
@@ -295,7 +296,7 @@ function NearbyRoadsPanel({
       <section
         ref={panelRef}
         aria-label="Nearest road works"
-        className="map-control-card pointer-events-auto max-h-[44dvh] overflow-hidden overscroll-contain bg-surface"
+        className="map-control-card pointer-events-auto flex max-h-[44dvh] flex-col overflow-hidden overscroll-contain bg-surface"
       >
         <div className="flex items-start justify-between gap-3 border-b border-border px-3 py-2.5">
           <div className="min-w-0">
@@ -326,7 +327,9 @@ function NearbyRoadsPanel({
         )}
 
         {nearbyRoads.length === 0 ? (
-          <div className="px-3 py-4 text-sm font-medium text-text-secondary">No road works within 3 km</div>
+          <div className="px-3 py-4 text-sm font-medium text-text-secondary">
+            No mapped active or overdue projects within 3 km. Projects without a location cannot appear here.
+          </div>
         ) : (
           <ol className="max-h-[32dvh] overflow-y-auto overscroll-contain [touch-action:pan-y]">
             {nearbyRoads.map((road) => (
@@ -351,6 +354,7 @@ function NearbyRoadRow({ road, onSelect }: { road: NearbyRoad; onSelect: () => v
       >
         <span className="min-w-0">
           <span className="block truncate text-sm font-bold text-text-primary">{road.roadName}</span>
+          {road.uncertainLocation && <span className="text-xs text-accent-orange">Mapped stretch uncertain</span>}
           <span className={`mt-1 flex items-center gap-1.5 text-xs font-bold ${status.colorClass}`}>
             <span className={`h-2 w-2 ${status.dotClass}`} aria-hidden="true" />
             {status.label}
@@ -396,6 +400,7 @@ export function getNearestRoadResults({
     nearestByProject.set(project.id, {
       projectId: project.id,
       roadName: project.roadName,
+      uncertainLocation: Boolean(project.geometryWarning),
       distanceMeters,
       disruption,
       overdueDays: daysOverdue(project, currentTodayIST),

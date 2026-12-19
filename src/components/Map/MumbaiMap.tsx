@@ -222,17 +222,18 @@ function roadTooltipHtml(project: DashboardProject | null, currentTodayIST: stri
   const endDateStr = project?.endDate ? formatBmcDate(project.endDate).label : "";
   const safeName = escapeHtml(project?.roadName ?? "Unmatched road segment");
   const safeWard = escapeHtml(project?.ward ?? "N/A");
-  const safeContractor = escapeHtml(project?.contractorRaw || project?.contractor || "No contractor assigned");
+  const safeContractor = escapeHtml(project?.contractorRaw || project?.contractor || "Contractor unknown");
   const lengthKm = project?.lengthM ? project.lengthM / 1000 : null;
 
   return `
     <div class="road-tooltip-body">
       <strong class="road-tooltip-title">${safeName}</strong>
+      ${project?.geometryWarning ? `<div class="road-tooltip-meta">Mapped stretch uncertain</div>` : ""}
       <div class="road-tooltip-meta">Ward ${safeWard}${lengthKm ? `, ${lengthKm.toFixed(2)} km` : ""}</div>
       <div class="road-tooltip-rule">
         <span style="color: ${statusColor}; font-weight: 700;">${statusText}</span>
       </div>
-      ${project?.endDate ? `<div class="road-tooltip-meta">Expected: ${endDateStr}</div>` : ""}
+      ${project ? `<div class="road-tooltip-meta">BMC deadline: ${endDateStr || "unknown"}</div>` : ""}
       <div class="road-tooltip-contractor">${safeContractor}</div>
     </div>
   `;

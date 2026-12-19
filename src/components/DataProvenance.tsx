@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { isTimestampStale, useFeedTime } from "./useFeedTime";
 import type { Meta } from "@/lib/data/types";
 import { formatDateIST, formatTimestampIST } from "@/lib/format";
 
@@ -14,7 +15,6 @@ interface DataProvenanceProps {
 const STORAGE_KEY = "provenanceCollapsed";
 const ABOUT_PANEL_ID = "data-provenance-about";
 const BMC_PUBLIC_DASHBOARD_URL = "https://roads.mcgm.gov.in/publicdashboard/";
-const FRESHNESS_LIMIT_MS = 36 * 60 * 60 * 1000;
 
 function formatMatchRate(meta: Meta | null | undefined): string {
   if (!meta) return "Unavailable";
@@ -41,19 +41,13 @@ export default function DataProvenance({
 }: DataProvenanceProps) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  // Staleness depends on the viewer's clock, so it is decided after hydration; the
-  // server-rendered markup (built right after the refresh) always matches the first render.
-  const [observedAt, setObservedAt] = useState<number | null>(null);
+  const observedAt = useFeedTime();
   const refreshedAt = formatTimestampIST(meta?.scrapedAt);
   const bmcEditedOn = formatDateIST(meta?.roadLayerLastEditedAt);
   const isStale = observedAt !== null && isTimestampStale(meta?.scrapedAt, observedAt);
   const matchRate = formatMatchRate(meta);
   const projectCoverage =
     projectGeometryCoverage === null ? null : `${(projectGeometryCoverage * 100).toFixed(0)}%`;
-
-  useEffect(() => {
-    setObservedAt(Date.now());
-  }, []);
 
   useLayoutEffect(() => {
     try {
@@ -194,11 +188,4 @@ export default function DataProvenance({
       )}
     </section>
   );
-}
-
-export function isTimestampStale(timestamp: string | null | undefined, observedAt: number): boolean {
-  if (!timestamp) return true;
-  const refreshedAt = Date.parse(timestamp);
-  if (!Number.isFinite(refreshedAt)) return true;
-  return observedAt - refreshedAt > FRESHNESS_LIMIT_MS;
 }

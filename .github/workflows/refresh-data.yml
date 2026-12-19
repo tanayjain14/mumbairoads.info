@@ -3,8 +3,7 @@ name: Refresh static data
 on:
   # Primary trigger: Vercel Cron dispatches this at 08:07 IST (src/app/api/cron/refresh).
   workflow_dispatch:
-  # Fallback: GitHub's scheduler has been starting this ~5 hours late, so it only refreshes when
-  # the Vercel trigger did not already produce today's snapshot.
+  # GitHub's scheduler often starts late. Retry only feeds the primary trigger missed.
   schedule:
     - cron: "37 2 * * *"
 
@@ -21,7 +20,8 @@ jobs:
     permissions:
       contents: read
     outputs:
-      refreshed-today: ${{ steps.check.outputs.refreshed-today }}
+      bmc-today: ${{ steps.check.outputs.bmc-today }}
+      tenders-today: ${{ steps.check.outputs.tenders-today }}
 
     steps:
       - name: Checkout
@@ -30,20 +30,20 @@ jobs:
           ref: main
           persist-credentials: false
 
-      - name: Check for today's snapshot
+      - name: Check for today's road and tender snapshots
         id: check
         if: github.event_name == 'schedule'
-        run: node scripts/refreshed-today.mjs >> "$GITHUB_OUTPUT"
+        shell: bash
+        run: node scripts/refreshed-today.mjs | tee -a "$GITHUB_OUTPUT"
 
   refresh-data:
     needs: guard
-    if: needs.guard.outputs.refreshed-today != 'true'
+    if: github.ref == 'refs/heads/main' && (needs.guard.outputs.bmc-today != 'true' || needs.guard.outputs.tenders-today != 'true')
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      issues: write
-    # Step budgets below (BMC 11 + tenders 4) leave time to commit whatever succeeded.
-    timeout-minutes: 20
+    # Leave time to install and commit even if both cloud requests time out.
+    timeout-minutes: 22
 
     steps:
       - name: Checkout
@@ -59,13 +59,13 @@ jobs:
           node-version: 24
           cache: npm
 
-      # Lifecycle scripts are disabled so no dependency code runs at install time; the
-      # refresh secret is scoped to the one step that needs it.
       - name: Install dependencies
+        id: install
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Refresh BMC road data through Mumbai cloud compute
         id: bmc
+        if: needs.guard.outputs.bmc-today != 'true'
         timeout-minutes: 11
         env:
           BMC_REFRESH_PROXY_URL: https://mumbairoads.info/api/cloud-refresh/bmc
@@ -73,17 +73,18 @@ jobs:
         run: npm run refresh-data
 
       # Tenders are independent of BMC (D-5): refresh and commit them even when the BMC step fails.
-      - name: Refresh active tenders
+      - name: Refresh active tenders through Mumbai cloud compute
         id: tenders
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        timeout-minutes: 4
-        run: npm run refresh-tenders
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && needs.guard.outputs.tenders-today != 'true' }}
+        timeout-minutes: 6
+        env:
+          TENDERS_REFRESH_PROXY_TOKEN: ${{ secrets.CLOUD_REFRESH_TOKEN }}
+        run: npm run refresh-tenders -- --cloud
 
       - name: Commit refreshed data
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (steps.bmc.outcome == 'success' || steps.tenders.outcome == 'success') }}
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           BMC_OK: ${{ steps.bmc.outcome == 'success' }}
           TENDERS_OK: ${{ steps.tenders.outcome == 'success' }}
         run: |
@@ -103,11 +104,12 @@ jobs:
           fi
 
           git commit -m "chore(data): refresh $(TZ=Asia/Kolkata date +%F) [cloud]"
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # An interrupted feed can leave unstaged files that would block the other feed's rebase.
+          git restore --worktree -- public/data
 
           for attempt in 1 2 3; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then
+            git -c credential.https://github.com.helper='!gh auth git-credential' pull --rebase origin main
+            if git -c credential.https://github.com.helper='!gh auth git-credential' push origin HEAD:main; then
               exit 0
             fi
             if [ "$attempt" -lt 3 ]; then
@@ -118,14 +120,20 @@ jobs:
           echo "Failed to push refreshed data after three attempts" >&2
           exit 1
 
-      - name: Report active-tender failure
-        if: steps.tenders.outcome == 'failure'
-        run: |
-          echo "Road data was refreshed, but the active-tender scraper failed." >&2
-          exit 1
+  report-failure:
+    needs: [guard, refresh-data]
+    if: failure() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Open an issue when the refresh fails
-        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

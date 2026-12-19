@@ -146,19 +146,21 @@ The production refresh runs in the cloud only:
 1. Vercel Cron calls `/api/cron/refresh` at 02:37 UTC (08:07 IST; the Hobby plan runs crons
    within the scheduled hour). The route checks `CRON_SECRET` and dispatches
    `.github/workflows/refresh-data.yml`. The workflow's own GitHub schedule is a fallback that
-   skips days already refreshed; it can also be dispatched manually.
-2. The workflow requests a validated snapshot from `/api/cloud-refresh/bmc`, a Vercel Function
-   pinned to the `bom1` Mumbai region. BMC rejects GitHub-hosted runner traffic, so Actions never
-   contacts BMC directly.
-3. The workflow refreshes active tenders, merges the snapshot into the ledger, commits the
-   generated data files, and pushes `main` with the workflow's `GITHUB_TOKEN`. The ruleset on
-   `main` lets the GitHub Actions app bypass the pull-request requirement for this push only;
+   retries only the feeds missing today's IST snapshot. Dispatch manually on `main` to run both.
+2. The workflow requests validated road and tender snapshots from `/api/cloud-refresh/bmc` and
+   `/api/cloud-refresh/tenders`. Both Vercel Functions run in Mumbai (`bom1`). GitHub runners
+   have had trouble reaching both sources directly.
+3. The workflow merges road changes into the ledger, commits the files for each successful
+   feed and pushes `main` with the workflow's `GITHUB_TOKEN`. A failed feed keeps its previous
+   snapshot and still fails the run. The ruleset on `main` lets the GitHub Actions app bypass
+   the pull-request requirement for this push only;
    force pushes and deletion stay blocked for everyone.
 4. Vercel's Git integration deploys the new commit.
 
-The repository disables npm install scripts by default. Explicit refresh commands still run
-dependencies with access to their environment, so only the steps that need a token should
-receive it (decisions.md D-24).
+The repository disables npm install scripts by default. Only the two fetch steps receive the
+refresh token, which is visible to dependencies those commands run.
+Git reads the push token through the GitHub CLI without saving it in the remote URL. Only the
+failure-reporting jobs have permission to write issues (decisions.md D-24).
 
 `.github/workflows/freshness-monitor.yml` checks both production timestamps every six hours and
 fails if either is older than 36 hours. `.github/workflows/ci.yml` runs lint, typecheck, and
@@ -175,6 +177,6 @@ basemap locally. Never commit `.env` files.
 | Variable | Where | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_CARTO_BASEMAP_KEY` | Vercel (build time) | Free CARTO basemap key. It is visible in every tile URL by design; CARTO's domain restriction protects it. Without it the map uses OpenStreetMap tiles. |
-| `CLOUD_REFRESH_TOKEN` | Vercel and GitHub Actions | Shared secret that authorizes the Mumbai-region refresh function. Local direct refreshes do not need it. |
+| `CLOUD_REFRESH_TOKEN` | Vercel and GitHub Actions | Shared secret for both Mumbai refresh functions. Actions passes it to `npm run refresh-tenders -- --cloud` as `TENDERS_REFRESH_PROXY_TOKEN`. Direct local refreshes do not need it. |
 | `CRON_SECRET` | Vercel | Sent by Vercel with cron calls; `/api/cron/refresh` rejects requests without it. |
 | `GITHUB_DISPATCH_TOKEN` | Vercel | Fine-grained token for this repository only, with Actions read/write; lets the cron start the refresh workflow. |

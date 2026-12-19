@@ -8,6 +8,7 @@ import type { ActiveTender, ActiveTendersFile } from "../src/lib/data/types";
 export const MAHATENDERS_SOURCE = "https://mahatenders.gov.in";
 
 const ORG_TENDERS_URL = `${MAHATENDERS_SOURCE}/nicgep/app?page=FrontEndTendersByOrganisation&service=page`;
+const CLOUD_TENDERS_URL = "https://mumbairoads.info/api/cloud-refresh/tenders";
 const OUTPUT_FILE = "tenders-active.json";
 const FETCH_ATTEMPTS = 3;
 const FETCH_TIMEOUT_MS = 90_000;
@@ -54,6 +55,33 @@ export interface MahatendersTenderDetail {
 }
 
 async function main(): Promise<void> {
+  const payload = process.argv.includes("--cloud") ? await fetchCloudTenders() : await fetchActiveTenders();
+  await writeActiveTendersFile(payload);
+  printSummary(payload);
+}
+
+export async function fetchCloudTenders(): Promise<ActiveTendersFile> {
+  const token = process.env.TENDERS_REFRESH_PROXY_TOKEN;
+  if (!token) throw new Error("TENDERS_REFRESH_PROXY_TOKEN is required for a cloud refresh");
+
+  const response = await fetch(CLOUD_TENDERS_URL, {
+    headers: { Authorization: `Bearer ${token}`, "User-Agent": "MumbaiRoadsMonitor-GitHubActions/1.0" },
+    redirect: "error",
+    cache: "no-store",
+    signal: AbortSignal.timeout(300_000),
+  });
+  if (!response.ok) throw new Error(`Tender refresh proxy returned HTTP ${response.status}`);
+
+  const payload: ActiveTendersFile = JSON.parse(await readBoundedResponseText(response, "tender refresh proxy"));
+  assertValidActiveTendersFile(payload);
+  const ageHours = (Date.now() - Date.parse(payload.scrapedAt)) / 3_600_000;
+  if (!Number.isFinite(ageHours) || ageHours < -1 || ageHours > 36) {
+    throw new Error("Tender refresh proxy returned an out-of-date snapshot");
+  }
+  return payload;
+}
+
+export async function fetchActiveTenders(): Promise<ActiveTendersFile> {
   const scrapedAt = new Date().toISOString();
   const session = new FetchSession();
 
@@ -88,16 +116,13 @@ async function main(): Promise<void> {
   };
 
   assertValidActiveTendersFile(payload);
-  await writeActiveTendersFile(payload);
-  printSummary(payload);
+  return payload;
 }
 
 class FetchSession {
   private readonly cookies = new Map<string, string>();
 
   async get(url: string, label: string, referer?: string): Promise<string> {
-    let lastError: unknown;
-
     for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
       try {
         const headers: HeadersInit = {
@@ -111,29 +136,25 @@ class FetchSession {
 
         const response = await fetch(url, {
           headers,
-          redirect: "follow",
+          redirect: "error",
+          cache: "no-store",
           signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         });
         this.storeCookies(response);
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status} ${response.statusText}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         return await readBoundedResponseText(response, label);
-      } catch (error) {
-        lastError = error;
+      } catch {
         if (attempt === FETCH_ATTEMPTS) break;
 
         const backoffMs = 1_000 * 2 ** (attempt - 1);
-        console.warn(
-          `Fetch ${label} attempt ${attempt} failed: ${errorMessage(error)}; retrying in ${backoffMs}ms`,
-        );
+        console.warn(`Fetch ${label} attempt ${attempt} failed; retrying in ${backoffMs}ms`);
         await sleep(backoffMs);
       }
     }
 
-    throw new Error(`Failed to fetch ${label} after ${FETCH_ATTEMPTS} attempts: ${errorMessage(lastError)}`);
+    throw new Error(`Failed to fetch ${label} after ${FETCH_ATTEMPTS} attempts`);
   }
 
   private cookieHeader(): string {
@@ -522,18 +543,17 @@ async function writeActiveTendersFile(payload: ActiveTendersFile): Promise<void>
 function printSummary(payload: ActiveTendersFile): void {
   console.log("");
   console.log("Active tender refresh complete");
+  console.log(`Scraped at: ${payload.scrapedAt}`);
   console.log(`Tenders: ${payload.tenders.length}`);
   console.log(`Output: public/data/${OUTPUT_FILE}`);
-  console.log("Sample rows:");
-
-  for (const tender of payload.tenders.slice(0, 3)) {
-    const value = tender.estValueRupees === null ? "value NA" : `value ${tender.estValueRupees.toLocaleString("en-IN")}`;
-    console.log(`- ${tender.tenderId} | ${tender.refNo} | closes ${tender.closingDate} | ${value}`);
-  }
 }
 
 function absoluteUrl(href: string): string {
-  return new URL(href, MAHATENDERS_SOURCE).toString();
+  const url = new URL(href, MAHATENDERS_SOURCE);
+  if (url.origin !== MAHATENDERS_SOURCE || url.username || url.password) {
+    throw new Error("Unexpected tender link destination");
+  }
+  return url.href;
 }
 
 function decodeHtmlAttribute(value: string): string {
@@ -586,10 +606,6 @@ function sleep(ms: number): Promise<void> {
   });
 }
 
-function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
 function formatBytes(bytes: number): string {
   if (bytes < 1024) {
     return `${bytes} B`;
@@ -602,8 +618,8 @@ function formatBytes(bytes: number): string {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch((error: unknown) => {
-    console.error(error instanceof Error ? error.stack ?? error.message : String(error));
+  main().catch(() => {
+    console.error("Active tender refresh failed");
     process.exitCode = 1;
   });
 }

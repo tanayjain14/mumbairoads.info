@@ -210,6 +210,25 @@ describe("Dashboard road deep links", () => {
     expect(screen.getByTestId("mock-map")).toHaveAttribute("data-selected-project-id", knownFixtureId);
   });
 
+  it("reconciles listed, counted and unmapped records when filtering On Hold", async () => {
+    mockDashboardData([
+      projectWith("conflict", { status: "Completed", startDate: "2026-08-01", endDate: "2026-07-01" }),
+      projectWith("hold", { status: "On Hold", startDate: null, endDate: "2026-06-01" }),
+      projectWith("missing", { endDate: null, hasGeometry: true, geometryIds: ["line"] }),
+    ]);
+    await renderDashboardAt("/");
+    const coverage = screen.getByLabelText("Project coverage");
+    expect(coverage).toHaveTextContent("3 listed");
+    expect(coverage).toHaveTextContent("1 excluded from totals");
+    expect(coverage).toHaveTextContent("2 without a map location");
+    expect(coverage).toHaveTextContent("1 without a deadline");
+    fireEvent.click(screen.getByRole("button", { name: "On Hold" }));
+    expect(coverage).toHaveTextContent("1 listed");
+    expect(coverage).toHaveTextContent("1 without a map location");
+    expect(coverage).not.toHaveTextContent("excluded");
+    expect(coverage).not.toHaveTextContent("without a deadline");
+  });
+
   it("clears an unknown road id from the URL without throwing", async () => {
     await renderDashboardAt("/?road=missing-road&ref=share");
 

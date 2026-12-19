@@ -430,7 +430,20 @@ function useDashboardModel(projects: Project[], filters: FilterState, currentTod
 
   const statsBarPayload = useMemo(() => {
     const stats = computeStats(filteredProjects, currentTodayIST);
+    const missingMap = filteredProjects.filter((project) => !project.hasGeometry).length;
+    const missingDeadline = filteredProjects.filter((project) => !project.endDate).length;
+    const excluded = filteredProjects.length - stats.total_projects;
+    const missingProgress = filteredProjects.filter(
+      (project) => project.status === "In Progress" && project.timeline?.pqcPercentProgress == null,
+    ).length;
     return {
+      coverage: [
+        `${filteredProjects.length.toLocaleString("en-IN")} listed`,
+        excluded && `${excluded} excluded from totals (conflicting dates)`,
+        missingMap && `${missingMap} without a map location`,
+        missingDeadline && `${missingDeadline} without a deadline`,
+        missingProgress && `${missingProgress} in progress without a concrete %`,
+      ].filter(Boolean).join(" · "),
       totalProjects: stats.total_projects,
       overdueCount: stats.overdue_count,
       awaitingCloseoutCount: stats.awaiting_closeout_count,

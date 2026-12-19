@@ -5,7 +5,7 @@ import type { Project, RoadsGeoJson } from "@/lib/data/types";
 
 interface FakeLayer {
   latLngs: unknown;
-  style: Record<string, unknown>;
+  options: Record<string, unknown>;
   setStyle: (style: Record<string, unknown>) => FakeLayer;
   bindTooltip: () => FakeLayer;
   getBounds: () => unknown;
@@ -23,9 +23,9 @@ const leaflet = vi.hoisted(() => {
     polyline: vi.fn((latLngs: unknown) => {
       const layer: FakeLayer = {
         latLngs,
-        style: {},
+        options: {},
         setStyle(style) {
-          Object.assign(layer.style, style);
+          Object.assign(layer.options, style);
           return layer;
         },
         bindTooltip: () => layer,
@@ -175,15 +175,16 @@ describe("MumbaiMap", () => {
     render(<MumbaiMap {...mapProps()} />);
 
     expect(await screen.findByText("1 road segments shown")).toBeInTheDocument();
-    expect(leaflet.created[0]?.style.weight).toBe(1.25);
+    expect(leaflet.created[0]?.options.weight).toBe(1.25);
   });
 
   it("restyles and hides layers in place when filters change, without rebuilding them", async () => {
     const { rerender } = render(<MumbaiMap {...mapProps()} />);
     await screen.findByText("3 road segments shown");
     const [activeLayer, overdueLayer, unmatchedLayer] = leaflet.created;
-    expect(overdueLayer?.style.weight).toBe(6);
+    expect(overdueLayer?.options.weight).toBe(6);
     const restyle = vi.spyOn(overdueLayer, "setStyle");
+    const reattach = vi.spyOn(activeLayer, "setStyle");
 
     rerender(<MumbaiMap {...mapProps({ visibleProjectIds: new Set(["overdue-road"]), hasActiveFilters: true })} />);
 
@@ -193,6 +194,10 @@ describe("MumbaiMap", () => {
     expect(leaflet.groupLayers.has(overdueLayer)).toBe(true);
     expect(leaflet.groupLayers.has(activeLayer)).toBe(false);
     expect(leaflet.groupLayers.has(unmatchedLayer)).toBe(false);
+
+    rerender(<MumbaiMap {...mapProps()} />);
+    expect(await screen.findByText("3 road segments shown")).toBeInTheDocument();
+    expect(reattach).not.toHaveBeenCalled();
   });
 
   it("keeps a filtered-out selection drawn, highlighted, and on top", async () => {
@@ -208,7 +213,7 @@ describe("MumbaiMap", () => {
 
     expect(await screen.findByText("2 road segments shown")).toBeInTheDocument();
     expect(leaflet.groupLayers.has(activeLayer)).toBe(true);
-    expect(activeLayer.style).toMatchObject({ weight: 7, opacity: 1 });
+    expect(activeLayer.options).toMatchObject({ weight: 7, opacity: 1 });
     expect(activeLayer.bringToFront).toHaveBeenCalled();
   });
 
@@ -216,11 +221,11 @@ describe("MumbaiMap", () => {
     const { rerender } = render(<MumbaiMap {...mapProps()} />);
     await screen.findByText("3 road segments shown");
     const activeLayer = leaflet.created[0]!;
-    expect(activeLayer.style.weight).toBe(3.5);
+    expect(activeLayer.options.weight).toBe(3.5);
 
     rerender(<MumbaiMap {...mapProps({ currentTodayIST: "2027-01-01" })} />);
 
-    await waitFor(() => expect(activeLayer.style.weight).toBe(6));
+    await waitFor(() => expect(activeLayer.options.weight).toBe(6));
     expect(leaflet.polyline).toHaveBeenCalledTimes(3);
   });
 

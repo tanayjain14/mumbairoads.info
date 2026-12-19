@@ -129,8 +129,8 @@ function RoadsLayer({
         layer,
         project,
         applyVisual(visual: RoadVisual) {
-          // Even an unchanged setStyle invalidates part of the canvas.
-          if (resting === visual && group.hasLayer(layer)) return;
+          // Reattached layers keep their style, unless removed mid-hover.
+          if (resting === visual && layer.options.weight === visual.weight) return;
           resting = visual;
           layer.setStyle(visual);
         },

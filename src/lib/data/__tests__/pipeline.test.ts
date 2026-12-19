@@ -156,6 +156,20 @@ describe("data refresh pipeline", () => {
     expect(lines.map(line => [...line].sort()).sort()).toEqual([[a, b], [b, c]]);
     expect(snapshot.projects[0].geometryIds).toEqual(snapshot.roads.features.map(f => f.properties.id));
     expect(snapshot.meta.counts.matchedFeatures).toBe(snapshot.roads.features.length);
+    expect(snapshot.joinStats).toMatchObject({ total: 4, duplicates: 1, collapsed: 1 });
+    expect(validateSnapshot(snapshot, { minProjects: 1, minFeatures: 2 })).toEqual([]);
+    snapshot.joinStats.total++;
+    expect(validateSnapshot(snapshot, { minProjects: 1, minFeatures: 2 })).toContain("Join statistics do not match road features");
+  });
+
+  it("rejects a missing line rather than treating it as a rounding collapse", () => {
+    const [project] = projectsFixture;
+    const feature: RoadFeature = {
+      type: "Feature", properties: { id: "empty", projectId: project.id },
+      geometry: { type: "MultiLineString", coordinates: [[]] },
+    };
+    expect(() => buildDataSnapshot(toRawProjectsPayload([project]), toRawRoadLayerPayload([project], [feature])))
+      .toThrow(/fewer than two points/);
   });
 
   it("preserves BMC progress and provenance even when the only trace collapses after rounding", () => {

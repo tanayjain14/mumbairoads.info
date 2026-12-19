@@ -182,6 +182,9 @@ function StatusSection({
   const completionEvidence = bmcCompletionEvidenceLabels(project, currentTodayIST);
   const conflictingEvidence = bmcConflictingEvidenceLabels(project, currentTodayIST);
   const dateConflict = hasBmcDateConflict(project, currentTodayIST);
+  const pqcDate = project.timeline?.pqcCompletedOn;
+  const tenderConflict = project.ward === "S" && project.workCode === "C-322" &&
+    project.roadName === "Trolly Line Road, Bhandup Post office to Culvert, Bhandup East";
 
   return (
     <PanelSection title="Project Status" bodyClassName="space-y-3">
@@ -191,7 +194,7 @@ function StatusSection({
         </span>
         {daysOverdue > 0 && (
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-red">
-            <span>{daysOverdue}d overdue</span>
+            <span>{daysOverdue}d past deadline</span>
             <InfoTip term="Days overdue">{DAYS_OVERDUE_CAVEAT}</InfoTip>
           </span>
         )}
@@ -204,8 +207,14 @@ function StatusSection({
         </p>
       )}
       <DetailRow label="Work Code" value={project.workCode ?? "N/A"} />
+      {tenderConflict && (
+        <p className="text-xs leading-5 text-accent-orange">
+          BMC&apos;s E-322 bid (1 Feb 2024, file 8000061452, p. 70, row 192) lists this stretch
+          under a different code. We cannot confirm which contract applies.
+        </p>
+      )}
       <DetailRow
-        label="Start Date"
+        label="Scheduled start"
         value={
           <span className="inline-flex items-center gap-1">
             <BmcDateText date={project.malformedDates?.startDate ?? project.startDate} />
@@ -217,7 +226,7 @@ function StatusSection({
         }
       />
       <DetailRow
-        label="Expected End"
+        label="Expected end"
         value={
           <span className="inline-flex flex-col items-end gap-1">
             <BmcDateText date={project.malformedDates?.endDate ?? project.endDate} />
@@ -225,6 +234,14 @@ function StatusSection({
           </span>
         }
       />
+      {project.geometryWarning && (
+        <p className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
+          {project.geometryWarning === "separated"
+            ? "BMC’s mapped segments are unusually far apart."
+            : "The mapped distance differs from BMC’s listed length by a factor of more than three."}{" "}
+          The line may show a different stretch of road.
+        </p>
+      )}
       {isNotStartedPastDeadline(project, currentTodayIST) && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
           BMC&apos;s deadline for this road has passed and BMC still lists it Not Started. It is flagged, not counted
@@ -234,28 +251,51 @@ function StatusSection({
       )}
       {project.status === "In Progress" && !project.endDate && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
-          BMC lists no deadline for this road, so it cannot be counted as late. It is shown as active work.
+          {project.malformedDates?.endDate ? "BMC’s deadline is invalid." : "BMC lists no deadline."}{" "}
+          We count this project as active. We cannot tell whether it is late.
         </div>
+      )}
+      {disruptionStatus === "overdue" && (
+        <p className="border-t border-border-muted pt-3 text-xs leading-5 text-text-secondary">
+          BMC still lists this project as In Progress past its deadline. Its records do not confirm
+          completion. Work may have moved on since the last update.
+        </p>
+      )}
+      {project.status === "In Progress" && project.timeline?.pqcPercentProgress == null && (
+        <p className="text-xs leading-5 text-text-muted">
+          No concrete surface percentage is available. That does not mean zero progress.
+        </p>
       )}
       {disruptionStatus === "awaiting_closeout" && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
-          BMC&apos;s records report this road finished ({formatEvidenceList(completionEvidence)}) while its status
-          remains In Progress past the end date. It is counted separately from overdue roads.
+          BMC still lists this project as In Progress past its deadline. The concrete surface record
+          ({formatEvidenceList(completionEvidence)}) does not confirm the whole project is finished.
+          It is counted separately from overdue roads.
         </div>
       )}
-      {disruptionStatus === "overdue" && conflictingEvidence.length > 0 && (
+      {pqcDate && (pqcDate > currentTodayIST || completionEvidence.length === 0) && (
+        <p className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
+          BMC lists <BmcDateText date={pqcDate} /> for concrete surface completion, but{" "}
+          {pqcDate > currentTodayIST ? "that date is in the future" : "reported progress is below 95%"}.
+          We do not use that date as evidence of completion.
+        </p>
+      )}
+      {disruptionStatus === "overdue" && project.imagePath && conflictingEvidence.length > 0 && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
-          BMC&apos;s records also carry {formatEvidenceList(conflictingEvidence)} for this road, but its own
-          progress data does not corroborate completion, so it stays counted as overdue. BMC photos are
-          bulk-uploaded and appear on unfinished roads too.
+          A progress photo alone does not confirm completion. BMC uploads photos in batches,
+          including on unfinished roads. This project still counts as overdue.
         </div>
       )}
-      {dateConflict && (
+      {dateConflict && (project.status === "Completed" || project.status === "In Progress") && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
-          BMC&apos;s dates for this road contradict its status: scheduled to start{" "}
-          <BmcDateText date={project.startDate} /> yet listed &quot;{project.status}&quot;.{" "}
+          {!hasInconsistentDates && (
+            <>
+              BMC&apos;s dates for this road contradict its status: scheduled to start{" "}
+              <BmcDateText date={project.startDate} /> yet listed &quot;{project.status}&quot;.{" "}
+            </>
+          )}
           {project.status === "Completed"
-            ? "It is shown on the map but excluded from statistics and contractor totals."
+            ? "This record is excluded from statistics and contractor totals."
             : "It still counts as active disruption."}
         </div>
       )}
@@ -265,7 +305,6 @@ function StatusSection({
 
 function ContractorSection({ project }: { project: Project }) {
   const office = wardOffice(project.ward);
-  const contractorGuaranteeEndYear = getContractorGuaranteeEndYear(project);
 
   return (
     <PanelSection title="Contractor and ward office" bodyClassName="space-y-3">
@@ -275,15 +314,10 @@ function ContractorSection({ project }: { project: Project }) {
           Standardised name: {project.contractor}
         </div>
       )}
-      {contractorGuaranteeEndYear !== null && (
+      {project.status === "Completed" && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
           <p>
-            <strong className="font-semibold text-text-secondary">
-              Likely under contractor guarantee until ~{contractorGuaranteeEndYear}.
-            </strong>{" "}
-            BMC&apos;s concretisation contracts carry a roughly 10-year defect-liability period — potholes
-            appearing on this road in that window are the contractor&apos;s responsibility to repair at no public
-            cost. Estimated from BMC&apos;s listed end date; individual contract terms are not published.
+            Contract terms vary. The scheduled end date cannot establish when the contractor guarantee expires.
           </p>
           <Link
             href="/how-road-work-happens"
@@ -338,15 +372,6 @@ function RoadFactsSection({ project }: { project: Project }) {
   );
 }
 
-function getContractorGuaranteeEndYear(project: Project): number | null {
-  if (project.status !== "Completed" || !project.endDate) return null;
-
-  const formattedEndDate = formatBmcDate(project.endDate);
-  if (formattedEndDate.isMalformed) return null;
-
-  return Number(project.endDate.slice(0, 4)) + 10;
-}
-
 function ProgressPhoto({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
 
@@ -396,12 +421,12 @@ function TimelineBlock({ timeline }: { timeline: ProjectTimeline }) {
               <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.12em] text-text-muted">
                 PQC progress
                 <InfoTip term="PQC progress">
-                  PQC — Pavement Quality Concrete: the final concrete pavement layer, i.e. the actual concrete road
-                  surface, laid last. 100% means the concrete surface is fully poured.
+                  PQC stands for Pavement Quality Concrete, the actual concrete road surface.
+                  At 100%, BMC reports that layer poured. Other work may remain.
                 </InfoTip>
               </span>
               <span className="font-mono font-semibold text-civic">
-                {formatPercent(timeline.pqcPercentProgress)}%
+                {timeline.pqcPercentProgress}%
               </span>
             </div>
             <div className="h-2 border border-border bg-paper">
@@ -431,6 +456,7 @@ function PlannedWindow({ phaseWindow }: { phaseWindow: PhaseWindow }) {
         planned
       </span>
       <span className="font-mono text-text-secondary">{plannedWindow}</span>
+      {hasInconsistentBmcDateRange(phaseWindow.plannedStart, phaseWindow.plannedEnd) && <BmcDateRangeFlag />}
     </span>
   );
 }
@@ -487,10 +513,6 @@ function BmcDateRangeFlag() {
 
 function formatEvidenceList(labels: string[]): string {
   return labels.length > 0 ? labels.join("; ") : "completion evidence";
-}
-
-function formatPercent(value: number): string {
-  return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 }).format(value);
 }
 
 function DetailRow({ label, value }: { label: string; value: ReactNode }) {

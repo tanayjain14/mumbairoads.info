@@ -101,6 +101,12 @@ describe("RoadDetailPanel", () => {
     expect(screen.getByText(/mapped distance differs/)).toBeInTheDocument();
   });
 
+  it("qualifies the location even if the only line agrees with the listed length", () => {
+    renderPanel({ ...baseProject, distantGeometryIds: ["road-1"] });
+    expect(screen.getByText(/cannot verify the work site/)).toHaveTextContent("outside Ward M/E on an older ward map");
+    expect(screen.queryByText(/unusually far apart/)).toBeNull();
+  });
+
   it("separates unknown lateness, invalid deadlines and missing progress", () => {
     const { unmount } = renderPanel({ ...baseProject, endDate: null });
     expect(screen.getByText(/lists no deadline/)).toHaveTextContent("cannot tell whether it is late");

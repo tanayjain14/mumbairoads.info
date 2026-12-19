@@ -21,7 +21,7 @@
       "Set aside 3 BMC features with no drawable line after rounding.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
       "Excluded 3 malformed BMC date(s) from calculations: Madh market Road , Malad (West) endDate=0001-01-01; Mamletdarwadi Road no.1 Malad (W). endDate=0001-01-01; SS of Saraswati Road startDate=0206-03-28.",
-      "Output byte sizes: roads.geojson=568735, projects.json=1485064."
+      "Output byte sizes: roads.geojson=568735, projects.json=1485707."
     ]
   },
   "roadLayerLastEditedAt": "2026-12-18T11:13:28.756Z"

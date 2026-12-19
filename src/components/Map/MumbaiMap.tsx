@@ -6,7 +6,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { linkRoadSegments } from "@/lib/data/dashboard";
 import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
-import type { DashboardProject, DisruptionStatus, RoadsGeoJson } from "@/lib/data/types";
+import type { DashboardProject, DisruptionStatus, RoadSegment, RoadsGeoJson } from "@/lib/data/types";
 import { formatBmcDate } from "@/lib/format";
 import type { PlaceTarget } from "@/lib/search/geocode";
 import NearMeRoadsControl from "./NearMeRoadsControl";
@@ -110,16 +110,17 @@ function RoadsLayer({
   const [shownCount, setShownCount] = useState(0);
   const roadsLoadedControlRef = useLeafletInteractionContainment<HTMLDivElement>();
   const select = useEffectEvent(onProjectSelect);
-  const tooltip = useEffectEvent((project: DashboardProject | null) => roadTooltipHtml(project, currentTodayIST, roadVisuals));
+  const tooltip = useEffectEvent((segment: RoadSegment) => roadTooltipHtml(segment, currentTodayIST, roadVisuals));
 
   // Bind once per snapshot. Leaflet calls the content factory only on hover or tap.
   useEffect(() => {
     group.addTo(map);
-    entriesRef.current = segments.map(({ project, coordinates }) => {
+    entriesRef.current = segments.map((segment) => {
+      const { project, coordinates } = segment;
       const lines = coordinates.map((line) => line.map(([lng, lat]): L.LatLngTuple => [lat, lng]));
       const layer = L.polyline(lines);
       let resting: RoadVisual;
-      layer.bindTooltip(() => tooltip(project), { sticky: true, opacity: 1, className: "road-tooltip" });
+      layer.bindTooltip(() => tooltip(segment), { sticky: true, opacity: 1, className: "road-tooltip" });
       layer.on("click", () => select(project?.id ?? null));
       layer.on("mouseover", () => {
         layer.setStyle({ weight: Math.max(resting.weight + 1.5, 4), opacity: 1 });
@@ -214,7 +215,7 @@ function roadDisplayVisual(
   return { color: SELECTED_ROAD_HIGHLIGHT[theme], weight: Math.max(visual.weight + 3, 7), opacity: 1 };
 }
 
-function roadTooltipHtml(project: DashboardProject | null, currentTodayIST: string, roadVisuals: RoadVisuals): string {
+function roadTooltipHtml({ project, outsideWard }: RoadSegment, currentTodayIST: string, roadVisuals: RoadVisuals): string {
   const disruption = project ? deriveDisruption(project, currentTodayIST) : null;
   const overdueDays = project ? daysOverdue(project, currentTodayIST) : 0;
   const statusText = getStatusDisplayText(disruption, overdueDays);
@@ -228,8 +229,9 @@ function roadTooltipHtml(project: DashboardProject | null, currentTodayIST: stri
   return `
     <div class="road-tooltip-body">
       <strong class="road-tooltip-title">${safeName}</strong>
-      ${project?.geometryWarning ? `<div class="road-tooltip-meta">Mapped stretch uncertain</div>` : ""}
-      <div class="road-tooltip-meta">Ward ${safeWard}${lengthKm ? `, ${lengthKm.toFixed(2)} km` : ""}</div>
+      <div class="road-tooltip-meta">${outsideWard ? "BMC lists " : ""}Ward ${safeWard}${lengthKm ? `, ${lengthKm.toFixed(2)} km` : ""}</div>
+      ${outsideWard ? `<div class="text-accent-orange">This line falls outside the listed ward on an older map. The work site is uncertain.</div>`
+        : project?.geometryWarning ? `<div class="road-tooltip-meta">Mapped stretch uncertain</div>` : ""}
       <div class="road-tooltip-rule">
         <span style="color: ${statusColor}; font-weight: 700;">${statusText}</span>
       </div>

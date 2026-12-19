@@ -114,6 +114,10 @@ file linked above, Python 3 and Shapely 2.2.0; the script checks the file hash:
 python scripts/accuracy/wards.py BMC_Wards.geojson public/data
 ```
 
+The [location review](locations.md) cross-checks those eight features against a second map,
+bid lists and the history of joins. It also documents possible reference gaps among the 54
+street disagreements. The review changes no reference, denominator or result above.
+
 ## Coverage and evidence limits
 
 * Mapped claims fell from 1,999 to 1,996 of 2,184. Drawable coverage stayed at 1,996.

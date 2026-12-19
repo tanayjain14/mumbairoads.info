@@ -94,6 +94,13 @@ We also check the distance from each point BMC supplied on one line to the other
 in both directions. We flag the pair if every distance exceeds both 1 km and three times
 the listed length. A warning does not move either line on the map.
 
+We check each shape against the older 24 wards on [OpenCity's map](https://data.opencity.in/dataset/mumbai-wards-map/resource/0318c3e8-1530-4bf4-b29b-7281573dee8a),
+published in November 2025. We flag a shape only if every point lies more than 0.01°
+(just over 1 km in Mumbai) beyond the same edge of the rectangle around its listed ward.
+This rough check misses some errors and cannot confirm today's boundaries. **Near me**
+keeps the distance to the flagged line, warns that the work site is uncertain and skips
+that line when estimating your ward. Project counts still use BMC's listed ward.
+
 The **match rate** tells you what share of map shapes link to a project. **Map coverage**
 tells you what share of listed projects have a shape. Neither verifies the location on the
 ground. The [road data summary](https://mumbairoads.info/data/meta.json) gives the counts

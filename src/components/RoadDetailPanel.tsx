@@ -234,12 +234,13 @@ function StatusSection({
           </span>
         }
       />
-      {project.geometryWarning && (
+      {(project.geometryWarning || project.distantGeometryIds) && (
         <p className="border-t border-border-muted pt-3 text-xs leading-5 text-accent-orange">
-          {project.geometryWarning === "separated"
-            ? "BMC’s mapped segments are unusually far apart."
-            : "The mapped distance differs from BMC’s listed length by a factor of more than three."}{" "}
-          The line may show a different stretch of road.
+          {project.geometryWarning === "separated" && "BMC’s mapped segments are unusually far apart. "}
+          {project.geometryWarning === "length" && "The mapped distance differs from BMC’s listed length by a factor of more than three. "}
+          {project.distantGeometryIds ? (
+            <>A mapped line falls more than 1 km outside Ward {project.ward} on an older ward map. We cannot verify the work site.</>
+          ) : "The line may show a different stretch of road."}
         </p>
       )}
       {project.status === "Completed" && (

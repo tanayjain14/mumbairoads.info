@@ -52,15 +52,17 @@ export interface Project {
   hasGeometry: boolean;
   geometryIds: string[]; // feature ids in roads.geojson
   geometryWarning?: "length" | "separated";
+  distantGeometryIds?: string[]; // mapped features well outside the listed ward on the legacy map
   timeline?: ProjectTimeline; // only emitted for matched In Progress projects with BMC phase data
 }
 
-/** Dashboard segments link directly to their project. Feature ids stay in the public files. */
+/** The dashboard needs feature ids only for lines with a disputed ward. */
 export type DashboardProject = Omit<Project, "geometryIds"> & { bidRef?: [page: number, row: number] };
 
 export interface RoadSegment {
   project: DashboardProject | null;
   coordinates: RoadFeatureGeometry["coordinates"];
+  outsideWard: boolean;
 }
 
 /** Data refresh writes this on each GeoJSON feature; map and joins consume it. */

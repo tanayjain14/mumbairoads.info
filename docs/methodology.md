@@ -126,9 +126,10 @@ solving a CAPTCHA: about ten requests a day, half a second apart, identifying th
 The portal's `robots.txt` asks automated clients not to crawl it; we treat a small daily read of
 public procurement notices as reasonable use and will stop if the portal asks.
 
-The tab shows open tenders only. Tenders that closed since the last check are listed separately;
-a day with no open tenders says so; and if the tender data could not be loaded, the tab says it
-is unavailable rather than showing an empty list.
+We count open tenders only when the list is at most 36 hours old. We group notices whose
+deadlines have passed separately. If the list is older, we show the last check date and saved
+notices, but no count or total. If the list is missing, we say it is unavailable. In either
+case, check [Maharashtra's procurement portal](https://mahatenders.gov.in) for current openings.
 
 ## What this site cannot tell you
 

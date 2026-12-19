@@ -22,40 +22,34 @@ interface TenderItem {
 
 export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelProps) {
   const [nowMs] = useState(Date.now);
+  const current = !isTimestampStale(scrapedAt, nowMs);
   const items: TenderItem[] = tenders.map((tender) => {
     const closingMs = parseIstClosingTimestamp(tender.closingDate);
     return { tender, closingMs, status: activeTenderClosingStatus(tender.closingDate, nowMs) };
   });
-  const open = items.filter((item) => item.status !== "closed");
-  const closed = items.filter((item) => item.status === "closed");
+  const open = current ? items.filter((item) => item.status !== "closed") : [];
+  const archived = current ? items.filter((item) => item.status === "closed") : items;
   const nextClosing = open
     .filter((item) => item.closingMs !== null)
     .sort((a, b) => a.closingMs! - b.closingMs!)[0];
   const scrapedAtLabel = formatDateIST(scrapedAt);
-  const unavailable = scrapedAt === null;
 
   return (
     <section className="flex h-full flex-col" aria-labelledby="open-tenders-heading">
       <TenderSummary
-        openCount={open.length}
+        openCount={current ? open.length : null}
         openValue={open.reduce((sum, item) => sum + (item.tender.estValueRupees ?? 0), 0)}
         nextClose={nextClosing?.tender.closingDate ?? null}
         scrapedAtLabel={scrapedAtLabel}
-        stale={!unavailable && isTimestampStale(scrapedAt, nowMs)}
       />
 
       <div className="flex-1 overflow-y-auto bg-paper p-3">
-        {unavailable ? (
-          <EmptyState>
-            Tender data is unavailable right now. Open tenders are listed on{" "}
-            <a href={MAHATENDERS_ORG_URL} target="_blank" rel="noopener noreferrer" className="text-civic underline">
-              mahatenders.gov.in
-            </a>
-            .
-          </EmptyState>
-        ) : open.length === 0 ? (
-          <EmptyState>No open BMC Roads &amp; Traffic tenders as of {scrapedAtLabel}.</EmptyState>
-        ) : (
+        {current && open.length === 0 && (
+          <p className="border border-dashed border-border bg-surface px-4 py-8 text-center text-sm font-semibold shadow-ledger">
+            No open BMC Roads &amp; Traffic tenders as of {scrapedAtLabel}.
+          </p>
+        )}
+        {open.length > 0 && (
           <div className="space-y-3" role="list">
             {open.map(({ tender, status }) => (
               <TenderCard key={tender.tenderId} tender={tender} status={status} />
@@ -63,13 +57,13 @@ export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelPr
           </div>
         )}
 
-        {closed.length > 0 && (
-          <details className="mt-3 border border-border bg-surface shadow-ledger">
+        {archived.length > 0 && (
+          <details className="not-first:mt-3 border border-border bg-surface shadow-ledger">
             <summary className="cursor-pointer px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-              Closed since last check ({closed.length})
+              {current ? "Closed since last check" : "Saved notices"} ({archived.length})
             </summary>
             <div className="space-y-3 p-3" role="list">
-              {closed.map(({ tender, status }) => (
+              {archived.map(({ tender, status }) => (
                 <TenderCard key={tender.tenderId} tender={tender} status={status} />
               ))}
             </div>
@@ -77,14 +71,6 @@ export default function TenderPanel({ tenders, scrapedAt = null }: TenderPanelPr
         )}
       </div>
     </section>
-  );
-}
-
-function EmptyState({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="border border-dashed border-border bg-surface px-4 py-8 text-center shadow-ledger">
-      <div className="mx-auto max-w-[32ch] text-sm font-semibold leading-6 text-text-secondary">{children}</div>
-    </div>
   );
 }
 
@@ -156,38 +142,46 @@ function TenderSummary({
   openValue,
   nextClose,
   scrapedAtLabel,
-  stale,
 }: {
-  openCount: number;
+  openCount: number | null;
   openValue: number;
   nextClose: string | null;
   scrapedAtLabel: string | null;
-  stale: boolean;
 }) {
   return (
     <div className="border-b border-border bg-surface px-3 py-3">
       <div className="flex items-start justify-between gap-3 border border-border bg-surface-elevated p-3 shadow-ledger">
         <div className="min-w-0">
           <h2 id="open-tenders-heading" className="text-sm font-extrabold uppercase tracking-[0.12em] text-text-secondary">
-            Open tenders
+            {openCount === null ? "BMC road tenders" : "Open tenders"}
           </h2>
           <div className="mt-1 text-xs leading-5 text-text-muted">
-            BMC Roads &amp; Traffic Department tenders from mahatenders.gov.in. Ward-office road works are not included.
+            BMC Roads &amp; Traffic Department only. Excludes ward-office works.
           </div>
-          {scrapedAtLabel && (
-            <div className={`mt-1 text-[11px] leading-4 ${stale ? "font-semibold text-accent-orange" : "text-text-muted"}`}>
-              Tender list as of {scrapedAtLabel}
-              {stale && " — may be out of date"}
+          {openCount === null ? (
+            <div className="mt-2 text-sm leading-5">
+              <p className="font-semibold text-accent-orange">
+                {scrapedAtLabel
+                  ? `Current openings are unknown. The list from ${scrapedAtLabel} may be out of date.`
+                  : "Tender data is unavailable right now."}
+              </p>
+              <a href={MAHATENDERS_ORG_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-civic underline underline-offset-4">
+                Check mahatenders.gov.in
+              </a>
             </div>
+          ) : (
+            <div className="mt-1 text-[11px] leading-4 text-text-muted">Tender list as of {scrapedAtLabel}</div>
           )}
         </div>
-        <div className="shrink-0 text-right">
-          <div className="font-mono text-lg font-semibold text-civic">{openCount}</div>
-          <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Open</div>
-        </div>
+        {openCount !== null && (
+          <div className="shrink-0 text-right">
+            <div className="font-mono text-lg font-semibold text-civic">{openCount}</div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">Open</div>
+          </div>
+        )}
       </div>
 
-      {openCount > 0 && (
+      {openCount !== null && openCount > 0 && (
         <div className="mt-2 grid grid-cols-2 divide-x divide-border border border-border bg-paper text-center shadow-ledger">
           <div className="p-2">
             <div className="font-mono text-sm font-semibold text-accent-green">

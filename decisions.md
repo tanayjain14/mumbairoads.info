@@ -227,6 +227,11 @@ page). The panel counts, totals, and "next close" cover open tenders only; close
 separately, a stale list (over 36 h) is labelled, and a load failure reads "unavailable" rather
 than "none".
 
+**Revision (2026-12-19):** All eight deadlines in the 28 November snapshot had passed, so the
+stale tab reported zero openings even though new notices could have appeared. After 36 hours,
+keep the dated notices for reference, link to the official listing and withhold current counts,
+totals and next close. Only a fresh list can establish that no tenders are open.
+
 ## D-24 · The refresh job runs no dependency code with secrets present — active (2026-10-19)
 
 `npm ci --ignore-scripts`, the cloud-refresh token scoped to the one step that uses it, and no

@@ -72,8 +72,9 @@ The full rules, with the data behind each one, are in the
   status, start date, and end date.
 - **Open tenders** come from the BMC Roads & Traffic Department listing on
   [mahatenders.gov.in](https://mahatenders.gov.in), the Maharashtra government's procurement portal.
+  If the last check was over 36 hours ago, the tab shows saved notices without claiming a current count.
 
-The site downloads both every day at about 08:00 India time. It does not edit BMC's values. It
+The site tries to refresh both every day at about 08:00 India time. It does not edit BMC's values. It
 only standardises contractor names and ward codes, so that one company counts as one company,
 and sets aside dates that are obviously wrong, such as the year 0001. The page shows when the site
 last refreshed and when BMC last edited its own road data.

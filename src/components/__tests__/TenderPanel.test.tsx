@@ -91,6 +91,32 @@ describe("TenderPanel", () => {
 
     expect(screen.getByText(/Tender data is unavailable right now/)).toBeInTheDocument();
     expect(screen.queryByText(/No open BMC Roads/)).not.toBeInTheDocument();
+    expect(screen.queryByText("Open")).not.toBeInTheDocument();
+  });
+
+  it("distinguishes a verified empty list from one just past the freshness limit", () => {
+    const cutoff = NOW_MS - 36 * 60 * 60 * 1000;
+    const { rerender } = render(<TenderPanel tenders={[]} scrapedAt={new Date(cutoff).toISOString()} />);
+    expect(screen.getByText(/No open BMC Roads/)).toBeInTheDocument();
+
+    rerender(<TenderPanel tenders={[]} scrapedAt={new Date(cutoff - 1).toISOString()} />);
+    expect(screen.queryByText(/No open BMC Roads/)).not.toBeInTheDocument();
+    expect(screen.getByText(/current openings are unknown/i)).toBeInTheDocument();
+    expect(screen.queryByText("Open")).not.toBeInTheDocument();
+  });
+
+  it("keeps expired notices available without reporting zero after a failed refresh", () => {
+    vi.mocked(Date.now).mockReturnValue(Date.parse("2026-12-19T09:50:00Z"));
+    const expired = makeTender({ closingDate: "18-Dec-2026 04:00 PM" });
+    render(<TenderPanel tenders={[expired]} scrapedAt="2026-11-28T03:33:30Z" />);
+
+    expect(screen.getByText(/28 Nov 2026/)).toBeInTheDocument();
+    expect(screen.queryByText("Open")).not.toBeInTheDocument();
+    expect(screen.queryByText(/No open BMC Roads/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /mahatenders\.gov\.in/i })).toHaveAttribute(
+      "href", expect.stringMatching(/^https:\/\/mahatenders\.gov\.in\//),
+    );
+    expect(screen.getByText(expired.tenderId).closest("details")).not.toBeNull();
   });
 
   it("summarises only open tenders and groups closed ones separately", () => {
@@ -115,6 +141,10 @@ describe("TenderPanel", () => {
     render(<TenderPanel tenders={mockTenders} scrapedAt="2026-06-28T00:00:00.000Z" />);
 
     expect(screen.getByText(/may be out of date/)).toBeInTheDocument();
+    expect(screen.queryByText("Open")).not.toBeInTheDocument();
+    expect(screen.queryByText("Next close")).not.toBeInTheDocument();
+    expect(screen.queryByText("₹4.8 Cr")).not.toBeInTheDocument();
+    expect(screen.getByText(mockTenders[0].tenderId).closest("details")).not.toBeNull();
   });
 
   it("renders open tender rows", () => {

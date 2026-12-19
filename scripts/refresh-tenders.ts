@@ -1,9 +1,9 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { load, type CheerioAPI } from "cheerio";
 import { parseMahatendersClosingMs } from "../src/lib/data/mahatenders-date";
+import { assertCurrentScrape, isTransientFailure, readBoundedResponseText } from "../src/lib/data/refresh-http.mjs";
 import type { ActiveTender, ActiveTendersFile } from "../src/lib/data/types";
+import { writeDataFiles } from "./write-data-files";
 
 export const MAHATENDERS_SOURCE = "https://mahatenders.gov.in";
 
@@ -12,22 +12,13 @@ const CLOUD_TENDERS_URL = "https://mumbairoads.info/api/cloud-refresh/tenders";
 const OUTPUT_FILE = "tenders-active.json";
 const FETCH_ATTEMPTS = 3;
 const FETCH_TIMEOUT_MS = 90_000;
-const MAX_RESPONSE_BYTES = 64 * 1024 * 1024;
+const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 const DETAIL_DELAY_MS = 500;
 const MCGM_ORGANISATION = "Municipal Corporation of Greater Mumbai";
-const ROADS_DEPARTMENT = "Roads and Traffic Department";
-const TRAFFIC_SUBDEPARTMENT = /\(Traffic\)/;
+const ROADS_DEPARTMENT = /^Roads\s*(?:and|&)\s*Traffic Department$/i;
+const TRAFFIC_SUBDEPARTMENT = /\(\s*Traffic\s*\)/i;
 // Identifies the site honestly; about 10 requests a day, 500 ms apart (methodology: docs/methodology.md).
 const USER_AGENT = "MumbaiRoadsMonitor/1.0 (Mumbai road works dashboard; +https://mumbairoads.info)";
-
-interface ListingColumnIndexes {
-  serial: number;
-  ePublishedDate: number;
-  closingDate: number;
-  openingDate: number;
-  titleAndIds: number;
-  orgChain: number;
-}
 
 export interface MahatendersListingRow {
   refNo: string;
@@ -56,7 +47,7 @@ export interface MahatendersTenderDetail {
 
 async function main(): Promise<void> {
   const payload = process.argv.includes("--cloud") ? await fetchCloudTenders() : await fetchActiveTenders();
-  await writeActiveTendersFile(payload);
+  await writeDataFiles("public/data", { [OUTPUT_FILE]: `${JSON.stringify(payload, null, 2)}\n` });
   printSummary(payload);
 }
 
@@ -64,20 +55,17 @@ export async function fetchCloudTenders(): Promise<ActiveTendersFile> {
   const token = process.env.TENDERS_REFRESH_PROXY_TOKEN;
   if (!token) throw new Error("TENDERS_REFRESH_PROXY_TOKEN is required for a cloud refresh");
 
+  const started = Date.now();
   const response = await fetch(CLOUD_TENDERS_URL, {
     headers: { Authorization: `Bearer ${token}`, "User-Agent": "MumbaiRoadsMonitor-GitHubActions/1.0" },
     redirect: "error",
     cache: "no-store",
     signal: AbortSignal.timeout(300_000),
   });
-  if (!response.ok) throw new Error(`Tender refresh proxy returned HTTP ${response.status}`);
-
-  const payload: ActiveTendersFile = JSON.parse(await readBoundedResponseText(response, "tender refresh proxy"));
+  const body = await readBoundedResponseText(response, "tender refresh proxy", MAX_RESPONSE_BYTES);
+  const payload: ActiveTendersFile = JSON.parse(body);
   assertValidActiveTendersFile(payload);
-  const ageHours = (Date.now() - Date.parse(payload.scrapedAt)) / 3_600_000;
-  if (!Number.isFinite(ageHours) || ageHours < -1 || ageHours > 36) {
-    throw new Error("Tender refresh proxy returned an out-of-date snapshot");
-  }
+  assertCurrentScrape(payload.scrapedAt, started);
   return payload;
 }
 
@@ -87,12 +75,12 @@ export async function fetchActiveTenders(): Promise<ActiveTendersFile> {
 
   console.log("Fetching mahatenders organisation page");
   const orgHtml = await session.get(ORG_TENDERS_URL, "organisation list");
-  const mcgmHref = parseOrganisationTenderLink(orgHtml);
+  const { href, count } = parseOrganisationTenderLink(orgHtml);
 
   console.log("Fetching MCGM tender listing");
-  const listingUrl = absoluteUrl(mcgmHref);
+  const listingUrl = absoluteUrl(href);
   const listingHtml = await session.get(listingUrl, "MCGM tender listing", ORG_TENDERS_URL);
-  const listingRows = parseRoadTenderListing(listingHtml);
+  const listingRows = parseRoadTenderListing(listingHtml, count);
 
   console.log(`Found ${listingRows.length} Roads and Traffic Department listing rows`);
   const tenders: ActiveTender[] = [];
@@ -121,9 +109,11 @@ export async function fetchActiveTenders(): Promise<ActiveTendersFile> {
 
 class FetchSession {
   private readonly cookies = new Map<string, string>();
+  private readonly deadline = AbortSignal.timeout(210_000);
 
   async get(url: string, label: string, referer?: string): Promise<string> {
-    for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
+    for (let attempt = 1; ; attempt += 1) {
+      let response: Response | undefined;
       try {
         const headers: HeadersInit = {
           "User-Agent": USER_AGENT,
@@ -134,27 +124,25 @@ class FetchSession {
         if (cookieHeader) headers.Cookie = cookieHeader;
         if (referer) headers.Referer = referer;
 
-        const response = await fetch(url, {
+        response = await fetch(url, {
           headers,
           redirect: "error",
           cache: "no-store",
-          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+          signal: AbortSignal.any([this.deadline, AbortSignal.timeout(FETCH_TIMEOUT_MS)]),
         });
+        const html = await readBoundedResponseText(response, label, MAX_RESPONSE_BYTES);
         this.storeCookies(response);
-
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        return await readBoundedResponseText(response, label);
-      } catch {
-        if (attempt === FETCH_ATTEMPTS) break;
-
+        return html;
+      } catch (error) {
+        if (this.deadline.aborted || attempt === FETCH_ATTEMPTS || !isTransientFailure(response, error)) {
+          const reason = error instanceof Error ? error.message : String(error);
+          throw new Error(`Failed to fetch ${label} after ${attempt} attempt(s): ${reason}`);
+        }
         const backoffMs = 1_000 * 2 ** (attempt - 1);
         console.warn(`Fetch ${label} attempt ${attempt} failed; retrying in ${backoffMs}ms`);
         await sleep(backoffMs);
       }
     }
-
-    throw new Error(`Failed to fetch ${label} after ${FETCH_ATTEMPTS} attempts`);
   }
 
   private cookieHeader(): string {
@@ -164,10 +152,7 @@ class FetchSession {
   }
 
   private storeCookies(response: Response): void {
-    const headers = response.headers as Headers & { getSetCookie?: () => string[] };
-    const setCookieHeaders = headers.getSetCookie?.() ?? (headers.get("set-cookie") ? [headers.get("set-cookie")!] : []);
-
-    for (const header of setCookieHeaders) {
+    for (const header of response.headers.getSetCookie()) {
       const [cookiePair] = header.split(";");
       if (!cookiePair) continue;
 
@@ -181,56 +166,7 @@ class FetchSession {
   }
 }
 
-async function readBoundedResponseText(response: Response, label: string): Promise<string> {
-  const contentLengthHeader = response.headers.get("content-length");
-  if (contentLengthHeader) {
-    const contentLength = Number(contentLengthHeader);
-    if (Number.isFinite(contentLength) && contentLength > MAX_RESPONSE_BYTES) {
-      throw new Error(
-        `${label} response content-length ${formatBytes(contentLength)} exceeds ${formatBytes(
-          MAX_RESPONSE_BYTES,
-        )} limit`,
-      );
-    }
-  }
-
-  if (!response.body) {
-    return "";
-  }
-
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let totalBytes = 0;
-
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (!value) continue;
-
-      totalBytes += value.byteLength;
-      if (totalBytes > MAX_RESPONSE_BYTES) {
-        await reader.cancel().catch(() => undefined);
-        throw new Error(`${label} response exceeded ${formatBytes(MAX_RESPONSE_BYTES)} limit`);
-      }
-
-      chunks.push(value);
-    }
-  } finally {
-    reader.releaseLock();
-  }
-
-  const body = new Uint8Array(totalBytes);
-  let offset = 0;
-  for (const chunk of chunks) {
-    body.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-
-  return new TextDecoder().decode(body);
-}
-
-export function parseOrganisationTenderLink(html: string): string {
+export function parseOrganisationTenderLink(html: string): { href: string; count: number } {
   const $ = load(html);
   const rows = $("tr").toArray();
 
@@ -241,49 +177,48 @@ export function parseOrganisationTenderLink(html: string): string {
     const organisationName = cleanText(cells.eq(1).text());
     if (organisationName !== MCGM_ORGANISATION) continue;
 
-    const href = cells.eq(2).find("a[href*='FrontEndTendersByOrganisation'][href*='sp=']").first().attr("href");
-    if (!href) {
-      throw new Error(`Found ${MCGM_ORGANISATION} row but no tender-count link`);
+    const link = cells.eq(2).find("a[href*='FrontEndTendersByOrganisation'][href*='sp=']").first();
+    const href = link.attr("href");
+    const count = Number(cleanText(link.text()).replace(/,/g, ""));
+    if (!href || !Number.isSafeInteger(count) || count <= 0) {
+      throw new Error(`Found ${MCGM_ORGANISATION} row but no valid tender-count link`);
     }
-    return decodeHtmlAttribute(href);
+    return { href: decodeHtmlAttribute(href), count };
   }
 
   throw new Error(`Could not find ${MCGM_ORGANISATION} in organisation page`);
 }
 
-export function parseRoadTenderListing(html: string): MahatendersListingRow[] {
+export function parseRoadTenderListing(html: string, expectedCount: number): MahatendersListingRow[] {
   const $ = load(html);
-  const rows = $("tr").toArray();
-  const headerIndex = rows.findIndex((row) => isListingHeaderRow($, row));
-
-  if (headerIndex === -1) {
+  const header = $("tr").toArray().find((row) =>
+    $(row).children("td,th").toArray().some((cell) => normalizeHeaderText($(cell).text()) === "organisationchain"),
+  );
+  if (!header) {
     throw new Error("Mahatenders listing shape changed: expected tender table header row was not found");
   }
 
-  const columns = listingColumnIndexes($, rows[headerIndex]!);
+  const headers = $(header).children("td,th").toArray().map((cell) => normalizeHeaderText($(cell).text()));
+  const columns = {
+    serial: findHeaderIndex(headers, "S.No"),
+    ePublishedDate: findHeaderIndex(headers, "E-Published Date"),
+    closingDate: findHeaderIndex(headers, "Closing Date"),
+    openingDate: findHeaderIndex(headers, "Opening Date"),
+    titleAndIds: findHeaderIndex(headers, "Title and Ref.No./Tender ID"),
+    orgChain: findHeaderIndex(headers, "Organisation Chain"),
+  };
   const tenders: MahatendersListingRow[] = [];
   let listedRows = 0;
 
-  for (const row of rows.slice(headerIndex + 1)) {
+  for (const row of $(header).closest("table").find("tr").toArray()) {
     const cells = $(row).children("td");
-    const maxColumn = Math.max(
-      columns.serial,
-      columns.ePublishedDate,
-      columns.closingDate,
-      columns.openingDate,
-      columns.titleAndIds,
-      columns.orgChain,
-    );
-    if (cells.length <= maxColumn) continue;
-
     const serialText = cleanText(cells.eq(columns.serial).text());
     if (!/^\d+$/.test(serialText)) continue;
     listedRows += 1;
+    if (Number(serialText) !== listedRows) throw new Error("MCGM tender rows are missing or repeated");
 
     const orgChain = cleanText(cells.eq(columns.orgChain).text());
-    if (!orgChain.includes(ROADS_DEPARTMENT)) continue;
-    // Road works are under "(Roads)"; "(Traffic)" is parking and signals, out of scope for road works.
-    if (TRAFFIC_SUBDEPARTMENT.test(orgChain)) continue;
+    if (!isRoadsTender(orgChain)) continue;
 
     const titleCell = cells.eq(columns.titleAndIds);
     const href = titleCell.find("a[href*='FrontEndViewTender'][href*='sp=']").first().attr("href");
@@ -309,12 +244,22 @@ export function parseRoadTenderListing(html: string): MahatendersListingRow[] {
     });
   }
 
-  // An MCGM listing with no rows at all is a broken page, not a day without tenders.
-  if (listedRows === 0) {
-    throw new Error("Mahatenders listing shape changed: the MCGM tender table has no rows");
+  // A truncated page may contain hundreds of valid rows but none from Roads.
+  if (!listedRows || listedRows !== expectedCount) {
+    throw new Error(`Incomplete MCGM tender listing: expected ${expectedCount} rows, found ${listedRows}`);
   }
 
   return tenders;
+}
+
+function isRoadsTender(chain: string): boolean {
+  const [organisation, department] = chain.split(/\s*\|\|\s*/);
+  if (organisation !== MCGM_ORGANISATION || !department) throw new Error("Invalid MCGM organisation chain");
+  if (ROADS_DEPARTMENT.test(department)) return !TRAFFIC_SUBDEPARTMENT.test(chain);
+  if (/\broads?\b/i.test(department) || /\(Roads\)/i.test(chain)) {
+    throw new Error("Unrecognised MCGM Roads department");
+  }
+  return false;
 }
 
 export function parseTenderDetail(html: string): MahatendersTenderDetail {
@@ -342,10 +287,8 @@ export function mergeActiveTender(listing: MahatendersListingRow, detail: Mahate
   if (detail.refNo && detail.refNo !== listing.refNo) {
     throw new Error(`Detail ref number mismatch for ${listing.tenderId}: listing=${listing.refNo} detail=${detail.refNo}`);
   }
-  if (detail.tenderId && detail.tenderId !== listing.tenderId) {
-    throw new Error(
-      `Detail tender id mismatch for ${listing.tenderId}: listing=${listing.tenderId} detail=${detail.tenderId}`,
-    );
+  if (detail.tenderId !== listing.tenderId || !detail.closingDate) {
+    throw new Error(`Missing or mismatched detail page for ${listing.tenderId}`);
   }
 
   const title = detail.title ?? listing.title;
@@ -360,7 +303,7 @@ export function mergeActiveTender(listing: MahatendersListingRow, detail: Mahate
     estValueRupees: detail.estValueRupees,
     emdRupees: detail.emdRupees,
     ePublishedDate: detail.ePublishedDate ?? listing.ePublishedDate,
-    closingDate: detail.closingDate ?? listing.closingDate,
+    closingDate: detail.closingDate,
     openingDate: detail.openingDate ?? listing.openingDate,
     orgChain: detail.orgChain ?? listing.orgChain,
     wardHint: parseWardHint(`${title} ${workDescription}`),
@@ -414,18 +357,24 @@ export function assertValidActiveTendersFile(payload: ActiveTendersFile): void {
   if (!Array.isArray(payload.tenders)) {
     throw new Error("Invalid active tenders file: tenders must be an array");
   }
+  const ids = new Set<string>();
   for (let index = 0; index < payload.tenders.length; index += 1) {
     const tender = payload.tenders[index]!;
     assertNonEmptyString(tender.refNo, `tenders[${index}].refNo`);
-    assertNonEmptyString(tender.tenderId, `tenders[${index}].tenderId`);
+    if (!/^\d{4}_MCGM_\d+_\d+$/.test(tender.tenderId) || ids.has(tender.tenderId)) {
+      throw new Error(`Invalid or duplicate tender id at row ${index}`);
+    }
+    ids.add(tender.tenderId);
     assertNonEmptyString(tender.title, `tenders[${index}].title`);
     assertNonEmptyString(tender.workDescription, `tenders[${index}].workDescription`);
-    assertNonEmptyString(tender.ePublishedDate, `tenders[${index}].ePublishedDate`);
-    assertNonEmptyString(tender.closingDate, `tenders[${index}].closingDate`);
-    assertNonEmptyString(tender.openingDate, `tenders[${index}].openingDate`);
+    for (const field of ["ePublishedDate", "closingDate", "openingDate"] as const) {
+      if (parseMahatendersClosingMs(tender[field]) === Number.MAX_SAFE_INTEGER) {
+        throw new Error(`Invalid ${field} on tender ${tender.tenderId}`);
+      }
+    }
     assertNonEmptyString(tender.orgChain, `tenders[${index}].orgChain`);
 
-    if (!tender.orgChain.includes(ROADS_DEPARTMENT)) {
+    if (!isRoadsTender(tender.orgChain)) {
       throw new Error(`Invalid active tenders file: tenders[${index}].orgChain is not a Roads department row`);
     }
     if (tender.category !== null && typeof tender.category !== "string") {
@@ -443,42 +392,8 @@ export function assertValidActiveTendersFile(payload: ActiveTendersFile): void {
   }
 }
 
-function isListingHeaderRow($: CheerioAPI, row: unknown): boolean {
-  const texts = $(row as Parameters<CheerioAPI>[0])
-    .children("td,th")
-    .toArray()
-    .map((cell) => normalizeHeaderText($(cell).text()));
-
-  return (
-    texts.some((text) => text === "s.no") &&
-    texts.some((text) => text === "e-published date") &&
-    texts.some((text) => text === "closing date") &&
-    texts.some((text) => text === "opening date") &&
-    texts.some((text) => text === "title and ref.no./tender id") &&
-    texts.some((text) => text === "organisation chain")
-  );
-}
-
-function listingColumnIndexes($: CheerioAPI, row: unknown): ListingColumnIndexes {
-  const texts = $(row as Parameters<CheerioAPI>[0])
-    .children("td,th")
-    .toArray()
-    .map((cell) => normalizeHeaderText($(cell).text()));
-
-  const indexes: ListingColumnIndexes = {
-    serial: findHeaderIndex(texts, "s.no"),
-    ePublishedDate: findHeaderIndex(texts, "e-published date"),
-    closingDate: findHeaderIndex(texts, "closing date"),
-    openingDate: findHeaderIndex(texts, "opening date"),
-    titleAndIds: findHeaderIndex(texts, "title and ref.no./tender id"),
-    orgChain: findHeaderIndex(texts, "organisation chain"),
-  };
-
-  return indexes;
-}
-
 function findHeaderIndex(headers: string[], label: string): number {
-  const index = headers.findIndex((header) => header === label);
+  const index = headers.indexOf(normalizeHeaderText(label));
   if (index === -1) {
     throw new Error(`Mahatenders listing shape changed: missing "${label}" column`);
   }
@@ -525,21 +440,6 @@ function sortByClosingDate(tenders: ActiveTender[]): ActiveTender[] {
   });
 }
 
-async function writeActiveTendersFile(payload: ActiveTendersFile): Promise<void> {
-  const publicDir = path.join(process.cwd(), "public");
-  const dataDir = path.join(publicDir, "data");
-  const tempDir = await fs.mkdtemp(path.join(publicDir, ".tenders-refresh-"));
-  const contents = `${JSON.stringify(payload, null, 2)}\n`;
-
-  try {
-    await fs.writeFile(path.join(tempDir, OUTPUT_FILE), contents);
-    await fs.mkdir(dataDir, { recursive: true });
-    await fs.rename(path.join(tempDir, OUTPUT_FILE), path.join(dataDir, OUTPUT_FILE));
-  } finally {
-    await fs.rm(tempDir, { recursive: true, force: true });
-  }
-}
-
 function printSummary(payload: ActiveTendersFile): void {
   console.log("");
   console.log("Active tender refresh complete");
@@ -551,7 +451,7 @@ function printSummary(payload: ActiveTendersFile): void {
 function absoluteUrl(href: string): string {
   const url = new URL(href, MAHATENDERS_SOURCE);
   if (url.origin !== MAHATENDERS_SOURCE || url.username || url.password) {
-    throw new Error("Unexpected tender link destination");
+    throw new Error("Unexpected Mahatenders link");
   }
   return url.href;
 }
@@ -566,7 +466,7 @@ function stripOuterBrackets(value: string): string {
 }
 
 function normalizeHeaderText(value: string): string {
-  return cleanText(value).toLowerCase();
+  return value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
 }
 
 function normalizeLabel(value: string): string {
@@ -604,17 +504,6 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) {
-    return `${bytes} B`;
-  }
-  if (bytes < 1024 * 1024) {
-    return `${(bytes / 1024).toFixed(1)} KB`;
-  }
-
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

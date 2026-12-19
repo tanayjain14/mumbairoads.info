@@ -4,10 +4,11 @@ import {
   ROAD_LAYER_SOURCE_URL,
   type DataSnapshot,
 } from "./pipeline";
+import { SITE_URL } from "../site";
+import { assertCurrentScrape, isTransientFailure, readBoundedResponseText } from "./refresh-http.mjs";
 import { assertValidSnapshot } from "./validation";
 
 const SOURCE_FETCH_TIMEOUT_MS = 270_000;
-const PROXY_FETCH_ATTEMPTS = 2;
 const PROXY_FETCH_TIMEOUT_MS = 300_000;
 const MAX_SOURCE_RESPONSE_BYTES = 64 * 1024 * 1024;
 const MAX_PROXY_RESPONSE_BYTES = 8 * 1024 * 1024;
@@ -26,15 +27,17 @@ export interface SerializedSnapshot {
     projects: number;
     meta: number;
   };
-  meta: DataSnapshot["meta"];
 }
 
 export async function fetchBmcDataSnapshot(): Promise<DataSnapshot> {
   const scrapedAt = new Date().toISOString();
+  // Both inputs form one snapshot. Stop the sibling request when either fails.
+  const controller = new AbortController();
+  const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS)]);
   const [projectsPayload, roadLayerPayload] = await Promise.all([
-    fetchBmcJson(PROJECTS_SOURCE_URL, "projects"),
-    fetchBmcJson(ROAD_LAYER_SOURCE_URL, "road layer"),
-  ]);
+    fetchJson(PROJECTS_SOURCE_URL, "projects", signal),
+    fetchJson(ROAD_LAYER_SOURCE_URL, "road layer", signal),
+  ]).finally(() => controller.abort());
 
   const snapshot = buildDataSnapshot(projectsPayload, roadLayerPayload, {
     scrapedAt,
@@ -50,43 +53,18 @@ export async function fetchBmcDataSnapshot(): Promise<DataSnapshot> {
 }
 
 export async function fetchCloudDataSnapshot(url: string, token: string): Promise<DataSnapshot> {
-  if (!url) {
-    throw new Error("BMC_REFRESH_PROXY_URL is required for a cloud-proxied refresh");
+  if (url !== `${SITE_URL}/api/cloud-refresh/bmc`) {
+    throw new Error("BMC_REFRESH_PROXY_URL must be the production BMC refresh endpoint");
   }
   if (!token) {
     throw new Error("BMC_REFRESH_PROXY_TOKEN is required for a cloud-proxied refresh");
   }
 
-  let lastError: unknown;
-  for (let attempt = 1; attempt <= PROXY_FETCH_ATTEMPTS; attempt += 1) {
-    try {
-      const response = await fetch(url, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "User-Agent": "MumbaiRoadsMonitor-GitHubActions/1.0",
-        },
-        signal: AbortSignal.timeout(PROXY_FETCH_TIMEOUT_MS),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Cloud refresh proxy returned HTTP ${response.status} ${response.statusText}`);
-      }
-
-      const body = await readBoundedResponseText(response, "cloud refresh proxy", MAX_PROXY_RESPONSE_BYTES);
-      const snapshot = JSON.parse(body) as DataSnapshot;
-      assertValidSnapshot(snapshot);
-      return snapshot;
-    } catch (error) {
-      lastError = error;
-      if (attempt < PROXY_FETCH_ATTEMPTS) {
-        console.warn(`Cloud refresh attempt ${attempt} failed: ${errorMessage(error)}; retrying`);
-      }
-    }
-  }
-
-  throw new Error(
-    `Cloud refresh proxy failed after ${PROXY_FETCH_ATTEMPTS} attempts: ${errorMessage(lastError)}`,
-  );
+  const started = Date.now();
+  const snapshot = await fetchJson(url, "cloud refresh proxy", undefined, token) as DataSnapshot;
+  assertCurrentScrape(snapshot.meta.scrapedAt, started);
+  assertValidSnapshot(snapshot);
+  return snapshot;
 }
 
 export function serializeDataSnapshot(snapshot: DataSnapshot): SerializedSnapshot {
@@ -118,81 +96,30 @@ export function serializeDataSnapshot(snapshot: DataSnapshot): SerializedSnapsho
       projects: Buffer.byteLength(projectsJson),
       meta: Buffer.byteLength(metaJson),
     },
-    meta,
   };
 }
 
-async function fetchBmcJson(url: string, label: string): Promise<unknown> {
+async function fetchJson(url: string, label: string, signal?: AbortSignal, token?: string): Promise<unknown> {
   console.log(`Fetching ${label}`);
-  const response = await fetch(url, {
-    headers: {
-      "User-Agent":
-        "MumbaiRoadsMonitor/1.0 (Mumbai road works dashboard; +https://mumbairoads.info)",
-    },
-    signal: AbortSignal.timeout(SOURCE_FETCH_TIMEOUT_MS),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${label}: HTTP ${response.status} ${response.statusText}`);
-  }
-
-  const body = await readBoundedResponseText(response, label, MAX_SOURCE_RESPONSE_BYTES);
-  return JSON.parse(body) as unknown;
-}
-
-async function readBoundedResponseText(
-  response: Response,
-  label: string,
-  maxResponseBytes: number,
-): Promise<string> {
-  const contentLengthHeader = response.headers.get("content-length");
-  if (contentLengthHeader) {
-    const contentLength = Number(contentLengthHeader);
-    if (Number.isFinite(contentLength) && contentLength > maxResponseBytes) {
-      throw new Error(
-        `${label} response content-length ${formatBytes(contentLength)} exceeds ${formatBytes(
-          maxResponseBytes,
-        )} limit`,
-      );
+  const headers: HeadersInit = token
+    ? { Authorization: `Bearer ${token}`, "User-Agent": "MumbaiRoadsMonitor-GitHubActions/1.0" }
+    : { "User-Agent": `MumbaiRoadsMonitor/1.0 (Mumbai road works dashboard; +${SITE_URL})` };
+  const limit = token ? MAX_PROXY_RESPONSE_BYTES : MAX_SOURCE_RESPONSE_BYTES;
+  for (let attempt = 1; ; attempt++) {
+    let response: Response | undefined;
+    try {
+      response = await fetch(url, {
+        headers,
+        redirect: "manual",
+        cache: "no-store",
+        signal: signal ?? AbortSignal.timeout(PROXY_FETCH_TIMEOUT_MS),
+      });
+      return JSON.parse(await readBoundedResponseText(response, label, limit));
+    } catch (error) {
+      if (attempt > 1 || signal?.aborted || !isTransientFailure(response, error)) throw error;
+      console.warn(`Fetching ${label} failed; retrying once`);
     }
   }
-
-  if (!response.body) return "";
-
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let totalBytes = 0;
-
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (!value) continue;
-
-      totalBytes += value.byteLength;
-      if (totalBytes > maxResponseBytes) {
-        await reader.cancel().catch(() => undefined);
-        throw new Error(`${label} response exceeded ${formatBytes(maxResponseBytes)} limit`);
-      }
-      chunks.push(value);
-    }
-  } finally {
-    reader.releaseLock();
-  }
-
-  const body = new Uint8Array(totalBytes);
-  let offset = 0;
-  for (const chunk of chunks) {
-    body.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-
-  return new TextDecoder().decode(body);
-}
-
-function errorMessage(error: unknown): string {
-  if (!(error instanceof Error)) return String(error);
-  return error.cause ? `${error.message}: ${errorMessage(error.cause)}` : error.message;
 }
 
 export function formatBytes(bytes: number): string {

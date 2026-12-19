@@ -1,13 +1,13 @@
 import { promises as fs } from "node:fs";
-import path from "node:path";
 import {
   applyPublicIds,
   mergeSnapshotIntoLedger,
   serializeLedger,
-  type ProjectLedger,
 } from "../src/lib/data/ledger";
 import type { DataSnapshot } from "../src/lib/data/pipeline";
-import { assertValidSnapshot } from "../src/lib/data/validation";
+import { loadStaticLedger } from "../src/lib/data/static-load";
+import type { Meta } from "../src/lib/data/types";
+import { assertSafeReplacement } from "../src/lib/data/validation";
 import {
   fetchBmcDataSnapshot,
   fetchCloudDataSnapshot,
@@ -15,29 +15,31 @@ import {
   serializeDataSnapshot,
   type SerializedSnapshot,
 } from "../src/lib/data/refresh-server";
-
-const LEDGER_FILE = "ledger.json";
+import { writeDataFiles } from "./write-data-files";
 
 async function main(): Promise<void> {
   const snapshot = await loadSnapshot();
+  const previous = loadStaticLedger();
+  const meta = await readMeta();
+  if (previous?.updatedAt !== meta?.scrapedAt) {
+    throw new Error("Existing ledger and snapshot disagree. Restore the last data commit before refreshing.");
+  }
+
   const { ledger, publicIds } = mergeSnapshotIntoLedger(
-    await readLedger(),
+    previous,
     snapshot.projects,
     snapshot.meta.scrapedAt,
   );
   applyPublicIds(snapshot.projects, snapshot.roads, publicIds);
+  if (previous && meta) assertSafeReplacement(snapshot, previous, meta);
   const serialized = serializeDataSnapshot(snapshot);
-  snapshot.meta = serialized.meta;
-
-  assertValidSnapshot(snapshot);
-  await writeSnapshotFiles({ ...serialized.files, [LEDGER_FILE]: serializeLedger(ledger) });
+  await writeDataFiles("public/data", { "ledger.json": serializeLedger(ledger), ...serialized.files });
   printSummary(snapshot, serialized.sizes);
 }
 
-/** The ledger is the site's memory of BMC's records; a missing file starts a new one. */
-async function readLedger(): Promise<ProjectLedger | null> {
+async function readMeta(): Promise<Meta | null> {
   try {
-    return JSON.parse(await fs.readFile(path.join(process.cwd(), "public", "data", LEDGER_FILE), "utf8"));
+    return JSON.parse(await fs.readFile("public/data/meta.json", "utf8"));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw error;
@@ -48,33 +50,7 @@ function loadSnapshot(): Promise<DataSnapshot> {
   const proxyUrl = process.env.BMC_REFRESH_PROXY_URL;
   if (!proxyUrl) return fetchBmcDataSnapshot();
 
-  console.log(`Fetching validated snapshot from cloud proxy ${new URL(proxyUrl).origin}`);
   return fetchCloudDataSnapshot(proxyUrl, process.env.BMC_REFRESH_PROXY_TOKEN ?? "");
-}
-
-async function writeSnapshotFiles(files: Record<string, string>): Promise<void> {
-  const publicDir = path.join(process.cwd(), "public");
-  const dataDir = path.join(publicDir, "data");
-
-  await fs.mkdir(publicDir, { recursive: true });
-  const tempDir = await fs.mkdtemp(path.join(publicDir, ".data-refresh-"));
-
-  try {
-    await Promise.all(
-      Object.entries(files).map(([filename, contents]) =>
-        fs.writeFile(path.join(tempDir, filename), contents),
-      ),
-    );
-
-    await fs.mkdir(dataDir, { recursive: true });
-    await Promise.all(
-      Object.keys(files).map((filename) =>
-        fs.rename(path.join(tempDir, filename), path.join(dataDir, filename)),
-      ),
-    );
-  } finally {
-    await fs.rm(tempDir, { recursive: true, force: true });
-  }
 }
 
 function printSummary(snapshot: DataSnapshot, sizes: SerializedSnapshot["sizes"]): void {

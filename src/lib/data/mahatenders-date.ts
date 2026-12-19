@@ -10,11 +10,11 @@ export function parseMahatendersClosingMs(value: string): number {
 
   const [, day, monthName, year, hourText, minuteText, meridiem] = match;
   const month = MAHATENDERS_MONTHS.indexOf(monthName.toLowerCase());
-  if (month === -1) return Number.MAX_SAFE_INTEGER;
-
   let hour = Number(hourText);
+  if (month === -1 || hour < 1 || hour > 12 || Number(minuteText) > 59) return Number.MAX_SAFE_INTEGER;
   if (meridiem === "PM" && hour !== 12) hour += 12;
   if (meridiem === "AM" && hour === 12) hour = 0;
 
-  return Date.UTC(Number(year), month, Number(day), hour, Number(minuteText));
+  const ms = Date.UTC(Number(year), month, Number(day), hour, Number(minuteText));
+  return new Date(ms).getUTCDate() === Number(day) ? ms : Number.MAX_SAFE_INTEGER;
 }

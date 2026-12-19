@@ -1,182 +1,117 @@
-# Contributing and development
+# Contribute to Mumbai Roads Monitor
 
-This is the technical guide to Mumbai Roads Monitor: how to run it, how it is built, and how
-the daily data refresh works. For what the project is and what its numbers mean, start with the
-[README](README.md) and the [methodology](docs/methodology.md).
+## Run the site locally
 
-## How to contribute
+Use Node.js 24 and npm from the root of your checkout. [package.json](package.json) defines
+the Node version and scripts. Install the locked dependencies and start Next.js:
 
-- **Data problems** (a road that looks wrong, a number that does not add up): open an issue with
-  the road's `?road=` link from the site and what you expected. Most surprises trace back to
-  BMC's own records, which the site shows as published; [docs/bmc-data-gaps.md](docs/bmc-data-gaps.md)
-  lists the known ones.
-- **Code changes**: fork the repository, make the change on a branch, and open a pull request
-  against `main`. `main` is protected: every change goes through a pull request and needs an
-  approving review from the code owner (see [.github/CODEOWNERS](.github/CODEOWNERS)). Pushing
-  new commits dismisses earlier approvals.
-- **Counting rules**: read [decisions.md](decisions.md) first. Each entry is a deliberate choice
-  with its reasoning and data. A pull request that changes a rule must engage that reasoning
-  with data. It must also update [docs/methodology.md](docs/methodology.md), the public
-  methodology served at `/methodology`, and add or revise the decision entry.
-- Do not commit generated data under `public/data/` by hand. The daily refresh job owns those files.
+```sh
+npm ci --ignore-scripts
+npm run dev
+```
 
-Before opening a pull request, run the same checks CI runs:
+Open `http://localhost:3000` or the address Next.js prints. Search for `8th Road` and select
+the Santacruz West result. Check that the road panel opens and the address includes `?road=`.
 
-```bash
+The app reads [the committed snapshot](public/data). You need no credentials, database,
+or refresh job. Map tiles, BMC photos, and place suggestions from Photon need network access.
+Without a CARTO key the map uses OpenStreetMap tiles.
+
+## Test a change
+
+Stop the development server. Run the [CI checks](.github/workflows/ci.yml) in order:
+
+```sh
 npm run lint
 npx tsc --noEmit
 npm run test:run
 npm run build
 ```
 
-The repository also has a [prek](https://github.com/j178/prek) / pre-commit configuration
-(`.pre-commit-config.yaml`) that runs these checks plus actionlint and zizmor on workflows.
+For a focused Vitest run, append a test path, for example `npm run test:run -- src/lib/data/derive.test.ts`.
+After the build, run `npm start` to check the production pages. If you change public docs,
+open `/methodology` and `/bmc-data-gaps` and follow their links. The [page renderer](src/components/report/MarkdownDoc.tsx)
+turns unsupported repository links into plain text.
 
-## Setup
+## Find the code behind a number
 
-Requirements: Node.js 24 (see `engines` in `package.json`).
+Start with a road's `?road=` ID. Look it up in [projects.json](public/data/projects.json)
+and compare the status, dates, and progress with the [counting rules](docs/methodology.md).
 
-```bash
-npm ci
-npm run dev        # http://localhost:3000
+| Question | Where to look |
+| --- | --- |
+| Why is the status different from BMC's? | [derive.ts](src/lib/data/derive.ts) calculates it at display time. The dashboard checks today's date in India. The ward and monsoon reports use the snapshot date. |
+| Why do the totals differ? | [Dashboard.tsx](src/components/Dashboard.tsx) selects the projects for each view. [aggregate.ts](src/lib/data/aggregate.ts) computes the totals and contractor figures. |
+| Why is there no line for this road? | [pipeline.ts](src/lib/data/pipeline.ts) joins the BMC feeds. Compare `geometryIds` with [roads.geojson](public/data/roads.geojson) and read the match notes in [meta.json](public/data/meta.json). |
+| Why does the panel flag the map location? | [road-geometry.ts](src/lib/data/road-geometry.ts) checks line lengths and separation. Use the [dated comparison](scripts/accuracy/README.md) to check a change against the same streets. |
+| Why does an older link still work? | [ledger.ts](src/lib/data/ledger.ts) assigns permanent IDs and resolves earlier IDs. Never build a public ID from a road name or date. |
+| Why is a work code blank? | [normalization.ts](src/lib/data/normalization.ts) reads codes from contractor text. The map layer can supply a missing code. Never copy a code from another project by the same firm. |
+| Where did a bid or police order come from? | [road-evidence.ts](src/lib/data/road-evidence.ts) matches bids before filtering. [road-sources.ts](src/lib/data/road-sources.ts) lists the documents and dates. Follow [D-27](decisions.md) when updating citations. |
+
+Next.js builds [the dashboard](src/app/page.tsx) from the snapshot. The browser downloads
+the map lines separately and matches them to projects by ID for the map and **Near me**.
+The totals still work if the map download fails. Check [the data types](src/lib/data/types.ts)
+before changing a file format.
+
+## Submit a change
+
+Work on a branch in your fork. Open a pull request against `main` for
+[maintainer review](.github/CODEOWNERS). Describe how to reproduce the problem and test the
+fix. For a data issue, include the project link and observation date. Do not edit generated
+files in `public/data` by hand.
+
+Before changing a counting rule, read the [decision register](decisions.md). Show which
+records the current rule gets wrong and test the new rule at its boundary. Record the
+decision and update the [public methodology](docs/methodology.md) in the same pull request.
+
+## Maintain the daily refresh
+
+[Vercel Cron](vercel.json) schedules the [dispatch route](src/app/api/cron/refresh/route.ts)
+for 08:07 India time. The start time can vary. The route starts
+[Refresh static data](.github/workflows/refresh-data.yml) on `main`. The GitHub schedule acts
+as a fallback. It [checks each source](scripts/refreshed-today.mjs) and retries only those
+without a snapshot from today in India.
+
+GitHub runners can have trouble reaching both sources. The workflow calls authenticated
+Vercel functions in Mumbai for [roads](src/app/api/cloud-refresh/bmc/route.ts) and
+[tenders](src/app/api/cloud-refresh/tenders/route.ts). It commits the files for each
+successful source. A failed run can still publish new roads or tenders. Vercel builds
+the site from the commit.
+
+To test a refresh locally, use a disposable checkout. `npm run refresh-data` replaces the
+road files and history. `npm run refresh-tenders` replaces the saved notices. Both commands
+contact the sources directly by default. For parser changes, use [the test fixtures](scripts/__tests__/fixtures)
+instead of making repeated requests.
+
+## Investigate a stale feed
+
+The [freshness monitor](.github/workflows/freshness-monitor.yml) runs every six hours.
+Run both checks separately. A stale file returns a nonzero exit code.
+
+```sh
+node scripts/check-data-freshness.mjs https://mumbairoads.info/data/meta.json
+node scripts/check-data-freshness.mjs https://mumbairoads.info/data/tenders-active.json
 ```
 
-The app reads the committed snapshot in `public/data`, so it runs without any credentials or
-network access to BMC. Without `NEXT_PUBLIC_CARTO_BASEMAP_KEY` the map uses OpenStreetMap tiles.
+1. Compare each production `scrapedAt` with its file on `main`. The limit is 36 hours.
+   `roadLayerLastEditedAt` dates BMC's newest map edit. It does not measure refresh health.
+2. If `main` is newer, check the Vercel deployment for that commit. Otherwise open the
+   failed Actions run from the issue and identify the failed source.
+3. For roads, compare the [validation error](src/lib/data/validation.ts) with the previous
+   snapshot. A drop of more than 1% in a tracked count, such as mapped projects, stops
+   publication. For tenders, check the [listing parser](scripts/refresh-tenders.ts) against
+   the portal. It rejects an incomplete municipal listing. Keep the last good files.
+   Never advance a timestamp to clear an alert.
+4. After fixing the cause, run **Refresh static data** manually on `main`. This retries both
+   sources and can publish new data. Repeat both checks after deployment before closing the issue.
 
-## Commands
+## Configure a deployment
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run test:run` | Run the Vitest suite once (`npm test` watches) |
-| `npm run lint` | ESLint |
-| `npx tsc --noEmit` | Typecheck |
-| `npm run build` | Production build |
-| `npm run screenshot` | Playwright screenshots of the dashboard |
-| `npm run refresh-data` | Refresh BMC data from this machine (development fallback, see below) |
-| `npm run refresh-tenders` | Refresh open tenders from mahatenders.gov.in |
-
-## Tech stack
-
-- Next.js App Router, React, TypeScript, and Tailwind CSS 4. Theme tokens are in
-  `src/app/globals.css`; there is no Tailwind config.
-- Leaflet with react-leaflet. CARTO raster tiles when `NEXT_PUBLIC_CARTO_BASEMAP_KEY` is set;
-  otherwise OpenStreetMap tiles, desaturated to match the theme.
-- Vitest with `happy-dom` and Testing Library.
-- Hosted on Vercel; no database.
-
-## Architecture
-
-Static data files live in `public/data`:
-
-- `projects.json`: normalized BMC project records
-- `roads.geojson`: road geometry with project ids, one feature per distinct geometry
-- `meta.json`: scrape provenance, counts, join quality, and validation notes
-- `tenders-active.json`: open BMC Roads tenders; may be missing without breaking the build
-- `ledger.json`: daily history since 4 July 2026, with permanent road ids, every status and date
-  change, and each deleted road's last record. Each entry is on its own line.
-
-The binding data contract is [src/lib/data/types.ts](src/lib/data/types.ts).
-
-- Every page is prerendered at build time, and every daily data commit triggers a rebuild. The
-  dashboard's HTML already contains the stats, filters, and contractor dossiers; projects and
-  meta ship inside the page.
-- Road geometry is the one client-side fetch. Its URL carries a content hash
-  (`/data/roads.geojson?v=…`), it is preloaded from the document head, and a failed load retries
-  without affecting the lists or statistics.
-- Disruption status is never stored. It is derived at render time from BMC's `status`,
-  `endDate`, and the current IST date. After hydration the client re-derives against the
-  viewer's IST date, so views between IST midnight and the next deploy stay correct.
-- `Deleted` projects stay in `projects.json` for provenance; every view and aggregation must
-  exclude them before deriving status.
-- Search is a navigator, not a filter: picking a result selects a road, opens a contractor
-  dossier, or pans to a geocoded place. Free text never filters the map or lists. Places are
-  geocoded with the public Photon instance (OpenStreetMap data); Google geocoding is not used
-  because its terms prohibit showing results on a non-Google map.
-- Map polylines are built once and restyled in place when filters, selection, theme, or date
-  change.
-
-### Where things live
-
-- `src/app/page.tsx`: static server entry; loads the snapshot and preloads road geometry
-- `src/components/Dashboard.tsx`: client dashboard: filters, road selection (`?road=`), dossiers
-- `src/components/Map/`: Leaflet map, geometry fetching, basemap, Near me control, distances
-- `src/lib/data/pipeline.ts`: builds normalized snapshots and joins geometry to projects
-- `src/lib/data/normalization.ts`: contractor, ward, status, date, and id normalization
-- `src/lib/data/derive.ts`: render-time disruption status
-- `src/lib/data/aggregate.ts`: stats and contractor dossiers
-- `src/lib/data/ledger.ts`: snapshot-to-ledger merge, permanent ids, deleted-road records
-- `src/lib/data/validation.ts`: rejects incomplete or low-quality refresh output before files are written
-- `src/lib/data/refresh-server.ts`: bounded, retried BMC and cloud-proxy fetching
-- `src/lib/search/`: typeahead matching and the Photon geocoding client
-- `src/app/methodology`, `src/app/bmc-data-gaps`: render `docs/*.md` at build time; edit the
-  markdown, not the pages
-- `scripts/refresh-data.ts`, `scripts/refresh-tenders.ts`: refresh entry points
-- `scripts/backfill-ledger.ts`: rebuilds the ledger from the git history of `projects.json`
-- `archive/tender-pdf-pipeline/`: the unshipped tender-PDF summarizer, excluded from the build;
-  its README explains how to restore it
-
-## Data sources
-
-- Projects: `https://roads.mcgm.gov.in:3000/api/publicdashboard`
-- Road layer: `https://roads.mcgm.gov.in:3000/api/publicdashboard/getpublicdashboardwithstartedafter01oct2025roadlayer`
-- Tenders: the MCGM Roads & Traffic listing on `mahatenders.gov.in`. Only public listing pages
-  are read, about ten requests a day, with an honest user agent (decisions.md D-23).
-
-Projects are joined to road geometry on normalized road name, ward, and start date, with a
-unique-only fallback on name and ward. Ambiguous joins are refused rather than guessed, and
-identical repeated geometry is dropped. Match counts are recorded in `meta.json` on every
-refresh. `meta.roadLayerLastEditedAt` records the newest edit BMC itself made to the road layer.
-
-Field notes:
-
-- `roadName` and `contractorRaw` are as sent by BMC, with surrounding whitespace trimmed.
-- `workCode` comes from a trailing code in BMC's `contractorName` text or from the joined
-  road-layer record. A blank work code means BMC's records carried none; it does not indicate a
-  problem with contractor attribution. Work codes are contract-level values, so blank codes
-  must not be backfilled from other projects by the same contractor.
-- Project ids from the pipeline are only join keys. The ids users see come from the ledger, so
-  never derive a public id from BMC fields elsewhere.
-
-## Daily refresh
-
-The production refresh runs in the cloud only:
-
-1. Vercel Cron calls `/api/cron/refresh` at 02:37 UTC (08:07 IST; the Hobby plan runs crons
-   within the scheduled hour). The route checks `CRON_SECRET` and dispatches
-   `.github/workflows/refresh-data.yml`. The workflow's own GitHub schedule is a fallback that
-   retries only the feeds missing today's IST snapshot. Dispatch manually on `main` to run both.
-2. The workflow requests validated road and tender snapshots from `/api/cloud-refresh/bmc` and
-   `/api/cloud-refresh/tenders`. Both Vercel Functions run in Mumbai (`bom1`). GitHub runners
-   have had trouble reaching both sources directly.
-3. The workflow merges road changes into the ledger, commits the files for each successful
-   feed and pushes `main` with the workflow's `GITHUB_TOKEN`. A failed feed keeps its previous
-   snapshot and still fails the run. The ruleset on `main` lets the GitHub Actions app bypass
-   the pull-request requirement for this push only;
-   force pushes and deletion stay blocked for everyone.
-4. Vercel's Git integration deploys the new commit.
-
-The repository disables npm install scripts by default. Only the two fetch steps receive the
-refresh token, which is visible to dependencies those commands run.
-Git reads the push token through the GitHub CLI without saving it in the remote URL. Only the
-failure-reporting jobs have permission to write issues (decisions.md D-24).
-
-`.github/workflows/freshness-monitor.yml` checks both production timestamps every six hours and
-fails if either is older than 36 hours. `.github/workflows/ci.yml` runs lint, typecheck, and
-tests on pushes to `main` and on pull requests.
-
-`npm run refresh-data` refreshes from the current machine. It is a development fallback, never the
-scheduler, and BMC may refuse requests from outside India.
-
-## Environment variables
-
-None are needed for local development. Copy `.env.example` to `.env.local` if you want a CARTO
-basemap locally. Never commit `.env` files.
+Keep secrets out of the repository. Set the following values in the indicated services:
 
 | Variable | Where | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_CARTO_BASEMAP_KEY` | Vercel (build time) | Free CARTO basemap key. It is visible in every tile URL by design; CARTO's domain restriction protects it. Without it the map uses OpenStreetMap tiles. |
-| `CLOUD_REFRESH_TOKEN` | Vercel and GitHub Actions | Shared secret for both Mumbai refresh functions. Actions passes it to `npm run refresh-tenders -- --cloud` as `TENDERS_REFRESH_PROXY_TOKEN`. Direct local refreshes do not need it. |
-| `CRON_SECRET` | Vercel | Sent by Vercel with cron calls; `/api/cron/refresh` rejects requests without it. |
-| `GITHUB_DISPATCH_TOKEN` | Vercel | Fine-grained token for this repository only, with Actions read/write; lets the cron start the refresh workflow. |
+| `CLOUD_REFRESH_TOKEN` | Vercel production and GitHub Actions secrets | Use the same value for both Mumbai functions. Only the two fetch steps receive it. |
+| `CRON_SECRET` | Vercel production | Authenticate the scheduled call to `/api/cron/refresh`. |
+| `GITHUB_DISPATCH_TOKEN` | Vercel production | Allow the cron route to start the workflow. Limit the token to this repository with Actions read and write access. |
+| `NEXT_PUBLIC_CARTO_BASEMAP_KEY` | Optional at build time | Enable CARTO tiles. Restrict the key by domain because tile URLs expose it. |

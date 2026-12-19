@@ -1,141 +1,155 @@
 # Methodology
 
-How Mumbai Roads Monitor turns BMC's public road data into the numbers on the site. Every rule
-here is implemented in code under `src/lib/data/`; the reasoning behind each choice is in
-[`decisions.md`](../decisions.md). Figures quoted are from the 19 October 2026 snapshot.
-
-## Where the data comes from
-
-- **Road projects**: BMC's public roads dashboard (`roads.mcgm.gov.in`). Each record is one
-  stretch of road with a contractor, ward, length, status, start date, and end date.
-- **Road shapes**: BMC's road layer on the same dashboard, matched to projects (see
-  [Map shapes](#map-shapes)).
-- **Open tenders**: the Municipal Corporation of Greater Mumbai listing on
-  `mahatenders.gov.in` (see [Tenders](#tenders)).
-
-We download everything once a day at about 08:00 IST. We do not edit BMC's values. We only tidy
-contractor names (so "M/s N.C.C Ltd" and "M/s NCC Ltd. W-421" count as one company), standardise
-ward codes, and set aside dates that are obviously wrong (see [Dates](#dates)). "Today" always
-means today's date in India.
-
-## Dates
-
-- **End date** is the deadline BMC set for that road. It is usually a season target: 44% of all
-  end dates fall on 30 or 31 May, the pre-monsoon cut-off. In 23 daily snapshots since 4 July
-  2026, BMC has never changed an end date.
-- **Start date** is whatever BMC currently records. BMC fills it in, usually with an earlier date,
-  when a road moves to In Progress or Completed, and clears it when a road goes On Hold or is
-  Deleted. It is not a record of when work began, and we never use it to judge lateness.
-- **Malformed dates** — a year before 2015 or more than three years after the refresh, such as
-  `0206-03-28` or `0001-01-01` — are excluded from every calculation and shown as
-  "N/A (malformed source date)". The raw value is kept and listed in `meta.json`.
+Mumbai Roads Monitor counts projects. The Brihanmumbai Municipal Corporation (BMC) can list
+several projects on one street. The [same counting rules](#numbers-on-the-dashboard) apply
+whether BMC draws one line, several lines, or none for a project.
 
 ## Road statuses
 
-Each road gets one status, worked out from BMC's own status and dates every time the page loads.
+Only projects BMC calls **In Progress** can be overdue. The dashboard compares the end date
+with today's date in India. An In Progress project due on 31 May stays **Active** through
+that day. If BMC still lists it as In Progress on 1 June, we check the final concrete
+layer, which BMC calls PQC.
 
-| Map colour | Status | Rule |
-| --- | --- | --- |
-| Red | **Overdue** | BMC says In Progress, today is after the end date, and BMC's progress data does not show the road finished. |
-| Blue | **Awaiting closeout** | BMC says In Progress and the end date has passed, but BMC's progress data shows the final concrete layer (PQC) at 100%, or records a PQC completion date that is not in the future while PQC is at least 95% or unreported. The work looks done; BMC has not marked it Completed. |
-| Green | **Active** | BMC says In Progress and the end date has not passed. Roads with no end date at all (15 today, 10.9 km) are counted here because there is no deadline to be late against; their detail panel says so. |
-| Orange | **Not Started** | BMC says Not Started. When the end date has also passed (49 roads today, 11.0 km) the road is flagged "deadline passed" but **not** counted as overdue — see below. |
-| Cyan | **Completed** | BMC says Completed. BMC publishes no completion date, so we cannot say whether it finished on time. |
-| Yellow | **On Hold** | BMC says On Hold. |
-| — | **Deleted** | BMC says Deleted. Excluded from every map, count, and list, but kept in the history ledger and on the [deleted roads page](https://mumbairoads.info/deleted). |
+| Status | Rule after the end date |
+| --- | --- |
+| Awaiting closeout | BMC reports 100% PQC. We also accept a PQC completion date on or before today if progress is at least 95% or BMC gives no percentage. |
+| Overdue | Neither condition holds. We count whole days since the end date. |
 
-**Why a progress photo does not count as finished.** BMC uploaded its road photos in bulk, between
-July and August 2025. They appear on 67 of 185 active roads and even on a road BMC still lists as
-Not Started, so a photo shows a site visit, not completion. Photos are shown as "Progress photo
-(BMC)".
+**100% PQC covers only the concrete surface.** Other work may remain. A missing percentage
+means progress is unknown. A photo alone never changes the status because BMC also posts
+photos for unfinished projects.
 
-**Why "Not Started, deadline passed" is not counted as overdue.** End dates are season targets
-shared by batches of roads that are at very different stages, so a passed batch deadline does not
-show that this particular road was due. BMC's Not Started status is also often out of date: of
-the 9 past-deadline Not Started roads whose status later changed, 7 turned out to have start
-dates before their deadline (the other 2 were deleted). And BMC gives no reason when a road does not start (a pending permission, a utility
-shift). We show the flag on the map panel, in contractor dossiers, in the Not Started count's
-explanation, and in the CSV, but it does not raise anyone's overdue figures.
+Without a usable end date, an In Progress project stays Active because we cannot assess
+lateness. **Not Started** and **On Hold** stay out of the overdue count even after the
+deadline. We flag Not Started projects past their deadline. **Completed** means BMC marked
+the project complete.
 
-**Why "overdue" is mostly "missed 31 May".** 81 of today's 107 overdue roads had an end date of 30
-or 31 May 2026, across 8 contractors. That is the deadline BMC set for those
-roads, so we report it as such; the site never claims it was the contractor's own contract date.
+## Dates
+
+BMC's start and end dates describe the schedule. Many roads share a pre-monsoon target.
+The listed deadline may differ from a contract deadline or an extension. Phase dates are
+plans for excavation, ducting, and concreting. None of these dates establishes when the
+contractor handed over the road.
+
+We keep calendar dates as written. For timestamps with a time zone, we use the day in India.
+We exclude ambiguous dates, impossible days such as 31 April, years before 2015, and years
+more than three years beyond the download year. The road panel flags reversed phase dates
+and PQC completion dates in the future or with less than 95% reported progress.
 
 ## Numbers on the dashboard
 
-- **Days overdue**: whole days since the end date. A road is not late on its end date itself.
-- **Disrupted km**: total length of Active and Overdue roads — roads that are physically under
-  works. Awaiting closeout, Not Started, On Hold, and Completed roads are not included.
-- **Contractors**: distinct contractors among the roads currently in view.
-- **Excluded from statistics**: Completed records whose start date is in the future, or after
-  their own end date (5 today). They contradict themselves, so they stay on the map with a note
-  but are left out of every count and dossier. In Progress records with the same problem keep
-  counting, because the road works are real.
+**Listed projects** exclude records BMC marks Deleted. **Counted projects** also exclude
+Completed records with a start date in the future or after their end date. You can still
+find those records in search and on the map where a line exists. In Progress records with
+the same conflict count because the schedule alone cannot rule out ongoing work.
+
+We count missing deadlines and map locations across all listed projects that match your
+filters. We check for missing PQC percentages only on In Progress projects.
+
+**Disrupted kilometres** add up the reported lengths of Active and Overdue projects.
+The total is partial if some lengths are missing and unknown if all are missing. No matching
+projects means zero kilometres. These totals cannot measure how much of a street is dug up
+or closed. **Near me** uses the distance to mapped lines for these two statuses, regardless
+of the filters you selected.
 
 ## Contractor dossiers
 
-- **Overdue share** = overdue roads ÷ (completed roads + overdue roads). It describes today's
-  backlog. It is not an on-time rate: BMC publishes no completion dates.
-- **km delivered** = total length of roads BMC lists as Completed.
-- **Not Started (past BMC's deadline)** is shown as a separate line, not added to overdue.
-- Ward and contractor filters narrow a dossier; status filters do not, because a status-based
-  figure computed over a status-filtered list would only repeat the filter.
+We group contractor names after removing work codes at the end, full stops, and extra
+spaces. The dashboard counts distinct contractors in the filtered list. Ward and contractor
+filters narrow each dossier. Status and monsoon filters leave its figures unchanged so you
+can compare a contractor's backlog with its completed work.
+
+**Overdue share** divides Overdue projects by the sum of Completed and Overdue projects.
+For example, two Overdue and eight Completed give 20%, regardless of how many are Active
+or Awaiting closeout. With neither Completed nor Overdue projects, the share is undefined.
+It measures the current backlog. BMC gives no completion date for the whole project, so we
+cannot calculate an on-time rate.
+
+**Delivered kilometres** include only Completed projects that pass the date checks.
+We average days overdue across Overdue projects only.
 
 ## Monsoon deadline
 
-The monsoon deadline is 31 May of the current year. After it passes, "Past monsoon deadline"
-lists overdue roads whose end date was on or before 31 May. From 1 January to 31 May the filter
-is empty until the new deadline passes; during that window the monsoon report lists roads due
-before the coming monsoon instead.
+The dashboard's monsoon filter uses 31 May of the current year. Through 31 May it has no
+matches. From 1 June it selects Overdue projects due on or before that cut-off.
+
+The [monsoon report](https://mumbairoads.info/monsoon) and ward reports use the date we
+downloaded the road data, in India time. Through 31 May the monsoon report shows In Progress
+projects due by the cut-off that lack [evidence of concrete completion](#road-statuses).
+After that, it uses the same rule as the filter. Projects leave the report as their records change.
 
 ## Map shapes
 
-BMC's road layer is a separate dataset. We match each shape to a project by road name, ward, and
-start date. If that finds nothing, we try road name and ward alone, and accept it only when
-exactly one project fits (168 of 2,003 matched shapes today). Any ambiguous match is refused
-rather than guessed. 91% of listed projects (1,974 of 2,165) have a shape; the rest appear in
-lists and counts but not on the map. Identical repeated shapes are drawn once.
+BMC publishes a project list and a separate map layer. We first match the road name, ward,
+and scheduled start date. If the date is missing or the dates disagree, the name and ward
+must identify a single project. We reject ambiguous matches and conflicting work codes.
+
+We round coordinates to five decimal places and remove consecutive repeats. We skip lines
+with fewer than two distinct points but keep the project's progress. We count each line
+once per project, even if BMC draws it again in reverse. Two projects can share a stretch.
+
+The road panel flags a mapped length under one third or over three times the listed length.
+We also check the distance from each point BMC supplied on one line to the other line,
+in both directions. We flag the pair if every distance exceeds both 1 km and three times
+the listed length. A warning does not move either line on the map.
+
+The **match rate** tells you what share of map shapes link to a project. **Map coverage**
+tells you what share of listed projects have a shape. Neither verifies the location on the
+ground. The [road data summary](https://mumbairoads.info/data/meta.json) gives the counts
+and explains how many matches used each rule.
 
 ## History ledger
 
-`public/data/ledger.json` is the site's memory of BMC's records, started on 4 July 2026 and
-rebuilt from every daily snapshot since.
+Since 4 July 2026, the [history ledger](../public/data/ledger.json) has recorded changes we
+observe in status, scheduled dates, contractor, road name, and ward. We date a change when
+we first see it. We can miss changes between downloads.
 
-- Every project ever seen keeps one **permanent id**, so a shared `?road=` link keeps working
-  when BMC rewrites the road's start date, renames it, or corrects its ward.
-- Every change BMC makes to a road's status, start date, end date, contractor, name, or ward is
-  logged with the date we first saw it.
-- When BMC deletes a road, the ledger keeps the record as it stood the day before. The
-  [deleted roads page](https://mumbairoads.info/deleted) lists every deletion since
-  tracking began, with the road's status at the time (34 so far; one was overdue at 52% done).
-  Deleted is not always final: 5 roads BMC deleted came back, usually as Completed.
+We match records across downloads only when the match is unique on both sides. We try the
+record ID first, then the road name and ward. We require the same end date on the first
+pass and drop that requirement on the second. For a rename or ward correction we compare
+contractor, end date, length, and the unchanged name or ward.
+Matched records keep a permanent ID so older links can still open the project.
 
-Records are matched across days using, in order: the same record and end date; the same road
-name, ward, and end date; the same record; the same road name and ward; and finally the same
-contractor, end date, and length with either the same ward or the same name (renames and ward
-corrections). Each step only pairs records that are unique on both sides.
+The [deleted projects page](https://mumbairoads.info/deleted) shows the last known record for
+projects now marked Deleted or missing from BMC's list. We need a prior record to show a
+deletion. If a project returns, it leaves this list and its history stays in the ledger.
+
+## How fresh are the sources?
+
+We try to download BMC's roads and Maharashtra's tender notices daily. Each source has its
+own last successful download time. The dashboard flags road downloads and the newest edit
+anywhere in BMC's map layer separately when either is more than 36 hours old. An edit to
+one road tells us nothing about progress on another. BMC's project list gives no edit date
+for each status.
+
+## Bids and traffic orders
+
+Some road panels cite a page and row from a BMC bid for road work or water mains.
+Before applying filters, we require a unique match on work code, ward, and full road name
+in both the bid schedule and the project list. We ignore case and extra spaces in names.
+These bids describe proposed work. They cannot confirm an award or a guarantee expiry date.
+
+We match selected orders signed by the traffic police to a project ID, road name, and ward.
+We show each order from its first through its last day in India. An order may concern other
+work on the same street. It does not change BMC's project status. The absence of an order
+does not mean the street is open.
 
 ## Tenders
 
-The Tenders tab lists open tenders from BMC's Roads & Traffic Department on
-`mahatenders.gov.in`. Ward-office works and the Traffic sub-department (parking, signals) are not
-included. Tenders are not linked to the roads on the map.
+On [Maharashtra's procurement portal](https://mahatenders.gov.in/nicgep/app?page=FrontEndTendersByOrganisation&service=page),
+we look under Municipal Corporation of Greater Mumbai for the Roads and Traffic Department.
+We exclude ward offices and the Traffic sub-department. A notice invites bids. It does not
+identify the winning contractor or what BMC paid.
 
-We read only the public listing and tender pages any visitor can open without logging in or
-solving a CAPTCHA: about ten requests a day, half a second apart, identifying the site by name.
-The portal's `robots.txt` asks automated clients not to crawl it; we treat a small daily read of
-public procurement notices as reasonable use and will stop if the portal asks.
+The [saved list](https://mumbairoads.info/data/tenders-active.json) can include notices that
+have since closed. The tab checks closing times in India and groups expired notices separately.
+We show no open count if a deadline is unclear, the list is missing, or the download time
+is invalid, in the future, or more than 36 hours ago. **Unknown does not mean zero.** Check
+the portal before relying on a deadline.
 
-We count open tenders only when the list is at most 36 hours old. We group notices whose
-deadlines have passed separately. If the list is older, we show the last check date and saved
-notices, but no count or total. If the list is missing, we say it is unavailable. In either
-case, check [Maharashtra's procurement portal](https://mahatenders.gov.in) for current openings.
+Our automated requests identify the site and read only public listings and notice details.
+We wait half a second between detail requests. The portal's `robots.txt` disallows crawling.
+We do not bypass a login or CAPTCHA and will stop if the portal asks.
 
-## What this site cannot tell you
-
-- Whether a finished road was finished on time (BMC publishes no completion dates).
-- Why a road is late, on hold, not started, or deleted (BMC publishes no reasons).
-- What any road cost (BMC's road records carry no money).
-- Whether a finished road stays pothole-free (BMC publishes no complaint data).
-
-See [`bmc-data-gaps.md`](bmc-data-gaps.md) for the gaps in BMC's own reporting.
+See [Gaps in BMC's road data](bmc-data-gaps.md) for examples from the records.

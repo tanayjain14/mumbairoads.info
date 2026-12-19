@@ -69,34 +69,58 @@ describe("RoadDetailPanel", () => {
     expect(screen.queryByRole("link", { name: /@mcgm\.gov\.in/ })).not.toBeInTheDocument();
   });
 
-  it("renders the estimated contractor guarantee window for a completed road with an end date", () => {
+  it("does not turn a scheduled end date into a contractor guarantee", () => {
     renderPanel({ ...baseProject, status: "Completed", endDate: "2025-03-31" }, "completed");
 
-    expect(screen.getByText("Likely under contractor guarantee until ~2035.")).toBeInTheDocument();
-    expect(
-      screen.getByText(/BMC's concretisation contracts carry a roughly 10-year defect-liability period/)
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/2035/)).not.toBeInTheDocument();
+    expect(screen.getByText(/cannot establish when the contractor guarantee expires/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "How road work happens in Mumbai →" })).toHaveAttribute(
       "href",
       "/how-road-work-happens",
     );
   });
 
-  it("omits the contractor guarantee window for non-completed roads", () => {
-    renderPanel({ ...baseProject, status: "In Progress", endDate: "2025-03-31" });
-
-    expect(screen.queryByText(/Likely under contractor guarantee/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "How road work happens in Mumbai →" })).not.toBeInTheDocument();
+  it("cites the conflicting tender only for the affected stretch and retains BMC's code", () => {
+    const road = { ...baseProject, ward: "S", workCode: "C-322",
+      roadName: "Trolly Line Road, Bhandup Post office to Culvert, Bhandup East" };
+    const { unmount } = renderPanel(road);
+    expect(screen.getByText("C-322")).toBeInTheDocument();
+    expect(screen.getByText(/E-322 bid/)).toHaveTextContent("p. 70, row 192");
+    expect(screen.queryByRole("link", { name: /E-322/ })).toBeNull();
+    unmount();
+    renderPanel({ ...road, workCode: "E-322" });
+    expect(screen.queryByText(/E-322 bid/)).toBeNull();
   });
 
-  it("omits the contractor guarantee window for completed roads without a usable end date", () => {
-    renderPanel({ ...baseProject, status: "Completed", endDate: null }, "completed");
+  it("distinguishes separated map segments from a length discrepancy", () => {
+    const { unmount } = renderPanel({ ...baseProject, geometryWarning: "separated" });
+    expect(screen.getByText(/segments are unusually far apart/)).toBeInTheDocument();
+    unmount();
+    renderPanel({ ...baseProject, geometryWarning: "length" });
+    expect(screen.getByText(/mapped distance differs/)).toBeInTheDocument();
+  });
 
-    expect(screen.queryByText(/Likely under contractor guarantee/)).not.toBeInTheDocument();
+  it("separates unknown lateness, invalid deadlines and missing progress", () => {
+    const { unmount } = renderPanel({ ...baseProject, endDate: null });
+    expect(screen.getByText(/lists no deadline/)).toHaveTextContent("cannot tell whether it is late");
+    expect(screen.getByText(/does not mean zero progress/)).toBeInTheDocument();
+    unmount();
+    renderPanel({ ...baseProject, endDate: null, malformedDates: { endDate: "0001-01-01" } });
+    expect(screen.getByText(/deadline is invalid/)).toBeInTheDocument();
+    expect(screen.queryByText(/lists no deadline/)).toBeNull();
+  });
 
-    renderPanel({ ...baseProject, status: "Completed", endDate: "0206-03-28" }, "completed");
-
-    expect(screen.queryByText(/Likely under contractor guarantee/)).not.toBeInTheDocument();
+  it("flags reversed phases and future concrete dates before a project's deadline", () => {
+    renderPanel({ ...baseProject, timeline: {
+      excavation: { plannedStart: "2026-04-06", plannedEnd: "2026-02-26" },
+      ducting: { plannedStart: null, plannedEnd: null },
+      concreting: { plannedStart: null, plannedEnd: null },
+      pqcPercentProgress: 12.5,
+      pqcCompletedOn: "2027-01-21",
+    } });
+    expect(screen.getByText(/BMC-listed dates are inconsistent/)).toBeInTheDocument();
+    expect(screen.getByText("21 Jan 2027").parentElement).toHaveTextContent(/in the future/);
+    expect(screen.getByText("12.5%")).toBeInTheDocument();
   });
 
   it("explains PQC progress from the timeline block", () => {
@@ -136,7 +160,7 @@ describe("RoadDetailPanel", () => {
     );
 
     expect(screen.getByText("Awaiting closeout")).toBeInTheDocument();
-    expect(screen.getByText(/BMC's records report this road finished \(PQC 100%\)/)).toBeInTheDocument();
+    expect(screen.getByText(/PQC 100%/)).toHaveTextContent(/does not confirm the whole project is finished/);
     expect(screen.getByText(/counted separately from overdue roads/)).toBeInTheDocument();
   });
 
@@ -164,6 +188,8 @@ describe("RoadDetailPanel", () => {
   it("explains the days-overdue caveat from the overdue badge", () => {
     renderPanel({ ...baseProject, endDate: "2026-05-31" }, "overdue", 34);
 
+    expect(screen.getByText("34d past deadline")).toBeInTheDocument();
+    expect(screen.getByText(/records do not confirm completion/)).toBeInTheDocument();
     fireEvent.focus(screen.getByRole("button", { name: "About Days overdue" }));
 
     expect(screen.getByRole("tooltip")).toHaveTextContent("BMC's own end date");

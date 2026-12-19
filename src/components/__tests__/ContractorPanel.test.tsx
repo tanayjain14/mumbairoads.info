@@ -15,6 +15,8 @@ function dossierWith(name: string, overrides: Partial<ContractorDossier> = {}): 
     overdue_projects: 0,
     awaiting_closeout_projects: 0,
     total_length_km: 1,
+    missing_lengths: 0,
+    completed_missing_lengths: 0,
     delivered_km: 0,
     in_progress_km: 1,
     overdue_share: null,
@@ -54,6 +56,12 @@ describe("ContractorPanel", () => {
       overrides: { total_length_km: 12.34 },
       value: "12.3",
       sublabel: "km listed",
+    },
+    {
+      sort: "volume",
+      overrides: { total_length_km: 0, missing_lengths: 1 },
+      value: "Unknown",
+      sublabel: "km listed · 1 missing",
     },
   ];
 

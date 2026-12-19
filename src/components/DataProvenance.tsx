@@ -45,6 +45,7 @@ export default function DataProvenance({
   const refreshedAt = formatTimestampIST(meta?.scrapedAt);
   const bmcEditedOn = formatDateIST(meta?.roadLayerLastEditedAt);
   const isStale = observedAt !== null && isTimestampStale(meta?.scrapedAt, observedAt);
+  const oldProgress = observedAt !== null && isTimestampStale(meta?.roadLayerLastEditedAt, observedAt);
   const matchRate = formatMatchRate(meta);
   const projectCoverage =
     projectGeometryCoverage === null ? null : `${(projectGeometryCoverage * 100).toFixed(0)}%`;
@@ -86,7 +87,9 @@ export default function DataProvenance({
           >
             i
           </span>
-          <span className={isStale ? "text-accent-red" : undefined}>{isStale ? "Data stale" : "Data"}</span>
+          <span className={isStale || oldProgress ? "text-accent-red" : undefined}>
+            {isStale ? "Data stale" : oldProgress ? "Data: check progress dates" : "Data"}
+          </span>
         </button>
       </div>
     );
@@ -97,8 +100,7 @@ export default function DataProvenance({
       <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-2 md:gap-3 md:px-6">
         <span className="min-w-0">
           <span className={`md:hidden ${isStale ? "font-semibold text-accent-red" : ""}`}>
-            {isStale ? `Data refresh delayed · last ${refreshedAt}` : "Data: BMC · refreshed daily"}
-            {bmcEditedOn && <span className="font-normal text-text-muted"> · BMC progress as of {bmcEditedOn}</span>}
+            {isStale ? `Data refresh delayed · last ${refreshedAt}` : `BMC checked ${formatDateIST(meta?.scrapedAt) ?? "date unknown"}`}
           </span>
           <span className="hidden md:inline">
             Data: <BmcDashboardLink /> ·{" "}
@@ -107,13 +109,10 @@ export default function DataProvenance({
             </span>{" "}
             · last refreshed{" "}
             <span className="font-medium text-text-secondary">{refreshedAt}</span>
-            {bmcEditedOn && (
-              <>
-                {" "}
-                · BMC last updated road progress{" "}
-                <span className="font-medium text-text-secondary">{bmcEditedOn}</span>
-              </>
-            )}
+          </span>
+          <span className={oldProgress ? "font-semibold text-accent-red" : undefined}>
+            {" · "}{bmcEditedOn ? `Newest progress edit citywide: ${bmcEditedOn}` : "Progress edit date unknown"}
+            {bmcEditedOn && oldProgress && ". Progress may be outdated."}
           </span>
         </span>
         <div className="flex shrink-0 items-center gap-2">
@@ -161,13 +160,10 @@ export default function DataProvenance({
             </a>
             .
           </p>
-          {bmcEditedOn && (
-            <p className="mt-2">
-              We re-download BMC&apos;s data daily, but BMC updates it irregularly. Its road-layer records (map
-              shapes, phase timelines, PQC progress) were last edited by BMC on {bmcEditedOn}. Project statuses come
-              from a separate BMC list that carries no edit dates.
-            </p>
-          )}
+          <p className="mt-2">
+            The newest edit anywhere in BMC&apos;s road layer can be a change to a map line, timeline or concrete
+            percentage. Individual roads may be older. The separate project list gives no status edit dates.
+          </p>
           <p className="mt-2">
             Work codes come from two BMC-supplied fields: contractor-name text and the matched road-layer record. A
             blank work code means BMC&apos;s records for that project carried no code; it does not indicate a problem with

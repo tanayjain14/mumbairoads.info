@@ -3,6 +3,7 @@
 import InfoTip from "@/components/InfoTip";
 import type { DossierSort } from "@/lib/data/aggregate";
 import type { ContractorDossier } from "@/lib/data/types";
+import { formatListedKm } from "@/lib/format";
 import { formatOverdueShare, overdueShareTone } from "@/lib/overdue-share";
 
 interface ContractorPanelProps {
@@ -54,8 +55,9 @@ export default function ContractorPanel({
           const headlineMetric = getHeadlineMetric(contractor, contractorSort);
           const deliveryFragments: string[] = [];
 
-          if (contractor.delivered_km > 0) {
-            deliveryFragments.push(`${contractor.delivered_km} km delivered`);
+          if (contractor.completed_projects > 0) {
+            const completed = formatListedKm(contractor.delivered_km, contractor.completed_projects, contractor.completed_missing_lengths);
+            deliveryFragments.push(`BMC-listed completed length: ${completed}`);
           }
           if (contractor.overdue_projects > 0 && contractor.avg_days_overdue > 0) {
             deliveryFragments.push(
@@ -110,7 +112,9 @@ export default function ContractorPanel({
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div>
                       <span className="text-text-muted">Volume:</span>{" "}
-                      <span className="text-text-secondary">{contractor.total_length_km} km</span>
+                      <span className="text-text-secondary">
+                        {formatListedKm(contractor.total_length_km, contractor.total_projects, contractor.missing_lengths)}
+                      </span>
                     </div>
                     <div>
                       <span className="text-text-muted">Projects:</span>{" "}
@@ -218,8 +222,8 @@ function getHeadlineMetric(contractor: ContractorDossier, contractorSort: Dossie
       };
     case "volume":
       return {
-        value: contractor.total_length_km.toFixed(1),
-        sublabel: "km listed",
+        value: contractor.missing_lengths === contractor.total_projects ? "Unknown" : contractor.total_length_km.toFixed(1),
+        sublabel: contractor.missing_lengths ? `km listed · ${contractor.missing_lengths} missing` : "km listed",
         tone: "text-civic",
         showInfoTip: false,
       };

@@ -3,6 +3,13 @@ import type { ContractorDossier, DisruptionStats, Project } from "./types";
 
 export function computeStats(projects: readonly Project[], currentTodayIST: string): DisruptionStats {
   const stats: DisruptionStats = {
+    listed_count: 0,
+    unmapped_count: 0,
+    missing_deadline_count: 0,
+    missing_pqc_count: 0,
+    active_without_deadline: 0,
+    disrupted_without_length: 0,
+    on_hold_count: 0,
     total_projects: 0,
     overdue_count: 0,
     awaiting_closeout_count: 0,
@@ -15,16 +22,22 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
 
   for (const project of projects) {
     if (project.status === "Deleted") continue;
+    stats.listed_count++;
+    if (!project.hasGeometry) stats.unmapped_count++;
+    if (!project.endDate) stats.missing_deadline_count++;
+    if (project.status === "In Progress" && project.timeline?.pqcPercentProgress == null) stats.missing_pqc_count++;
     if (isQuarantinedFromStats(project, currentTodayIST)) continue;
 
     stats.total_projects++;
     const disruption = deriveDisruption(project, currentTodayIST);
-    const lengthKm = (project.lengthM ?? 0) / 1000;
+    if (disruption === "overdue" || disruption === "active") {
+      if (project.lengthM === null) stats.disrupted_without_length++;
+      else stats.total_disrupted_km += project.lengthM / 1000;
+    }
 
     switch (disruption) {
       case "overdue":
         stats.overdue_count++;
-        stats.total_disrupted_km += lengthKm;
         break;
       case "awaiting_closeout":
         stats.awaiting_closeout_count++;
@@ -35,12 +48,13 @@ export function computeStats(projects: readonly Project[], currentTodayIST: stri
         break;
       case "active":
         stats.active_count++;
-        stats.total_disrupted_km += lengthKm;
+        if (!project.endDate) stats.active_without_deadline++;
         break;
       case "completed":
         stats.completed_count++;
         break;
       case "on_hold":
+        stats.on_hold_count++;
         break;
     }
   }
@@ -63,8 +77,10 @@ export function computeDossiers(
       overdueProjects: number;
       awaitingCloseoutProjects: number;
       totalLengthKm: number;
+      missingLengths: number;
+      completedMissingLengths: number;
       deliveredKm: number;
-      inProgressKm: number;
+      inProgressKm: number | null;
       totalDaysOverdue: number;
       wards: Set<string>;
     }
@@ -83,6 +99,8 @@ export function computeDossiers(
       overdueProjects: 0,
       awaitingCloseoutProjects: 0,
       totalLengthKm: 0,
+      missingLengths: 0,
+      completedMissingLengths: 0,
       deliveredKm: 0,
       inProgressKm: 0,
       totalDaysOverdue: 0,
@@ -90,17 +108,20 @@ export function computeDossiers(
     };
 
     current.totalProjects++;
-    const lengthKm = (project.lengthM ?? 0) / 1000;
-    current.totalLengthKm += lengthKm;
+    const lengthKm = project.lengthM === null ? null : project.lengthM / 1000;
+    if (lengthKm === null) current.missingLengths++;
+    else current.totalLengthKm += lengthKm;
     if (project.ward) current.wards.add(project.ward);
 
     if (project.status === "Completed") {
       current.completedProjects++;
-      current.deliveredKm += lengthKm;
+      if (lengthKm === null) current.completedMissingLengths++;
+      else current.deliveredKm += lengthKm;
     }
     if (project.status === "In Progress") {
       current.inProgressProjects++;
-      current.inProgressKm += lengthKm;
+      if (lengthKm === null) current.inProgressKm = null;
+      else if (current.inProgressKm !== null) current.inProgressKm += lengthKm;
     }
     if (project.status === "Not Started") current.notStartedProjects++;
     if (isNotStartedPastDeadline(project, currentTodayIST)) current.notStartedPastDeadlineProjects++;
@@ -117,8 +138,6 @@ export function computeDossiers(
   }
 
   return Array.from(dossierMap.entries()).map(([name, dossier]) => {
-    const deliveredKm = roundTo(dossier.deliveredKm, 2);
-    const inProgressKm = roundTo(dossier.inProgressKm, 2);
     const dueProjects = dossier.completedProjects + dossier.overdueProjects;
 
     return {
@@ -131,8 +150,10 @@ export function computeDossiers(
       overdue_projects: dossier.overdueProjects,
       awaiting_closeout_projects: dossier.awaitingCloseoutProjects,
       total_length_km: roundTo(dossier.totalLengthKm, 2),
-      delivered_km: deliveredKm,
-      in_progress_km: inProgressKm,
+      missing_lengths: dossier.missingLengths,
+      completed_missing_lengths: dossier.completedMissingLengths,
+      delivered_km: roundTo(dossier.deliveredKm, 2),
+      in_progress_km: dossier.inProgressKm === null ? null : roundTo(dossier.inProgressKm, 2),
       overdue_share: dueProjects > 0 ? Math.round((dossier.overdueProjects / dueProjects) * 100) : null,
       wards: Array.from(dossier.wards).sort(),
       avg_days_overdue:

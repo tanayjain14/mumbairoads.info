@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { computeStats } from "@/lib/data/aggregate";
 import { istDateOfInstant } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
-import { formatDateIST } from "@/lib/format";
+import { formatDateIST, formatDisruptedKm } from "@/lib/format";
 import { SITE_NAME } from "@/lib/site";
 
 // Link-preview card for WhatsApp, X, and others; rebuilt with every daily data deploy.
@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
           </div>
           <div style={{ display: "flex", marginTop: 24, fontSize: 40, lineHeight: 1.3, color: "#f4ecdf" }}>
             BMC road works past BMC&apos;s own deadline, with no completion on record.{" "}
-            {stats.total_disrupted_km.toFixed(1)} km under works, {contractors} contractors.
+            Listed active and overdue length: {formatDisruptedKm(stats)}. {contractors} contractors.
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#968774" }}>

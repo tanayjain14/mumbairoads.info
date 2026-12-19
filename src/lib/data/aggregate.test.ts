@@ -114,6 +114,13 @@ describe("computeStats", () => {
     ];
 
     expect(computeStats(projects, today)).toEqual({
+      listed_count: 4,
+      unmapped_count: 4,
+      missing_deadline_count: 0,
+      missing_pqc_count: 2,
+      active_without_deadline: 0,
+      disrupted_without_length: 0,
+      on_hold_count: 0,
       total_projects: 4,
       overdue_count: 1,
       awaiting_closeout_count: 1,
@@ -127,6 +134,18 @@ describe("computeStats", () => {
 });
 
 describe("computeDossiers", () => {
+  it("keeps the known length when only some projects have measurements", () => {
+    const [dossier] = computeDossiers([
+      projectWith("known", { lengthM: 750, status: "Completed" }),
+      projectWith("unknown", { lengthM: null, status: "Completed" }),
+      projectWith("undated", { lengthM: null, status: "In Progress" }),
+    ], today);
+    expect(dossier).toMatchObject({
+      total_length_km: 0.75, delivered_km: 0.75, missing_lengths: 2,
+      completed_missing_lengths: 1, in_progress_km: null,
+    });
+  });
+
   it("groups by canonical contractor and not raw work-code suffixes", () => {
     const dossiers = computeDossiers(projectsFixture, today);
     const ncc = dossiers.find((dossier) => dossier.name === "M/s NCC Ltd");

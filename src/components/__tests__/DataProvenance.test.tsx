@@ -41,20 +41,21 @@ describe("DataProvenance", () => {
   });
 
   it("shows when BMC last edited its road progress data, separately from the refresh time", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-07-04T02:00:00Z"));
     render(<DataProvenance meta={{ ...meta, roadLayerLastEditedAt: "2026-06-10T17:04:19.449Z" }} />);
 
-    expect(screen.getByText(/BMC last updated road progress/)).toHaveTextContent(
-      "BMC last updated road progress 10 Jun 2026",
-    );
+    expect(screen.getByText(/Newest progress edit citywide: 10 Jun 2026/)).toHaveTextContent("Progress may be outdated");
+    expect(screen.queryByText(/refresh delayed/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "About this data" }));
-    expect(screen.getByText(/last edited by BMC on 10 Jun 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/Individual roads may be older/)).toBeInTheDocument();
   });
 
   it("omits BMC's edit date for snapshots that predate it", () => {
     render(<DataProvenance meta={meta} />);
 
-    expect(screen.queryByText(/BMC last updated road progress/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/BMC progress as of/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Newest progress edit citywide/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Progress edit date unknown/)).toBeInTheDocument();
   });
 
   it("renders expanded by default and toggles the About panel", () => {

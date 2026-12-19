@@ -71,11 +71,8 @@ export default function HowRoadWorkHappensPage() {
             </p>
             <p>
               <strong className="font-extrabold text-text-primary">Ward-level maintenance.</strong> The lettered ward
-              offices (A, K/W, M/E…) handle the roads not yet concretised — pothole patching with mastic asphalt and
-              cold-mix, tendered as smaller recurring contracts. This is reactive repair, not construction. The
-              dashboard&apos;s &quot;Open tenders&quot; panel lists only central Roads &amp; Traffic Department tenders
-              (concretisation packages, zone-wide pothole and trench-reinstatement contracts), not these ward-office
-              works.
+              offices (A, K/W, M/E…) arrange pothole repairs on roads that have yet to be concretised. They use
+              smaller recurring contracts for patching with mastic asphalt and cold-mix.
             </p>
           </div>
         </section>

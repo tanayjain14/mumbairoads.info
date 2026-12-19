@@ -24,31 +24,22 @@ describe("refreshedToday", () => {
   });
 });
 
-it("outputs independent fallback decisions when only roads or only tenders refreshed", () => {
+it("skips the fallback only for today's road snapshot", () => {
   const cwd = mkdtempSync(path.join(tmpdir(), "refresh-guard-"));
   const data = path.join(cwd, "public/data");
   const guard = () => execFileSync(process.execPath, [path.resolve("scripts/refreshed-today.mjs")], {
     cwd, encoding: "utf8",
-  }).trim().split("\n");
+  }).trim();
   const roads = path.join(data, "meta.json");
-  const tenders = path.join(data, "tenders-active.json");
-  const today = new Date().toISOString();
-  const past = "2020-11-28T03:33:30.915Z";
   try {
     mkdirSync(data, { recursive: true });
-    writeFileSync(roads, JSON.stringify({ scrapedAt: today }));
-    writeFileSync(tenders, JSON.stringify({ scrapedAt: past, tenders: [] }));
-    expect(guard()).toEqual(["bmc-today=true", "tenders-today=false"]);
-    rmSync(tenders);
-    expect(guard()).toEqual(["bmc-today=true", "tenders-today=false"]);
-    writeFileSync(tenders, JSON.stringify({ scrapedAt: today }));
-    expect(guard()).toEqual(["bmc-today=true", "tenders-today=false"]);
-    writeFileSync(tenders, JSON.stringify({ scrapedAt: today, tenders: [] }));
-    expect(guard()).toEqual(["bmc-today=true", "tenders-today=true"]);
-    writeFileSync(roads, JSON.stringify({ scrapedAt: past }));
-    expect(guard()).toEqual(["bmc-today=false", "tenders-today=true"]);
-    writeFileSync(tenders, "{");
-    expect(guard()).toEqual(["bmc-today=false", "tenders-today=false"]);
+    expect(guard()).toBe("bmc-today=false");
+    writeFileSync(roads, "{");
+    expect(guard()).toBe("bmc-today=false");
+    writeFileSync(roads, JSON.stringify({ scrapedAt: "2020-11-28T03:33:30.915Z" }));
+    expect(guard()).toBe("bmc-today=false");
+    writeFileSync(roads, JSON.stringify({ scrapedAt: new Date().toISOString() }));
+    expect(guard()).toBe("bmc-today=true");
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }

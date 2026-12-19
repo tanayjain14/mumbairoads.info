@@ -2,16 +2,11 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ProjectLedger } from "./ledger";
-import type { ActiveTender, ActiveTendersFile, Meta, Project } from "./types";
+import type { Meta, Project } from "./types";
 
 export interface StaticRoadData {
   projects: Project[];
   meta: Meta;
-}
-
-export interface StaticActiveTenders {
-  tenders: ActiveTender[];
-  scrapedAt: string | null;
 }
 
 let cachedData: StaticRoadData | null = null;
@@ -39,24 +34,6 @@ export function loadStaticLedger(): ProjectLedger | null {
   }
 
   return cachedLedger;
-}
-
-/**
- * Active tenders come from a separate scraper that can fail independently (decisions.md D-5),
- * so a missing or malformed file degrades to an empty list instead of failing the build.
- */
-export function loadStaticActiveTenders(): StaticActiveTenders {
-  try {
-    const file = JSON.parse(readDataFile("tenders-active.json")) as Partial<ActiveTendersFile>;
-    if (!Array.isArray(file.tenders)) {
-      throw new Error("tenders-active.json has no tenders array");
-    }
-
-    return { tenders: file.tenders, scrapedAt: typeof file.scrapedAt === "string" ? file.scrapedAt : null };
-  } catch (cause) {
-    console.warn("Active tender data could not be loaded; rendering without open tenders.", cause);
-    return { tenders: [], scrapedAt: null };
-  }
 }
 
 /**

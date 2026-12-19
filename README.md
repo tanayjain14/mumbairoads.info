@@ -49,15 +49,10 @@ breach. See the [monsoon report](https://mumbairoads.info/monsoon) and
 
 ## How recent are the records?
 
-The site tries to refresh both sources daily. Either check can fail while the other succeeds.
-
-- BMC's public roads dashboard supplies the projects, map lines, and progress reports.
-  The dates on the dashboard and in the [road data summary](https://mumbairoads.info/data/meta.json)
-  show when we downloaded the records and when BMC last edited the map layer anywhere in Mumbai.
-  Neither date tells you when BMC updated progress on your road.
-- Maharashtra's procurement portal supplies the [saved tender notices](https://mumbairoads.info/data/tenders-active.json).
-  Check the date in **Tenders**. If the list is more than 36 hours old, the number of
-  current openings is unknown.
+We check BMC's public roads dashboard daily. If the download fails or looks incomplete,
+we keep the last verified snapshot. The dashboard and [road data summary](https://mumbairoads.info/data/meta.json)
+show when we downloaded the records and when BMC last edited the map layer anywhere in Mumbai.
+Neither date tells you when BMC updated progress on your road.
 
 Some road panels also cite [BMC bids and traffic police orders](docs/methodology.md#bids-and-traffic-orders).
 A bid describes proposed work. An order gives dates and restrictions. Check local signs

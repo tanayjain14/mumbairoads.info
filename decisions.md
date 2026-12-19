@@ -42,14 +42,11 @@ design; CARTO's domain restriction protects it, not secrecy. Without a key the m
 to tile.openstreetmap.org, desaturated (inverted in dark mode) so status colours stay legible.
 That fallback is governed by OSMF's tile usage policy, which allows normal interactive use.
 
-## D-5 · Tender data is auxiliary — active, revised 2026-10-01 (orig. 2026-06)
+## D-5 · Tender data is auxiliary — retired 2026-12-19 (see D-23)
 
-Tender data must never prevent the dashboard from building or rendering. **Revision:** the
-tender-PDF summarizer (`tenders.json`) never reached production: mahatenders CAPTCHA-gates
-documents, so it ran only on hand-downloaded PDFs and its output was gitignored. It is archived
-in `archive/tender-pdf-pipeline/` with restore notes. The live Tenders tab reads
-`tenders-active.json` from the separate listing scraper; a missing or malformed file renders an
-empty tab.
+The dashboard could build without the separate listing scraper. The PDF summarizer never
+reached production: it ran only on hand-downloaded PDFs because the portal requires a CAPTCHA.
+It remains in `archive/tender-pdf-pipeline/` with restore notes.
 
 ## D-6 · Search is a navigator, not a filter — active (2026-07)
 
@@ -78,14 +75,9 @@ BMC still rejects GitHub-hosted runner egress, so GitHub Actions does not contac
 Instead, the daily Action calls an authenticated Vercel Function pinned to `bom1` (Mumbai); the
 function fetches, normalizes, and validates the BMC snapshot, and the Action commits it to `main`.
 Vercel deploys from Git, eliminating the local checkout, launchd job, personal IP, and deploy CLI.
-A separate Action checks production road and tender timestamps every six hours with a 36-hour SLA.
+A separate Action checks the production road download every six hours with a 36-hour limit.
 The shared `CLOUD_REFRESH_TOKEN` is fail-closed and exists only in Vercel production and GitHub
 Actions secrets. Local `npm run refresh-data` remains a development fallback, never the scheduler.
-
-**2026-12-19:** Since 29 November, GitHub's daily tender fetch has failed at the mahatenders
-organisation listing. Use the same Mumbai region for a separate authenticated tender request.
-If the portal is unreachable or its page format changes, fail the refresh and retain the last
-good tender file. Never publish a new timestamp for an unsuccessful read.
 
 ## D-9 · Overdue is measured against BMC's own endDate — active (2026-07)
 
@@ -190,9 +182,8 @@ From late August 2026 GitHub started the 08:07 IST `schedule` run around 13:00�
 Vercel Cron now calls `/api/cron/refresh` at 02:37 UTC (within that hour on the Hobby plan). The
 route checks `CRON_SECRET` and dispatches `refresh-data.yml` using `GITHUB_DISPATCH_TOKEN`, a
 fine-grained token limited to this repository's Actions. The GitHub schedule remains as a
-fallback. **Revised 2026-12-19:** Skip each source independently when `main` has its snapshot
-for the current IST day. Checking roads alone let the fallback report success while tenders
-were three weeks old. An explicit dispatch on `main` still refreshes both.
+fallback. Skip the scheduled run when `main` already has a road snapshot for the current
+IST day. An explicit dispatch on `main` still refreshes the roads.
 
 ## D-19 · BMC's own last-edit date is shown beside our refresh time — active (2026-10-01)
 
@@ -243,49 +234,32 @@ and 0001-01-01) become null for all calculations, with the raw value kept in
 Two BMC records deriving the same pipeline id get their end date appended instead of throwing,
 because a throw froze the whole site until a code change.
 
-## D-23 · Tenders: honest scraping, open-only summaries, empty days are written — active (2026-10-19)
+## D-23 · Retire the active tender listing (2026-12-19)
 
-The scraper identifies itself (it sent a desktop Chrome user agent) and reads only public listing
-pages, about ten requests a day; mahatenders' `robots.txt` disallows all crawling, and the
-methodology says so and commits to stopping if asked. A listing with zero Roads tenders is now
-written as an empty list with its timestamp (a listing with no rows at all still fails as a broken
-page). The panel counts, totals, and "next close" cover open tenders only; closed ones are grouped
-separately, a stale list (over 36 h) is labelled, and a load failure reads "unavailable" rather
-than "none".
-
-**Revision (2026-12-19):** All eight deadlines in the 28 November snapshot had passed, so the
-stale tab reported zero openings even though new notices could have appeared. After 36 hours,
-keep the dated notices for reference, link to the official listing and withhold current counts,
-totals and next close. Only a fresh list can establish that no tenders are open.
-For a partial sum, show how many open notices supplied an estimate. No estimates means
-unknown, distinct from a listed value of zero.
-
-A partial page can contain hundreds of valid rows and omit every Roads tender. Require consecutive
-rows matching the organisation page's MCGM count and a matching detail page for each Roads tender.
-An incomplete listing, missing MCGM or a failed detail fetch keeps the last verified file and date.
+The listing used to count only notices with future deadlines. After 21 failed daily
+downloads, all eight notices saved on 28 November had expired. The panel showed zero
+openings even though we could not check for new ones. A warning cannot make those notices
+current. Remove the listing, its controls, scraper, saved file and alerts. Reconsider only
+with a current official listing and a verified automatic refresh. Keep the dated BMC bid
+citations (D-27): they document proposed work on individual roads.
 
 ## D-24 · Disable install scripts and scope refresh secrets to their steps — active (2026-10-19)
 
 Use `npm ci --ignore-scripts` and no persisted checkout credential. **Revised 2026-12-19:**
-Only the two cloud fetch steps receive the refresh token. Only `main` runs can publish data,
+Only the BMC fetch step receives the refresh token. Only `main` runs can publish data,
 using a Git credential helper so the push token stays out of the remote URL. Only separate
-failure-reporting jobs can write issues. A failed source still fails the run, but the other
-source can refresh and publish independently (D-5).
+failure-reporting jobs can write issues. A failed refresh keeps the last verified snapshot.
 
 *2026-12-19:* Disable npm install scripts by default. Refresh commands use the installed `tsx`
 instead of letting `npx` download a missing tool. Code run by those commands can still see the
 step's environment. Keep upstream bodies and exception text out of API logs and reject redirects
 when dispatching to GitHub.
 
-`cheerio-select@2.1.0` requires `css-what` 6, which has no patched release. Override that subtree
-to 8.1.0 rather than downgrade Cheerio. All three tender fixtures parsed identically on Node 24.
-Remove the override when the selector dependency accepts a patched release.
+## D-25 · The detail panel starts collapsed (2026-10-30, revised 2026-12-19)
 
-## D-25 · The contractors/tenders side panel starts collapsed — active (2026-10-30)
-
-First-time visitors see the full map; the panel opens from its toggle, by selecting a road, or by
-opening a contractor dossier. Once a visitor opens or closes it, that choice persists in
-localStorage (`sidePanelCollapsed`), so only an explicit "false" keeps it open on load.
+First-time visitors see the map and report (D-29). Selecting a road or opening Contractors
+shows details in place of the desktop report. Only an explicit `false` in localStorage
+(`sidePanelCollapsed`) keeps the desktop panel open on load.
 
 ## D-26 · main is protected by rulesets; only the refresh bot pushes directly — prepared (2026-10-30), applied when the repo goes public
 

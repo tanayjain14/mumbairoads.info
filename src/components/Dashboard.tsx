@@ -92,7 +92,7 @@ export default function Dashboard(props: DashboardProps) {
   }, [model.filteredProjects, currentTodayIST]);
 
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-background text-text-primary md:h-dvh md:overflow-hidden">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-background text-text-primary md:h-dvh md:overflow-y-auto">
       <Suspense fallback={null}>
         <RoadParamSync onRoadParam={handleRoadParam} />
       </Suspense>
@@ -127,7 +127,7 @@ export default function Dashboard(props: DashboardProps) {
           />
         </div>
 
-        <div className="relative flex min-h-0 flex-1 flex-col md:flex-row md:overflow-hidden">
+        <div className="relative flex min-h-0 flex-1 flex-col md:min-h-[360px] md:flex-row md:overflow-hidden">
           <TopBarsToggle
             collapsed={topBars.collapsed}
             onToggle={topBars.toggle}
@@ -499,7 +499,7 @@ function DashboardHeader({ scrapedAt, onExport }: { scrapedAt: string; onExport:
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2 text-sm text-text-muted sm:gap-3">
-          <span className="hidden md:inline">
+          <span className="hidden xl:inline">
             Last refreshed <span className="font-medium text-text-secondary">{formatTimestampIST(scrapedAt)}</span>
           </span>
           <a

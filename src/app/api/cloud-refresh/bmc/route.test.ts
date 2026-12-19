@@ -14,6 +14,7 @@ const originalToken = process.env.CLOUD_REFRESH_TOKEN;
 afterEach(() => {
   process.env.CLOUD_REFRESH_TOKEN = originalToken;
   vi.clearAllMocks();
+  vi.restoreAllMocks();
 });
 
 describe("cloud BMC refresh route", () => {
@@ -50,6 +51,21 @@ describe("cloud BMC refresh route", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("private, no-store");
     await expect(response.json()).resolves.toMatchObject({ marker: "snapshot" });
+  });
+
+  it("keeps upstream error details out of the logs and response", async () => {
+    process.env.CLOUD_REFRESH_TOKEN = "correct-token";
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    refreshMocks.fetchBmcDataSnapshot.mockRejectedValueOnce(new Error("private details"));
+    const request = new Request("https://example.test/api/cloud-refresh/bmc", {
+      headers: { Authorization: "Bearer correct-token" },
+    });
+
+    const response = await GET(request);
+
+    expect(response.status).toBe(502);
+    expect(log.mock.calls.flat().join(" ")).not.toContain("private details");
+    expect(await response.text()).not.toContain("private details");
   });
 
   it("uses a length-safe constant-time bearer comparison", () => {

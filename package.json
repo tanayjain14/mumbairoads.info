@@ -12,14 +12,15 @@
     "lint": "eslint .",
     "test": "vitest",
     "test:run": "vitest run",
-    "screenshot": "npx tsx scripts/screenshot.ts",
-    "refresh-data": "npx tsx scripts/refresh-data.ts",
-    "refresh-tenders": "npx tsx scripts/refresh-tenders.ts"
+    "screenshot": "tsx scripts/screenshot.ts",
+    "refresh-data": "tsx scripts/refresh-data.ts",
+    "refresh-tenders": "tsx scripts/refresh-tenders.ts"
   },
   "dependencies": {
+    "cheerio": "1.2.0",
     "leaflet": "1.9.4",
     "marked": "18.1.1",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-leaflet": "5.0.0"
@@ -32,9 +33,8 @@
     "@types/node": "24.19.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "cheerio": "1.2.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.6",
     "happy-dom": "21.0.4",
     "playwright": "1.63.0",
     "postcss": "8.5.28",
@@ -42,5 +42,10 @@
     "tsx": "4.23.15",
     "typescript": "6.0.3",
     "vitest": "5.0.5"
+  },
+  "overrides": {
+    "cheerio-select@2.1.0": {
+      "css-what": "8.1.0"
+    }
   }
 }

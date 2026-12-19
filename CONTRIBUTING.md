@@ -156,8 +156,9 @@ The production refresh runs in the cloud only:
    force pushes and deletion stay blocked for everyone.
 4. Vercel's Git integration deploys the new commit.
 
-The job runs no dependency code while secrets are present: `npm ci --ignore-scripts`, the refresh
-token is scoped to one step, and no checkout credential is persisted (decisions.md D-24).
+The repository disables npm install scripts by default. Explicit refresh commands still run
+dependencies with access to their environment, so only the steps that need a token should
+receive it (decisions.md D-24).
 
 `.github/workflows/freshness-monitor.yml` checks both production timestamps every six hours and
 fails if either is older than 36 hours. `.github/workflows/ci.yml` runs lint, typecheck, and

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "p-y-thorat-marg-from-chembur-station-skywalk-to-m-w-boundary-m-w-2025-10-01",
+    "published": "2026-12-15",
+    "source": "https://www.freepressjournal.in/mumbai/bmc-launches-demolition-drive-on-chembur-wests-py-thorat-marg-clears-250-metres-for-road-widening",
+    "observation": "Chembur West station to Subhashnagar Nallah, about 1 km. Site clearance for widening and concreting underway. This supports activity on the corridor only, not the PQC percentage or a particular contractor.",
+    "activity": "In Progress"
+  },
+  {
+    "id": "shankarrao-naram-path-g-s-2025-10-10",
+    "published": "2026-12-01",
+    "source": "https://mtperp.mahatrafficechallan.gov.in/GetPublicNotice/824316/202612010000_824316_60.%20Worli%20-%20Shankarrao%20Naram%20rd.%20one%20way%20notification%20243.pdf",
+    "observation": "Worli, Pandurang Budhkar Marg towards Ganpatrao Kadam Marg. Excavation traffic arrangement, not an observation of active work.",
+    "order": ["2026-12-02", "2027-05-31"]
+  },
+  {
+    "id": "p-balu-marg-g-s-x",
+    "published": "2026-11-26",
+    "source": "https://mtperp.mahatrafficechallan.gov.in/GetPublicNotice/824248/202611270000_824248_58.%20Dadar%20-%20P.%20Balu%20rd.%20Notification%20238.pdf",
+    "observation": "Dadar traffic division: closure as required for excavation, new concrete and drainage. Permission does not contradict Not Started.",
+    "order": ["2026-11-27", "2027-05-31"]
+  },
+  {
+    "id": "quarry-road-bhandup-west-s-2026-01-01",
+    "published": "2026-11-23",
+    "source": "https://mtperp.mahatrafficechallan.gov.in/GetPublicNotice/824182/202611230000_824182_Notification%20no%20234%20Mulund%20Traffic%20division.pdf",
+    "observation": "Bhandup West, LBS Marg to Samarth Nagar Road. Concrete and side strips. English order dates, not actual start or completion dates.",
+    "order": ["2026-11-24", "2027-05-15"]
+  },
+  {
+    "id": "bhaskar-bhpoi-marg-p-n-2023-10-12",
+    "published": "2026-12-14",
+    "source": "https://timesofindia.indiatimes.com/city/mumbai/trees-illegally-cut-damaged-during-malad-road-concreting-work-in-mumbai-claims-activist-bmc-denies-it/articleshow/136707220.cms",
+    "observation": "Bhaskar Bhopi Marg, Marve T junction to Madh Jetty, about 8.5 km. Completion within existing width is a roads official's account, not independent confirmation. Widening is distinct."
+  },
+  {
+    "id": "kadamwadi-road-h-e-2024-11-01",
+    "published": "2026-05-27",
+    "source": "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-bmc-road-concreting-delay-sparks-civic-concerns-in-vakola-23632363",
+    "observation": "Photos and residents in Kadamwadi, Vakola: unfinished drainage and footpath. Older than the snapshot, ambiguous extent. Does not establish December carriageway status."
+  },
+  {
+    "id": "mahakali-caves-road-k-e-2024-02-27",
+    "published": "2026-12-11",
+    "source": "https://timesofindia.indiatimes.com/city/mumbai/dug-up-road-chokes-access-to-holy-spirit-hospital-family-struggles-to-rush-toddler-in-emergency/articleshow/136631494.cms",
+    "observation": "Hospital approach, Andheri East: first-hand excavation report for 8 December concerns a water pipeline. Wrong type of work, not a road-project status label."
+  }
+]

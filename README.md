@@ -9,22 +9,26 @@ The map tracks BMC road projects. It cannot tell you whether a street is open to
 - Search for a road and choose a result. Several streets share a name. For example,
   [8th Road in Santacruz West](https://mumbairoads.info/?road=8th-road-santacruz-west-sv-rd-to-linking-rd-h-w-x)
   and 8th Road in Khar are both in [ward H/W](https://mumbairoads.info/ward/h-w).
-  Check the stretch, then copy the address from your browser to share it.
-- Choose a place or use **Near me** to find nearby Active and Overdue projects. If a street
-  has no coloured line, search by name. BMC lists some projects without a usable map location.
+  Check the stretch, then copy the address from your browser to share it. If a street has
+  no coloured line, search by name. BMC lists some projects without a usable map location.
+- Choose a place in search or use **Near me** to find nearby Active and Overdue projects.
+  These results ignore the filters on the map. Distances are to the lines BMC drew.
   When a line falls well outside the listed ward on an older map, we show a warning and
-  ignore that line when estimating your ward. The distance is to the line on the map.
-- Select a neighbourhood to zoom to its ward’s streets. **City view** takes you back to
-  Mumbai. Open a project to find its BMC target, contractor and ward office. To report a
-  problem to BMC, call 1916 and keep your complaint number.
+  ignore that line when estimating your ward.
+- Select a neighbourhood label on the map to see its whole municipal ward. **City view**
+  clears the ward and keeps your other filters. Open a project to find its BMC target,
+  contractor and ward office. To report a problem to BMC, call 1916 and keep your
+  complaint number.
 - Open **Contractors** to compare project totals and overdue work. Select a contractor to
   browse the roads it handles, including projects with no map location.
 - Filter by ward, contractor, or status. Use **Export CSV** for the filtered list, including
   projects without a line on the map.
 
-**Trend** compares weekly citywide records. Changes on the cards compare the latest
-download with exactly four weeks earlier. Projects can enter or leave BMC's list, and a
-deadline can pass without an update. [How we count](docs/methodology.md#numbers-on-the-dashboard).
+**Trend** shows weekly totals for all of Mumbai, even when you filter the map. The dots
+beside the main totals show how each week compares with the first week. The figure labelled
+**in 4 weeks** compares the latest download with exactly 28 days earlier. Projects can enter
+or leave BMC's list, and a deadline can pass without an update.
+[How we count](docs/methodology.md#numbers-on-the-dashboard).
 
 ## What the colours mean
 
@@ -65,5 +69,5 @@ If a record looks wrong, check the [gaps in BMC's data](docs/bmc-data-gaps.md).
 what you saw, and the date. Include a source or a nearby landmark for a misplaced line.
 
 To work on the site, [run it locally and test a change](CONTRIBUTING.md). The repository
-includes the data, so you can start with Node.js 24 and npm alone. See the
+includes the data, so you can run the dashboard with Node.js 24 and npm. See the
 [dated map comparison](scripts/accuracy/README.md) for checks against independent street data.

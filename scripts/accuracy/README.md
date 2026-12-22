@@ -57,18 +57,24 @@ pp. 65â€“71) and `ETH_8000064294_Draft Tender.pdf` (C-322, 14 Mar 2024, pp. 67â€
 E-322 p. 175 distinguishes 10 years for concrete at least 280 mm thick from 5 for side
 strips and 2 for some resurfacing. No project-level guarantee dates follow from a scheduled end.
 
-## Run the same comparison after the next refresh
+## Reproduce the 19 December comparison
 
-Use Node 24 and `npm ci`. Fetch the pinned baseline commit if the checkout is shallow.
-The first command replays the current geometry cleanup on the original normalized files
-without writing data. The second compares an explicit candidate directory, which must
-contain `projects.json`, `roads.geojson` and `meta.json` from that very same scrape.
+Run from the repository root with Node 24 and `npm ci --ignore-scripts`. In a shallow
+clone, fetch the history first with `git fetch --unshallow origin main`.
+The script reads the original snapshot from `786c36c`. Extract the corrected files from
+`2600807`, the last commit before the next download, into a temporary directory. Both
+snapshots must have the same `scrapedAt`. Leave the current `public/data` untouched.
 
 ```sh
-npx tsx scripts/accuracy/compare.ts
-npx tsx scripts/accuracy/compare.ts public/data
+frozen=$(mktemp -d)
+git archive 26008071e4dde0757562018dd2892b4156c78154:public/data projects.json roads.geojson meta.json | tar -x -C "$frozen"
+npx tsx scripts/accuracy/compare.ts "$frozen"
 npx vitest run scripts/__tests__/accuracy.test.ts src/lib/data/__tests__
 ```
+
+Expect 110 of 177 streets aligned in both versions and an empty `regressions` list.
+Keep this shell open for the ward check below. To test today's geometry cleanup on the
+original snapshot in memory instead, run `npx tsx scripts/accuracy/compare.ts` without a directory.
 
 Pass `--development` to withhold the eight wards from street scoring. The coverage and
 public document checks still use the full snapshot. The command emits JSON, including
@@ -83,7 +89,7 @@ For a new source, compare the same input with and without it. Keep this round im
 If the new source supplies the answer, it cannot also validate it. For another date, freeze
 both feeds and independent, dated references first. Pin new hashes, keep new wards or a
 later round unseen, and review changed ids, codes, status and scope before accepting gains.
-These held-out results are now public. Do not treat this set as blind again.
+We have reviewed the held-out results. Do not treat this set as blind again.
 
 ## No measurable street improvement on 19 December
 
@@ -107,11 +113,16 @@ The secondary screen checks all 2,023 drawable linked lines across 1,996 project
 wards, including 18/21 On Hold projects. Eight lines lie entirely over 1 km outside the
 listed legacy ward in **both** versions. For example, a Garden Road line is about 7 km
 outside K/W and Jain Derasar Road about 4 km outside F/N. Treat these as review leads.
-This exploratory screen is separate from the frozen street score. Use the raw DataMeet
-file linked above, Python 3 and Shapely 2.2.0; the script checks the file hash:
+
+## Check the frozen ward boundaries
+
+This separate check uses the same `$frozen` directory, Python 3 with Shapely 2.2.0 and
+`jq`. The script verifies the DataMeet file hash. Expect eight exceptions in each version.
 
 ```sh
-python scripts/accuracy/wards.py BMC_Wards.geojson public/data
+curl -fsSL https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/c0e247f8e2ea3222965c445154122ab06ff49857/Mumbai/BMC_Wards.geojson -o "$frozen/BMC_Wards.geojson"
+python scripts/accuracy/wards.py "$frozen/BMC_Wards.geojson" "$frozen" > "$frozen/wards.json"
+jq '.before.exceptions, .after.exceptions | length' "$frozen/wards.json"
 ```
 
 The [location review](locations.md) cross-checks those eight features against a second map,

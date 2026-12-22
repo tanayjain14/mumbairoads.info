@@ -2,14 +2,17 @@
 
 ## Run the site locally
 
-Use Node.js 24 and npm from the root of your checkout. [package.json](package.json) defines
-the Node version and scripts. Install the locked dependencies and start Next.js:
+Use Git, Node.js 24 and npm. To contribute, fork the repository and use your fork's URL
+in the first command. To try the site locally, run these commands as written:
 
 ```sh
+git clone https://github.com/tanayjain14/mumbairoads.info.git
+cd mumbairoads.info
 npm ci --ignore-scripts
 npm run dev
 ```
 
+If you already have a checkout, run just the two npm commands from its root.
 Open `http://localhost:3000` or the address Next.js prints. Search for `8th Road` and select
 the Santacruz West result. Check that the road panel opens and the address includes `?road=`.
 
@@ -64,7 +67,7 @@ Before changing a counting rule, read the [decision register](decisions.md). Sho
 records the current rule gets wrong and test the new rule at its boundary. Record the
 decision and update the [public methodology](docs/methodology.md) in the same pull request.
 
-## Maintain the daily refresh
+## How the live site refreshes its data
 
 [Vercel Cron](vercel.json) schedules the [dispatch route](src/app/api/cron/refresh/route.ts)
 for 08:07 India time. The start time can vary. The route starts
@@ -101,6 +104,9 @@ node scripts/check-data-freshness.mjs https://mumbairoads.info/data/meta.json
    new data. Repeat the check after deployment before closing the issue.
 
 ## Configure a deployment
+
+For a separate deployment, point the dispatch route at your GitHub repository and the
+refresh and freshness workflows at your domain. Forking alone leaves those URLs unchanged.
 
 Keep secrets out of the repository. Set the following values in the indicated services:
 

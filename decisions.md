@@ -24,7 +24,8 @@ refused rather than guessed. Tier counts are recorded in `meta.json` notes.
 **Revision (2026-12-19):** two missing dates cannot distinguish namesakes. They now take the
 unique-only fallback. In either tier, conflicting explicit work codes veto a join, including
 the transfer of a location's progress. Compare against the project feed, never a code copied
-from another line earlier in the loop. The README and methodology explain the fallback.
+from another line earlier in the loop. The [methodology](docs/methodology.md#map-shapes)
+explains the fallback.
 
 ## D-3 · Disruption-first product focus — active (2026-06)
 
@@ -85,13 +86,12 @@ Actions secrets. Local `npm run refresh-data` remains a development fallback, ne
 individual contract date; the UI carries this caveat (`DAYS_OVERDUE_CAVEAT` in derive.ts).
 Monsoon deadline is defined as 31 May of the current year — the last pre-onset day.
 
-## D-10 · Deleted projects kept in data, excluded from all views — active (2026-06)
+## D-10 · Deleted projects stay out of current views and counts — active (2026-06)
 
 `Deleted` rows stay in `projects.json` for provenance; every caller must exclude them before
-deriving disruption. (2026-07-11 finding B2 found the `?road=` deep link bypassing this — on
-the fix list, which strengthens rather than changes this decision.) *2026-10-19:* deleted roads are
-still excluded from every count, but the ledger keeps their pre-deletion record and `/deleted`
-lists them (D-20).
+deriving disruption. This includes `?road=` links, which previously bypassed the filter
+(2026-07-11 finding B2). Since 2026-10-19, the ledger keeps the last record before deletion
+and `/deleted` lists those records separately (D-20).
 
 ## D-11 · Completion-evidence rule for overdue roads — active, revised 2026-07-11 (orig. 2026-07-04)
 
@@ -261,20 +261,26 @@ First-time visitors see the map and report (D-29). Selecting a road or opening C
 shows details in place of the desktop report. Only an explicit `false` in localStorage
 (`sidePanelCollapsed`) keeps the desktop panel open on load.
 
-## D-26 · main is protected by rulesets; only the refresh bot pushes directly — prepared (2026-10-30), applied when the repo goes public
+## D-26 · Protect main without interrupting daily updates · under-review (2026-10-30, revised 2026-12-22)
 
-Before the repository went public, `main` got two rulesets. The first blocks force pushes and
-deletion with no bypass for anyone. The second requires a pull request with one approving review,
-code-owner review (`.github/CODEOWNERS`), and dismissal of stale approvals. The GitHub Actions app
-may always bypass the second ruleset, so `refresh-data.yml` keeps committing the daily snapshot to
-`main` with `GITHUB_TOKEN` (D-15). Routing the snapshot through a pull request would need a
-non-bot approver every day and would stop the site's daily freshness. The repository admin role
-bypasses it only when merging a pull request, because GitHub does not let authors approve their
-own PRs and the maintainer is the only code owner. Admin direct pushes stay blocked. Trade-off:
-any workflow running with a write-scoped `GITHUB_TOKEN` can push to `main`. So contributors work
-from forks, whose pull-request workflows get read-only tokens, rather than with write access. If
-write collaborators are ever added, move the push to a deploy key held in a `main`-only
-environment and make that key the bypass actor instead.
+The repository is now public, so GitHub [branch rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+are available. As of 22 December 2026, no rulesets are enabled and `main` is **unprotected**.
+We ask contributors to open pull requests, but GitHub does not require them.
+
+The October proposal has two separate rulesets:
+
+1. Block force pushes and deletion for everyone. The [daily refresh](.github/workflows/refresh-data.yml)
+   rebases and pushes normally, so it needs no exception to these rules.
+2. Require a pull request, one code-owner approval and dismissal of stale approvals. This
+   would block the refresh's direct push to `main`. The job's `GITHUB_TOKEN` has write
+   permission, which does not exempt it from review. The [sole code owner](.github/CODEOWNERS)
+   cannot approve their own changes either.
+
+Before enforcing review, test automatic publication with a dedicated GitHub App limited to
+this repository. Keep its credentials in a `main`-only environment and let only that app
+bypass the review rule for direct pushes. A blanket exception for Actions would also cover
+other workflows with write access. For the maintainer's own changes, add a second code owner
+or allow administrators to bypass review only when merging a pull request.
 
 ## D-27 · Separate road records from bid terms and traffic orders (2026-12-19)
 

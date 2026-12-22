@@ -78,13 +78,16 @@ per degree longitude, 111,200 m per degree latitude), measuring to the full poly
 Production uses only the outer rectangles, in west, south, east, north order. We require
 every vertex of a feature to lie over 0.01° beyond the same edge. Crossings, near misses
 and unknown wards stay unflagged. This deliberately misses some possible errors. The rule
-requires no runtime map download. With Python 3 and Shapely 2.2.0, the generator checks
-the input hash. The final comparison checks the flagged pairs against the separate DataMeet
-screen on the **19 December** candidate only. Later snapshots may legitimately differ.
+requires no runtime map download.
+
+First [extract the 19 December files](README.md#reproduce-the-19-december-comparison) and
+[run the DataMeet check](README.md#check-the-frozen-ward-boundaries). In the same Bash shell,
+verify the OpenCity rectangles and compare the eight flagged project and feature pairs with
+DataMeet. The generator checks the download hash. Both `cmp` and `diff` should print nothing.
 
 ```bash
-curl -fLO https://data.bharatlas.com/admin/wards-mumbai/wards_mumbai.geojson
-python scripts/accuracy/ward_bounds.py wards_mumbai.geojson | cmp - src/lib/data/ward-bounds.json
-diff -u <(python scripts/accuracy/wards.py BMC_Wards.geojson public/data | jq -r '.after.exceptions[] | [.project,.feature] | @tsv' | sort) \
-        <(jq -r '.[] | .id as $id | .distantGeometryIds[]? | [$id,.] | @tsv' public/data/projects.json | sort)
+curl -fsSL https://data.bharatlas.com/admin/wards-mumbai/wards_mumbai.geojson -o "$frozen/wards_mumbai.geojson"
+python scripts/accuracy/ward_bounds.py "$frozen/wards_mumbai.geojson" | cmp - src/lib/data/ward-bounds.json
+diff -u <(jq -r '.after.exceptions[] | [.project,.feature] | @tsv' "$frozen/wards.json" | sort) \
+        <(jq -r '.[] | .id as $id | .distantGeometryIds[]? | [$id,.] | @tsv' "$frozen/projects.json" | sort)
 ```

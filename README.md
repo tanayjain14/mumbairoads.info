@@ -21,6 +21,13 @@ Choose the right stretch, then copy the link from your browser to share it.
 - Filter by ward, contractor or status. **Export CSV** (**CSV** on phones) downloads the
   filtered list, including projects without a map location.
 
+## What we count about visits
+
+[Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy) counts visitors
+and page views by page or shared road link, referring site, device and country without cookies.
+It never receives your searches or **Near me** coordinates. Your browser calculates nearby
+roads and sends search text to Photon for place suggestions.
+
 ## What the map colours mean
 
 BMC lists red, blue and green projects as **In Progress**. We use today’s date in India

@@ -11,6 +11,7 @@ import { OverdueRanking, RoadList } from "@/components/RoadList";
 import DataProvenance from "@/components/DataProvenance";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import type { MumbaiMapProps } from "@/components/Map/MumbaiMap";
+import PageView from "@/components/PageView";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
 import SearchFilterBar from "@/components/SearchFilterBar";
 import SidePanelShell from "@/components/SidePanelShell";
@@ -364,7 +365,7 @@ function useRoadSelection(
     (roadId: string | null) => {
       if (!roadId) {
         setRequestedRoadId(null);
-        return;
+        return "/";
       }
 
       // Links shared under an earlier id resolve to the road's permanent id.
@@ -377,12 +378,13 @@ function useRoadSelection(
       if (!projectById.has(resolvedId)) {
         writeRoadParam(null);
         setRequestedRoadId(null);
-        return;
+        return "/";
       }
 
       if (resolvedId !== roadId) writeRoadParam(resolvedId);
       setRequestedRoadId(resolvedId);
       onRoadSelected();
+      return `/road/${resolvedId}`;
     },
     [projectById, roadIdAliases, deletedRoadIds, onRoadSelected]
   );
@@ -696,14 +698,17 @@ function MapPlaceholder({ label, onRetry }: { label: string; onRetry?: () => voi
  * boundary because useSearchParams opts its subtree out of static rendering; the rest of the
  * dashboard stays server-rendered.
  */
-function RoadParamSync({ onRoadParam }: { onRoadParam: (roadId: string | null) => void }) {
+function RoadParamSync({ onRoadParam }: { onRoadParam: (roadId: string | null) => string | undefined }) {
   const roadId = useSearchParams().get("road");
+  const [landingPath, setLandingPath] = useState<string>();
 
   useEffect(() => {
-    onRoadParam(roadId);
+    const path = onRoadParam(roadId);
+    // Later map selections change the share URL, but aren't new page views.
+    setLandingPath((initial) => initial ?? path);
   }, [roadId, onRoadParam]);
 
-  return null;
+  return landingPath ? <PageView path={landingPath} /> : null;
 }
 
 /** Selection is URL-backed; replaceState keeps it shareable without a server round trip. */

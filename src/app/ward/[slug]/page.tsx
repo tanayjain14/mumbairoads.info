@@ -79,7 +79,7 @@ export default async function WardReportPage({ params }: WardPageProps) {
   const hiddenLateProjects = context.lateProjects.length - visibleLateProjects.length;
 
   return (
-    <ReportPage>
+    <ReportPage path={`/ward/${slug}`}>
       <ReportHeading title={`Ward ${context.ward}`} asOf={context.meta.scrapedAt}>
         <p className="mt-2 text-[15px] text-text-muted">{context.zoneLabel}</p>
       </ReportHeading>

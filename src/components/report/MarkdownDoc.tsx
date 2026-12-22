@@ -45,7 +45,7 @@ export default function MarkdownDoc({ file }: { file: string }) {
   const html = markdown.parse(source, { async: false });
 
   return (
-    <ReportPage article>
+    <ReportPage article path={DOC_ROUTES[file]}>
       <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
       <ReportFooter />
     </ReportPage>

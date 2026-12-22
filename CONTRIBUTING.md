@@ -108,6 +108,11 @@ node scripts/check-data-freshness.mjs https://mumbairoads.info/data/meta.json
 For a separate deployment, point the dispatch route at your GitHub repository and the
 refresh and freshness workflows at your domain. Forking alone leaves those URLs unchanged.
 
+For visitor counts, open **Analytics** in the Vercel project and click **Enable** before
+deploying. Only the [production origin](src/lib/site.ts) sends page views. In **Production →
+Pages**, a visit to `/?road=<id>` appears as `/road/<id>`. That’s a report label, not a new
+link to share. See [D-31](decisions.md) for what we exclude.
+
 Keep secrets out of the repository. Set the following values in the indicated services:
 
 | Variable | Where | Purpose |

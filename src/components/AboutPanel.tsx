@@ -186,6 +186,11 @@ export default function AboutPanel() {
                       BMC&apos;s own public road dashboard, refreshed daily.
                     </p>
 
+                    <p className="mt-3">
+                      Vercel Analytics counts visitors and page views by page or shared road link, referring site,
+                      device and country without using cookies or collecting your searches or Near me location.
+                    </p>
+
                     <section className="mt-7" aria-labelledby="about-road-concretisation-programme">
                       <h3 id="about-road-concretisation-programme" className="card-title text-text-primary">
                         The road-concretisation programme

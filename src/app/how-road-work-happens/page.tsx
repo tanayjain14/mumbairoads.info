@@ -28,7 +28,7 @@ export function generateMetadata(): Metadata {
 
 export default function HowRoadWorkHappensPage() {
   return (
-    <ReportPage article>
+    <ReportPage article path="/how-road-work-happens">
       <article className="prose">
         <h1>How road work happens in Mumbai</h1>
         <p>

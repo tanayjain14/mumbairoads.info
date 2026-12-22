@@ -1,10 +1,14 @@
+// @vitest-environment-options {"url":"https://mumbairoads.info"}
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { inject, pageview } from "@vercel/analytics";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Dashboard from "../Dashboard";
 import { dashboardProjectsJson } from "@/lib/data/road-evidence";
 import metaFixtureJson from "@/lib/data/fixtures/meta.fixture.json";
 import projectsFixtureJson from "@/lib/data/fixtures/projects.fixture.json";
 import type { ContractorDossier, Meta, Project } from "@/lib/data/types";
+
+vi.mock("@vercel/analytics", () => ({ inject: vi.fn(), pageview: vi.fn() }));
 
 const navigationStore = vi.hoisted(() => {
   let search = "";
@@ -209,6 +213,27 @@ describe("Dashboard road deep links", () => {
     expect(screen.getByTestId("mock-map")).toHaveAttribute("data-selected-project-id", knownFixtureId);
   });
 
+  it("counts only the published landing road, even if the visitor changes the selection before analytics loads", async () => {
+    const path = `/road/${knownFixtureId}`;
+    await renderDashboardAt(`/?road=${knownFixtureId}&q=private-place#private`);
+    act(() => navigationStore.setSearch(""));
+
+    expect(pageview).toHaveBeenCalledExactlyOnceWith({ path, route: path });
+    const options = vi.mocked(inject).mock.calls[0][0];
+    expect(options?.disableAutoTrack).toBe(true);
+    expect(options?.beforeSend?.({ type: "pageview", url: window.location.href })).toEqual({
+      type: "pageview", url: `https://mumbairoads.info${path}`,
+    });
+    expect(options?.beforeSend?.({ type: "event", url: window.location.href })).toBeNull();
+  });
+
+  it("skips analytics when the referring page could disclose private information", async () => {
+    using referrer = vi.spyOn(document, "referrer", "get").mockReturnValue("https://example.org/private?q=secret");
+    await renderDashboardAt("/");
+    expect(inject).not.toHaveBeenCalled();
+    expect(pageview).not.toHaveBeenCalled();
+  });
+
   it("reconciles listed, counted and unmapped records when filtering On Hold", async () => {
     mockDashboardData([
       projectWith("conflict", { status: "Completed", startDate: "2026-08-01", endDate: "2026-07-01" }),
@@ -234,6 +259,7 @@ describe("Dashboard road deep links", () => {
     await waitFor(() => {
       expect(currentUrl()).toBe("/?ref=share");
     });
+    expect(pageview).toHaveBeenCalledExactlyOnceWith({ path: "/", route: "/" });
     expect(screen.getByTestId("mock-map")).toHaveAttribute("data-selected-project-id", "");
 
     expect(screen.queryByLabelText("Selected road details")).not.toBeInTheDocument();

@@ -82,7 +82,7 @@ export default function MonsoonReportPage() {
   const context = getMonsoonReportContext();
 
   return (
-    <ReportPage>
+    <ReportPage path="/monsoon">
       <ReportHeading title={context.headline} asOf={context.meta.scrapedAt}>
         <p className="mt-4 max-w-3xl text-xs leading-5 text-text-muted">
           Roads whose BMC records report the final concrete (PQC) at 100%, or a past recorded PQC completion date

@@ -361,3 +361,19 @@ the lines themselves drawn wider. It is not a surveyed coastline.
 
 The font files are in the repository rather than fetched at build time, so a font service outage
 cannot block the daily data deploy (D-18).
+
+## D-31 · Count visits to public pages and shared road links only (2026-12-22)
+
+Use cookie-free Vercel Web Analytics on the production site. Its Pages report drops query
+strings, so label an incoming `?road=` link `/road/<permanent id>` only after resolving it
+against the listed projects (D-20). Unknown IDs count as `/`. Deleted links that redirect
+count only at `/deleted`. Selecting another road, searching, using Near me and changing
+filters send no events. This keeps searches and coordinates out of analytics and avoids
+spending the shared [Hobby allowance](https://vercel.com/docs/analytics/limits-and-pricing)
+on map interactions.
+
+Pass published paths explicitly. Never send arbitrary URLs, fragments or 404 paths.
+`strict-origin` keeps the page URL out of same-origin request headers. The analytics script
+copies the referring URL separately, so skip collection if the browser supplies more than
+an origin. Load the script after the page loads: a slow script cannot hold up the map,
+though visitors who leave early or block it may go uncounted.

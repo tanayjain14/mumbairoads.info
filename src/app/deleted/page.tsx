@@ -43,7 +43,7 @@ export default function DeletedRoadsPage() {
   ).length;
 
   return (
-    <ReportPage>
+    <ReportPage path="/deleted">
       <ReportHeading title="Roads BMC deleted" asOf={updatedAt}>
         <p className="mt-4 max-w-3xl text-[15px] leading-6 text-text-secondary">
           When BMC marks a road project Deleted, it disappears from BMC&apos;s dashboard and from every count on

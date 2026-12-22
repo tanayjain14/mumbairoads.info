@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import PageView from "@/components/PageView";
 import SiteTitle from "@/components/SiteTitle";
 import ThemeToggle from "@/components/ThemeToggle";
 import { formatBmcDate, formatTimestampIST } from "@/lib/format";
 
 /** The bar, background and column shared by every page except the map. */
-export function ReportPage({ article = false, children }: { article?: boolean; children: ReactNode }) {
+export function ReportPage({ path, article = false, children }: { path?: string; article?: boolean; children: ReactNode }) {
   const width = article ? "max-w-3xl" : "max-w-6xl";
   return (
     <main className={`min-h-dvh text-text-primary ${article ? "bg-surface" : "bg-background"}`}>
+      {path && <PageView path={path} />}
       <div className="border-b border-border bg-surface px-5 md:px-8">
         <div className={`mx-auto flex h-16 items-center justify-between gap-4 ${width}`}>
           <Link href="/" className="site-title min-h-11">

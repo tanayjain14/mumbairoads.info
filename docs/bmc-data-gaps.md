@@ -10,6 +10,10 @@ On 6 December 2026, we first saw [8th Road in Santacruz West](https://mumbairoad
 change from Not Started to In Progress. The same record gained a start date of 3 October
 2025. Neither date tells us when the crew arrived.
 
+Backdated starts are common. From 4 July to 22 December 2026, we saw 83 projects leave
+Not Started and gain their first start date. In 40 of them, that date was more than six
+months before the day we first saw it. Our longest gap between downloads was 42 days.
+
 BMC can report 100% progress on the concrete surface while the project remains In Progress.
 That percentage says nothing about drains or footpaths. Even when BMC marks the project
 Completed, the record has no handover date. We cannot tell whether the contractor finished
@@ -20,6 +24,19 @@ on time or when a guarantee expires.
 Roads at different stages can share one end date. The public record gives no reason for
 a delay or a pause, and no history of approved extensions. A missed date alone cannot
 tell you who caused a delay.
+
+From 4 July to 22 December 2026, we did not see BMC change an end date it had already
+listed. If BMC approved extensions in that time, the end dates do not show them. BMC's
+phase plans can run later. [Manmala Tank Road](https://mumbairoads.info/?road=manmala-tank-road-g-n-2024-12-07)
+in ward G/N has an end date of 31 March 2026, but BMC plans excavation, ducting, and
+concreting there until 31 March 2027. We go by the end date, so the site marks it Overdue.
+On 22 December, 16 of the 131 projects we counted as Overdue had a concreting plan that
+had not yet ended.
+
+A deadline can appear after it has passed. On 22 December 2026, we first saw an end date
+for [Subhash Road in Bhandup West](https://mumbairoads.info/?road=subhash-road-bhandup-west-s-x):
+30 November 2026. The project went from no deadline to 22 days overdue in one download.
+That day, 94 of 2,184 listed projects still had no usable end date.
 
 ## Why is my street missing or in the wrong place?
 

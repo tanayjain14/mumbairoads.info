@@ -1,73 +1,74 @@
 # Mumbai Roads Monitor
 
-[Find your road on the map](https://mumbairoads.info) to check the contractor, deadline,
-and progress the Brihanmumbai Municipal Corporation (BMC) reports for your street.
-The map tracks BMC road projects. It cannot tell you whether a street is open to traffic.
+[Look up your road](https://mumbairoads.info) to find the contractor, check the deadline
+and see what progress the Brihanmumbai Municipal Corporation (BMC) reports.
 
-## Find and share a project
+**The map can’t tell you whether a road is open today.** One job can be complete
+while another crew is still digging up the same street.
 
-- Search for a road and choose a result. Several streets share a name. For example,
-  [8th Road in Santacruz West](https://mumbairoads.info/?road=8th-road-santacruz-west-sv-rd-to-linking-rd-h-w-x)
-  and 8th Road in Khar are both in [ward H/W](https://mumbairoads.info/ward/h-w).
-  Check the stretch, then copy the address from your browser to share it. If a street has
-  no coloured line, search by name. BMC lists some projects without a usable map location.
-- Choose a place in search or use **Near me** to find nearby Active and Overdue projects.
-  These results ignore the filters on the map. Distances are to the lines BMC drew.
-  When a line falls well outside the listed ward on an older map, we show a warning and
-  ignore that line when estimating your ward.
-- Select a neighbourhood label on the map to see its whole municipal ward. **City view**
-  clears the ward and keeps your other filters. Open a project to find its BMC target,
-  contractor and ward office. To report a problem to BMC, call 1916 and keep your
-  complaint number.
-- Open **Contractors** to compare project totals and overdue work. Select a contractor to
-  browse the roads it handles, including projects with no map location.
-- Filter by ward, contractor, or status. Use **Export CSV** for the filtered list, including
-  projects without a line on the map.
+## Find your stretch
 
-**Trend** shows weekly totals for all of Mumbai, even when you filter the map. The dots
-beside the main totals show how each week compares with the first week. The figure labelled
-**in 4 weeks** compares the latest download with exactly 28 days earlier. Projects can enter
-or leave BMC's list, and a deadline can pass without an update.
-[How we count](docs/methodology.md#numbers-on-the-dashboard).
+Search by name, even if the road has no line on the map. Check the cross streets:
+[8th Road in Santacruz West](https://mumbairoads.info/?road=8th-road-santacruz-west-sv-rd-to-linking-rd-h-w-x)
+and 8th Road in Khar are both in [ward H/W](https://mumbairoads.info/ward/h-w).
+Choose the right stretch, then copy the link from your browser to share it.
 
-## What the colours mean
+- Search for a place or tap the location icon (**Near me**) for up to six Active or
+  Overdue projects within 3 km. We measure distance to the mapped line and ignore filters.
+- Tap a neighbourhood on the map to see its whole ward. **City view** clears the ward
+  and keeps your other filters.
+- Open **Contractors** to compare firms by project count or overdue work.
+- Filter by ward, contractor or status. **Export CSV** (**CSV** on phones) downloads the
+  filtered list, including projects without a map location.
 
-The dashboard compares BMC's end date with today's date in India.
+## What the map colours mean
 
-| Map status | How to read it |
+BMC lists red, blue and green projects as **In Progress**. We use today’s date in India
+to check the deadline. Once it passes, we check whether the concrete surface is finished.
+
+| Map legend | What BMC’s records tell us |
 | --- | --- |
-| Overdue (red) | In Progress past the end date, without enough evidence that the concrete surface is complete. |
-| Awaiting closeout (blue) | In Progress past the end date, with evidence that the concrete surface is complete. Other work may remain. |
-| Active (green) | In Progress with an end date today or later, or no usable end date. |
-| Not Started (orange) | BMC reports no start. A missed deadline gets a flag but does not count as Overdue. |
-| On Hold (yellow) | BMC lists the work as paused. It stays out of the Overdue count. |
-| Completed (cyan) | BMC marks the project complete without giving a completion date. |
+| Overdue (red) | Past the deadline. The records don’t show that the surface is finished. |
+| Awaiting closeout (blue) | Past the deadline. The surface appears finished, but other work may remain. |
+| Active work (green) | The deadline hasn’t passed, or BMC gives no usable date. |
+| Not Started (orange) | BMC says work hasn’t started. We flag missed deadlines but don’t count them as overdue. |
+| On Hold (yellow) | BMC says work has paused. We don’t count it as overdue. |
+| Completed (teal) | BMC marks the project complete without saying when it finished. |
+| No matched project (grey) | We couldn’t match this line to a project. |
 
-Grey lines have no matching current project. [Deleted projects](https://mumbairoads.info/deleted)
-do not count towards current totals.
+BMC calls the final concrete layer **PQC**. We count it as finished if BMC reports 100%.
+We also accept a PQC completion date of today or earlier if BMC reports at least 95%
+or gives no percentage. A photo alone doesn’t count.
 
-**100% concrete can still mean In Progress.** Drains or footpaths may need work.
-BMC often sets one deadline for many roads, so an Overdue label cannot establish a contract
-breach. See the [monsoon report](https://mumbairoads.info/monsoon) and
-[counting rules](docs/methodology.md) for the 31 May cut-off and contractor comparisons.
+The selected road turns black on the light map and white on the dark map.
+Its status still appears in the project details.
 
-## How recent are the records?
+## How to read the totals
 
-We check BMC's public roads dashboard daily. If the download fails or looks incomplete,
-we keep the last verified snapshot. The dashboard and [road data summary](https://mumbairoads.info/data/meta.json)
-show when we downloaded the records and when BMC last edited the map layer anywhere in Mumbai.
-Neither date tells you when BMC updated progress on your road.
+**Disrupted** adds up the reported lengths of Active and Overdue projects.
+Those kilometres may still be open to traffic.
 
-Some road panels also cite [BMC bids and traffic police orders](docs/methodology.md#bids-and-traffic-orders).
-A bid describes proposed work. An order gives dates and restrictions. Check local signs
-before you travel.
+**Trend** shows weekly totals for the whole city, even when you filter the map.
+The figure labelled **in 4 weeks** compares the latest total with the total 28 days earlier.
+The dots beside the main totals compare each week with the first available week in the chart.
 
-## Report a problem or contribute
+We check BMC’s records daily. **Last refreshed** tells you when we downloaded them.
+BMC doesn’t say when it last updated your road’s status. A project can turn red
+simply because its deadline passed.
 
-If a record looks wrong, check the [gaps in BMC's data](docs/bmc-data-gaps.md).
-[Open an issue](https://github.com/tanayjain14/mumbairoads.info/issues) with the road link,
-what you saw, and the date. Include a source or a nearby landmark for a misplaced line.
+See [how we count projects](https://mumbairoads.info/methodology), the
+[Monsoon report](https://mumbairoads.info/monsoon) and [roads BMC deleted](https://mumbairoads.info/deleted).
 
-To work on the site, [run it locally and test a change](CONTRIBUTING.md). The repository
-includes the data, so you can run the dashboard with Node.js 24 and npm. See the
-[dated map comparison](scripts/accuracy/README.md) for checks against independent street data.
+## Report a problem
+
+For a problem on the street, call BMC on **1916**. Give the road name and ward, and keep
+your complaint number. You’ll find the ward office email under **Contractor and ward office**.
+
+For a mistake on the map, [open a GitHub issue](https://github.com/tanayjain14/mumbairoads.info/issues).
+Include the project link, what you saw and the date. If a line is in the wrong place,
+name a nearby landmark.
+
+## Contribute
+
+The repository includes the road data. [Run the site with Node.js 24 and npm](CONTRIBUTING.md)
+or [see how the map compares with OpenStreetMap](scripts/accuracy/README.md).

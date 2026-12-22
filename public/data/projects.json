@@ -475,7 +475,7 @@
         "plannedStart": "2025-03-15",
         "plannedEnd": "2027-04-29"
       },
-      "pqcPercentProgress": 55,
+      "pqcPercentProgress": 57,
       "pqcCompletedOn": null
     }
   },
@@ -551,7 +551,7 @@
         "plannedStart": "2026-02-28",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 67.74,
+      "pqcPercentProgress": 72.9,
       "pqcCompletedOn": null
     }
   },
@@ -1455,7 +1455,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 91.91,
+      "pqcPercentProgress": 95.59,
       "pqcCompletedOn": null
     }
   },
@@ -2389,7 +2389,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-04-30"
       },
-      "pqcPercentProgress": 48.98,
+      "pqcPercentProgress": 77.55,
       "pqcCompletedOn": null
     }
   },
@@ -3645,30 +3645,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 200,
     "widthM": 7.6,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-01-01",
     "endDate": "2026-12-31",
     "imagePath": "LocationCompletedRoads/Anandji Lane_completed_1751453584366.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-674089633e48051fa810fa2a-1xiw4v0"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-22",
-        "plannedEnd": "2025-04-19"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-29",
-        "plannedEnd": "2025-05-25"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-03",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 72.22,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "anandrao-surve-marg-b-x",
@@ -7616,7 +7600,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-05-10"
       },
-      "pqcPercentProgress": 18.99,
+      "pqcPercentProgress": 25.32,
       "pqcCompletedOn": null
     }
   },
@@ -9305,7 +9289,7 @@
         "plannedStart": "2026-11-01",
         "plannedEnd": "2027-04-30"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 29.03,
       "pqcCompletedOn": null
     }
   },
@@ -9717,7 +9701,7 @@
         "plannedStart": "2025-10-23",
         "plannedEnd": "2026-01-30"
       },
-      "pqcPercentProgress": 40,
+      "pqcPercentProgress": 69.33,
       "pqcCompletedOn": null
     }
   },
@@ -10994,7 +10978,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-05-10"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -11642,7 +11626,7 @@
         "plannedStart": "2025-11-05",
         "plannedEnd": "2026-03-12"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 56,
       "pqcCompletedOn": null
     }
   },
@@ -16213,15 +16197,15 @@
     "timeline": {
       "excavation": {
         "plannedStart": "2024-10-01",
-        "plannedEnd": "2026-02-28"
+        "plannedEnd": "2027-03-15"
       },
       "ducting": {
         "plannedStart": "2024-10-01",
-        "plannedEnd": "2026-02-28"
+        "plannedEnd": "2027-03-15"
       },
       "concreting": {
         "plannedStart": "2024-10-01",
-        "plannedEnd": "2026-02-28"
+        "plannedEnd": "2027-03-15"
       },
       "pqcPercentProgress": 95.83,
       "pqcCompletedOn": null
@@ -17879,7 +17863,7 @@
         "plannedStart": "2025-02-14",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 86.36,
+      "pqcPercentProgress": 90.91,
       "pqcCompletedOn": null
     }
   },
@@ -18259,7 +18243,7 @@
         "plannedStart": "2024-11-01",
         "plannedEnd": "2026-11-30"
       },
-      "pqcPercentProgress": 68.75,
+      "pqcPercentProgress": 75,
       "pqcCompletedOn": null
     }
   },
@@ -18641,7 +18625,7 @@
         "plannedStart": "2025-12-04",
         "plannedEnd": "2026-03-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 43.64,
       "pqcCompletedOn": null
     }
   },
@@ -19265,7 +19249,7 @@
         "plannedStart": "2025-01-14",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 69.44,
+      "pqcPercentProgress": 71.67,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -19337,7 +19321,7 @@
         "plannedStart": "2025-11-05",
         "plannedEnd": "2027-03-31"
       },
-      "pqcPercentProgress": 26.32,
+      "pqcPercentProgress": 31.58,
       "pqcCompletedOn": null
     }
   },
@@ -20202,7 +20186,7 @@
         "plannedStart": "2024-12-06",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 48.97,
+      "pqcPercentProgress": 50.55,
       "pqcCompletedOn": null
     }
   },
@@ -20392,7 +20376,7 @@
         "plannedStart": "2025-10-22",
         "plannedEnd": "2026-01-14"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 9.62,
       "pqcCompletedOn": null
     }
   },
@@ -20641,7 +20625,7 @@
         "plannedStart": "2025-02-20",
         "plannedEnd": "2025-11-30"
       },
-      "pqcPercentProgress": 55.56,
+      "pqcPercentProgress": 57.41,
       "pqcCompletedOn": null
     }
   },
@@ -23323,7 +23307,7 @@
         "plannedStart": "2025-02-02",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 70.8,
+      "pqcPercentProgress": 77.88,
       "pqcCompletedOn": null
     }
   },
@@ -25219,7 +25203,7 @@
         "plannedStart": "2025-02-17",
         "plannedEnd": "2025-05-24"
       },
-      "pqcPercentProgress": 74.07,
+      "pqcPercentProgress": 88.89,
       "pqcCompletedOn": null
     },
     "geometryWarning": "length"
@@ -27035,7 +27019,7 @@
         "plannedStart": "2026-12-15",
         "plannedEnd": "2027-01-10"
       },
-      "pqcPercentProgress": 71.25,
+      "pqcPercentProgress": 81.25,
       "pqcCompletedOn": null
     }
   },
@@ -27342,7 +27326,7 @@
         "plannedStart": "2025-12-15",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 30,
+      "pqcPercentProgress": 40,
       "pqcCompletedOn": null
     }
   },
@@ -27666,7 +27650,7 @@
         "plannedStart": "2025-02-08",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 89.44,
+      "pqcPercentProgress": 90.56,
       "pqcCompletedOn": null
     }
   },
@@ -28712,7 +28696,7 @@
         "plannedStart": "2025-02-09",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 78.65,
+      "pqcPercentProgress": 95.51,
       "pqcCompletedOn": null
     }
   },
@@ -28925,8 +28909,8 @@
     "lengthM": 480,
     "widthM": 14.5,
     "status": "In Progress",
-    "startDate": null,
-    "endDate": null,
+    "startDate": "2023-10-03",
+    "endDate": "2026-11-30",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-08-05 at 12.32.43_completed_1755354731297.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -32372,7 +32356,7 @@
         "plannedStart": "2025-02-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 17.39,
       "pqcCompletedOn": null
     }
   },
@@ -34181,7 +34165,7 @@
         "plannedStart": "2025-02-17",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 91.23,
+      "pqcPercentProgress": 92.98,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -36325,7 +36309,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2026-01-08"
       },
-      "pqcPercentProgress": 55,
+      "pqcPercentProgress": 60,
       "pqcCompletedOn": null
     }
   },
@@ -38618,7 +38602,7 @@
         "plannedStart": "2026-01-15",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 58.1,
+      "pqcPercentProgress": 60,
       "pqcCompletedOn": null
     }
   },
@@ -38900,7 +38884,7 @@
         "plannedStart": "2026-01-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 58.26,
+      "pqcPercentProgress": 60,
       "pqcCompletedOn": null
     }
   },
@@ -38976,7 +38960,7 @@
         "plannedStart": "2025-12-15",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 6.15,
       "pqcCompletedOn": null
     }
   },
@@ -39472,7 +39456,7 @@
         "plannedStart": "2025-02-15",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 68.11,
+      "pqcPercentProgress": 70.59,
       "pqcCompletedOn": null
     }
   },
@@ -41120,7 +41104,7 @@
     "ward": "L",
     "zone": "ES",
     "roadType": "Mega CC Road",
-    "lengthM": 800,
+    "lengthM": 500,
     "widthM": 9.5,
     "status": "In Progress",
     "startDate": "2025-10-01",
@@ -43220,7 +43204,7 @@
         "plannedStart": "2025-10-14",
         "plannedEnd": "2026-05-25"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 6.25,
       "pqcCompletedOn": null
     }
   },
@@ -44366,7 +44350,7 @@
         "plannedStart": "2026-02-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 21.11,
+      "pqcPercentProgress": 32.22,
       "pqcCompletedOn": null
     }
   },
@@ -44820,14 +44804,11 @@
     "lengthM": 580,
     "widthM": 7.5,
     "status": "In Progress",
-    "startDate": null,
+    "startDate": "2026-03-28",
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": false,
-    "geometryIds": [],
-    "malformedDates": {
-      "startDate": "0206-03-28"
-    }
+    "geometryIds": []
   },
   {
     "id": "ss-of-st-sabastian-road-h-w-x",
@@ -45419,7 +45400,7 @@
         "plannedStart": "2025-10-11",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 66.94,
+      "pqcPercentProgress": 70.16,
       "pqcCompletedOn": null
     }
   },
@@ -45551,8 +45532,8 @@
     "lengthM": 270,
     "widthM": 18.3,
     "status": "In Progress",
-    "startDate": null,
-    "endDate": null,
+    "startDate": "2023-10-03",
+    "endDate": "2026-11-30",
     "imagePath": "LocationCompletedRoads/4_completed_1754300615867.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -46485,7 +46466,7 @@
     "roadType": null,
     "lengthM": 525,
     "widthM": 11.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-10-01",
     "endDate": "2026-05-29",
     "imagePath": "LocationCompletedRoads/Tanaji Malusare 3_completed_1751367231512.jpg",
@@ -46733,30 +46714,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 350,
     "widthM": 13.6,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-10-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/tata 2_completed_1751373631476.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-6740767e3e48051fa810db69-1e830aa"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-11-21",
-        "plannedEnd": "2025-10-11"
-      },
-      "ducting": {
-        "plannedStart": "2024-10-09",
-        "plannedEnd": "2025-05-21"
-      },
-      "concreting": {
-        "plannedStart": "2024-11-23",
-        "plannedEnd": "2025-10-16"
-      },
-      "pqcPercentProgress": 91.43,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "tata-power-road-r-c-x",
@@ -49112,7 +49077,7 @@
         "plannedStart": "2025-04-18",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 66.67,
+      "pqcPercentProgress": 78.33,
       "pqcCompletedOn": null
     }
   },

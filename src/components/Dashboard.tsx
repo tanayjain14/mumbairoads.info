@@ -14,6 +14,7 @@ import type { MumbaiMapProps } from "@/components/Map/MumbaiMap";
 import RoadDetailPanel from "@/components/RoadDetailPanel";
 import SearchFilterBar from "@/components/SearchFilterBar";
 import SidePanelShell from "@/components/SidePanelShell";
+import SiteTitle from "@/components/SiteTitle";
 import StatsBar from "@/components/StatsBar";
 import ThemeToggle from "@/components/ThemeToggle";
 import { isTimestampStale, useFeedTime } from "./useFeedTime";
@@ -134,7 +135,7 @@ export default function Dashboard(props: DashboardProps) {
         </div>
 
         <div className="relative flex flex-1 flex-col md:min-h-[440px] md:flex-row md:overflow-hidden">
-          <div className="relative min-w-0 md:flex md:flex-1">
+          <div className="dashboard-map relative min-w-0 md:flex md:flex-1">
             <TopBarsToggle
               collapsed={topBars.collapsed}
               onToggle={() => {
@@ -167,12 +168,12 @@ export default function Dashboard(props: DashboardProps) {
               onDisruptionToggle={handleDisruptionToggle}
             />
             {filtered && (
-              <section className="report-card">
+              <section className="card report-card">
                 <div className="flex items-center justify-between gap-2">
-                  <h2>
+                  <h2 className="card-title">
                     {filters.ward ? `Ward ${filters.ward}` : "Matching roads"} · {model.filteredProjects.length} listed
                   </h2>
-                  <button className="text-xs font-semibold text-civic" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                  <button className="btn min-h-8 px-2.5 py-1 text-xs" onClick={() => setFilters(DEFAULT_FILTERS)}>
                     Reset filters
                   </button>
                 </div>
@@ -291,7 +292,7 @@ function useSearchNavigation({ selectRoad, setFilters, showContractor, revealDos
 function TopBarsToggle({ collapsed, onToggle, summary }: { collapsed: boolean; onToggle: () => void; summary: string }) {
   // Centred by a flex wrapper, not a translate: .pressable:active sets translate, which would move it mid-click.
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-1100 flex justify-center">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-1100 flex justify-center @container">
       <button
         type="button"
         aria-controls="dashboard-top-bars"
@@ -299,17 +300,17 @@ function TopBarsToggle({ collapsed, onToggle, summary }: { collapsed: boolean; o
         aria-label={collapsed ? "Show stats and filters" : "Hide stats and filters"}
         title={collapsed ? "Show stats and filters" : "Hide stats and filters for a full map"}
         onClick={onToggle}
-        className="pressable pointer-events-auto inline-flex min-h-9 items-center gap-1.5 border border-t-0 border-border bg-surface px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-primary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+        className="map-control-card map-button pressable mt-3"
       >
         {collapsed ? (
           <span>
-            Show stats &amp; filters<span className="hidden font-semibold text-text-muted sm:inline"> · {summary}</span>
+            Show stats &amp; filters<span className="hidden font-medium text-text-muted @2xl:inline"> · {summary}</span>
           </span>
         ) : (
           <span>Full map</span>
         )}
         <svg
-          className={`h-3.5 w-3.5 text-civic transition-transform ${collapsed ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 transition-transform ${collapsed ? "rotate-180" : ""}`}
           aria-hidden="true"
           fill="none"
           stroke="currentColor"
@@ -569,14 +570,10 @@ function DashboardHeader({
   return (
     <header className="dashboard-header border-b border-border bg-surface px-3 py-2 md:px-5">
       <div>
-        <h1 className="flex items-center gap-2 text-lg font-extrabold leading-tight tracking-tight md:text-xl">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="currentColor" className="text-civic" />
-            <path d="M6 22 11 6M22 22 17 6M14 7v3m0 3v4" stroke="var(--surface)" strokeWidth="1.8" />
-          </svg>
-          Mumbai Roads Monitor
+        <h1 className="site-title">
+          <SiteTitle />
         </h1>
-        <p className="mt-1 text-[11px] text-text-muted sm:text-xs">
+        <p className="mt-0.5 text-xs text-text-muted">
           Last refreshed <b className="font-medium text-text-secondary">{formatTimestampIST(scrapedAt)}</b>
           {stale && <strong className="text-accent-red"> · Refresh delayed</strong>}
         </p>
@@ -593,7 +590,7 @@ function DashboardHeader({
           rel="noopener noreferrer"
           aria-label="View source on GitHub"
           title="View source on GitHub"
-          className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-secondary transition-colors hover:border-civic hover:text-civic"
+          className="btn pressable"
         >
           <GitHubIcon />
         </a>
@@ -601,7 +598,7 @@ function DashboardHeader({
         <button
           type="button"
           onClick={onExport}
-          className="pressable min-h-11 border border-border bg-surface-elevated px-3 py-2 text-sm font-semibold text-text-primary shadow-ledger transition-colors hover:bg-paper sm:px-4"
+          className="btn pressable"
         >
           <span className="sm:hidden">CSV</span>
           <span className="hidden sm:inline">Export CSV</span>
@@ -654,15 +651,15 @@ function MobileDossierSheet({
     <PhoneSheet label="Contractors" onClose={() => onOpenChange(false)}>
       <div
         id="mobile-dossier-panel"
-        className="sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet h-[78dvh] border-t-2 border-border bg-surface md:hidden"
+        className="fixed inset-x-0 bottom-0 z-sheet h-[78dvh] overflow-hidden rounded-t-2xl border-t border-border bg-surface md:hidden"
       >
         <div className="flex h-full flex-col">
-          <div className="flex min-h-12 items-center justify-between border-b border-border px-4">
-            <div className="text-sm font-semibold">Contractors</div>
+          <div className="flex items-center justify-between border-b border-border px-4 py-2">
+            <div className="card-title">Contractors</div>
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="min-h-11 px-3 text-sm font-semibold text-civic"
+              className="btn"
             >
               Close
             </button>
@@ -677,14 +674,14 @@ function MobileDossierSheet({
 function MapPlaceholder({ label, onRetry }: { label: string; onRetry?: () => void }) {
   return (
     <div className="flex h-full w-full items-center justify-center bg-paper p-4">
-      <div className="max-w-sm border border-border bg-surface px-5 py-4 text-center shadow-ledger">
-        {!onRetry && <div className="mx-auto h-2 w-24 animate-pulse bg-civic" />}
+      <div className="card max-w-sm px-5 py-4 text-center">
+        {!onRetry && <div className="mx-auto h-1 w-24 animate-pulse rounded-full bg-text-primary" />}
         <div className={`text-sm font-medium text-text-secondary ${onRetry ? "" : "mt-3"}`}>{label}</div>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="pressable mt-3 min-h-11 border border-border bg-surface-elevated px-4 py-2 text-sm font-semibold text-text-primary shadow-ledger transition-colors hover:bg-paper"
+            className="btn pressable mt-3"
           >
             Try again
           </button>

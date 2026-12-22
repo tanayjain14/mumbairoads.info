@@ -12,7 +12,7 @@ Live site: https://mumbairoads.info
 
 ## Tech Stack
 
-- Frontend: Next.js 16 App Router, React 19, TypeScript 6, Tailwind CSS 4 (theme tokens in `src/app/globals.css`; no tailwind.config)
+- Frontend: Next.js 16 App Router, React 19, TypeScript 6, Tailwind CSS 4 (theme tokens and shared classes in `src/app/globals.css`; no tailwind.config)
 - Map: Leaflet + react-leaflet; CARTO raster tiles with `NEXT_PUBLIC_CARTO_BASEMAP_KEY`, OpenStreetMap tiles without it
 - Tests: Vitest with `happy-dom`, Testing Library
 - Static data contract: `src/lib/data/types.ts`
@@ -29,6 +29,8 @@ Contractor dossier metrics use the "area filters scope, status filters don't" ru
 Search is a navigator, not a filter. The search box shows a grouped typeahead (roads, contractors, places); picking a result acts: select a road, open a contractor dossier with the contractor filter set, or pan the map to a geocoded place and list nearest disrupted roads. Free text never filters the map or lists, and `FilterState` has no `search` field. Places are geocoded with the public Photon instance (OSM data, Mumbai-bounded), allowed by the `connect-src` CSP entry in `next.config.mjs`. Google geocoding is deliberately not used: Google's terms prohibit displaying its results on a non-Google map.
 
 The stats, filter, and data bars collapse together for a full-map view (`TopBarsToggle`, persisted via the `top-bars-collapsed` class on `<html>`, applied before paint like the side panel); `MapResizeSync` calls Leaflet's `invalidateSize` when the map grows. `.pressable:active` sets `translate`, so never centre a pressable control with a translate utility.
+
+The whole site shares one black-and-white design, with colour kept for road status (D-30). Build pages from `ReportPage`, `ReportHeading`, `ReportCard` and `StatsGrid`, and controls from the `card`, `btn`, `field`, `link`, `badge` and `data-table` classes. Status text uses `text-accent-*`; dots, lines and charts use the brighter `--status-*`, repeated in `STATUS_COLOURS` for the map and the link preview.
 
 Keep the report beside the map on desktop and below it on phones (D-29). Road or contractor details replace the desktop report without covering the map. Ignore distant lines when framing a ward, but keep them visible with their location warning.
 
@@ -56,9 +58,9 @@ The app derives disruption status at render time from raw BMC status plus `today
 - `src/app/ward/[slug]/page.tsx`: static ward report cards with factual counts
 - `src/app/deleted/page.tsx`: static list of roads BMC deleted since tracking began, from the ledger
 - `src/app/methodology/page.tsx`, `src/app/bmc-data-gaps/page.tsx`: render `docs/methodology.md` and `docs/bmc-data-gaps.md` at build time (`MarkdownDoc`); edit the markdown, not the pages
-- `src/app/opengraph-image.tsx`: link-preview card with live headline numbers; `robots.ts`, `sitemap.ts`, `icon.svg`, `favicon.ico`
+- `src/app/opengraph-image.tsx`: link-preview card, drawn from the road data without counts or dates because platforms cache it (D-30); `robots.ts`, `sitemap.ts`, `icon.svg`, `favicon.ico`
 - `src/app/how-road-work-happens/page.tsx`: static educational guide (tendering chain, monsoon rhythm, contractor guarantee), linked from the About panel's Further reading section
-- `src/components/StatsBar.tsx`: summary cards for the filtered road list
+- `src/components/StatsBar.tsx`: summary cards for the filtered road list, with dots for weekly change
 - `src/components/SearchFilterBar.tsx`: filter row (ward, contractor, disruption, monsoon) hosting the search navigator
 - `src/components/SearchNavigator.tsx`: grouped roads/contractors/places typeahead combobox
 - `src/components/ContractorPanel.tsx`: contractor comparisons and project lists
@@ -69,7 +71,9 @@ The app derives disruption status at render time from raw BMC status plus `today
 - `src/components/Map/basemap.ts`: keyed CARTO tiles or the OpenStreetMap fallback
 - `src/components/Map/NearMeRoadsControl.tsx`: nearest disrupted roads for a point (geolocation or a searched place)
 - `src/components/Map/distance.ts`: point-to-road distance helpers
-- `src/components/report/ReportPrimitives.tsx`: shared report stats grid, stat cell, and date formatter
+- `src/components/report/ReportPrimitives.tsx`: page frame, heading, cards, stats grid and date formatter shared by every page except the map
+- `src/components/SiteTitle.tsx`: logo mark and site name
+- `src/fonts/`: Instrument Sans, self-hosted (SIL Open Font License)
 - `src/lib/data/types.ts`: binding data contract
 - `src/lib/data/pipeline.ts`: builds normalized snapshots
 - `src/lib/data/validation.ts`: validates refresh output

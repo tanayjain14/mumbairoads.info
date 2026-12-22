@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DataProvenance from "@/components/DataProvenance";
-import ThemeToggle from "@/components/ThemeToggle";
-import { DateText, StatsGrid } from "@/components/report/ReportPrimitives";
+import { DateText, ReportCard, ReportFooter, ReportHeading, ReportPage, StatsGrid } from "@/components/report/ReportPrimitives";
 import { compareOverdueShare, computeDossiers, computeStats } from "@/lib/data/aggregate";
 import { DAYS_OVERDUE_CAVEAT, daysOverdue, deriveDisruption, istDateOfInstant } from "@/lib/data/derive";
 import { loadStaticRoadData } from "@/lib/data/static-load";
@@ -80,130 +79,100 @@ export default async function WardReportPage({ params }: WardPageProps) {
   const hiddenLateProjects = context.lateProjects.length - visibleLateProjects.length;
 
   return (
-    <main className="min-h-dvh bg-background text-text-primary">
-      <header className="border-b-2 border-border bg-surface px-5 py-5 md:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <Link
-              href="/"
-              className="text-xs font-semibold uppercase tracking-[0.16em] text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
-            >
-              Mumbai Roads Monitor
-            </Link>
-            <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h1 className="text-4xl font-extrabold leading-none tracking-tight md:text-5xl">Ward {context.ward}</h1>
-              <span className="text-sm font-semibold uppercase tracking-[0.12em] text-text-muted">{context.zoneLabel}</span>
-            </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <div className="border border-border bg-paper px-3 py-2 text-sm text-text-muted shadow-ledger">
-              as of <span className="text-text-secondary">{formatTimestampIST(context.meta.scrapedAt)}</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+    <ReportPage>
+      <ReportHeading title={`Ward ${context.ward}`} asOf={context.meta.scrapedAt}>
+        <p className="mt-2 text-[15px] text-text-muted">{context.zoneLabel}</p>
+      </ReportHeading>
 
-      <div className="mx-auto max-w-6xl px-5 py-6 md:px-8 md:py-8">
-        <section>
-          <StatsGrid
-            cells={[
-              {
-                label: "Total road projects",
-                value: context.stats.total_projects.toLocaleString("en-IN"),
-              },
-              {
-                label: "Overdue",
-                value: context.stats.overdue_count.toLocaleString("en-IN"),
-                tone: "text-accent-red",
-              },
-              {
-                label: "Awaiting closeout",
-                value: context.stats.awaiting_closeout_count.toLocaleString("en-IN"),
-                tone: "text-accent-blue",
-              },
-              {
-                label: "Not Started",
-                value: context.stats.neglected_count.toLocaleString("en-IN"),
-                tone: "text-accent-orange",
-              },
-              {
-                label: "Active",
-                value: context.stats.active_count.toLocaleString("en-IN"),
-                tone: "text-accent-green",
-              },
-              {
-                label: "On Hold",
-                value: context.stats.on_hold_count.toLocaleString("en-IN"),
-                tone: "text-accent-yellow",
-              },
-              {
-                label: "Completed",
-                value: context.stats.completed_count.toLocaleString("en-IN"),
-                tone: "text-accent-cyan",
-              },
-              {
-                label: "Disrupted km",
-                value: formatDisruptedKm(context.stats),
-              },
-            ]}
-          />
-          <p className="mt-3 text-sm leading-6 text-text-secondary">{formatCoverage(context.stats)}</p>
-        </section>
+      <StatsGrid
+        cells={[
+          {
+            label: "Total road projects",
+            value: context.stats.total_projects.toLocaleString("en-IN"),
+          },
+          {
+            label: "Overdue",
+            value: context.stats.overdue_count.toLocaleString("en-IN"),
+            tone: "text-accent-red",
+          },
+          {
+            label: "Awaiting closeout",
+            value: context.stats.awaiting_closeout_count.toLocaleString("en-IN"),
+            tone: "text-accent-blue",
+          },
+          {
+            label: "Not Started",
+            value: context.stats.neglected_count.toLocaleString("en-IN"),
+            tone: "text-accent-orange",
+          },
+          {
+            label: "Active",
+            value: context.stats.active_count.toLocaleString("en-IN"),
+            tone: "text-accent-green",
+          },
+          {
+            label: "On Hold",
+            value: context.stats.on_hold_count.toLocaleString("en-IN"),
+            tone: "text-accent-yellow",
+          },
+          {
+            label: "Completed",
+            value: context.stats.completed_count.toLocaleString("en-IN"),
+            tone: "text-accent-cyan",
+          },
+          {
+            label: "Disrupted km",
+            value: formatDisruptedKm(context.stats),
+          },
+        ]}
+      />
+      <p className="mt-3 text-sm leading-6 text-text-secondary">{formatCoverage(context.stats)}</p>
 
-        <section className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.8fr)]">
-          <LateProjectsTable lateProjects={visibleLateProjects} hiddenCount={hiddenLateProjects} />
-          <ContractorList contractors={context.contractors.slice(0, 5)} />
-        </section>
-
-        <footer className="mt-8 space-y-4 border-t-2 border-border pt-5">
-          <DataProvenance meta={context.meta} className="border border-border bg-surface shadow-ledger" />
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary">
-              Back to Mumbai Roads Monitor
-            </Link>
-            <Link href="/monsoon" className="inline-flex min-h-11 items-center text-sm font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary">
-              Monsoon deadline report
-            </Link>
-          </div>
-        </footer>
+      <div className="mt-6 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.8fr)]">
+        <LateProjectsTable lateProjects={visibleLateProjects} hiddenCount={hiddenLateProjects} />
+        <ContractorList contractors={context.contractors.slice(0, 5)} />
       </div>
-    </main>
+
+      <div className="mt-4">
+        <DataProvenance meta={context.meta} className="card overflow-hidden" />
+      </div>
+      <ReportFooter>
+        <Link href="/monsoon" className="btn">
+          Monsoon deadline report
+        </Link>
+      </ReportFooter>
+    </ReportPage>
   );
 }
 
 function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LateProject[]; hiddenCount: number }) {
   return (
-    <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
-      <div className="border-b border-border bg-surface p-4">
-        <h2 className="text-sm font-extrabold tracking-tight">Overdue projects</h2>
-        <p className="mt-2 text-xs leading-5 text-text-muted">{DAYS_OVERDUE_CAVEAT}</p>
-      </div>
+    <ReportCard title="Overdue projects" note={DAYS_OVERDUE_CAVEAT}>
       {lateProjects.length > 0 ? (
         <div className="wide-table-scroll overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-sm">
-            <thead className="border-b border-border bg-paper text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
+          <table className="data-table min-w-[620px]">
+            <thead>
               <tr>
-                <th className="px-4 py-3 font-medium">Road</th>
-                <th className="px-4 py-3 font-medium">Contractor</th>
-                <th className="px-4 py-3 text-right font-medium">Days overdue</th>
-                <th className="px-4 py-3 font-medium">Expected end</th>
+                <th>Road</th>
+                <th>Contractor</th>
+                <th className="text-right">Days overdue</th>
+                <th className="pl-8">Expected end</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {lateProjects.map((project) => (
-                <tr key={project.id} className="align-top">
-                  <td className="max-w-72 px-4 py-3 font-medium text-text-primary">{project.roadName}</td>
-                  <td className="max-w-64 px-4 py-3 text-text-secondary">{project.contractor}</td>
-                  <td className="px-4 py-3 text-right font-mono font-semibold text-accent-red">{project.overdueDays}</td>
-                  <td className="px-4 py-3 text-text-secondary">
+                <tr key={project.id}>
+                  <td className="max-w-72 font-medium">{project.roadName}</td>
+                  <td className="max-w-64 text-text-secondary">{project.contractor}</td>
+                  <td className="text-right font-semibold text-accent-red">{project.overdueDays}</td>
+                  <td className="whitespace-nowrap pl-8 text-text-secondary">
                     <DateText date={project.endDate} />
                   </td>
                 </tr>
               ))}
               {hiddenCount > 0 && (
                 <tr>
-                  <td className="px-4 py-3 text-text-muted" colSpan={4}>
+                  <td className="text-text-muted" colSpan={4}>
                     +{hiddenCount.toLocaleString("en-IN")} more overdue projects
                   </td>
                 </tr>
@@ -212,24 +181,21 @@ function LateProjectsTable({ lateProjects, hiddenCount }: { lateProjects: LatePr
           </table>
         </div>
       ) : (
-        <div className="p-5 text-sm text-text-muted">No overdue road projects in this ward.</div>
+        <p className="px-5 pb-5 text-sm text-text-muted">No overdue road projects in this ward.</p>
       )}
-    </section>
+    </ReportCard>
   );
 }
 
 function ContractorList({ contractors }: { contractors: ContractorDossier[] }) {
   return (
-    <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
-      <div className="border-b border-border bg-surface p-4">
-        <h2 className="text-sm font-extrabold tracking-tight">Contractors in this ward</h2>
-      </div>
+    <ReportCard title="Contractors in this ward">
       {contractors.length > 0 ? (
-        <ol className="divide-y divide-border">
+        <ol>
           {contractors.map((contractor) => (
-            <li key={contractor.name} className="p-4">
-              <div className="font-medium leading-5">{contractor.name}</div>
-              <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+            <li key={contractor.name} className="border-t border-border-muted px-5 py-3.5">
+              <div className="text-[13px] font-medium leading-5">{contractor.name}</div>
+              <div className="mt-2 grid grid-cols-2 gap-3">
                 <Metric
                   label="Currently overdue"
                   value={formatOverdueShare(contractor.overdue_share)}
@@ -245,17 +211,17 @@ function ContractorList({ contractors }: { contractors: ContractorDossier[] }) {
           ))}
         </ol>
       ) : (
-        <div className="p-5 text-sm text-text-muted">No contractor data for this ward.</div>
+        <p className="px-5 pb-5 text-sm text-text-muted">No contractor data for this ward.</p>
       )}
-    </section>
+    </ReportCard>
   );
 }
 
-function Metric({ label, value, tone = "text-text-primary" }: { label: string; value: string; tone?: string }) {
+function Metric({ label, value, tone }: { label: string; value: string; tone: string }) {
   return (
     <div>
-      <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">{label}</div>
-      <div className={`mt-1 font-mono text-lg font-semibold ${tone}`}>{value}</div>
+      <div className="text-xs text-text-muted">{label}</div>
+      <div className={`mt-0.5 text-lg font-[550] leading-6 tracking-tight ${tone}`}>{value}</div>
     </div>
   );
 }

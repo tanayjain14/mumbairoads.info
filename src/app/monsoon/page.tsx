@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import DataProvenance from "@/components/DataProvenance";
-import ThemeToggle from "@/components/ThemeToggle";
-import { StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
+import { ReportCard, ReportFooter, ReportHeading, ReportPage, StatsGrid, formatDate } from "@/components/report/ReportPrimitives";
 import RoadsTableClient from "./RoadsTableClient";
 import {
   DAYS_OVERDUE_CAVEAT,
@@ -84,122 +82,92 @@ export default function MonsoonReportPage() {
   const context = getMonsoonReportContext();
 
   return (
-    <main className="min-h-dvh bg-background text-text-primary">
-      <header className="border-b-2 border-border bg-surface px-5 py-5 md:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-4xl">
-            <Link
-              href="/"
-              className="text-xs font-semibold uppercase tracking-[0.16em] text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
-            >
-              Mumbai Roads Monitor
-            </Link>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl md:leading-none">
-              {context.headline}
-            </h1>
-            <p className="mt-3 max-w-3xl text-xs leading-5 text-text-muted">
-              Roads whose BMC records report the final concrete (PQC) at 100%, or a past recorded PQC completion date
-              with at least 95% progress or no percentage reported, are not counted. A BMC progress photo alone no longer exempts a
-              road. This count reflects the dated snapshot below. It is not a historical tally of every road that missed the deadline.
-            </p>
-            <p className="mt-4 max-w-3xl text-sm leading-6 text-text-secondary">{context.summary}</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <div className="border border-border bg-paper px-3 py-2 text-sm text-text-muted shadow-ledger">
-              as of <span className="text-text-secondary">{formatTimestampIST(context.meta.scrapedAt)}</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+    <ReportPage>
+      <ReportHeading title={context.headline} asOf={context.meta.scrapedAt}>
+        <p className="mt-4 max-w-3xl text-xs leading-5 text-text-muted">
+          Roads whose BMC records report the final concrete (PQC) at 100%, or a past recorded PQC completion date
+          with at least 95% progress or no percentage reported, are not counted. A BMC progress photo alone no longer exempts a
+          road. This count reflects the dated snapshot. It is not a historical tally of every road that missed the deadline.
+        </p>
+        <p className="mt-3 max-w-3xl text-[15px] leading-6 text-text-secondary">{context.summary}</p>
+      </ReportHeading>
 
-      <div className="mx-auto max-w-6xl px-5 py-6 md:px-8 md:py-8">
-        <StatsGrid
-          mobileColumns={1}
-          valueSize="lg"
-          cells={[
-            {
-              label: context.hasMonsoonArrived ? "Past deadline" : "Due before monsoon",
-              value: context.roads.length.toLocaleString("en-IN"),
-              tone: "text-civic",
-            },
-            {
-              label: "BMC-listed km",
-              value: context.listedLength,
-            },
-            {
-              label: "Wards listed",
-              value: context.wardsAffected.toLocaleString("en-IN"),
-              tone: "text-accent-red",
-            },
-          ]}
-        />
-        {context.undated > 0 && (
-          <p className="mt-3 text-sm text-text-secondary">
-            Outside this count: {context.undated} In Progress with no usable deadline. We cannot tell whether they were due.
-          </p>
-        )}
-        <p className="mt-3 text-xs leading-5 text-text-muted">{DAYS_OVERDUE_CAVEAT}</p>
+      <StatsGrid
+        mobileColumns={1}
+        cells={[
+          {
+            label: context.hasMonsoonArrived ? "Past deadline" : "Due before monsoon",
+            value: context.roads.length.toLocaleString("en-IN"),
+            tone: "text-accent-red",
+          },
+          {
+            label: "BMC-listed km",
+            value: context.listedLength,
+          },
+          {
+            label: "Wards listed",
+            value: context.wardsAffected.toLocaleString("en-IN"),
+          },
+        ]}
+      />
+      {context.undated > 0 && (
+        <p className="mt-3 text-sm text-text-secondary">
+          Outside this count: {context.undated} In Progress with no usable deadline. We cannot tell whether they were due.
+        </p>
+      )}
+      <p className="mt-3 text-xs leading-5 text-text-muted">{DAYS_OVERDUE_CAVEAT}</p>
 
-        <section className="mt-6 grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-          <ContractorTable contractors={context.contractors.slice(0, CONTRACTOR_LIMIT)} />
-          <RoadsTableClient roads={context.roads} />
-        </section>
-
-        <footer className="mt-8 space-y-4 border-t-2 border-border pt-5">
-          <DataProvenance meta={context.meta} className="border border-border bg-surface shadow-ledger" />
-          <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary">
-            Back to Mumbai Roads Monitor
-          </Link>
-        </footer>
+      <div className="mt-6 grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+        <ContractorTable contractors={context.contractors.slice(0, CONTRACTOR_LIMIT)} />
+        <RoadsTableClient roads={context.roads} />
       </div>
-    </main>
+
+      <div className="mt-4">
+        <DataProvenance meta={context.meta} className="card overflow-hidden" />
+      </div>
+      <ReportFooter />
+    </ReportPage>
   );
 }
 
 function ContractorTable({ contractors }: { contractors: ContractorDeadlineRow[] }) {
   return (
-    <section className="min-w-0 border border-border bg-surface-elevated shadow-ledger">
-      <div className="border-b border-border bg-surface p-4">
-        <h2 className="text-sm font-extrabold tracking-tight">Past-deadline roads by contractor</h2>
-      </div>
+    <ReportCard title="Past-deadline roads by contractor">
       {contractors.length > 0 ? (
         <div className="wide-table-scroll overflow-x-auto">
-          <table className="w-full min-w-[480px] table-fixed text-left text-sm">
+          <table className="data-table min-w-[480px] table-fixed">
             <colgroup>
-              <col className="w-[32%]" />
+              <col className="w-[36%]" />
               <col className="w-[13%]" />
               <col className="w-[20%]" />
-              <col className="w-[35%]" />
+              <col className="w-[31%]" />
             </colgroup>
-            <thead className="border-b border-border bg-paper text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
+            <thead>
               <tr>
-                <th className="px-3 py-3 font-medium">Contractor</th>
-                <th className="px-3 py-3 text-right font-medium">Roads</th>
-                <th className="px-3 py-3 text-right font-medium">Km</th>
-                <th className="whitespace-nowrap px-3 py-3 text-right font-medium">Avg days overdue</th>
+                <th>Contractor</th>
+                <th className="text-right">Roads</th>
+                <th className="text-right">Km</th>
+                <th className="text-right">Avg days overdue</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {contractors.map((contractor) => (
-                <tr key={contractor.name} className="align-top">
-                  <td className="wrap-break-word px-3 py-3 font-medium text-text-primary">{contractor.name}</td>
-                  <td className="px-3 py-3 text-right font-mono font-semibold text-civic">{contractor.count}</td>
-                  <td className="px-3 py-3 text-right font-mono text-text-secondary">
+                <tr key={contractor.name}>
+                  <td className="font-medium">{contractor.name}</td>
+                  <td className="text-right font-semibold">{contractor.count}</td>
+                  <td className="text-right text-text-secondary">
                     {formatListedKm(contractor.totalKm, contractor.count, contractor.missingLengths)}
                   </td>
-                  <td className="px-3 py-3 text-right font-mono font-semibold text-accent-red">
-                    {contractor.avgDaysOverdue}
-                  </td>
+                  <td className="text-right font-semibold text-accent-red">{contractor.avgDaysOverdue}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <div className="p-5 text-sm text-text-muted">No roads match this monsoon deadline view.</div>
+        <p className="px-5 pb-5 text-sm text-text-muted">No roads match this monsoon deadline view.</p>
       )}
-    </section>
+    </ReportCard>
   );
 }
 

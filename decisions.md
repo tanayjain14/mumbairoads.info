@@ -334,3 +334,24 @@ filtered count or a count recomputed on a later day cannot carry a city snapshot
 The ledger alone cannot reconstruct all historical concrete progress, so a counting rule
 change needs a replay of saved project files (`npx tsx scripts/backfill-trend.ts` in a full
 checkout). The daily refresh needs no Git history.
+
+## D-30 · One black-and-white design, with colour kept for road status (2026-12-22)
+
+Tanay picked this design, called Hairline, from five studies. Every page shares it. Surfaces are
+black, white and grey with one-pixel borders. Colour marks a road's status or a contractor's
+share of overdue work, so links, buttons and selections are black (white in the dark theme).
+The earlier blue selection looked like Awaiting closeout. Status colours come in two sets: darker
+ones for text, which meet WCAG AA on every surface here, and brighter ones for map lines, dots
+and charts.
+
+The trend prints each week's figure on a step at its own height. Its scale runs from the lowest to
+the highest week, not from zero, so the figures are always shown. The card is titled Trend and
+stays citywide when filters are on (D-29).
+
+Link previews show BMC's road lines without counts or dates, because platforms keep a cached
+image for weeks and a stale figure would be wrong. The message sits in the centre, where square
+crops and the title X prints over the image cannot hide it. The pale shape under the lines is
+the lines themselves drawn wider. It is not a surveyed coastline.
+
+The font files are in the repository rather than fetched at build time, so a font service outage
+cannot block the daily data deploy (D-18).

@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import Link from "next/link";
 import { Marked } from "marked";
-import ThemeToggle from "@/components/ThemeToggle";
+import { ReportFooter, ReportPage } from "@/components/report/ReportPrimitives";
 
 /** Repo documents that are also served as site pages; other repo-relative links are rendered as plain text. */
 const DOC_ROUTES: Record<string, string> = {
@@ -46,19 +45,9 @@ export default function MarkdownDoc({ file }: { file: string }) {
   const html = markdown.parse(source, { async: false });
 
   return (
-    <main className="min-h-dvh bg-background text-text-primary">
-      <header className="border-b-2 border-border bg-surface px-5 py-4 md:px-8">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="text-xs font-semibold uppercase tracking-[0.16em] text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
-          >
-            Mumbai Roads Monitor
-          </Link>
-          <ThemeToggle />
-        </div>
-      </header>
-      <article className="markdown-doc mx-auto max-w-3xl px-5 py-8 md:px-8" dangerouslySetInnerHTML={{ __html: html }} />
-    </main>
+    <ReportPage article>
+      <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+      <ReportFooter />
+    </ReportPage>
   );
 }

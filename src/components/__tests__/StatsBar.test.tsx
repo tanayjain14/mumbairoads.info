@@ -34,9 +34,9 @@ describe("StatsBar", () => {
   it("renders the project, completion and disruption totals", () => {
     render(<StatsBar stats={baseStats} />);
 
-    expect(screen.getByText("2129")).toBeInTheDocument();
+    expect(screen.getByText("2,129")).toBeInTheDocument();
     expect(screen.getByText("Road Projects")).toBeInTheDocument();
-    expect(screen.getByText("1000")).toBeInTheDocument();
+    expect(screen.getByText("1,000")).toBeInTheDocument();
     expect(screen.getByText("Completed")).toBeInTheDocument();
 
     expect(screen.getByText("45")).toBeInTheDocument();
@@ -51,8 +51,7 @@ describe("StatsBar", () => {
     expect(screen.getByText("800")).toBeInTheDocument();
     expect(screen.getByText("Active Work")).toBeInTheDocument();
 
-    expect(screen.getByText("342.5 km")).toBeInTheDocument();
-    expect(screen.getByText("Disrupted")).toBeInTheDocument();
+    expect(screen.getByText("Disrupted").closest(".stat-card")).toHaveTextContent("342.5 km");
 
     expect(screen.getByText("87")).toBeInTheDocument();
     expect(screen.getByText("Contractors")).toBeInTheDocument();
@@ -194,20 +193,5 @@ describe("StatsBar", () => {
 
     const neglectedCard = screen.getByText("Not Started").closest('[role="button"]')!;
     expect(neglectedCard).toHaveAttribute("aria-pressed", "false");
-  });
-
-  it("highlights the overdue card when overdueCount > 0 and not active", () => {
-    render(<StatsBar stats={baseStats} />);
-
-    const overdueCard = screen.getByText("45").closest(".stat-card")!;
-    expect(overdueCard.className).toContain("bg-accent-red/10");
-  });
-
-  it("does not highlight overdue card when overdueCount is 0", () => {
-    render(<StatsBar stats={{ ...baseStats, overdueCount: 0 }} />);
-
-    const overdueCard = screen.getByText("0").closest(".stat-card")!;
-    // First "0" matches overdueCount. Should not have highlight.
-    expect(overdueCard.className).not.toContain("bg-accent-red/10");
   });
 });

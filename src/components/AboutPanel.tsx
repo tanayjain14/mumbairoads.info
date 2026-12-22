@@ -139,7 +139,7 @@ export default function AboutPanel() {
         aria-expanded={isOpen}
         aria-controls={isOpen ? dialogId : undefined}
         onClick={() => setIsOpen(true)}
-        className="pressable inline-flex min-h-11 shrink-0 items-center border border-border bg-surface px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary transition-colors hover:border-civic hover:text-civic"
+        className="pressable"
       >
         About
       </button>
@@ -152,7 +152,7 @@ export default function AboutPanel() {
                 aria-label="Dismiss About panel"
                 tabIndex={-1}
                 onClick={close}
-                className="fixed inset-0 z-backdrop bg-background/80 backdrop-blur-[1px]"
+                className="fixed inset-0 z-backdrop bg-black/30"
               />
               <div className="fixed inset-x-0 bottom-0 z-sheet flex max-h-[92dvh] items-end md:inset-0 md:items-center md:justify-center md:p-4">
                 <div
@@ -162,23 +162,23 @@ export default function AboutPanel() {
                   aria-modal="true"
                   aria-labelledby={titleId}
                   tabIndex={-1}
-                  className="flex max-h-[92dvh] w-full flex-col border-t-2 border-border bg-surface shadow-ledger md:max-h-[88dvh] md:w-[min(44rem,calc(100vw-2rem))] md:border-2"
+                  className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t border-border bg-surface shadow-(--overlay-shadow) focus:outline-none md:max-h-[88dvh] md:w-[min(42rem,calc(100vw-2rem))] md:rounded-2xl md:border"
                 >
-                  <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border px-4 py-3 md:px-5">
-                    <h2 id={titleId} className="text-lg font-extrabold leading-tight text-text-primary md:text-xl md:leading-7">
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border px-4 py-3 md:px-6">
+                    <h2 id={titleId} className="text-lg font-semibold tracking-[-0.025em] text-text-primary">
                       About this dashboard
                     </h2>
                     <button
                       type="button"
                       aria-label="Close About panel"
                       onClick={close}
-                      className="pressable inline-flex min-h-11 shrink-0 items-center border border-border bg-surface-elevated px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+                      className="btn pressable"
                     >
                       Close
                     </button>
                   </div>
 
-                  <div className="min-h-0 overflow-y-auto px-4 py-4 text-sm leading-6 text-text-secondary md:px-5">
+                  <div className="min-h-0 overflow-y-auto px-4 py-5 text-sm leading-6 text-text-secondary md:px-6">
                     <p>
                       Mumbai Roads Monitor is a map and dashboard of the Brihanmumbai Municipal
                       Corporation&apos;s (BMC) road data. It shows which BMC road projects exist, which contractor is
@@ -186,11 +186,8 @@ export default function AboutPanel() {
                       BMC&apos;s own public road dashboard, refreshed daily.
                     </p>
 
-                    <section className="mt-5" aria-labelledby="about-road-concretisation-programme">
-                      <h3
-                        id="about-road-concretisation-programme"
-                        className="text-base font-extrabold leading-tight text-text-primary"
-                      >
+                    <section className="mt-7" aria-labelledby="about-road-concretisation-programme">
+                      <h3 id="about-road-concretisation-programme" className="card-title text-text-primary">
                         The road-concretisation programme
                       </h3>
                       <p className="mt-2">
@@ -209,8 +206,8 @@ export default function AboutPanel() {
                       </p>
                     </section>
 
-                    <section className="mt-5" aria-labelledby="about-progress-and-deadlines">
-                      <h3 id="about-progress-and-deadlines" className="text-base font-extrabold leading-tight text-text-primary">
+                    <section className="mt-7" aria-labelledby="about-progress-and-deadlines">
+                      <h3 id="about-progress-and-deadlines" className="card-title text-text-primary">
                         Progress and deadlines
                       </h3>
                       <p className="mt-2">
@@ -223,8 +220,8 @@ export default function AboutPanel() {
                       </p>
                     </section>
 
-                    <section className="mt-5" aria-labelledby="about-further-reading">
-                      <h3 id="about-further-reading" className="text-base font-extrabold leading-tight text-text-primary">
+                    <section className="mt-7" aria-labelledby="about-further-reading">
+                      <h3 id="about-further-reading" className="card-title text-text-primary">
                         Further reading
                       </h3>
                       <ul className="mt-2 space-y-2">
@@ -232,7 +229,7 @@ export default function AboutPanel() {
                           <Link
                             href="/how-road-work-happens"
                             onClick={close}
-                            className="wrap-break-word font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+                            className="link wrap-anywhere"
                           >
                             How road work happens in Mumbai
                           </Link>
@@ -247,7 +244,7 @@ export default function AboutPanel() {
                             <Link
                               href={item.href}
                               onClick={close}
-                              className="wrap-break-word font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+                              className="link wrap-anywhere"
                             >
                               {item.label}
                             </Link>
@@ -257,8 +254,8 @@ export default function AboutPanel() {
                       </ul>
                     </section>
 
-                    <section className="mt-5" aria-labelledby="about-sources-documents">
-                      <h3 id="about-sources-documents" className="text-base font-extrabold leading-tight text-text-primary">
+                    <section className="mt-7" aria-labelledby="about-sources-documents">
+                      <h3 id="about-sources-documents" className="card-title text-text-primary">
                         Sources &amp; documents
                       </h3>
                       <ul className="mt-2 space-y-2">
@@ -268,7 +265,7 @@ export default function AboutPanel() {
                               href={source.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="wrap-break-word font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+                              className="link wrap-anywhere"
                             >
                               {source.label}
                             </a>

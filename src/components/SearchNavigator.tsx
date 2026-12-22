@@ -5,7 +5,7 @@ import { daysOverdue, deriveDisruption } from "@/lib/data/derive";
 import type { DashboardProject, DisruptionStatus } from "@/lib/data/types";
 import { geocodeMumbai, type PlaceResult } from "@/lib/search/geocode";
 import { searchContractors, searchRoads } from "@/lib/search/match";
-import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "@/components/Map/statusLabels";
+import { getStatusDisplayText, MAP_LEGEND_ITEMS, statusColor } from "@/components/Map/statusLabels";
 
 interface SearchNavigatorProps {
   projects: readonly DashboardProject[];
@@ -37,15 +37,6 @@ interface OptionGroups {
 const ROAD_LIMIT = 6;
 const CONTRACTOR_LIMIT = 4;
 const PLACES_DEBOUNCE_MS = 350;
-
-const STATUS_DOT_CLASS: Record<DisruptionStatus, string> = {
-  overdue: "bg-accent-red",
-  awaiting_closeout: "bg-accent-blue",
-  neglected: "bg-accent-orange",
-  active: "bg-accent-green",
-  completed: "bg-accent-cyan",
-  on_hold: "bg-accent-yellow",
-};
 
 export default function SearchNavigator({
   projects,
@@ -240,7 +231,7 @@ function SearchInput({
         onFocus={onFocus}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
-        className={`h-11 w-full border border-border bg-surface-elevated pl-9 text-sm text-text-primary shadow-ledger placeholder:text-text-muted transition-colors focus:border-civic focus:outline-hidden ${
+        className={`field w-full pl-9 placeholder:text-text-muted ${
           query ? "pr-10" : "pr-3"
         }`}
       />
@@ -249,7 +240,7 @@ function SearchInput({
           type="button"
           aria-label="Clear search"
           onClick={onClear}
-          className="absolute right-1 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-xl leading-none text-text-muted transition-colors hover:text-text-primary"
+          className="absolute right-0.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-xl leading-none text-text-muted transition-colors hover:text-text-primary"
         >
           ×
         </button>
@@ -401,7 +392,7 @@ function SearchListbox({
     <div
       id={id}
       role="listbox"
-      className="absolute left-0 right-0 top-full z-1400 mt-1 max-h-[min(70dvh,28rem)] overflow-y-auto border border-border bg-surface shadow-ledger"
+      className="absolute left-0 right-0 top-full z-1400 mt-1 max-h-[min(70dvh,28rem)] overflow-y-auto rounded-xl border border-border bg-surface shadow-(--overlay-shadow)"
     >
       {optionGroups.roads.length > 0 && (
         <OptionGroup title="Roads">
@@ -429,7 +420,7 @@ function SearchListbox({
               aria-selected={activeIndex === option.index}
               onMouseEnter={() => onActiveIndexChange(option.index)}
               onClick={() => onSelect(option)}
-              className={optionClass(option, "flex min-h-11 w-full items-center px-3 py-2 text-left text-sm font-semibold text-text-primary")}
+              className={optionClass(option, "flex min-h-11 w-full items-center px-3 py-2 text-left text-sm font-medium text-text-primary")}
             >
               {option.name}
             </button>
@@ -491,7 +482,7 @@ function PlaceOptions({
           onClick={() => onSelect(option)}
           className={optionClass(option, "min-h-11 w-full px-3 py-2.5 text-left")}
         >
-          <span className="block truncate text-sm font-semibold text-text-primary">{option.place.name}</span>
+          <span className="block truncate text-sm font-medium text-text-primary">{option.place.name}</span>
           {option.place.subtitle && (
             <span className="mt-0.5 block truncate text-xs text-text-muted">{option.place.subtitle}</span>
           )}
@@ -509,7 +500,7 @@ function PlaceOptions({
 function OptionGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="border-b border-border-muted last:border-b-0">
-      <div className="bg-paper px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-text-muted">
+      <div className="px-3 pb-1 pt-2.5 text-[11px] font-medium text-text-muted">
         {title}
       </div>
       {children}
@@ -544,12 +535,12 @@ function RoadRow({
       onClick={onSelect}
       className={`min-h-11 w-full px-3 py-2.5 text-left transition-colors ${active ? "bg-paper" : "hover:bg-paper"}`}
     >
-      <span className="block truncate text-sm font-semibold text-text-primary">{project.roadName}</span>
+      <span className="block truncate text-sm font-medium text-text-primary">{project.roadName}</span>
       <span className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-muted">
         <span>{project.ward ? `Ward ${project.ward}` : "Ward N/A"}</span>
         <span className="truncate">{project.contractor}</span>
-        <span className="inline-flex items-center gap-1.5 font-semibold text-text-secondary">
-          <span className={`h-2 w-2 ${STATUS_DOT_CLASS[disruption]}`} aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 font-medium text-text-secondary">
+          <span className="status-dot" style={{ background: statusColor(disruption) }} aria-hidden="true" />
           {statusLabel}
         </span>
         {!project.hasGeometry && <span className="text-text-muted">not on map</span>}

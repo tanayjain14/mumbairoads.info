@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import Link from "next/link";
 import InfoTip from "@/components/InfoTip";
+import { statusColor } from "@/components/Map/statusLabels";
 import SearchNavigator from "@/components/SearchNavigator";
 import { wardNames } from "./wardNames";
 import { isFilterActive, toggleDisruption } from "@/lib/data/filter";
@@ -23,16 +24,12 @@ interface SearchFilterBarProps {
 }
 
 const DISRUPTION_CHIPS = [
-  { key: "overdue", label: "Overdue", color: "bg-accent-red/20 border-accent-red/50 text-accent-red" },
-  {
-    key: "awaiting_closeout",
-    label: "Awaiting closeout",
-    color: "bg-accent-blue/20 border-accent-blue/50 text-accent-blue",
-  },
-  { key: "neglected", label: "Not Started", color: "bg-accent-orange/20 border-accent-orange/50 text-accent-orange" },
-  { key: "active", label: "Active", color: "bg-accent-green/20 border-accent-green/50 text-accent-green" },
-  { key: "completed", label: "Completed", color: "bg-accent-cyan/20 border-accent-cyan/50 text-accent-cyan" },
-  { key: "on_hold", label: "On Hold", color: "bg-accent-yellow/20 border-accent-yellow/50 text-accent-yellow" },
+  { key: "overdue", label: "Overdue" },
+  { key: "awaiting_closeout", label: "Awaiting closeout" },
+  { key: "neglected", label: "Not Started" },
+  { key: "active", label: "Active" },
+  { key: "completed", label: "Completed" },
+  { key: "on_hold", label: "On Hold" },
 ] as const;
 
 export default function SearchFilterBar({
@@ -69,7 +66,7 @@ export default function SearchFilterBar({
   }, [onFilterChange]);
 
   return (
-    <section className="border-b border-border bg-paper px-3 py-2 md:px-5" aria-label="Road project filters">
+    <section className="border-b border-border bg-surface px-3 py-2.5 md:px-5" aria-label="Road project filters">
       <div className="road-filters">
         <SearchNavigator
           projects={projects}
@@ -81,34 +78,19 @@ export default function SearchFilterBar({
         />
 
         <div className="status-filters">
-          {DISRUPTION_CHIPS.map((chip) => {
-            const isActive = filters.disruptions.includes(chip.key);
-            return (
-              <button
-                key={chip.key}
-                style={{ "--dot": `var(--status-${chip.key.replace("_", "-")})` } as React.CSSProperties}
-                onClick={() => handleDisruptionToggle(chip.key)}
-                aria-pressed={isActive}
-                className={`min-h-11 whitespace-nowrap border px-2 py-2 text-xs font-semibold transition-colors ${
-                  isActive
-                    ? chip.color
-                    : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
-                }`}
-              >
-                {chip.label}
-              </button>
-            );
-          })}
-          <div className="flex items-center gap-1.5 max-md:col-span-2">
+          {DISRUPTION_CHIPS.map((chip) => (
             <button
-              onClick={toggleMonsoonMissed}
-              aria-pressed={filters.monsoonMissed}
-              className={`min-h-11 border px-2 py-2 text-xs font-semibold transition-colors ${
-                filters.monsoonMissed
-                  ? "border-civic/50 bg-civic/10 text-civic"
-                  : "border-border bg-surface-elevated text-text-muted shadow-ledger hover:text-text-secondary"
-              }`}
+              key={chip.key}
+              style={{ "--dot": statusColor(chip.key) } as React.CSSProperties}
+              onClick={() => handleDisruptionToggle(chip.key)}
+              aria-pressed={filters.disruptions.includes(chip.key)}
             >
+              <span className="status-dot" aria-hidden="true" />
+              {chip.label}
+            </button>
+          ))}
+          <div className="flex items-center gap-1.5 max-md:col-span-2">
+            <button onClick={toggleMonsoonMissed} aria-pressed={filters.monsoonMissed}>
               {monsoonLabel}
             </button>
             <InfoTip term="Past monsoon deadline">
@@ -117,10 +99,7 @@ export default function SearchFilterBar({
               near-complete progress, are not counted. A BMC progress photo alone does not exempt a road.
             </InfoTip>
           </div>
-          <Link
-            href="/monsoon"
-            className="inline-flex min-h-11 items-center justify-center text-xs font-semibold text-civic hover:underline"
-          >
+          <Link href="/monsoon" className="link">
             Monsoon report
           </Link>
         </div>
@@ -130,7 +109,7 @@ export default function SearchFilterBar({
               aria-label="Filter by ward"
               value={filters.ward ?? ""}
               onChange={(e) => onFilterChange({ ...filters, ward: e.target.value || null })}
-              className="select-control h-11 min-w-0 flex-1 border border-border bg-surface-elevated text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-hidden"
+              className="field select-control flex-1"
             >
               <option value="">All Wards</option>
               {wards.map((w) => (
@@ -150,7 +129,7 @@ export default function SearchFilterBar({
             aria-label="Filter by contractor"
             value={filters.contractor ?? ""}
             onChange={(e) => onFilterChange({ ...filters, contractor: e.target.value || null })}
-            className="select-control h-11 min-w-0 border border-border bg-surface-elevated text-sm text-text-secondary shadow-ledger transition-colors focus:border-civic focus:outline-hidden"
+            className="field select-control"
           >
             <option value="">All Contractors</option>
             {contractors.map((c) => (
@@ -162,10 +141,7 @@ export default function SearchFilterBar({
         </div>
 
         {hasActiveFilters && (
-          <button
-            onClick={clearFilters}
-            className="min-h-11 whitespace-nowrap border border-border bg-surface-elevated px-2 py-2 text-xs font-semibold text-text-muted shadow-ledger transition-colors hover:border-accent-red/50 hover:text-accent-red"
-          >
+          <button onClick={clearFilters} className="btn">
             Clear
           </button>
         )}

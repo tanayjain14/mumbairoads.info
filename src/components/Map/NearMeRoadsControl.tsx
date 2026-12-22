@@ -14,6 +14,7 @@ import {
   type LonLat,
   type WardInferenceRoad,
 } from "./distance";
+import { statusColor } from "./statusLabels";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 
 const SEARCH_RADIUS_METERS = 3_000;
@@ -45,12 +46,9 @@ const GREATER_MUMBAI_POLYGON: LonLat[] = [
   [72.9, 18.88],
 ];
 
-const STATUS_META: Record<
-  "overdue" | "active",
-  { label: string; colorClass: string; dotClass: string }
-> = {
-  overdue: { label: "Overdue", colorClass: "text-accent-red", dotClass: "bg-accent-red" },
-  active: { label: "Active", colorClass: "text-accent-green", dotClass: "bg-accent-green" },
+const STATUS_META = {
+  overdue: { label: "Overdue", colorClass: "text-accent-red" },
+  active: { label: "Active", colorClass: "text-accent-green" },
 };
 
 const youAreHereIcon = L.divIcon({
@@ -116,22 +114,30 @@ export default function NearMeRoadsControl(props: NearMeRoadsControlProps) {
         />
       )}
 
-      <div ref={controlRef} className="leaflet-top leaflet-right mr-3 mt-3">
+      <div ref={controlRef} className="leaflet-top leaflet-right">
         <div className="leaflet-control">
           <button
             type="button"
             aria-label="Find road works near me"
             onClick={nearby.locate}
             disabled={isLocating}
-            className="map-control-card pressable flex min-h-11 min-w-11 items-center justify-center gap-2 bg-surface px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-text-secondary transition-colors hover:text-civic disabled:cursor-wait disabled:text-text-muted"
+            className="map-control-card map-button pressable disabled:cursor-wait disabled:text-text-muted"
           >
             {isLocating ? <Spinner /> : <LocateIcon />}
             <span className="hidden lg:inline">Near me</span>
           </button>
         </div>
         {errorMessage && (
-          <div className="leaflet-control map-control-card mt-2 max-w-56 px-3 py-2 text-xs font-semibold text-accent-red">
-            {errorMessage}
+          <div className="leaflet-control map-control-card flex max-w-64 items-center gap-1 py-0.5 pl-3 pr-0.5 text-xs font-medium text-accent-red">
+            <span role="alert">{errorMessage}</span>
+            <button
+              type="button"
+              aria-label="Dismiss location message"
+              onClick={nearby.dismissError}
+              className="flex size-9 shrink-0 items-center justify-center rounded-lg text-text-secondary hover:bg-paper focus-visible:-outline-offset-2"
+            >
+              <CloseIcon />
+            </button>
           </div>
         )}
       </div>
@@ -228,7 +234,9 @@ function useNearbyRoads(
     },
   });
 
-  return { isLocating, errorMessage, activePoint, nearbyRoads, inferredWard, panelOpen, locate, dismissResults };
+  const dismissError = () => setErrorMessage(null);
+
+  return { isLocating, errorMessage, activePoint, nearbyRoads, inferredWard, panelOpen, locate, dismissResults, dismissError };
 }
 
 /** One browser geolocation request at a time, limited to Greater Mumbai. */
@@ -292,33 +300,34 @@ function NearbyRoadsPanel({
   const panelRef = useLeafletInteractionContainment<HTMLElement>();
 
   return (
-    <div className="near-roads-overlay pointer-events-none absolute inset-3 z-1100 flex flex-col justify-end md:bottom-16 md:left-auto md:w-80">
+    // The top inset keeps the list clear of the zoom buttons on phones and of Near me on wider screens.
+    <div className="near-roads-overlay pointer-events-none absolute inset-x-3 bottom-3 top-28 z-1100 flex flex-col justify-end md:bottom-16 md:left-auto md:top-15 md:w-80">
       <section
         ref={panelRef}
         aria-label="Nearest road works"
-        className="map-control-card pointer-events-auto flex min-h-0 max-h-[44dvh] flex-col overflow-y-auto overscroll-contain bg-surface"
+        className="map-control-card pointer-events-auto min-h-0 max-h-[44dvh] overflow-y-auto overscroll-contain [touch-action:pan-y]"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-border px-3 py-2.5">
+        <div className="sticky top-0 z-1 flex items-start justify-between gap-3 border-b border-border bg-surface px-3.5 py-2.5">
           <div className="min-w-0">
-            <div className="truncate text-[11px] font-bold uppercase tracking-[0.12em] text-civic">{label}</div>
-            <h2 className="truncate text-sm font-extrabold leading-tight text-text-primary">Nearest road works</h2>
+            <div className="truncate text-xs text-text-muted">{label}</div>
+            <h2 className="card-title truncate">Nearest road works</h2>
           </div>
           <button
             type="button"
             aria-label="Close nearest roads"
             onClick={onDismiss}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-muted shadow-ledger transition-colors hover:text-text-primary"
+            className="icon-btn"
           >
             <CloseIcon />
           </button>
         </div>
 
         {inferredWard && (
-          <div className="border-b border-border-muted px-3 py-2 text-xs font-medium text-text-secondary">
+          <div className="border-b border-border-muted px-3.5 py-2 text-xs text-text-secondary">
             You appear to be in{" "}
             <Link
               href={`/ward/${wardToSlug(inferredWard)}`}
-              className="font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+              className="link"
             >
               Ward {inferredWard}
             </Link>{" "}
@@ -327,11 +336,11 @@ function NearbyRoadsPanel({
         )}
 
         {nearbyRoads.length === 0 ? (
-          <div className="px-3 py-4 text-sm font-medium text-text-secondary">
+          <div className="px-3.5 py-4 text-sm text-text-secondary">
             No mapped active or overdue projects within 3 km. Projects without a location cannot appear here.
           </div>
         ) : (
-          <ol className="max-h-[32dvh] overflow-y-auto overscroll-contain [touch-action:pan-y]">
+          <ol>
             {nearbyRoads.map((road) => (
               <NearbyRoadRow key={road.projectId} road={road} onSelect={() => onSelectRoad(road)} />
             ))}
@@ -350,24 +359,23 @@ function NearbyRoadRow({ road, onSelect }: { road: NearbyRoad; onSelect: () => v
       <button
         type="button"
         onClick={onSelect}
-        className="grid min-h-14 w-full grid-cols-[1fr_auto] gap-3 px-3 py-2.5 text-left transition-colors hover:bg-paper focus:bg-paper focus:outline-hidden"
+        className="grid min-h-14 w-full grid-cols-[1fr_auto] gap-3 px-3.5 py-2.5 text-left transition-colors hover:bg-paper focus-visible:-outline-offset-2"
       >
         <span className="min-w-0">
-          <span className="block truncate text-sm font-bold text-text-primary">{road.roadName}</span>
+          <span className="block truncate text-[13px] font-medium">{road.roadName}</span>
           {road.locationWarning && (
             <span className="block text-xs text-accent-orange">
               {road.locationWarning === "ward" ? "Location uncertain: outside the listed ward on an older map." : "Mapped stretch uncertain"}
             </span>
           )}
-          <span className={`mt-1 flex items-center gap-1.5 text-xs font-bold ${status.colorClass}`}>
-            <span className={`h-2 w-2 ${status.dotClass}`} aria-hidden="true" />
-            {status.label}
-            {road.overdueDays > 0 && <span className="text-accent-red">{road.overdueDays}d overdue</span>}
+          <span className={`mt-1 flex items-center gap-1.5 text-xs font-medium ${status.colorClass}`}>
+            <span className="status-dot" style={{ background: statusColor(road.disruption) }} aria-hidden="true" />
+            {road.overdueDays > 0 ? `${road.overdueDays}d overdue` : status.label}
           </span>
         </span>
-        <span className="self-center whitespace-nowrap font-mono text-xs font-bold text-text-secondary">
+        <span className="self-center whitespace-nowrap text-right text-xs font-medium text-text-secondary">
           {formatDistance(road.distanceMeters)}
-          {road.locationWarning && <span className="block font-sans font-medium">to map line</span>}
+          {road.locationWarning && <span className="block">to map line</span>}
         </span>
       </button>
     </li>
@@ -485,7 +493,7 @@ function formatDistance(distanceMeters: number): string {
 function Spinner() {
   return (
     <span
-      className="h-4 w-4 animate-spin rounded-full border-2 border-border-muted border-t-civic"
+      className="h-4 w-4 animate-spin rounded-full border-2 border-border-muted border-t-text-primary"
       aria-hidden="true"
     />
   );

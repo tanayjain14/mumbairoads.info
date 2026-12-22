@@ -53,11 +53,15 @@ projects means zero kilometres. These totals cannot measure how much of a street
 or closed. **Near me** uses the distance to mapped lines for these two statuses, regardless
 of the filters you selected.
 
-**Mumbai trend** shows citywide totals every seven days back from the latest download.
+**Trend** shows citywide totals every seven days back from the latest download.
 We apply the same rules to each day's saved BMC records, using that date in IST. Four-week
 changes compare the latest totals with exactly 28 days earlier. We subtract lengths before
 rounding. We leave gaps for missing dates or incomplete length totals. A change is net:
 projects can enter or leave the list, and a deadline can pass without BMC editing a record.
+
+The dots beside the main totals show the change since the first of those weeks: above the line
+for a rise, below it for a fall. A dot stands for at least one project or kilometre, and for
+more when the change is large. In **Most overdue projects**, each dot is one project.
 
 Filters narrow the cards and the road list. The trend stays citywide. We show changes on
 the cards only with no filters and on the day of the download. **Most overdue projects**

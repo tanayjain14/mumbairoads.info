@@ -15,7 +15,7 @@ describe("map status labels", () => {
   });
 
   it("uses plain tooltip labels while keeping overdue days", () => {
-    expect(getStatusDisplayText("overdue", 7)).toBe("OVERDUE by 7 days");
+    expect(getStatusDisplayText("overdue", 7)).toBe("Overdue by 7 days");
     expect(getStatusDisplayText("neglected", 0)).toBe("Not started");
     expect(getStatusDisplayText("completed", 0)).toBe("Completed");
     expect(getStatusDisplayText(null, 0)).toBe("No matched project in BMC data");

@@ -34,22 +34,14 @@ interface RoadDetailPanelProps {
   notInFilterView?: boolean;
 }
 
-function getDisruptionBadge(status: DisruptionStatus) {
-  switch (status) {
-    case "overdue":
-      return { label: "OVERDUE", cls: "bg-accent-red/20 text-accent-red border-accent-red/50" };
-    case "awaiting_closeout":
-      return { label: "Awaiting closeout", cls: "bg-accent-blue/20 text-accent-blue border-accent-blue/50" };
-    case "neglected":
-      return { label: "NOT STARTED", cls: "bg-accent-orange/20 text-accent-orange border-accent-orange/50" };
-    case "active":
-      return { label: "ACTIVE", cls: "bg-accent-green/20 text-accent-green border-accent-green/50" };
-    case "completed":
-      return { label: "COMPLETED", cls: "bg-accent-cyan/20 text-accent-cyan border-accent-cyan/50" };
-    case "on_hold":
-      return { label: "ON HOLD", cls: "bg-accent-yellow/20 text-accent-yellow border-accent-yellow/50" };
-  }
-}
+const STATUS_BADGES: Record<DisruptionStatus, { label: string; tone: string }> = {
+  overdue: { label: "Overdue", tone: "text-accent-red" },
+  awaiting_closeout: { label: "Awaiting closeout", tone: "text-accent-blue" },
+  neglected: { label: "Not Started", tone: "text-accent-orange" },
+  active: { label: "Active", tone: "text-accent-green" },
+  completed: { label: "Completed", tone: "text-accent-cyan" },
+  on_hold: { label: "On Hold", tone: "text-accent-yellow" },
+};
 
 const PHASES: { key: keyof Pick<ProjectTimeline, "excavation" | "ducting" | "concreting">; label: string }[] = [
   { key: "excavation", label: "Excavation" },
@@ -71,11 +63,11 @@ export default function RoadDetailPanel({
   return (
     <aside
       aria-label="Selected road details"
-      className="mobile-sheet-ledger-shadow fixed inset-x-0 bottom-0 z-sheet flex h-[82dvh] flex-col overflow-hidden border-t-2 border-border bg-surface md:static md:z-auto md:h-full md:w-96 md:border-l-2 md:border-t-0"
+      className="fixed inset-x-0 bottom-0 z-sheet flex h-[82dvh] flex-col overflow-hidden rounded-t-2xl border-t border-border bg-surface md:static md:z-auto md:h-full md:w-full md:rounded-none md:border-l md:border-t-0"
     >
       <RoadDetailHeader project={project} notInFilterView={notInFilterView} onClose={onClose} />
 
-      <div className="flex-1 space-y-5 overflow-y-auto bg-paper p-4">
+      <div className="flex-1 space-y-5 overflow-y-auto bg-background p-4">
         {order && (
           <PanelSection title={`Traffic police order ${order.number}`} bodyClassName="space-y-2 text-xs leading-5">
             <p className="font-semibold">{formatDateIST(order.from)} to {formatDateIST(order.through)}</p>
@@ -84,7 +76,7 @@ export default function RoadDetailPanel({
               Issued {formatDateIST(order.issuedOn)}. Reviewed {formatDateIST(TRAFFIC_REVIEWED_ON)}.
               Check signs for changes. This is not a live traffic report.
             </p>
-            <a className="font-semibold text-civic underline underline-offset-4" href={order.url} target="_blank" rel="noopener noreferrer">
+            <a className="link" href={order.url} target="_blank" rel="noopener noreferrer">
               Signed order (PDF, Marathi p. 1, English p. 3)
             </a>
           </PanelSection>
@@ -127,10 +119,9 @@ function RoadDetailHeader({
   onClose: () => void;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b-2 border-border bg-surface px-4 py-3">
+    <div className="flex items-start justify-between gap-4 border-b border-border bg-surface px-4 py-3">
       <div>
-        <div className="mb-2 h-1 w-12 bg-civic md:hidden" />
-        <h2 className="text-lg font-extrabold leading-tight tracking-tight">{project.roadName}</h2>
+        <h2 className="text-lg font-semibold leading-tight tracking-[-0.025em]">{project.roadName}</h2>
         <div className="mt-1 text-sm text-text-muted">
           {project.lengthM ? `${(project.lengthM / 1000).toFixed(2)} km` : "Length N/A"}
           {project.ward && <span className="ml-2">Ward {project.ward}</span>}
@@ -139,12 +130,12 @@ function RoadDetailHeader({
           <div className="text-text-muted text-xs mt-1">{project.zone}</div>
         )}
         {!project.hasGeometry && (
-          <p className="mt-2 text-xs font-semibold text-text-secondary">
+          <p className="mt-2 text-xs font-medium text-text-secondary">
             No map location. We couldn&apos;t match this project to a road on the map.
           </p>
         )}
         {notInFilterView && (
-          <div className="mt-2 inline-flex items-center gap-1.5 border border-border-muted bg-paper px-2 py-1 text-[11px] font-medium text-text-muted">
+          <div className="badge mt-2 text-text-muted">
             Not in current filter view
           </div>
         )}
@@ -153,7 +144,7 @@ function RoadDetailHeader({
         type="button"
         onClick={onClose}
         aria-label="Close road details"
-        className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-border bg-surface-elevated text-text-muted shadow-ledger transition-colors hover:text-text-primary"
+        className="icon-btn"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -166,8 +157,8 @@ function RoadDetailHeader({
 function PanelSection({ title, bodyClassName, children }: { title: string; bodyClassName: string; children: ReactNode }) {
   return (
     <div>
-      <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">{title}</h3>
-      <div className={`${bodyClassName} border border-border bg-surface-elevated p-4 shadow-ledger`}>{children}</div>
+      <h3 className="mb-2 text-[13px] font-medium text-text-secondary">{title}</h3>
+      <div className={`${bodyClassName} card p-4`}>{children}</div>
     </div>
   );
 }
@@ -179,7 +170,7 @@ function StatusSection({
   daysOverdue,
   currentTodayIST,
 }: Pick<RoadDetailPanelProps, "project" | "meta" | "disruptionStatus" | "daysOverdue" | "currentTodayIST">) {
-  const badge = getDisruptionBadge(disruptionStatus);
+  const badge = STATUS_BADGES[disruptionStatus];
   const hasInconsistentDates = hasInconsistentBmcDateRange(project.startDate, project.endDate);
   const completionEvidence = bmcCompletionEvidenceLabels(project, currentTodayIST);
   const conflictingEvidence = bmcConflictingEvidenceLabels(project, currentTodayIST);
@@ -191,9 +182,7 @@ function StatusSection({
   return (
     <PanelSection title="Project Status" bodyClassName="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className={`border px-2 py-1 text-xs font-bold ${badge.cls}`}>
-          {badge.label}
-        </span>
+        <span className={`badge ${badge.tone}`}>{badge.label}</span>
         {daysOverdue > 0 && (
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent-red">
             <span>{daysOverdue}d overdue by BMC dates</span>
@@ -288,7 +277,7 @@ function StatusSection({
         </p>
       )}
       {project.status === "In Progress" && completionEvidence.length > 0 && (
-        <div className="border-t border-border-muted pt-3 text-xs leading-5 text-civic">
+        <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-secondary">
           BMC still lists this project as In Progress. The concrete surface record
           ({completionEvidence.join("; ")}{pqcDate && pqcDate <= currentTodayIST && <>, <BmcDateText date={pqcDate} /></>})
           does not confirm the whole project is finished.
@@ -337,10 +326,10 @@ function ContractorSection({ project, onSelectContractor }: Pick<RoadDetailPanel
         </div>
       )}
       {project.contractor && onSelectContractor && (
-        <button className="text-sm font-semibold text-civic hover:underline" onClick={() => onSelectContractor(project.contractor)}>View contractor and roads →</button>
+        <button className="btn w-full" onClick={() => onSelectContractor(project.contractor)}>View contractor and roads →</button>
       )}
       <p className="text-xs text-text-muted">Street cost: not in BMC’s road data.</p>
-      <p className="text-sm">Report a problem to BMC on <a className="text-civic underline" href="tel:1916">1916</a>. Give the road name and ward, and keep your complaint number.</p>
+      <p className="text-sm">Report a problem to BMC on <a className="link" href="tel:1916">1916</a>. Give the road name and ward, and keep your complaint number.</p>
       {project.status === "Completed" && (
         <div className="border-t border-border-muted pt-3 text-xs leading-5 text-text-muted">
           <p>
@@ -348,7 +337,7 @@ function ContractorSection({ project, onSelectContractor }: Pick<RoadDetailPanel
           </p>
           <Link
             href="/how-road-work-happens"
-            className="mt-2 inline-flex font-semibold text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+            className="link mt-2 inline-flex"
           >
             How road work happens in Mumbai →
           </Link>
@@ -361,7 +350,7 @@ function ContractorSection({ project, onSelectContractor }: Pick<RoadDetailPanel
             {project.ward} — Assistant Commissioner{" "}
             <a
               href={`mailto:${office.acEmail}`}
-              className="font-medium text-civic underline underline-offset-4 transition-colors hover:text-text-primary"
+              className="link"
             >
               {office.acEmail}
             </a>
@@ -380,7 +369,7 @@ function RoadFactsSection({ project }: { project: DashboardProject }) {
   const wardValue = project.ward ? (
     <Link
       href={`/ward/${wardToSlug(project.ward)}`}
-      className="font-medium underline underline-offset-4 transition-colors hover:text-civic"
+      className="link"
     >
       {project.ward}
     </Link>
@@ -405,11 +394,11 @@ function ProgressPhoto({ project }: { project: DashboardProject }) {
   if (!project.imagePath) return null;
   if (state === "failed") {
     return (
-      <div className="flex items-center justify-between gap-3 border border-border bg-surface px-3 text-xs text-text-secondary">
+      <div className="card flex items-center justify-between gap-3 px-4 py-2 text-xs text-text-secondary">
         <span role="status">BMC photo unavailable.</span>
         <button
           type="button"
-          className="pressable min-h-11 shrink-0 font-semibold text-civic underline underline-offset-4"
+          className="btn pressable text-xs"
           onClick={() => setState("loading")}
         >
           Retry photo
@@ -420,10 +409,8 @@ function ProgressPhoto({ project }: { project: DashboardProject }) {
 
   return (
     <div>
-      <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-        Progress photo (BMC)
-      </h3>
-      <div className="relative overflow-hidden border border-border bg-surface-elevated shadow-ledger">
+      <h3 className="mb-2 text-[13px] font-medium text-text-secondary">Progress photo (BMC)</h3>
+      <div className="card relative overflow-hidden">
         {state === "loading" && (
           <span className="absolute inset-0 grid place-items-center text-xs text-text-muted">Loading photo…</span>
         )}
@@ -446,35 +433,33 @@ function ProgressPhoto({ project }: { project: DashboardProject }) {
 function TimelineBlock({ timeline }: { timeline: ProjectTimeline }) {
   return (
     <div>
-      <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
-        Phase Timeline
-      </h3>
-      <div className="space-y-3 border border-border bg-surface-elevated p-4 shadow-ledger">
-        <div className="divide-y divide-border-muted border border-border-muted">
+      <h3 className="mb-2 text-[13px] font-medium text-text-secondary">Phase Timeline</h3>
+      <div className="card px-4 py-1.5">
+        <div className="divide-y divide-border-muted">
           {PHASES.map((phase) => (
-            <div key={phase.key} className="grid grid-cols-[6.5rem_1fr] items-center gap-3 px-3 py-2 text-sm">
-              <span className="font-semibold text-text-secondary">{phase.label}</span>
+            <div key={phase.key} className="grid grid-cols-[6.5rem_1fr] items-center gap-3 py-2.5 text-sm">
+              <span className="text-text-muted">{phase.label}</span>
               <PlannedWindow phaseWindow={timeline[phase.key]} />
             </div>
           ))}
         </div>
         {timeline.pqcPercentProgress !== null && (
-          <div className="space-y-2 border-t border-border-muted pt-3">
-            <div className="flex items-center justify-between gap-3 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.12em] text-text-muted">
+          <div className="space-y-2 border-t border-border-muted py-3">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="inline-flex items-center gap-1.5 text-text-muted">
                 PQC progress
                 <InfoTip term="PQC progress">
                   PQC stands for Pavement Quality Concrete, the actual concrete road surface.
                   At 100%, BMC reports that layer poured. Other work may remain.
                 </InfoTip>
               </span>
-              <span className="font-mono font-semibold text-civic">
+              <span className="font-semibold">
                 {timeline.pqcPercentProgress}%
               </span>
             </div>
-            <div className="h-2 border border-border bg-paper">
+            <div className="h-1.5 overflow-hidden rounded-full bg-border-muted">
               <div
-                className="h-full bg-civic"
+                className="h-full rounded-full bg-text-primary"
                 style={{ width: `${timeline.pqcPercentProgress}%` }}
                 aria-hidden="true"
               />
@@ -490,15 +475,15 @@ function PlannedWindow({ phaseWindow }: { phaseWindow: PhaseWindow }) {
   const plannedWindow = formatPlannedWindow(phaseWindow);
 
   if (!plannedWindow) {
-    return <span className="text-right font-mono text-text-muted">—</span>;
+    return <span className="text-right text-text-muted">—</span>;
   }
 
   return (
     <span className="inline-flex flex-wrap items-center justify-end gap-2 text-right">
-      <span className="border border-border-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-text-muted">
+      <span className="text-xs text-text-muted">
         planned
       </span>
-      <span className="font-mono text-text-secondary">{plannedWindow}</span>
+      <span className="text-text-secondary">{plannedWindow}</span>
       {hasInconsistentBmcDateRange(phaseWindow.plannedStart, phaseWindow.plannedEnd) && <BmcDateRangeFlag />}
     </span>
   );

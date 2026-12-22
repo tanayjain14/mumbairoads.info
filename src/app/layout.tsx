@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { SIDE_PANEL_COLLAPSED_CLASS, SIDE_PANEL_COLLAPSED_KEY } from "@/lib/side-panel";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { TOP_BARS_COLLAPSED_CLASS, TOP_BARS_COLLAPSED_KEY } from "@/lib/top-bars";
 import "./globals.css";
+
+// Kept in the repository so the daily deploy never waits on a font service. Licence: src/fonts/OFL.txt.
+const instrument = localFont({
+  src: "../fonts/instrument-sans.woff2",
+  weight: "400 700",
+  variable: "--font-instrument",
+});
 
 // Runs before first paint so the stored theme and side-panel state never flash.
 const preferencesInitScript = `
@@ -60,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={instrument.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: preferencesInitScript }} />
       </head>

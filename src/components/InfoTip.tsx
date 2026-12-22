@@ -184,7 +184,7 @@ export default function InfoTip({ term, children, content, hitArea = "default" }
         type="button"
         aria-label={`About ${term}`}
         aria-describedby={isOpen ? tooltipId : undefined}
-        className={`relative inline-flex shrink-0 items-center justify-center normal-case tracking-normal text-text-muted transition-colors hover:text-civic focus-visible:text-civic ${HIT_AREA_CLASS[hitArea]}`}
+        className={`relative inline-flex shrink-0 items-center justify-center normal-case tracking-normal rounded-full text-text-muted transition-colors hover:text-text-primary focus-visible:text-text-primary ${HIT_AREA_CLASS[hitArea]}`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onFocus={handleFocus}
@@ -194,7 +194,7 @@ export default function InfoTip({ term, children, content, hitArea = "default" }
       >
         <span
           aria-hidden="true"
-          className="flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface-elevated font-mono text-[10px] font-bold leading-none"
+          className="flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface text-[10px] font-semibold leading-none"
         >
           i
         </span>
@@ -207,7 +207,7 @@ export default function InfoTip({ term, children, content, hitArea = "default" }
               id={tooltipId}
               role="tooltip"
               style={tooltipStyle}
-              className="fixed z-1300 border border-border bg-surface-elevated px-3 py-2 text-left text-xs font-medium leading-5 text-text-secondary"
+              className="fixed z-1300 rounded-xl border border-border bg-surface px-3 py-2.5 text-left text-xs leading-5 text-text-secondary shadow-(--overlay-shadow)"
             >
               {tooltipContent}
             </div>,

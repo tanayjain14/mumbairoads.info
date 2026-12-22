@@ -27,19 +27,21 @@ export default function ContractorPanel({
   onShowAllContractorsChange,
   roads,
 }: ContractorPanelProps) {
+  const contractorCount = sortedContractors.filter((c) => c.name).length;
+
   return (
     <aside
       aria-label="Contractor dossiers"
-      className="flex h-full min-h-0 flex-1 flex-col overflow-hidden border-border bg-surface md:border-l-2"
+      className="flex h-full min-h-0 flex-1 flex-col overflow-hidden border-border bg-surface md:border-l"
     >
       <div className="border-b border-border bg-surface px-4 py-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-extrabold tracking-tight">Contractor dossiers</h2>
+          <h2 className="card-title">Contractor dossiers</h2>
           <select
             value={contractorSort}
             onChange={(e) => onContractorSortChange(e.target.value as DossierSort)}
             aria-label="Sort contractors"
-            className="select-control min-h-11 border border-border bg-surface-elevated text-xs font-medium text-text-secondary shadow-ledger focus:border-civic focus:outline-hidden"
+            className="field select-control text-xs font-medium"
           >
             <option value="overdue">Sort: Overdue</option>
             <option value="overdueShare">Sort: Overdue share</option>
@@ -48,11 +50,11 @@ export default function ContractorPanel({
           </select>
         </div>
         <p className="mt-1 text-xs text-text-muted">
-          {sortedContractors.filter((c) => c.name).length} contractors. Ward and contractor filters apply. Status
+          {contractorCount} contractor{contractorCount === 1 ? "" : "s"}. Ward and contractor filters apply. Status
           filters don’t.
         </p>
       </div>
-      <div className="flex-1 space-y-3 overflow-y-auto bg-paper p-4">
+      <div className="flex-1 space-y-2.5 overflow-y-auto bg-background p-3">
         {(showAllContractors ? sortedContractors : sortedContractors.slice(0, 10)).map((contractor) => {
           const headlineMetric = getHeadlineMetric(contractor, contractorSort);
           const deliveryFragments: string[] = [];
@@ -74,12 +76,12 @@ export default function ContractorPanel({
           }
 
           return (
-            <div key={contractor.name} className="rounded-lg border border-border bg-surface-elevated">
+            <div key={contractor.name} className="card overflow-hidden">
               <div
                 role="button"
                 tabIndex={0}
                 aria-expanded={selectedContractor === contractor.name}
-                className="pressable cursor-pointer p-3 transition-colors hover:text-civic"
+                className="cursor-pointer px-4 py-3 transition-colors hover:bg-paper focus-visible:-outline-offset-2"
                 onClick={() => onContractorSelect(contractor.name === selectedContractor ? null : contractor.name)}
                 onKeyDown={(event) => {
                   if (event.target !== event.currentTarget) return;
@@ -99,7 +101,7 @@ export default function ContractorPanel({
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className={`font-mono text-lg font-semibold ${headlineMetric.tone}`}>
+                    <div className={`text-xl font-[550] tracking-[-0.03em] ${headlineMetric.tone}`}>
                       {headlineMetric.value}
                     </div>
                     <div className="flex items-center justify-end gap-1 text-xs text-text-muted">
@@ -118,7 +120,7 @@ export default function ContractorPanel({
                 </div>
               </div>
               {selectedContractor === contractor.name && (
-                <div className="space-y-2 border-t border-border-muted p-3">
+                <div className="space-y-2 border-t border-border-muted px-4 py-3">
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div>
                       <span className="text-text-muted">Volume:</span>{" "}
@@ -136,11 +138,11 @@ export default function ContractorPanel({
                     </div>
                     <div>
                       <span className="text-text-muted">Completed:</span>{" "}
-                      <span className="text-accent-green">{contractor.completed_projects}</span>
+                      <span className="text-accent-cyan">{contractor.completed_projects}</span>
                     </div>
                     <div>
                       <span className="text-text-muted">In Progress:</span>{" "}
-                      <span className="text-accent-green">{contractor.in_progress_projects}</span>
+                      <span className="text-text-secondary">{contractor.in_progress_projects}</span>
                     </div>
                     {contractor.awaiting_closeout_projects > 0 && (
                       <div className="col-span-2">
@@ -151,7 +153,7 @@ export default function ContractorPanel({
                     )}
                     {contractor.overdue_projects > 0 && (
                       <div className="col-span-2">
-                        <span className="font-semibold text-accent-red">{contractor.overdue_projects} OVERDUE</span>
+                        <span className="font-semibold text-accent-red">{contractor.overdue_projects} overdue</span>
                         {contractor.avg_days_overdue > 0 && (
                           <span className="ml-1 text-text-muted">(avg {contractor.avg_days_overdue} days overdue)</span>
                         )}
@@ -187,7 +189,7 @@ export default function ContractorPanel({
         {sortedContractors.length > 10 && (
           <button
             onClick={() => onShowAllContractorsChange(!showAllContractors)}
-            className="pressable min-h-11 w-full border border-border bg-surface-elevated px-3 py-2 text-xs font-semibold text-text-muted shadow-ledger transition-colors hover:border-civic hover:text-civic"
+            className="btn pressable w-full"
           >
             {showAllContractors ? "Show Less" : `Show All ${sortedContractors.length} Contractors`}
           </button>
@@ -224,7 +226,7 @@ function getHeadlineMetric(contractor: ContractorDossier, contractorSort: Dossie
       return {
         value: contractor.total_projects.toLocaleString("en-IN"),
         sublabel: "projects",
-        tone: "text-civic",
+        tone: "text-text-primary",
         showInfoTip: false,
       };
     case "volume":
@@ -232,7 +234,7 @@ function getHeadlineMetric(contractor: ContractorDossier, contractorSort: Dossie
         value:
           contractor.missing_lengths === contractor.total_projects ? "Unknown" : contractor.total_length_km.toFixed(1),
         sublabel: contractor.missing_lengths ? `km listed · ${contractor.missing_lengths} missing` : "km listed",
-        tone: "text-civic",
+        tone: "text-text-primary",
         showInfoTip: false,
       };
   }

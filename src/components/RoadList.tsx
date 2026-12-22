@@ -35,9 +35,9 @@ export function RoadList({
         <button
           key={project.id}
           onClick={() => onSelect(project.id)}
-          className="block w-full py-2 text-left text-xs hover:text-civic"
+          className="group block w-full py-2.5 text-left text-xs leading-[18px]"
         >
-          <span className="block font-semibold">{project.roadName} ›</span>
+          <span className="block text-[13px] font-medium group-hover:underline">{project.roadName} ›</span>
           <span className="text-text-muted">
             Ward {project.ward ?? "unknown"}
             {!project.hasGeometry && " · Unmapped"} ·{" "}
@@ -51,7 +51,7 @@ export function RoadList({
         </button>
       ))}
       {rows.length > limit && (
-        <button className="min-h-11 text-xs font-semibold text-civic" onClick={() => setLimit(limit + 20)}>
+        <button className="btn mt-3 w-full text-xs" onClick={() => setLimit(limit + 20)}>
           Show more roads ({rows.length - limit} left)
         </button>
       )}
@@ -81,11 +81,11 @@ export function OverdueRanking({
   }, [group, projects, today]);
 
   return (
-    <section className="report-card" aria-label="Most overdue projects">
+    <section className="card report-card" aria-label="Most overdue projects">
       <div className="flex flex-wrap items-center justify-between gap-1">
-        <h2>Most overdue projects</h2>
+        <h2 className="card-title">Most overdue projects</h2>
         <select
-          className="select-control"
+          className="field select-control"
           aria-label="Rank overdue projects"
           value={group}
           onChange={(event) => {
@@ -97,7 +97,7 @@ export function OverdueRanking({
           <option value="contractor">By contractor</option>
         </select>
       </div>
-      {!rows.length && <p className="text-sm">No overdue projects.</p>}
+      {!rows.length && <p className="mt-2 text-sm">No overdue projects.</p>}
       {(all ? rows : rows.slice(0, 4)).map(([key, count]) => (
         <button
           key={key}
@@ -108,12 +108,12 @@ export function OverdueRanking({
           <span>
             {!key ? `Unknown ${group}` : group === "ward" && wardNames[key] ? `${wardNames[key]} (${key})` : key}
           </span>
-          <i style={{ width: `${(100 * count) / rows[0][1]}%` }} />
+          <i style={{ width: `${(100 * count) / rows[0][1]}%`, "--count": count } as React.CSSProperties} />
           <b>{count}</b>
         </button>
       ))}
       {rows.length > 4 && (
-        <button className="mt-1 text-xs font-semibold text-civic" onClick={() => setAll(!all)}>
+        <button className="btn mt-2 w-full text-xs" onClick={() => setAll(!all)}>
           {all ? "Show fewer" : `See all ${rows.length} ${group}s with delays`}
         </button>
       )}

@@ -22,7 +22,7 @@ The map tracks BMC road projects. It cannot tell you whether a street is open to
 - Filter by ward, contractor, or status. Use **Export CSV** for the filtered list, including
   projects without a line on the map.
 
-**Mumbai trend** compares weekly citywide records. Changes on the cards compare the latest
+**Trend** compares weekly citywide records. Changes on the cards compare the latest
 download with exactly four weeks earlier. Projects can enter or leave BMC's list, and a
 deadline can pass without an update. [How we count](docs/methodology.md#numbers-on-the-dashboard).
 

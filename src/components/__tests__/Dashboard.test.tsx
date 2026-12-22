@@ -453,7 +453,7 @@ describe("Dashboard server-rendered data", () => {
       { date: "2026-06-06", projects: 4, completed: 1, overdue: 1, km: 0.2 },
       { date: "2026-07-04", projects: 5, completed: 2, overdue: 2, km: 0.5 },
     ] };
-    const { container } = render(
+    render(
       <Dashboard
         projectsJson={dashboardProjectsJson(dossierScopeProjects())}
         meta={meta}
@@ -462,9 +462,10 @@ describe("Dashboard server-rendered data", () => {
       />,
     );
     expect(statsSummary()).toHaveTextContent("+0.3 km in 4 weeks");
-    const trend = screen.getByLabelText("Mumbai trend");
+    const trend = screen.getByLabelText("Trend");
     expect(trend).toHaveTextContent("+1 in 4 weeks");
-    expect(container.querySelectorAll(".weekly-chart line")).toHaveLength(0);
+    const figures = within(trend).getAllByRole("button").map((week) => week.textContent);
+    expect(figures).toEqual(["–9 May", "–", "–", "–", "16 Jun", "–", "–", "–", "24 Jul"]);
     fireEvent.click(screen.getByRole("button", { name: /Colaba \(A\)/ }));
     expect(statValue("Overdue")).toBe("1");
     expect(statsSummary()).not.toHaveTextContent("in 4 weeks");
@@ -518,10 +519,10 @@ function statsSummary() {
 
 function contractorKpiValue() {
   const card = within(statsSummary()).getByText("Contractors").closest(".stat-card") as HTMLElement;
-  return card.querySelector(".font-mono")?.textContent;
+  return card.querySelector(".stat-value")?.textContent;
 }
 
 function statValue(label: string) {
   const card = within(statsSummary()).getByText(label).closest(".stat-card") as HTMLElement;
-  return card.querySelector(".font-mono")?.textContent;
+  return card.querySelector(".stat-value")?.textContent;
 }

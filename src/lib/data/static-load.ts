@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ProjectLedger } from "./ledger";
-import type { Meta, Project } from "./types";
+import type { Meta, Project, RoadsGeoJson } from "./types";
 
 export interface StaticRoadData {
   projects: Project[];
@@ -18,6 +18,10 @@ export function loadStaticRoadData(): StaticRoadData {
   };
 
   return cachedData;
+}
+
+export function loadStaticRoads(): RoadsGeoJson {
+  return JSON.parse(readDataFile("roads.geojson")) as RoadsGeoJson;
 }
 
 let cachedLedger: ProjectLedger | null | undefined;

@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useEffectEvent, useMemo, useRef, useState, type RefObject } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -11,7 +11,7 @@ import { formatBmcDate } from "@/lib/format";
 import type { PlaceTarget } from "@/lib/search/geocode";
 import NearMeRoadsControl from "./NearMeRoadsControl";
 import { isRoadFeatureVisible } from "./roadVisibility";
-import { getStatusDisplayText, MAP_LEGEND_ITEMS } from "./statusLabels";
+import { getStatusDisplayText, MAP_LEGEND_ITEMS, STATUS_COLOURS } from "./statusLabels";
 import { basemapFor } from "./basemap";
 import { useLeafletInteractionContainment } from "./useLeafletInteractionContainment";
 import { useRoadsGeoJson } from "./useRoadsGeoJson";
@@ -35,22 +35,19 @@ type Theme = "dark" | "light";
 type RoadVisual = { color: string; weight: number; opacity: number };
 type RoadVisuals = Record<DisruptionStatus | "unmatched", RoadVisual>;
 
-const ROAD_VISUAL_TOKENS: Record<
-  DisruptionStatus | "unmatched",
-  { cssVar: string; fallback: Record<Theme, string>; weight: number; opacity: number }
-> = {
-  overdue: { cssVar: "--status-overdue", fallback: { dark: "#ff5347", light: "#c92f2a" }, weight: 6, opacity: 1 },
-  awaiting_closeout: { cssVar: "--status-awaiting-closeout", fallback: { dark: "#6aa9e0", light: "#2f6fb0" }, weight: 3, opacity: 0.9 },
-  neglected: { cssVar: "--status-neglected", fallback: { dark: "#ff9a2f", light: "#b95500" }, weight: 5, opacity: 1 },
-  active: { cssVar: "--status-active", fallback: { dark: "#3ddc84", light: "#117a41" }, weight: 3.5, opacity: 0.95 },
-  completed: { cssVar: "--status-completed", fallback: { dark: "#5f8a86", light: "#2f7672" }, weight: 2, opacity: 0.6 },
-  on_hold: { cssVar: "--status-on-hold", fallback: { dark: "#f0d64a", light: "#867600" }, weight: 3.5, opacity: 0.95 },
-  unmatched: { cssVar: "--status-unmatched", fallback: { dark: "#6b6157", light: "#6f665c" }, weight: 1.25, opacity: 0.28 },
+const ROAD_LINES: Record<DisruptionStatus | "unmatched", { weight: number; opacity: number }> = {
+  overdue: { weight: 6, opacity: 1 },
+  awaiting_closeout: { weight: 3, opacity: 0.9 },
+  neglected: { weight: 5, opacity: 1 },
+  active: { weight: 3.5, opacity: 0.95 },
+  completed: { weight: 2, opacity: 0.6 },
+  on_hold: { weight: 3.5, opacity: 0.95 },
+  unmatched: { weight: 1.25, opacity: 0.28 },
 };
 
 const SELECTED_ROAD_HIGHLIGHT: Record<Theme, string> = {
-  dark: "#7dd3fc",
-  light: "#1d4ed8",
+  dark: "#ffffff",
+  light: "#000000",
 };
 
 export interface MumbaiMapProps {
@@ -71,6 +68,7 @@ interface RoadsLayerProps extends Omit<MumbaiMapProps, "roadsUrl"> {
   roads: RoadsGeoJson;
   roadVisuals: RoadVisuals;
   theme: Theme;
+  openLegend: RefObject<HTMLElement | null> | null;
 }
 
 interface RoadEntry {
@@ -107,6 +105,7 @@ function RoadsLayer({
   onPlaceTargetDismiss,
   roadVisuals,
   theme,
+  openLegend,
 }: RoadsLayerProps) {
   const map = useMap();
   const segments = useMemo(() => linkRoadSegments(roads, projectById), [roads, projectById]);
@@ -205,7 +204,7 @@ function RoadsLayer({
 
   return (
     <>
-      <WardShortcuts ward={ward} onSelectWard={onSelectWard} />
+      <WardShortcuts ward={ward} onSelectWard={onSelectWard} openLegend={openLegend} />
       <NearMeRoadsControl
         segments={segments}
         currentTodayIST={currentTodayIST}
@@ -213,8 +212,8 @@ function RoadsLayer({
         placeTarget={placeTarget}
         onPlaceTargetDismiss={onPlaceTargetDismiss}
       />
-      <div ref={roadsLoadedControlRef} className="roads-loaded-control leaflet-bottom leaflet-right mb-8 mr-3">
-        <div className="leaflet-control map-control-card px-3 py-2 font-mono text-xs text-text-muted">
+      <div ref={roadsLoadedControlRef} className="roads-loaded-control leaflet-bottom leaflet-right">
+        <div className="leaflet-control map-control-card">
           {shownCount.toLocaleString("en-IN")} road segments shown
         </div>
       </div>
@@ -237,7 +236,11 @@ const SHORTCUTS = [
   ["D", 18.962, 72.816, -1, 0.78],
 ] as const;
 
-function WardShortcuts({ ward, onSelectWard }: Pick<MumbaiMapProps, "ward" | "onSelectWard">) {
+function WardShortcuts({
+  ward,
+  onSelectWard,
+  openLegend,
+}: Pick<RoadsLayerProps, "ward" | "onSelectWard" | "openLegend">) {
   const map = useMap();
   const ref = useLeafletInteractionContainment<HTMLDivElement>();
   const [overview, setOverview] = useState(true);
@@ -247,12 +250,19 @@ function WardShortcuts({ ward, onSelectWard }: Pick<MumbaiMapProps, "ward" | "on
     function position() {
       const { x: width, y: height } = map.getSize();
       const offset = Math.min(width / 2 - 47, height * 0.42);
+      const frame = map.getContainer().getBoundingClientRect();
+      const legend = openLegend?.current?.getBoundingClientRect();
       setOverview(map.getBounds().contains(CITY_VIEW));
       setPins(
         SHORTCUTS.flatMap(([code, lat, lng, side, fraction]) => {
           const { x, y } = map.latLngToContainerPoint([lat, lng]);
           if (x < 0 || y < 0 || x > width || y > height || (width < 600 && (code === "A" || code === "R/C"))) return [];
-          return [{ code, x, y, left: width / 2 + side * offset, top: height * fraction }];
+          // Phones have no room beside the zoom buttons, so the left-hand labels start below them.
+          const top = width < 600 && side < 0 ? 126 + (fraction - 0.27) * (height - 126) : height * fraction;
+          const left = width / 2 + side * offset;
+          // Leave out a label the open legend would cover.
+          if (legend && left - 50 < legend.right - frame.left && top + 20 > legend.top - frame.top) return [];
+          return [{ code, x, y, left, top }];
         }),
       );
     }
@@ -261,7 +271,7 @@ function WardShortcuts({ ward, onSelectWard }: Pick<MumbaiMapProps, "ward" | "on
     return () => {
       map.off("moveend resize", position);
     };
-  }, [map]);
+  }, [map, openLegend]);
 
   return (
     <div ref={ref} className="ward-shortcuts pointer-events-none absolute inset-0 z-[650]">
@@ -275,7 +285,7 @@ function WardShortcuts({ ward, onSelectWard }: Pick<MumbaiMapProps, "ward" | "on
           {pins.map(({ code, left, top }) => (
             <button
               key={code}
-              className="ward-pin"
+              className="map-control-card map-button ward-pin"
               style={{ left, top }}
               aria-label={`${wardNames[code]}, Ward ${code}`}
               aria-pressed={code === ward}
@@ -287,8 +297,9 @@ function WardShortcuts({ ward, onSelectWard }: Pick<MumbaiMapProps, "ward" | "on
         </>
       )}
       {!overview && (
-        <div className="absolute inset-x-0 top-11 flex justify-center">
+        <div className="absolute inset-x-0 top-15 flex justify-center">
           <button
+            className="map-control-card map-button"
             onClick={() => {
               if (ward) onSelectWard(null);
               map.fitBounds(CITY_VIEW, { padding: [12, 36] });
@@ -333,7 +344,7 @@ function roadTooltipHtml({ project, outsideWard }: RoadSegment, currentTodayIST:
       ${outsideWard ? `<div class="text-accent-orange">This line falls outside the listed ward on an older map. The work site is uncertain.</div>`
         : project?.geometryWarning ? `<div class="road-tooltip-meta">Mapped stretch uncertain</div>` : ""}
       <div class="road-tooltip-rule">
-        <span style="color: ${statusColor}; font-weight: 700;">${statusText}</span>
+        <span class="status-dot" style="--dot: ${statusColor}; margin-right: 6px"></span><b>${statusText}</b>
       </div>
       ${project ? `<div class="road-tooltip-meta">BMC deadline: ${endDateStr || "unknown"}</div>` : ""}
       <div class="road-tooltip-contractor">${safeContractor}</div>
@@ -348,6 +359,7 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
   const basemap = basemapFor(theme);
   const [roadsState, retryRoads] = useRoadsGeoJson(roadsUrl);
   const legendRef = useLeafletInteractionContainment<HTMLDivElement>();
+  const legendCardRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="relative h-full w-full">
@@ -362,24 +374,30 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
         <TileLayer key={theme} url={basemap.url} attribution={basemap.attribution} className={basemap.className} />
         <MapResizeSync />
         {roadsState.status === "ready" && (
-          <RoadsLayer {...layerProps} roads={roadsState.roads} roadVisuals={roadVisuals} theme={theme} />
+          <RoadsLayer
+            {...layerProps}
+            roads={roadsState.roads}
+            roadVisuals={roadVisuals}
+            theme={theme}
+            openLegend={legendOpen ? legendCardRef : null}
+          />
         )}
       </MapContainer>
 
       {/* Starts below the dashboard's top-bars toggle, which hangs from the map's top edge. */}
-      <div className="pointer-events-none absolute inset-x-3 top-11 z-map flex flex-col items-center gap-2">
+      <div className="pointer-events-none absolute inset-x-3 top-15 z-map flex flex-col items-center gap-2">
         {roadsState.status === "loading" && (
-          <div role="status" className="border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-text-secondary shadow-ledger">
+          <div role="status" className="map-control-card px-3 py-1.5 text-xs font-medium text-text-secondary">
             Loading road geometry…
           </div>
         )}
         {roadsState.status === "error" && (
-          <div role="alert" className="pointer-events-auto flex max-w-full items-center gap-3 border border-border bg-surface px-3 py-2 text-xs font-semibold text-text-secondary shadow-ledger">
+          <div role="alert" className="map-control-card pointer-events-auto flex max-w-full items-center gap-3 px-3 py-2 text-xs font-medium text-text-secondary">
             <span>Road geometry could not be loaded. Lists and statistics are unaffected.</span>
             <button
               type="button"
               onClick={retryRoads}
-              className="pressable min-h-11 shrink-0 border border-border bg-surface-elevated px-3 text-xs font-bold text-text-primary"
+              className="btn pressable shrink-0 text-xs"
             >
               Try again
             </button>
@@ -388,16 +406,16 @@ function MumbaiMap({ roadsUrl, ...layerProps }: MumbaiMapProps) {
       </div>
 
       <div ref={legendRef} className="absolute bottom-3 left-3 z-map max-w-[calc(100%-1.5rem)]">
-        <div className="map-control-card bg-surface">
+        <div ref={legendCardRef} className="map-control-card overflow-hidden">
           <button
             type="button"
             aria-expanded={legendOpen}
             aria-label="Disruption status legend"
             onClick={() => setLegendOpen((open) => !open)}
-            className="flex min-h-10 w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold text-text-secondary"
+            className="map-button w-full justify-between rounded-lg focus-visible:-outline-offset-4"
           >
             <span>{legendOpen ? "Hide legend" : "Map legend"}</span>
-            <span className="text-civic" aria-hidden="true">{legendOpen ? "−" : "+"}</span>
+            <span aria-hidden="true">{legendOpen ? "−" : "+"}</span>
           </button>
           {legendOpen && (
             <div className="space-y-2 border-t border-border-muted px-3 py-3">
@@ -452,18 +470,10 @@ function useHtmlTheme(): Theme {
   return theme;
 }
 
-function cssColor(varName: string, fallback: string): string {
-  if (typeof window === "undefined") return fallback;
-
-  const value = window.getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
-  return value || fallback;
-}
-
 function getRoadVisuals(theme: Theme): RoadVisuals {
   const visuals = {} as RoadVisuals;
-  for (const key of Object.keys(ROAD_VISUAL_TOKENS) as (keyof RoadVisuals)[]) {
-    const token = ROAD_VISUAL_TOKENS[key];
-    visuals[key] = { color: cssColor(token.cssVar, token.fallback[theme]), weight: token.weight, opacity: token.opacity };
+  for (const key of Object.keys(ROAD_LINES) as (keyof RoadVisuals)[]) {
+    visuals[key] = { color: STATUS_COLOURS[key][theme], ...ROAD_LINES[key] };
   }
   return visuals;
 }

@@ -27,7 +27,7 @@ function BmcDashboardLink() {
       href={BMC_PUBLIC_DASHBOARD_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium text-civic underline-offset-2 transition-colors hover:text-text-primary hover:underline"
+      className="link"
     >
       BMC roads.mcgm.gov.in public dashboard
     </a>
@@ -70,7 +70,7 @@ export default function DataProvenance({
 
   if (isCollapsed) {
     return (
-      <div className="bg-background px-3 py-0 md:px-6">
+      <div className="bg-background px-3 py-0 md:px-5">
         <button
           type="button"
           aria-expanded={false}
@@ -79,11 +79,11 @@ export default function DataProvenance({
             setPersistedCollapsed(false);
             setIsAboutOpen(true);
           }}
-          className="pressable relative inline-flex h-6 items-center gap-1.5 border border-border bg-surface-elevated px-2 text-[10px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors before:absolute before:-inset-x-2 before:-inset-y-2.5 hover:border-civic hover:text-civic"
+          className="pressable relative inline-flex h-6 items-center gap-1.5 text-[11px] font-medium text-text-secondary transition-colors before:absolute before:-inset-x-2 before:-inset-y-2.5 hover:text-text-primary"
         >
           <span
             aria-hidden="true"
-            className="flex h-4 w-4 items-center justify-center rounded-full border border-border-muted font-mono text-[10px] text-civic"
+            className="flex h-4 w-4 items-center justify-center rounded-full border border-border bg-surface text-[10px] font-semibold"
           >
             i
           </span>
@@ -97,7 +97,7 @@ export default function DataProvenance({
 
   return (
     <section className={`text-xs text-text-muted ${className}`} aria-label="Data provenance">
-      <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-1 md:gap-3 md:px-5">
+      <div className="flex min-h-11 items-center justify-between gap-2 px-3 py-1.5 md:gap-3 md:px-5">
         <span className="min-w-0">
           <span className={`md:hidden ${isStale ? "font-semibold text-accent-red" : ""}`}>
             {isStale ? `Data refresh delayed · last ${refreshedAt}` : `BMC checked ${formatDateIST(meta?.scrapedAt) ?? "date unknown"}`}
@@ -120,7 +120,7 @@ export default function DataProvenance({
             aria-expanded={isAboutOpen}
             aria-controls={ABOUT_PANEL_ID}
             onClick={() => setIsAboutOpen((open) => !open)}
-            className="pressable min-h-11 border border-border bg-surface px-2 py-1 text-[11px] font-semibold text-text-primary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+            className="btn pressable text-xs"
           >
             <span className="md:hidden">About</span>
             <span className="hidden md:inline">About this data</span>
@@ -133,14 +133,14 @@ export default function DataProvenance({
               setPersistedCollapsed(true);
               setIsAboutOpen(false);
             }}
-            className="pressable inline-flex min-h-11 min-w-11 items-center justify-center border border-border bg-surface-elevated px-3 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-text-secondary shadow-ledger transition-colors hover:border-civic hover:text-civic"
+            className="btn pressable text-xs"
           >
             Hide
           </button>
         </div>
       </div>
       {isAboutOpen && (
-        <div id={ABOUT_PANEL_ID} className="border-t border-border-muted bg-paper px-3 py-3 leading-6 text-text-secondary md:px-6">
+        <div id={ABOUT_PANEL_ID} className="border-t border-border-muted bg-background px-3 py-3 leading-5 text-text-secondary *:max-w-4xl md:px-5">
           <p>
             Of the road shapes BMC publishes, {matchRate} are matched to a project record
             {projectCoverage ? (
@@ -149,11 +149,11 @@ export default function DataProvenance({
             ) : null}
             . Disruption statuses are derived from BMC status plus start and end dates at view time. Deleted projects
             are excluded from views but kept in a public history:{" "}
-            <a href="/deleted" className="font-medium text-civic underline underline-offset-4">
+            <a href="/deleted" className="link">
               roads BMC deleted
             </a>
             . Every rule is written up in the{" "}
-            <a href="/methodology" className="font-medium text-civic underline underline-offset-4">
+            <a href="/methodology" className="link">
               methodology
             </a>
             .

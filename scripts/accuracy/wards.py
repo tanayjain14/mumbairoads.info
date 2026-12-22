@@ -44,7 +44,7 @@ source = Path(sys.argv[1]).read_bytes()
 if hashlib.sha256(source).hexdigest() != 'f8472efd6bfd6c845a9d8c540c675ea41c173c03de61e8475353cd0dc8242f10':
     raise ValueError('Expected the pinned DataMeet ward file (see README)')
 wards = {f['properties']['name']: metres(f['geometry']) for f in json.loads(source)['features']}
-baseline = '786c36ceb91fa27b846a64bc6295b0740d0a536d'
+baseline = '36b6714a1d4efd6753cd8c418d64983ed1e1818f'
 before = audit(lambda f: json.loads(subprocess.check_output(['git', 'show', f'{baseline}:public/data/{f}'])))
 after = audit(lambda f: json.loads((Path(sys.argv[2]) / f).read_bytes()))
 if before['scrapedAt'] != after['scrapedAt']:

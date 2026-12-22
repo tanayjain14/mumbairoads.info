@@ -1,6 +1,6 @@
 # Road evidence, 19 December 2026
 
-Freeze before changing the pipeline: `786c36ceb91fa27b846a64bc6295b0740d0a536d`,
+Baseline Git tree: `36b6714a1d4efd6753cd8c418d64983ed1e1818f`,
 03:33:25.352 UTC (09:03 IST). Git pins projects, shapes, ledger and metadata. Compare **the
 same scrape** and calendar day. Do not compare the latest feed with an older day's labels.
 The city cohort is all 2,184 projects not marked Deleted at baseline; retain all 100 tombstones
@@ -61,13 +61,14 @@ strips and 2 for some resurfacing. No project-level guarantee dates follow from 
 
 Run from the repository root with Node 24 and `npm ci --ignore-scripts`. In a shallow
 clone, fetch the history first with `git fetch --unshallow origin main`.
-The script reads the original snapshot from `786c36c`. Extract the corrected files from
-`2600807`, the last commit before the next download, into a temporary directory. Both
-snapshots must have the same `scrapedAt`. Leave the current `public/data` untouched.
+The scripts and the command below use Git tree IDs, which identify the files even if
+commit messages change. The scripts read the baseline above. Extract the corrected files
+from the last snapshot before the next download. Both snapshots must have the same
+`scrapedAt`. Leave the current `public/data` untouched.
 
 ```sh
 frozen=$(mktemp -d)
-git archive 26008071e4dde0757562018dd2892b4156c78154:public/data projects.json roads.geojson meta.json | tar -x -C "$frozen"
+git archive c529ce519fa3ae504e17fc168fd7097d80403d10:public/data projects.json roads.geojson meta.json | tar -x -C "$frozen"
 npx tsx scripts/accuracy/compare.ts "$frozen"
 npx vitest run scripts/__tests__/accuracy.test.ts src/lib/data/__tests__
 ```

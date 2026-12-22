@@ -48,8 +48,8 @@ as evidence of proposed work.
    `tender-types.ts` back into `src/lib/data/types.ts`.
 2. Reinstall the dependencies it used (versions at archive time):
    `@anthropic-ai/sdk@0.71.2`, `pdfjs-dist@5.4.530`, `canvas@3.2.1`, `dotenv@17.2.3`.
-3. Re-add the dashboard integration. Commit `6080391` is the last version that had it:
-   `git show 6080391:src/lib/data/load.ts` (`loadOptionalTenders`),
+3. Re-add the dashboard integration. Use the Git tree just before the pipeline was archived:
+   `git show 5a8e18cdb3f7a025052fe4e9353d7363c0cf7d20:src/lib/data/load.ts` (`loadOptionalTenders`),
    `src/lib/data/aggregate.ts` (tender stats in `computeDossiers`),
    `src/components/RoadDetailPanel.tsx` (Linked Tenders section), and
    `src/components/ContractorPanel.tsx` (linked tender count).

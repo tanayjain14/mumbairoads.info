@@ -10,7 +10,7 @@ import type { DisruptionStatus, Project } from "../../src/lib/data/types";
 import { compare, type Snapshot, type Street } from "./score";
 import observations from "./observations.json";
 
-const baseline = "786c36ceb91fa27b846a64bc6295b0740d0a536d";
+const baseline = "36b6714a1d4efd6753cd8c418d64983ed1e1818f";
 const today = "2026-12-19";
 function snapshot(directory?: string): Snapshot {
   const read = (file: string) => JSON.parse(directory

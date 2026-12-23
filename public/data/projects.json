@@ -811,8 +811,8 @@
     ]
   },
   {
-    "id": "1st-carpanter-road-e-x",
-    "roadName": "1st Carpanter road",
+    "id": "1st-carpenter-lane-e-x",
+    "roadName": "1st Carpenter Lane",
     "workCode": "C-322",
     "contractor": "M/s NCC Ltd",
     "contractorRaw": "M/s N.C.C Ltd",
@@ -823,7 +823,7 @@
     "widthM": 8.3,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-02-15",
+    "endDate": "2027-01-05",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -1242,14 +1242,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 116.5,
     "widthM": 8,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf86f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-01",
+        "plannedEnd": "2026-03-20"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-03-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-03-20",
+        "plannedEnd": "2026-04-20"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "2nd-fanaswadi-road-c-2026-10-01",
@@ -1283,7 +1299,7 @@
         "plannedStart": "2026-01-10",
         "plannedEnd": "2026-02-20"
       },
-      "pqcPercentProgress": 21.43,
+      "pqcPercentProgress": 26.43,
       "pqcCompletedOn": null
     }
   },
@@ -1326,6 +1342,24 @@
     "geometryIds": [
       "road-65ec5501c9892f2d7c2c55a6"
     ]
+  },
+  {
+    "id": "2nd-pasta-lane-a-x",
+    "roadName": "2nd Pasta Lane",
+    "workCode": null,
+    "contractor": "M/s GHV (India) Pvt Ltd",
+    "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
+    "ward": "A",
+    "zone": "City",
+    "roadType": null,
+    "lengthM": 130,
+    "widthM": 7,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": null,
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "2nd-road-tps-vi-h-w-2024-10-01",
@@ -3665,8 +3699,8 @@
     "roadType": null,
     "lengthM": 290,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -6299,14 +6333,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 374,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-03-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674474daa81d603548baf866-1ul32ig"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-01-15",
+        "plannedEnd": "2026-10-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-03-30",
+        "plannedEnd": "2026-05-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-05-20",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "bibijan-street-m-ali-road-to-dhobi-street-b-x",
@@ -6598,7 +6648,7 @@
     "widthM": 6.4,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-03-31",
+    "endDate": "2027-02-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -9701,7 +9751,7 @@
         "plannedStart": "2025-10-23",
         "plannedEnd": "2026-01-30"
       },
-      "pqcPercentProgress": 69.33,
+      "pqcPercentProgress": 99.33,
       "pqcCompletedOn": null
     }
   },
@@ -10613,7 +10663,7 @@
         "plannedStart": "2025-01-28",
         "plannedEnd": "2025-05-25"
       },
-      "pqcPercentProgress": 45,
+      "pqcPercentProgress": 52.86,
       "pqcCompletedOn": null
     }
   },
@@ -12557,7 +12607,7 @@
     "widthM": 7.1,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-02-28",
+    "endDate": "2027-01-05",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -12712,7 +12762,7 @@
         "plannedStart": "2024-10-01",
         "plannedEnd": "2025-05-30"
       },
-      "pqcPercentProgress": 89.58,
+      "pqcPercentProgress": 91.67,
       "pqcCompletedOn": null
     }
   },
@@ -12965,7 +13015,7 @@
         "plannedStart": "2025-11-15",
         "plannedEnd": "2026-03-29"
       },
-      "pqcPercentProgress": 13.79,
+      "pqcPercentProgress": 24.14,
       "pqcCompletedOn": null
     }
   },
@@ -13086,20 +13136,38 @@
   {
     "id": "geeta-nagar-approach-road-a-x",
     "roadName": "Geeta Nagar approach Road",
-    "workCode": null,
-    "contractor": "M/s NCC Ltd",
-    "contractorRaw": "M/s N.C.C Ltd",
+    "workCode": "C-320",
+    "contractor": "M/s GHV (India) Pvt Ltd",
+    "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
-    "roadType": null,
+    "roadType": "Mega CC Phase 2",
     "lengthM": 685,
     "widthM": 12.9,
-    "status": "Deleted",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2027-01-01",
     "endDate": "2027-05-31",
     "imagePath": null,
-    "hasGeometry": false,
-    "geometryIds": []
+    "hasGeometry": true,
+    "geometryIds": [
+      "road-67406dbc3e48051fa810d1d4-1qhuqny"
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-04-30"
+      },
+      "ducting": {
+        "plannedStart": "2025-01-01",
+        "plannedEnd": "2025-01-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-05-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "gen-a-k-vaidya-marg-5d-h-w-2026-01-20",
@@ -15020,7 +15088,7 @@
     "widthM": 7.1,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-05-10",
+    "endDate": "2027-01-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -15968,14 +16036,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 450,
     "widthM": 17.19,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-11-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6744730ca81d603548baf35d-18kg8yq"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-01-25",
+        "plannedEnd": "2026-03-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2026-01-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-15",
+        "plannedEnd": "2026-05-30"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "j-k-paradaise-road-r-c-2025-12-03",
@@ -17999,7 +18083,7 @@
         "plannedStart": "2025-01-30",
         "plannedEnd": "2025-05-30"
       },
-      "pqcPercentProgress": 75.32,
+      "pqcPercentProgress": 76.62,
       "pqcCompletedOn": null
     }
   },
@@ -18451,7 +18535,7 @@
         "plannedStart": "2025-01-15",
         "plannedEnd": "2027-04-03"
       },
-      "pqcPercentProgress": 57.53,
+      "pqcPercentProgress": 60.02,
       "pqcCompletedOn": null
     }
   },
@@ -18676,14 +18760,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 485,
     "widthM": 12,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674473fca81d603548baf66e-1n5ru8u"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-05-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-12",
+        "plannedEnd": "2026-05-15"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kamgar-nagar-road-l-2023-11-01",
@@ -19800,7 +19900,7 @@
         "plannedStart": "2024-04-22",
         "plannedEnd": "2026-04-30"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 45.83,
       "pqcCompletedOn": null
     }
   },
@@ -19934,7 +20034,7 @@
         "plannedStart": "2025-10-15",
         "plannedEnd": "2027-01-25"
       },
-      "pqcPercentProgress": 35.29,
+      "pqcPercentProgress": 38.82,
       "pqcCompletedOn": null
     }
   },
@@ -20681,7 +20781,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 86.67,
+      "pqcPercentProgress": 90,
       "pqcCompletedOn": null
     }
   },
@@ -21684,7 +21784,7 @@
         "plannedStart": "2026-03-25",
         "plannedEnd": "2027-05-15"
       },
-      "pqcPercentProgress": 63.16,
+      "pqcPercentProgress": 73.68,
       "pqcCompletedOn": null
     }
   },
@@ -22026,14 +22126,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 310,
     "widthM": 10,
-    "status": "Not Started",
-    "startDate": null,
-    "endDate": "2026-05-31",
+    "status": "In Progress",
+    "startDate": "2026-12-07",
+    "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446e37a81d603548baeb4f"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-12-07",
+        "plannedEnd": "2027-05-30"
+      },
+      "ducting": {
+        "plannedStart": "2026-12-07",
+        "plannedEnd": "2027-05-30"
+      },
+      "concreting": {
+        "plannedStart": "2026-12-07",
+        "plannedEnd": "2027-05-30"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "madhuban-society-road-from-mtnl-to-madhuban-society-dahisar-e-r-n-2023-11-23",
@@ -22365,7 +22481,7 @@
         "plannedStart": "2025-04-07",
         "plannedEnd": "2026-01-31"
       },
-      "pqcPercentProgress": 44.48,
+      "pqcPercentProgress": 45.97,
       "pqcCompletedOn": null
     }
   },
@@ -23423,7 +23539,7 @@
         "plannedStart": "2025-12-01",
         "plannedEnd": "2027-02-27"
       },
-      "pqcPercentProgress": 94.94,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -23598,7 +23714,7 @@
     "widthM": 7,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-03-10",
+    "endDate": "2027-01-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -25258,7 +25374,7 @@
         "plannedStart": "2025-04-15",
         "plannedEnd": "2026-04-30"
       },
-      "pqcPercentProgress": 25,
+      "pqcPercentProgress": 33.33,
       "pqcCompletedOn": null
     }
   },
@@ -25389,7 +25505,7 @@
     "widthM": 8,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-02-15",
+    "endDate": "2027-03-01",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -25483,14 +25599,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 380,
     "widthM": 10,
-    "status": "Not Started",
-    "startDate": null,
-    "endDate": "2027-05-10",
+    "status": "In Progress",
+    "startDate": "2026-12-05",
+    "endDate": "2027-01-05",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446e37a81d603548baeb4b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-12-05",
+        "plannedEnd": "2027-01-05"
+      },
+      "ducting": {
+        "plannedStart": "2026-12-05",
+        "plannedEnd": "2027-01-05"
+      },
+      "concreting": {
+        "plannedStart": "2026-12-05",
+        "plannedEnd": "2027-01-05"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "n-a-sawant-marg-a-2025-11-17",
@@ -25998,7 +26130,7 @@
         "plannedStart": "2025-01-24",
         "plannedEnd": "2025-03-24"
       },
-      "pqcPercentProgress": 83.33,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -26905,7 +27037,7 @@
         "plannedStart": "2024-12-08",
         "plannedEnd": "2025-12-30"
       },
-      "pqcPercentProgress": 66.17,
+      "pqcPercentProgress": 72.18,
       "pqcCompletedOn": null
     }
   },
@@ -26996,7 +27128,7 @@
     "ward": "E",
     "zone": "City",
     "roadType": "Mega CC Phase 2",
-    "lengthM": 304,
+    "lengthM": 160,
     "widthM": 7.6,
     "status": "In Progress",
     "startDate": "2025-12-01",
@@ -27036,7 +27168,7 @@
     "widthM": 12,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-05-10",
+    "endDate": "2027-01-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -27574,7 +27706,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 96.67,
+      "pqcPercentProgress": 98.33,
       "pqcCompletedOn": null
     }
   },
@@ -27883,7 +28015,7 @@
         "plannedStart": "2025-02-28",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 28.95,
+      "pqcPercentProgress": 34.21,
       "pqcCompletedOn": null
     }
   },
@@ -28036,8 +28168,8 @@
     "roadType": null,
     "lengthM": 200,
     "widthM": 9.15,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-11-30",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -28476,14 +28608,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 290,
     "widthM": 9,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-01-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446c9da81d603548bae94d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-02-20",
+        "plannedEnd": "2027-03-17"
+      },
+      "ducting": {
+        "plannedStart": "2026-01-11",
+        "plannedEnd": "2027-03-15"
+      },
+      "concreting": {
+        "plannedStart": "2026-03-01",
+        "plannedEnd": "2027-04-03"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "old-link-road-r-s-2025-12-02",
@@ -28833,7 +28981,7 @@
         "plannedStart": "2025-04-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 84.9,
+      "pqcPercentProgress": 79.59,
       "pqcCompletedOn": null
     }
   },
@@ -28965,7 +29113,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-28"
       },
-      "pqcPercentProgress": 58,
+      "pqcPercentProgress": 64,
       "pqcCompletedOn": null
     }
   },
@@ -29558,7 +29706,7 @@
         "plannedStart": "2023-05-27",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 77.51,
+      "pqcPercentProgress": 83.02,
       "pqcCompletedOn": null
     }
   },
@@ -29654,7 +29802,7 @@
         "plannedStart": "2026-05-20",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 53.8,
+      "pqcPercentProgress": 69.62,
       "pqcCompletedOn": null
     }
   },
@@ -30312,7 +30460,7 @@
         "plannedStart": "2026-02-08",
         "plannedEnd": "2026-05-15"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 9.38,
       "pqcCompletedOn": null
     }
   },
@@ -30562,7 +30710,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-03-08"
       },
-      "pqcPercentProgress": 22.73,
+      "pqcPercentProgress": 27.27,
       "pqcCompletedOn": null
     }
   },
@@ -31254,7 +31402,7 @@
         "plannedStart": "2024-12-23",
         "plannedEnd": "2025-11-30"
       },
-      "pqcPercentProgress": 69.68,
+      "pqcPercentProgress": 77.25,
       "pqcCompletedOn": "2026-01-16"
     }
   },
@@ -31386,7 +31534,7 @@
         "plannedStart": "2025-11-07",
         "plannedEnd": "2026-02-18"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 16.67,
       "pqcCompletedOn": null
     }
   },
@@ -31930,7 +32078,7 @@
         "plannedStart": "2025-01-25",
         "plannedEnd": "2025-05-24"
       },
-      "pqcPercentProgress": 65.12,
+      "pqcPercentProgress": 69.77,
       "pqcCompletedOn": null
     }
   },
@@ -32356,7 +32504,7 @@
         "plannedStart": "2025-02-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 17.39,
+      "pqcPercentProgress": 26.09,
       "pqcCompletedOn": null
     }
   },
@@ -32491,30 +32639,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 90,
     "widthM": 9,
-    "status": "In Progress",
-    "startDate": "2025-10-08",
+    "status": "Not Started",
+    "startDate": null,
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447609a81d603548bafb75"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-08",
-        "plannedEnd": "2026-03-07"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-22",
-        "plannedEnd": "2026-02-28"
-      },
-      "concreting": {
-        "plannedStart": "2025-11-16",
-        "plannedEnd": "2026-03-21"
-      },
-      "pqcPercentProgress": 0,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "ram-tekdi-marg-f-s-2025-11-01",
@@ -32776,7 +32908,7 @@
         "plannedStart": "2025-03-10",
         "plannedEnd": "2026-05-17"
       },
-      "pqcPercentProgress": 13.51,
+      "pqcPercentProgress": 20.72,
       "pqcCompletedOn": null
     }
   },
@@ -33836,7 +33968,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-01-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 9.2,
       "pqcCompletedOn": null
     },
     "geometryWarning": "length"
@@ -34089,7 +34221,7 @@
         "plannedStart": "2025-03-13",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 66.67,
+      "pqcPercentProgress": 76.67,
       "pqcCompletedOn": null
     }
   },
@@ -36042,30 +36174,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 330,
     "widthM": 11.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-11-27",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-19 at 2.28.26 PM_completed_1752915712552.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-6744756da81d603548bafa79-11jylsw"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-11-09",
-        "plannedEnd": "2025-01-30"
-      },
-      "ducting": {
-        "plannedStart": "2024-11-30",
-        "plannedEnd": "2025-02-12"
-      },
-      "concreting": {
-        "plannedStart": "2025-01-15",
-        "plannedEnd": "2025-04-15"
-      },
-      "pqcPercentProgress": 89.39,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "road-no-25-f-n-2024-10-15",
@@ -38638,7 +38754,7 @@
         "plannedStart": "2024-12-06",
         "plannedEnd": "2025-12-25"
       },
-      "pqcPercentProgress": null,
+      "pqcPercentProgress": 67.5,
       "pqcCompletedOn": null
     }
   },
@@ -38730,7 +38846,7 @@
         "plannedStart": "2025-11-18",
         "plannedEnd": "2026-02-28"
       },
-      "pqcPercentProgress": 55.56,
+      "pqcPercentProgress": 62.96,
       "pqcCompletedOn": null
     }
   },
@@ -39148,7 +39264,7 @@
         "plannedStart": "2025-03-15",
         "plannedEnd": "2025-05-15"
       },
-      "pqcPercentProgress": 22.73,
+      "pqcPercentProgress": 36.36,
       "pqcCompletedOn": null
     }
   },
@@ -39186,6 +39302,24 @@
     "status": "Not Started",
     "startDate": null,
     "endDate": "2027-03-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
+  },
+  {
+    "id": "sadhu-tl-vaswani-mhada-transit-camp-road-a-x",
+    "roadName": "Sadhu TL Vaswani Mhada Transit Camp Road",
+    "workCode": null,
+    "contractor": "M/s GHV (India) Pvt Ltd",
+    "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
+    "ward": "A",
+    "zone": "City",
+    "roadType": null,
+    "lengthM": 100,
+    "widthM": 7,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": null,
     "imagePath": null,
     "hasGeometry": false,
     "geometryIds": []
@@ -39666,7 +39800,7 @@
         "plannedStart": "2025-12-21",
         "plannedEnd": "2026-05-20"
       },
-      "pqcPercentProgress": 43.75,
+      "pqcPercentProgress": 48.75,
       "pqcCompletedOn": null
     }
   },
@@ -39702,7 +39836,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 93.33,
+      "pqcPercentProgress": 95.56,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -41127,7 +41261,7 @@
         "plannedStart": "2025-12-15",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 18.75,
+      "pqcPercentProgress": 30,
       "pqcCompletedOn": "2026-01-18"
     }
   },
@@ -41844,14 +41978,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 180,
     "widthM": 17.1,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-10",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67446eada81d603548baec55-15x7hjd"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-10-10",
+        "plannedEnd": "2027-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-10-10",
+        "plannedEnd": "2027-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-10-10",
+        "plannedEnd": "2027-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "shetty-chemical-road-l-x",
@@ -41962,30 +42112,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 140,
     "widthM": 27.45,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-02-01",
     "endDate": "2027-02-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674478d1a81d603548bafe98"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-09",
-        "plannedEnd": "2026-11-06"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-14",
-        "plannedEnd": "2026-05-11"
-      },
-      "concreting": {
-        "plannedStart": "2025-12-16",
-        "plannedEnd": "2026-11-30"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "shiv-vallab-cross-road-dahisar-e-gokuland-hotel-to-umesh-apt-r-n-x",
@@ -42077,7 +42211,7 @@
         "plannedStart": "2025-01-20",
         "plannedEnd": "2025-04-30"
       },
-      "pqcPercentProgress": 42.5,
+      "pqcPercentProgress": 45.5,
       "pqcCompletedOn": null
     }
   },
@@ -42581,30 +42715,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 240,
     "widthM": 9,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-11-03",
     "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6744730ca81d603548baf364-1k8jj4n"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-22",
-        "plannedEnd": "2027-03-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-25",
-        "plannedEnd": "2027-03-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-17",
-        "plannedEnd": "2027-03-31"
-      },
-      "pqcPercentProgress": 83.33,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "shree-hanuman-mandir-road-old-mhb-colony-internal-road-r-c-2024-10-01",
@@ -43318,7 +43436,7 @@
         "plannedStart": "2023-10-01",
         "plannedEnd": "2025-05-30"
       },
-      "pqcPercentProgress": 85.63,
+      "pqcPercentProgress": 90.63,
       "pqcCompletedOn": null
     }
   },
@@ -43526,7 +43644,7 @@
         "plannedStart": "2023-10-01",
         "plannedEnd": "2025-05-30"
       },
-      "pqcPercentProgress": 96.1,
+      "pqcPercentProgress": 97.58,
       "pqcCompletedOn": null
     }
   },
@@ -43718,7 +43836,7 @@
         "plannedStart": "2024-10-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 88.69,
+      "pqcPercentProgress": 95.02,
       "pqcCompletedOn": null
     }
   },
@@ -44203,22 +44321,20 @@
   {
     "id": "sir-pochkhanwala-road-g-s-x",
     "roadName": "Sir Pochkhanwala Road",
-    "workCode": "C-320",
+    "workCode": null,
     "contractor": "M/s GHV (India) Pvt Ltd",
     "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "G/S",
     "zone": "City",
-    "roadType": "Mega CC Phase 2",
+    "roadType": null,
     "lengthM": 410,
     "widthM": 14,
-    "status": "Not Started",
+    "status": "Deleted",
     "startDate": null,
     "endDate": "2026-05-31",
     "imagePath": null,
-    "hasGeometry": true,
-    "geometryIds": [
-      "road-67447609a81d603548bafb73"
-    ]
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "sir-ratan-tata-path-d-2025-10-01",
@@ -45270,7 +45386,7 @@
         "plannedStart": "2025-01-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 62.69,
+      "pqcPercentProgress": 66.84,
       "pqcCompletedOn": null
     }
   },
@@ -45826,14 +45942,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 315,
     "widthM": 6.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-04-10",
     "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674081c83e48051fa810ee51"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2026-04-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "ducting": {
+        "plannedStart": "2026-04-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "concreting": {
+        "plannedStart": "2026-04-10",
+        "plannedEnd": "2026-12-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "sunder-nagar-road-no-01-h-e-2023-11-20",
@@ -46391,7 +46523,7 @@
         "plannedStart": "2024-12-12",
         "plannedEnd": "2026-05-17"
       },
-      "pqcPercentProgress": 77.67,
+      "pqcPercentProgress": 78.53,
       "pqcCompletedOn": "2026-05-31"
     }
   },
@@ -46542,7 +46674,7 @@
     "widthM": 7.2,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-03-10",
+    "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -46639,7 +46771,7 @@
         "plannedStart": "2025-10-12",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 8.72,
       "pqcCompletedOn": null
     }
   },
@@ -46940,7 +47072,7 @@
     "roadType": null,
     "lengthM": 400,
     "widthM": 10.19,
-    "status": "Not Started",
+    "status": "On Hold",
     "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
@@ -47016,7 +47148,7 @@
     "widthM": 11,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2027-05-10",
+    "endDate": "2027-01-20",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -47465,7 +47597,7 @@
         "plannedStart": "2026-12-22",
         "plannedEnd": "2027-03-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 32.5,
       "pqcCompletedOn": null
     }
   },
@@ -47717,14 +47849,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 292,
     "widthM": 13.5,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-15",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406ee43e48051fa810d4f0-1czu04b"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-02-11",
+        "plannedEnd": "2025-03-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-02-18",
+        "plannedEnd": "2025-04-10"
+      },
+      "concreting": {
+        "plannedStart": "2025-03-01",
+        "plannedEnd": "2025-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "umarkhadi-x-lane-b-x",
@@ -48171,15 +48319,15 @@
     "id": "v-n-road-from-kilachand-chowk-to-hutatma-chowk-a-x",
     "roadName": "V. N. Road (from Kilachand Chowk to Hutatma Chowk)",
     "workCode": null,
-    "contractor": "M/s NCC Ltd",
-    "contractorRaw": "M/s N.C.C Ltd",
+    "contractor": "M/s GHV (India) Pvt Ltd",
+    "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
     "ward": "A",
     "zone": "City",
     "roadType": null,
-    "lengthM": 720,
-    "widthM": 30,
-    "status": "Deleted",
-    "startDate": null,
+    "lengthM": 760,
+    "widthM": 23.5,
+    "status": "In Progress",
+    "startDate": "2027-01-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -48509,7 +48657,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 55.4,
+      "pqcPercentProgress": 60,
       "pqcCompletedOn": null
     }
   },
@@ -48721,7 +48869,7 @@
         "plannedStart": "2025-01-01",
         "plannedEnd": "2026-01-06"
       },
-      "pqcPercentProgress": 65.69,
+      "pqcPercentProgress": 78.43,
       "pqcCompletedOn": null
     }
   },

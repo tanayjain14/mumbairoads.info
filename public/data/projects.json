@@ -4055,14 +4055,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 60,
     "widthM": 6.8,
-    "status": "Not Started",
+    "status": "In Progress",
     "startDate": null,
     "endDate": null,
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674473fca81d603548baf660-5xb59o"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "ashirwad-hotel-to-uncles-corner-dahisar-west-r-n-2023-10-16",
@@ -13144,30 +13160,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 685,
     "widthM": 12.9,
-    "status": "In Progress",
-    "startDate": "2027-01-01",
+    "status": "Not Started",
+    "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406dbc3e48051fa810d1d4-1qhuqny"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-01",
-        "plannedEnd": "2025-04-30"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-01",
-        "plannedEnd": "2025-01-01"
-      },
-      "concreting": {
-        "plannedStart": "2025-05-01",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 0,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "gen-a-k-vaidya-marg-5d-h-w-2026-01-20",
@@ -19573,8 +19573,8 @@
     "roadType": null,
     "lengthM": 108,
     "widthM": 11,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-11-01",
     "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -20357,14 +20357,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 40,
     "widthM": 6.15,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf770-97sx9x"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-10",
+        "plannedEnd": "2026-05-20"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-05-20"
+      },
+      "concreting": {
+        "plannedStart": "2025-10-20",
+        "plannedEnd": "2026-05-31"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "kunchi-kurve-nagar-road-h-e-2024-11-01",
@@ -27266,30 +27282,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 426,
     "widthM": 12.8,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": null,
     "endDate": null,
     "imagePath": "LocationCompletedRoads/New Kanthwadi_completed_1753940708593.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5502c9892f2d7c2c55b0"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-05",
-        "plannedEnd": "2026-12-01"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-05",
-        "plannedEnd": "2026-12-15"
-      },
-      "concreting": {
-        "plannedStart": "2025-12-10",
-        "plannedEnd": "2026-12-31"
-      },
-      "pqcPercentProgress": 99.77,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "new-link-road-to-hotel-orritel-west-c-t-s-no-650-3-k-w-x",
@@ -32829,8 +32829,8 @@
     "roadType": null,
     "lengthM": 230,
     "widthM": 9.2,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-11-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -33545,6 +33545,24 @@
     "geometryIds": [
       "road-6740823f3e48051fa810ef55-1gjok9t"
     ]
+  },
+  {
+    "id": "road-around-ganesh-gully-f-s-x",
+    "roadName": "Road around Ganesh Gully",
+    "workCode": null,
+    "contractor": "M/s GHV (India) Pvt Ltd",
+    "contractorRaw": "M/s. GHV (India) Pvt Ltd.",
+    "ward": "F/S",
+    "zone": "City",
+    "roadType": null,
+    "lengthM": 165,
+    "widthM": 6.1,
+    "status": "Not Started",
+    "startDate": null,
+    "endDate": "2027-05-31",
+    "imagePath": null,
+    "hasGeometry": false,
+    "geometryIds": []
   },
   {
     "id": "road-behind-batra-petrol-pupm-sakinaka-l-2024-03-10",
@@ -43891,30 +43909,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 770,
     "widthM": 24.27,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2024-02-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/Relief 1_completed_1751698958102.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df2ca68aa9071cf82a9db8"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-12-05",
-        "plannedEnd": "2026-05-25"
-      },
-      "ducting": {
-        "plannedStart": "2025-12-25",
-        "plannedEnd": "2026-05-28"
-      },
-      "concreting": {
-        "plannedStart": "2026-01-01",
-        "plannedEnd": "2026-05-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "side-strip-of-runwal-bhandup-west-s-2023-10-20",
@@ -46771,7 +46773,7 @@
         "plannedStart": "2025-10-12",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 8.72,
+      "pqcPercentProgress": 17.11,
       "pqcCompletedOn": null
     }
   },
@@ -48326,8 +48328,8 @@
     "roadType": null,
     "lengthM": 760,
     "widthM": 23.5,
-    "status": "In Progress",
-    "startDate": "2027-01-01",
+    "status": "Not Started",
+    "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,

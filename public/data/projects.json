@@ -23768,7 +23768,7 @@
     "roadType": null,
     "lengthM": 400,
     "widthM": 33.7,
-    "status": "Deleted",
+    "status": "Not Started",
     "startDate": null,
     "endDate": "2027-02-10",
     "imagePath": null,
@@ -29113,7 +29113,7 @@
         "plannedStart": "2025-02-10",
         "plannedEnd": "2025-05-28"
       },
-      "pqcPercentProgress": 64,
+      "pqcPercentProgress": 71,
       "pqcCompletedOn": null
     }
   },

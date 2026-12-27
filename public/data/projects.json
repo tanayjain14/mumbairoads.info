@@ -3564,7 +3564,7 @@
         "plannedStart": "2025-02-22",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 95.33,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -7607,8 +7607,8 @@
     "roadType": null,
     "lengthM": 128,
     "widthM": 9.3,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2026-10-10",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,
@@ -17793,7 +17793,7 @@
         "plannedStart": "2024-05-03",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 94.64,
+      "pqcPercentProgress": 96.43,
       "pqcCompletedOn": null
     }
   },
@@ -17947,7 +17947,7 @@
         "plannedStart": "2025-02-14",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 90.91,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -25087,7 +25087,7 @@
         "plannedStart": "2026-04-01",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 15.63,
       "pqcCompletedOn": null
     }
   },
@@ -34239,7 +34239,7 @@
         "plannedStart": "2025-03-13",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 76.67,
+      "pqcPercentProgress": 86.67,
       "pqcCompletedOn": null
     }
   },
@@ -34873,7 +34873,7 @@
         "plannedStart": "2025-11-17",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 30.56,
+      "pqcPercentProgress": 44.44,
       "pqcCompletedOn": null
     }
   },
@@ -44100,7 +44100,7 @@
         "plannedStart": "2025-02-25",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 43.08,
+      "pqcPercentProgress": 52.31,
       "pqcCompletedOn": null
     }
   },
@@ -45518,7 +45518,7 @@
         "plannedStart": "2025-10-11",
         "plannedEnd": "2026-12-31"
       },
-      "pqcPercentProgress": 70.16,
+      "pqcPercentProgress": 72.58,
       "pqcCompletedOn": null
     }
   },
@@ -48275,7 +48275,7 @@
         "plannedStart": "2025-03-10",
         "plannedEnd": "2026-05-24"
       },
-      "pqcPercentProgress": 60.15,
+      "pqcPercentProgress": 66.51,
       "pqcCompletedOn": null
     }
   },

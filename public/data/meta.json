@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-27T03:33:23.510Z",
+  "scrapedAt": "2026-12-28T03:33:40.246Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
@@ -21,18 +21,11 @@
       "Set aside 3 BMC features with no drawable line after rounding.",
       "Road geometry coordinates are rounded to 5 decimal places and BMC geometrytype duplicates are stripped.",
       "Excluded 2 malformed BMC date(s) from calculations: Madh market Road , Malad (West) endDate=0001-01-01; Mamletdarwadi Road no.1 Malad (W). endDate=0001-01-01.",
-      "Output byte sizes: roads.geojson=569148, projects.json=1488467."
+      "Output byte sizes: roads.geojson=569148, projects.json=1488475."
     ]
   },
   "roadLayerLastEditedAt": "2026-12-24T09:21:19.849Z",
   "trend": [
-    {
-      "date": "2026-11-01",
-      "projects": 2172,
-      "completed": 1640,
-      "overdue": 107,
-      "km": 152.395
-    },
     {
       "date": "2026-11-02",
       "projects": 2172,
@@ -424,6 +417,13 @@
       "completed": 1658,
       "overdue": 129,
       "km": 169.0095
+    },
+    {
+      "date": "2026-12-28",
+      "projects": 2187,
+      "completed": 1658,
+      "overdue": 129,
+      "km": 169.1425
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "scrapedAt": "2026-12-29T03:33:39.866Z",
+  "scrapedAt": "2026-12-30T03:33:37.040Z",
   "sources": {
     "projects": "https://roads.mcgm.gov.in/publicdashboard/",
     "roadLayer": "https://roads.mcgm.gov.in/publicdashboard/"
@@ -26,13 +26,6 @@
   },
   "roadLayerLastEditedAt": "2026-12-28T06:45:14.408Z",
   "trend": [
-    {
-      "date": "2026-11-03",
-      "projects": 2172,
-      "completed": 1640,
-      "overdue": 107,
-      "km": 152.205
-    },
     {
       "date": "2026-11-04",
       "projects": 2172,
@@ -420,6 +413,13 @@
     },
     {
       "date": "2026-12-29",
+      "projects": 2190,
+      "completed": 1658,
+      "overdue": 129,
+      "km": 169.1425
+    },
+    {
+      "date": "2026-12-30",
       "projects": 2190,
       "completed": 1658,
       "overdue": 129,

@@ -2459,7 +2459,7 @@
         "plannedStart": "2026-11-01",
         "plannedEnd": "2027-03-31"
       },
-      "pqcPercentProgress": 48.57,
+      "pqcPercentProgress": 57.14,
       "pqcCompletedOn": null
     }
   },
@@ -18138,7 +18138,7 @@
     "widthM": 9,
     "status": "Not Started",
     "startDate": null,
-    "endDate": "2026-05-31",
+    "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": false,
     "geometryIds": []

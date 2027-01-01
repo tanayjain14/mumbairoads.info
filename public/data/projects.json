@@ -6586,30 +6586,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 160,
     "widthM": 13,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-11-17",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67406e523e48051fa810d3e1-1sghlmr"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-01-25",
-        "plannedEnd": "2025-02-25"
-      },
-      "ducting": {
-        "plannedStart": "2025-01-27",
-        "plannedEnd": "2025-02-20"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-20",
-        "plannedEnd": "2025-03-08"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "bp-cross-road-no-3-t-2025-11-13",
@@ -20357,30 +20341,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 40,
     "widthM": 6.15,
-    "status": "In Progress",
-    "startDate": "2026-10-01",
+    "status": "Not Started",
+    "startDate": null,
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf770-97sx9x"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-10",
-        "plannedEnd": "2026-05-20"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-15",
-        "plannedEnd": "2026-05-20"
-      },
-      "concreting": {
-        "plannedStart": "2025-10-20",
-        "plannedEnd": "2026-05-31"
-      },
-      "pqcPercentProgress": 0,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "kunchi-kurve-nagar-road-h-e-2024-11-01",
@@ -31183,7 +31151,7 @@
     "roadType": null,
     "lengthM": 270,
     "widthM": 18.3,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-10-01",
     "endDate": "2026-11-30",
     "imagePath": null,
@@ -33909,7 +33877,7 @@
     "roadType": null,
     "lengthM": 310,
     "widthM": 13.4,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-10-01",
     "endDate": "2026-11-30",
     "imagePath": null,
@@ -40023,30 +39991,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 530,
     "widthM": 18.3,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2023-10-26",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/Samata Nagar Road _completed_1752479788017.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df32058aa9071cf82aad59"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2023-10-17",
-        "plannedEnd": "2025-05-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2025-05-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-01",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "samata-nagar-road-kandivali-e-r-s-2025-10-01",

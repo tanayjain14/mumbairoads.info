@@ -2692,7 +2692,7 @@
     "widthM": 16,
     "status": "In Progress",
     "startDate": "2023-10-01",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-15 at 13.57.17_0fd07e65_completed_1752569716679.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -2849,7 +2849,7 @@
     "widthM": 11.4,
     "status": "In Progress",
     "startDate": "2025-11-05",
-    "endDate": "2026-05-31",
+    "endDate": "2027-04-30",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -3544,8 +3544,8 @@
     "lengthM": 150,
     "widthM": 16,
     "status": "In Progress",
-    "startDate": null,
-    "endDate": null,
+    "startDate": "2026-10-01",
+    "endDate": "2027-01-31",
     "imagePath": "LocationCompletedRoads/DR. BABASAHEB AMBEDKAR CIRCLE_completed_1751437488757.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -6385,7 +6385,7 @@
     "roadType": null,
     "lengthM": 50,
     "widthM": 6.15,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
@@ -6776,7 +6776,7 @@
     "roadType": null,
     "lengthM": 230,
     "widthM": 10,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-02-04",
     "endDate": "2026-11-30",
     "imagePath": null,
@@ -8097,7 +8097,7 @@
     "widthM": 9.8,
     "status": "In Progress",
     "startDate": "2025-01-01",
-    "endDate": "2026-12-30",
+    "endDate": "2027-03-31",
     "imagePath": "LocationCompletedRoads/C G Road_completed_1753949608778.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -8741,7 +8741,7 @@
     "widthM": 13,
     "status": "In Progress",
     "startDate": "2023-10-30",
-    "endDate": "2026-11-16",
+    "endDate": "2026-12-31",
     "imagePath": "LocationCompletedRoads/78 collector colony_completed_1753949204801.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -11161,7 +11161,7 @@
     "widthM": 12,
     "status": "In Progress",
     "startDate": "2025-11-07",
-    "endDate": "2026-12-31",
+    "endDate": "2027-01-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -11170,15 +11170,15 @@
     "timeline": {
       "excavation": {
         "plannedStart": "2025-10-07",
-        "plannedEnd": "2026-12-31"
+        "plannedEnd": "2027-01-31"
       },
       "ducting": {
         "plannedStart": "2025-10-10",
-        "plannedEnd": "2026-12-31"
+        "plannedEnd": "2027-01-31"
       },
       "concreting": {
         "plannedStart": "2025-11-01",
-        "plannedEnd": "2026-12-31"
+        "plannedEnd": "2027-01-31"
       },
       "pqcPercentProgress": 79.03,
       "pqcCompletedOn": null
@@ -12457,7 +12457,7 @@
     "widthM": 10.8,
     "status": "In Progress",
     "startDate": "2026-02-16",
-    "endDate": "2026-12-31",
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -12898,30 +12898,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 60,
     "widthM": 6.8,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-67447481a81d603548baf76f-19yp2bw"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-10",
-        "plannedEnd": "2026-04-04"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-10",
-        "plannedEnd": "2026-04-20"
-      },
-      "concreting": {
-        "plannedStart": "2025-10-25",
-        "plannedEnd": "2026-05-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "garodia-nagar-plot-no-73-74-to-plot-no-95-n-2024-11-11",
@@ -14959,7 +14943,7 @@
         "plannedStart": "2025-10-01",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 22.73,
+      "pqcPercentProgress": 53.03,
       "pqcCompletedOn": null
     }
   },
@@ -16256,7 +16240,7 @@
     "widthM": 13.4,
     "status": "In Progress",
     "startDate": "2024-10-01",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-15",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-23 at 4.55.53 PM_completed_1753337028603.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -16887,7 +16871,7 @@
     "widthM": 18.3,
     "status": "In Progress",
     "startDate": "2024-10-01",
-    "endDate": "2026-12-31",
+    "endDate": "2027-02-28",
     "imagePath": "LocationCompletedRoads/int. jankalyan rwms p2_completed_1751544228363.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -17910,30 +17894,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 550,
     "widthM": 10,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65ec5982c9892f2d7c2c5780"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-02-07",
-        "plannedEnd": "2026-05-31"
-      },
-      "ducting": {
-        "plannedStart": "2025-02-02",
-        "plannedEnd": "2026-05-31"
-      },
-      "concreting": {
-        "plannedStart": "2025-02-14",
-        "plannedEnd": "2026-05-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "joggers-park-road-h-w-2024-10-19",
@@ -18426,7 +18394,7 @@
     "widthM": 27.45,
     "status": "In Progress",
     "startDate": "2025-01-14",
-    "endDate": "2026-05-10",
+    "endDate": "2027-01-31",
     "imagePath": "LocationCompletedRoads/kadeswari road_completed_1752056212984.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -19502,7 +19470,7 @@
     "widthM": 18.3,
     "status": "In Progress",
     "startDate": "2025-02-03",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-31",
     "imagePath": "LocationCompletedRoads/Khar Pipeline Road 01_completed_1753353900663.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -19653,7 +19621,7 @@
     "widthM": 13.4,
     "status": "In Progress",
     "startDate": "2025-11-05",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -20113,30 +20081,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 50,
     "widthM": 6.5,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-10-01",
     "endDate": "2027-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674473fca81d603548baf670-181jofr"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-10-10",
-        "plannedEnd": "2026-05-25"
-      },
-      "ducting": {
-        "plannedStart": "2025-10-15",
-        "plannedEnd": "2026-05-20"
-      },
-      "concreting": {
-        "plannedStart": "2025-10-20",
-        "plannedEnd": "2026-05-31"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "kondivita-internal-road-k-e-2024-11-22",
@@ -20251,7 +20203,7 @@
     "widthM": 12.2,
     "status": "In Progress",
     "startDate": "2024-10-10",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-15",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-04 at 3.13.59 PM_completed_1751622401460.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -20709,7 +20661,7 @@
         "plannedStart": "2025-02-20",
         "plannedEnd": "2025-11-30"
       },
-      "pqcPercentProgress": 57.41,
+      "pqcPercentProgress": 75.93,
       "pqcCompletedOn": null
     }
   },
@@ -20746,7 +20698,7 @@
     "widthM": 9,
     "status": "In Progress",
     "startDate": "2023-11-20",
-    "endDate": "2026-11-30",
+    "endDate": "2026-12-31",
     "imagePath": "LocationCompletedRoads/Lal dondar_completed_1753268902138.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -23371,7 +23323,7 @@
         "plannedStart": "2025-10-01",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 26.32,
       "pqcCompletedOn": null
     }
   },
@@ -23504,7 +23456,7 @@
     "widthM": 7.5,
     "status": "In Progress",
     "startDate": "2025-10-15",
-    "endDate": "2026-05-17",
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -23660,7 +23612,7 @@
     "widthM": 13.4,
     "status": "In Progress",
     "startDate": "2024-10-01",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-31",
     "imagePath": "LocationCompletedRoads/masjid yasin marg_completed_1751368734627.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -24254,7 +24206,7 @@
     "widthM": 13.4,
     "status": "In Progress",
     "startDate": "2024-09-30",
-    "endDate": "2026-12-31",
+    "endDate": "2027-01-31",
     "imagePath": "LocationCompletedRoads/RSC rwms p2_completed_1751543867436.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -25452,7 +25404,7 @@
         "plannedStart": "2026-01-05",
         "plannedEnd": "2027-02-28"
       },
-      "pqcPercentProgress": 41.67,
+      "pqcPercentProgress": 59.72,
       "pqcCompletedOn": null
     }
   },
@@ -26190,7 +26142,7 @@
         "plannedStart": "2025-10-20",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 0,
+      "pqcPercentProgress": 31.91,
       "pqcCompletedOn": null
     }
   },
@@ -26660,7 +26612,7 @@
         "plannedStart": "2026-04-10",
         "plannedEnd": "2027-05-31"
       },
-      "pqcPercentProgress": 59.09,
+      "pqcPercentProgress": 72.73,
       "pqcCompletedOn": null
     }
   },
@@ -27021,7 +26973,7 @@
         "plannedStart": "2024-12-08",
         "plannedEnd": "2025-12-30"
       },
-      "pqcPercentProgress": 72.18,
+      "pqcPercentProgress": 93.98,
       "pqcCompletedOn": null
     }
   },
@@ -27655,7 +27607,7 @@
     "widthM": 13,
     "status": "In Progress",
     "startDate": "2024-10-10",
-    "endDate": "2026-12-30",
+    "endDate": "2026-12-31",
     "imagePath": "LocationCompletedRoads/Nityanand_completed_1753268970099.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -27866,30 +27818,14 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 25,
     "widthM": 7.6,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2025-11-15",
     "endDate": "2026-05-10",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-6744702ca81d603548baef55-1csqfe5"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2025-03-04",
-        "plannedEnd": "2025-05-27"
-      },
-      "ducting": {
-        "plannedStart": "2025-03-07",
-        "plannedEnd": "2025-05-28"
-      },
-      "concreting": {
-        "plannedStart": "2025-03-10",
-        "plannedEnd": "2025-05-31"
-      },
-      "pqcPercentProgress": 0,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "nowroji-hill-road-no-11e-b-2025-12-01",
@@ -28272,7 +28208,7 @@
     "widthM": 9.15,
     "status": "In Progress",
     "startDate": "2025-10-25",
-    "endDate": "2026-05-31",
+    "endDate": "2027-02-28",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -28793,7 +28729,7 @@
     "widthM": 14.3,
     "status": "In Progress",
     "startDate": "2025-10-01",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -29062,7 +28998,7 @@
     "widthM": 6,
     "status": "In Progress",
     "startDate": "2025-10-01",
-    "endDate": "2026-12-30",
+    "endDate": "2026-12-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -29365,7 +29301,7 @@
         "plannedStart": "2025-02-01",
         "plannedEnd": "2025-05-31"
       },
-      "pqcPercentProgress": 95.83,
+      "pqcPercentProgress": 100,
       "pqcCompletedOn": null
     }
   },
@@ -29655,7 +29591,7 @@
     "widthM": 13.4,
     "status": "In Progress",
     "startDate": "2023-04-05",
-    "endDate": "2026-05-31",
+    "endDate": "2027-02-28",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-05 at 4.10.23 PM (1)_completed_1751712160874.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -29785,14 +29721,30 @@
     "roadType": "Mega CC Road",
     "lengthM": 180,
     "widthM": 12.2,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-10-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-65df31888aa9071cf82aa786"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2025-12-16"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2025-12-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-11-01",
+        "plannedEnd": "2025-12-31"
+      },
+      "pqcPercentProgress": 27.78,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "pannalal-ghosh-marg-p-n-2026-01-13",
@@ -30155,14 +30107,30 @@
     "roadType": "Mega CC Phase 2",
     "lengthM": 420,
     "widthM": 8,
-    "status": "Not Started",
-    "startDate": null,
+    "status": "In Progress",
+    "startDate": "2025-12-01",
     "endDate": "2026-05-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-674470aca81d603548baf04d"
-    ]
+    ],
+    "timeline": {
+      "excavation": {
+        "plannedStart": "2025-10-15",
+        "plannedEnd": "2026-04-15"
+      },
+      "ducting": {
+        "plannedStart": "2025-10-01",
+        "plannedEnd": "2026-04-01"
+      },
+      "concreting": {
+        "plannedStart": "2025-01-23",
+        "plannedEnd": "2026-04-29"
+      },
+      "pqcPercentProgress": 0,
+      "pqcCompletedOn": null
+    }
   },
   {
     "id": "parshuram-pupla-marg-e-2026-03-27",
@@ -30233,30 +30201,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 180,
     "widthM": 18.3,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2026-03-15",
     "endDate": "2026-12-25",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
       "road-69ae6efd68894f1bc42d0b8c"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2026-03-15",
-        "plannedEnd": "2026-11-15"
-      },
-      "ducting": {
-        "plannedStart": "2026-03-15",
-        "plannedEnd": "2026-11-15"
-      },
-      "concreting": {
-        "plannedStart": "2026-04-05",
-        "plannedEnd": "2026-12-25"
-      },
-      "pqcPercentProgress": 97.22,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "patan-jain-mandal-marg-f-road-a-2025-10-29",
@@ -31735,7 +31687,7 @@
     "widthM": 5,
     "status": "In Progress",
     "startDate": "2024-12-02",
-    "endDate": "2026-05-31",
+    "endDate": "2027-01-31",
     "imagePath": "LocationCompletedRoads/R B Mehta Road_completed_1751452025755.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -32415,30 +32367,14 @@
     "roadType": "Mega CC Road",
     "lengthM": 505,
     "widthM": 14,
-    "status": "In Progress",
+    "status": "Completed",
     "startDate": "2023-12-01",
     "endDate": "2026-05-31",
     "imagePath": "LocationCompletedRoads/2_completed_1751624585166.jpg",
     "hasGeometry": true,
     "geometryIds": [
       "road-65df318c8aa9071cf82aa7c7"
-    ],
-    "timeline": {
-      "excavation": {
-        "plannedStart": "2024-03-21",
-        "plannedEnd": "2025-03-31"
-      },
-      "ducting": {
-        "plannedStart": "2024-01-28",
-        "plannedEnd": "2025-03-20"
-      },
-      "concreting": {
-        "plannedStart": "2024-03-28",
-        "plannedEnd": "2025-04-15"
-      },
-      "pqcPercentProgress": 100,
-      "pqcCompletedOn": null
-    }
+    ]
   },
   {
     "id": "raju-badekar-marg-jai-durga-seva-mandal-to-municipal-utkal-school-l-x",
@@ -33954,7 +33890,7 @@
         "plannedStart": "2025-11-01",
         "plannedEnd": "2026-01-31"
       },
-      "pqcPercentProgress": 9.2,
+      "pqcPercentProgress": 13.2,
       "pqcCompletedOn": null
     },
     "geometryWarning": "length"
@@ -35150,7 +35086,7 @@
     "widthM": 8.7,
     "status": "In Progress",
     "startDate": "2025-11-01",
-    "endDate": "2026-05-15",
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -35519,7 +35455,7 @@
     "widthM": 21.5,
     "status": "In Progress",
     "startDate": "2025-11-01",
-    "endDate": "2026-05-29",
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -36392,7 +36328,7 @@
     "widthM": 13.4,
     "status": "In Progress",
     "startDate": "2025-11-01",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
@@ -38668,7 +38604,7 @@
         "plannedStart": "2025-10-01",
         "plannedEnd": "2026-05-31"
       },
-      "pqcPercentProgress": 14.1,
+      "pqcPercentProgress": 38.46,
       "pqcCompletedOn": null
     }
   },
@@ -39173,7 +39109,7 @@
     "widthM": 27.45,
     "status": "In Progress",
     "startDate": "2023-11-10",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-15",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-29 at 3.50.42 PM_completed_1753789341126.jpg",
     "hasGeometry": false,
     "geometryIds": []
@@ -39557,7 +39493,7 @@
     "widthM": 9.15,
     "status": "In Progress",
     "startDate": "2023-10-09",
-    "endDate": "2026-05-31",
+    "endDate": "2027-02-28",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-04 at 3.19.51 PM_completed_1751622932655.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -42313,7 +42249,7 @@
     "widthM": 7,
     "status": "In Progress",
     "startDate": "2026-10-01",
-    "endDate": "2026-12-31",
+    "endDate": "2027-03-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-30 at 14.41.56 (1)_completed_1753867998126.jpg",
     "hasGeometry": false,
     "geometryIds": []
@@ -42540,7 +42476,7 @@
         "plannedStart": "2026-10-08",
         "plannedEnd": "2027-05-31"
       },
-      "pqcPercentProgress": 16.67,
+      "pqcPercentProgress": 33.33,
       "pqcCompletedOn": null
     }
   },
@@ -43945,7 +43881,7 @@
     "widthM": 17,
     "status": "In Progress",
     "startDate": "2023-04-27",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-31",
     "imagePath": "LocationCompletedRoads/WhatsApp Image 2025-07-10 at 13.09.39_62245275_completed_1752484294210.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -45031,7 +44967,7 @@
     "widthM": 16,
     "status": "In Progress",
     "startDate": "2023-12-01",
-    "endDate": "2026-05-31",
+    "endDate": "2027-03-31",
     "imagePath": "LocationCompletedRoads/Sant Anthony Road_completed_1752828661487.jpg",
     "hasGeometry": true,
     "geometryIds": [
@@ -47161,7 +47097,7 @@
         "plannedStart": "2025-01-15",
         "plannedEnd": "2025-12-31"
       },
-      "pqcPercentProgress": 83.33,
+      "pqcPercentProgress": 93.33,
       "pqcCompletedOn": null
     }
   },
@@ -48825,7 +48761,7 @@
         "plannedStart": "2025-01-01",
         "plannedEnd": "2026-01-06"
       },
-      "pqcPercentProgress": 78.43,
+      "pqcPercentProgress": 88.63,
       "pqcCompletedOn": null
     }
   },
@@ -49162,7 +49098,7 @@
     "widthM": 13.4,
     "status": "In Progress",
     "startDate": "2025-11-01",
-    "endDate": "2026-05-15",
+    "endDate": "2027-03-31",
     "imagePath": null,
     "hasGeometry": true,
     "geometryIds": [
